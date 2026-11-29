@@ -1,0 +1,13 @@
+# Environment for live code (Thebe on mybinder.org): the rocket button on each page.
+# When this folder exists, Binder uses it and ignores the root requirements.txt,
+# which also holds the site build tools (Jupyter Book, Sphinx, the theme).
+# Keep it to what the notebooks import.
+numpy
+matplotlib
+pandas<3          # same as the site build: pandas 3 changes printed output
+scipy
+numexpr>=2.10.2
+bottleneck>=1.4.2
+imageio
+JupyterQuiz
+pyarrow
