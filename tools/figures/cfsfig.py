@@ -1,4 +1,4 @@
-"""Shared drawing style for the course's explanatory figures (weeks 4-13).
+"""Shared drawing style for the course's explanatory figures (weeks 1-13).
 
 One visual language for every week:
 - an array is drawn as rounded cells holding the real values of the

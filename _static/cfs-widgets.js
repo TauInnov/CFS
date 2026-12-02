@@ -203,6 +203,29 @@
     return res;
   }
 
+  /* repr() of a Python str, as the interpreter shows it */
+  function pyStrRepr(t) {
+    var q = (t.indexOf("'") >= 0 && t.indexOf('"') < 0) ? '"' : "'";
+    var body = t.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/\t/g, '\\t');
+    if (q === "'") { body = body.replace(/'/g, "\\'"); }
+    return q + body + q;
+  }
+
+  /* The value a slice of a list or a str gives: its repr and a short note
+     (its len, and for a str what print shows). items: list item reprs or
+     characters; idx: the indices the slice picks, in order. */
+  function sliceValue(kind, items, idx) {
+    if (kind === 'str') {
+      var t = idx.map(function (i) { return items[i]; }).join('');
+      return { repr: pyStrRepr(t),
+               note: t.length ? 'len ' + t.length + ', print shows: ' + t
+                              : 'an empty string: print shows an empty line' };
+    }
+    var parts = idx.map(function (i) { return String(items[i]); });
+    return { repr: '[' + parts.join(', ') + ']',
+             note: parts.length ? 'len ' + parts.length : 'an empty list' };
+  }
+
   function fmt(x, d) {
     var s = Number(x).toFixed(d);
     if (Number(s) === 0) { s = s.replace('-', ''); }
@@ -272,7 +295,8 @@
     pyError: pyError, sliceIndices: sliceIndices, parseNumber: parseNumber,
     parseIndex: parseIndex, sliceText: sliceText, indexText: indexText,
     indexAxis: indexAxis, reduce: reduce, pyShape: pyShape, npShape: npShape,
-    broadcast: broadcast, fmt: fmt, rangeLen: rangeLen, rangeValues: rangeValues,
+    broadcast: broadcast, fmt: fmt, pyStrRepr: pyStrRepr, sliceValue: sliceValue,
+    rangeLen: rangeLen, rangeValues: rangeValues,
     parseRangeArg: parseRangeArg, rangeCall: rangeCall
   };
 
@@ -431,7 +455,8 @@
     var body = frame(root, data, data.hint);
     var holder = h('div', { class: 'cw-scenario' });
     var group = toggleGroup(data.scenarios.map(function (sc, k) {
-      return { label: sc.label, value: k };
+      /* labelCode: the label is code (left to right, monospace) */
+      return { label: sc.label, value: k, code: !!sc.labelCode };
     }), 'דוגמאות', function (k) { show(k); });
     body.appendChild(group);
     body.appendChild(holder);
@@ -565,8 +590,17 @@
   /* 7.4 -- one-dimensional slicing: y[start:stop:step] */
   register('slice1d', function (root, d) {
     var body = frame(root, d);
-    var n = d.values.length;
+    /* kind: 'array' (NumPy, the default), 'list' (values are the Python
+       reprs of the items) or 'str' (d.text, one character per cell) */
+    var kind = d.kind || 'array';
+    var items = kind === 'str' ? String(d.text).split('') : d.values;
+    var n = items.length;
     var dec = d.decimals === undefined ? 1 : d.decimals;
+    function show(v) {
+      if (kind === 'str') { return v === ' ' ? '\u2423' : v; }
+      if (kind === 'list') { return String(v); }
+      return fmt(v, dec);
+    }
     var init = (d.init || '2:8:2').split(':');
     var fields = ['start', 'stop', 'step'].map(function (lbl, k) {
       return labelledInput(lbl, init[k] || '', update, 4);
@@ -588,8 +622,8 @@
     }
     var cells = [];
     var strip = h('div', { class: 'cw-strip' });
-    d.values.forEach(function (v, i) {
-      var c = cell(fmt(v, dec));
+    items.forEach(function (v, i) {
+      var c = cell(show(v));
       cells.push(c);
       strip.appendChild(h('div', { class: 'cw-unit' },
         h('span', { class: 'cw-idx' }, String(i)), c,
@@ -625,11 +659,18 @@
           idx.length ? '  indices ' + idx.join(', ') : '  no index')));
       if (idx.length) {
         out.appendChild(h('div', { class: 'cw-strip cw-result' },
-          idx.map(function (i) { return cell(fmt(d.values[i], dec), 'cw-res'); })));
+          idx.map(function (i) { return cell(show(items[i]), 'cw-res'); })));
       }
-      out.appendChild(h('div', { class: 'cw-muted cw-mono' },
-        idx.length ? 'len ' + idx.length + ', shape ' + pyShape([idx.length])
-                   : 'an empty array, shape (0,)'));
+      if (kind === 'array') {
+        out.appendChild(h('div', { class: 'cw-muted cw-mono' },
+          idx.length ? 'len ' + idx.length + ', shape ' + pyShape([idx.length])
+                     : 'an empty array, shape (0,)'));
+        return;
+      }
+      var r = sliceValue(kind, items, idx);
+      out.appendChild(h('div', { class: 'cw-line-out' },
+        h('code', { class: 'cw-chip' }, r.repr),
+        h('span', { class: 'cw-muted cw-mono' }, '  ' + r.note)));
     }
     update();
   });
