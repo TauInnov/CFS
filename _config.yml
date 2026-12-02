@@ -63,6 +63,10 @@ exclude_patterns:
 #     - sphinx_thebe
 
 sphinx:
+  # Live code inside the page (weeks 7-13): _ext/cfs_live.py prepares the pages,
+  # _ext/cfs_live_static/cfs-live/ runs the cells in the browser (Pyodide). See README.md.
+  local_extensions:
+    cfs_live: _ext
   config:
     togglebutton_hint: "לחצו להצגה"
     togglebutton_hint_hide: "לחצו להסתרה"
@@ -74,6 +78,15 @@ sphinx:
     # interactive widgets (weeks 4-13): replaces each <div class="cfs-widget">
     html_js_files:
       - cfs-widgets.js
+    # Pages whose code cells run inside the page. A page with a shell command
+    # or a magic in a cell (week 13: !git ...) stays static, with Binder.
+    cfs_live_include:
+      - course/weeks/week_7*
+      - course/weeks/week_8*
+      - course/weeks/week_9*
+      - course/weeks/week_1[0-3]*
+    # Python in the browser: Python 3.14, numpy 2.4.6 (as in the build), matplotlib 3.10.8
+    cfs_live_pyodide_url: https://cdn.jsdelivr.net/pyodide/v314.0.8/full/
 
 
 # Define the name of the latex output file for PDF builds
