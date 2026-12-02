@@ -66,7 +66,7 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'vendor/virtual-pyprog/4_3_list-methods';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../../_static/cfs-widgets.js?v=2ef69a37"></script>
+    <script src="../../_static/cfs-widgets.js?v=3952af7e"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="3.5. רשימות מקוננות (nested lists)" href="4_4_nested_lists.html" />
@@ -883,9 +883,13 @@ None
 </div>
 </div>
 </div>
-<p>ראינו פה שני דרכים שונות לפעולה של פונקציות:<br />
+<div class="cfs-widget" data-widget="memory" dir="ltr" data-cfs='{"title":"נסו בעצמכם: `sorted`, `sort` ו-`append`","hint":"בחרו דוגמה ולחצו על \"הבא\" כדי להריץ שורה אחת. כל חץ מראה על איזה אובייקט השם מצביע.","scenarios":[{"labelCode":true,"label":"b = sorted(a)","code":["a = [3,7,1]","b = sorted(a)","print(a)","print(b)"],"output":"printed","steps":[{"lines":[0],"caption":"`a = [3,7,1]`: נוצרת רשימה, והשם `a` מצביע עליה.","frames":[{"title":null,"vars":[["a","o1"]]}],"objects":{"o1":{"kind":"list","items":["3","7","1"]}},"output":[],"outNew":0,"moved":["a"],"fresh":["o1"],"alt":"a -\u003e [3, 7, 1]"},{"lines":[1],"caption":"`sorted(a)` יוצרת רשימה חדשה וממוינת, ו-`b` מצביע עליה. הרשימה של `a` לא השתנתה.","frames":[{"title":null,"vars":[["a","o1"],["b","o2"]]}],"objects":{"o1":{"kind":"list","items":["3","7","1"]},"o2":{"kind":"list","items":["1","3","7"]}},"output":[],"outNew":0,"moved":["b"],"fresh":["o2"],"alt":"a -\u003e [3, 7, 1]; b -\u003e [1, 3, 7]"},{"lines":[2,3],"caption":"שתי ההדפסות: `a` כמו שהייתה, ו-`b` ממוינת.","frames":[{"title":null,"vars":[["a","o1"],["b","o2"]]}],"objects":{"o1":{"kind":"list","items":["3","7","1"]},"o2":{"kind":"list","items":["1","3","7"]}},"output":["[3, 7, 1]","[1, 3, 7]"],"outNew":2,"moved":[],"fresh":[],"alt":"a -\u003e [3, 7, 1]; b -\u003e [1, 3, 7]"}]},{"labelCode":true,"label":"b = a.sort()","code":["a = [3,7,1]","b = a.sort()","print(a)","print(b)"],"output":"printed","steps":[{"lines":[0],"caption":"`a = [3,7,1]`: נוצרת רשימה, והשם `a` מצביע עליה.","frames":[{"title":null,"vars":[["a","o1"]]}],"objects":{"o1":{"kind":"list","items":["3","7","1"]}},"output":[],"outNew":0,"moved":["a"],"fresh":["o1"],"alt":"a -\u003e [3, 7, 1]"},{"lines":[1],"caption":"`a.sort()` ממיינת את הרשימה עצמה ומחזירה `None`, ולכן `b` מצביע על `None`.","frames":[{"title":null,"vars":[["a","o1"],["b","o2"]]}],"objects":{"o1":{"kind":"list","items":["1","3","7"]},"o2":{"kind":"none","value":"None"}},"output":[],"outNew":0,"moved":["b"],"fresh":["o2"],"alt":"a -\u003e [1, 3, 7]; b -\u003e None"},{"lines":[2,3],"caption":"שתי ההדפסות: `a` ממוינת, ו-`b` הוא `None`.","frames":[{"title":null,"vars":[["a","o1"],["b","o2"]]}],"objects":{"o1":{"kind":"list","items":["1","3","7"]},"o2":{"kind":"none","value":"None"}},"output":["[1, 3, 7]","None"],"outNew":2,"moved":[],"fresh":[],"alt":"a -\u003e [1, 3, 7]; b -\u003e None"}]},{"labelCode":true,"label":"lst = lst.append(3)","code":["lst = [1, 2]","lst = lst.append(3)","lst.append(4)"],"output":"error message","steps":[{"lines":[0],"caption":"`lst = [1, 2]`: נוצרת רשימה, והשם `lst` מצביע עליה.","frames":[{"title":null,"vars":[["lst","o1"]]}],"objects":{"o1":{"kind":"list","items":["1","2"]}},"output":[],"outNew":0,"moved":["lst"],"fresh":["o1"],"alt":"lst -\u003e [1, 2]"},{"lines":[1],"caption":"`append` מוסיף את 3 לרשימה ומחזיר `None`. ההשמה מעבירה את `lst` אל `None`, והרשימה נשארת בלי שם.","frames":[{"title":null,"vars":[["lst","o2"]]}],"objects":{"o1":{"kind":"list","items":["1","2","3"]},"o2":{"kind":"none","value":"None"}},"output":[],"outNew":0,"moved":["lst"],"fresh":["o2"],"alt":"lst -\u003e None; the list [1, 2, 3] has no name"},{"lines":[2],"caption":"`lst.append(4)` נכשל: ל-`None` אין מתודה `append`.","frames":[{"title":null,"vars":[["lst","o2"]]}],"objects":{"o1":{"kind":"list","items":["1","2","3"]},"o2":{"kind":"none","value":"None"}},"output":["AttributeError: \u0027NoneType\u0027 object has no attribute \u0027append\u0027"],"outNew":1,"moved":[],"fresh":[],"alt":"lst -\u003e None"}]}]}'>
+<p dir="rtl"><strong>נסו בעצמכם: ‎<code dir="ltr">sorted</code>‎, ‎<code dir="ltr">sort</code>‎ ו-‎<code dir="ltr">append</code>‎.</strong> באתר הקורס מופיע כאן רכיב אינטראקטיבי: מריצים שורה אחר שורה את ‎<code dir="ltr">b = sorted(a)</code>‎, את ‎<code dir="ltr">b = a.sort()</code>‎ ואת ‎<code dir="ltr">lst = lst.append(3)</code>‎, ורואים על איזה אובייקט מצביע כל שם.</p>
+</div><p>ראינו פה שני דרכים שונות לפעולה של פונקציות:<br />
 פונקציות שמשנות את האובייקט המקורי נקראות <strong>in-place operation</strong>.<br />
 לעומתן, פונקציות שיוצרות ערך חדש, מבלי לשנות את האובייקט המקורי, נקראות <strong>copy operations</strong>.</p>
+<img alt="a.sort() changes a and returns None; sorted(a) returns a new list; a.pop(0) changes a and returns 3" class="only-light align-center" src="../../_images/w3_4_3_methods.svg" />
+<img alt="a.sort() changes a and returns None; sorted(a) returns a new list; a.pop(0) changes a and returns 3" class="only-dark align-center" src="../../_images/w3_4_3_methods-dark.svg" />
 <div class="dropdown caution admonition">
 <p class="admonition-title"><strong>עיצרו וחישבו:</strong> האם קיימים in-place operations למחרוזות? אם כן, אילו? אם לא, מדוע?</p>
 <p>לא - מחרוזות בפייתון הן immutable (לא ניתנות לשינוי). כל פעולה על מחרוזת יוצרת מחרוזת חדשה במקום לשנות את המקור. לדוגמה, חיתוך או replace מחזירים מחרוזת חדשה, והמקור נשאר כפי שהוא.</p>
@@ -996,8 +1000,8 @@ None
 </div>
 <div class="cell tag_remove-input docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="zZzbvmRkpWSf" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#zZzbvmRkpWSf {
+<div class="output text_html"><div id="TyjhvyXgGdRI" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#TyjhvyXgGdRI {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1220,7 +1224,7 @@ None
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionszZzbvmRkpWSf=[{"question": "\u05de\u05d4 \u05d9\u05d5\u05d3\u05e4\u05e1 \u05d1\u05e7\u05d5\u05d3 \u05e9\u05dc\u05de\u05e2\u05dc\u05d4?", "type": "many_choice", "answers": [{"answer": "3 [20, 25, 30] 30 303", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "3 [20, 25] 30 303", "correct": false, "feedback": "add_reading \u05de\u05e9\u05e0\u05d4 \u05d0\u05ea \u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05e2\u05e6\u05de\u05d4, \u05d5\u05dc\u05db\u05df temps \u05db\u05d5\u05dc\u05dc\u05ea \u05d0\u05ea 30 \u05d2\u05dd \u05de\u05d7\u05d5\u05e5 \u05dc\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4"}, {"answer": "3 [20, 25, 30] 303 303", "correct": false, "feedback": "\u05d4\u05e9\u05d5\u05e8\u05d4 to_kelvin(T0) \u05de\u05d7\u05e9\u05d1\u05ea \u05e2\u05e8\u05da \u05d7\u05d3\u05e9 \u05d0\u05d1\u05dc \u05dc\u05d0 \u05e9\u05d5\u05de\u05e8\u05ea \u05d0\u05d5\u05ea\u05d5, \u05d5\u05dc\u05db\u05df T0 \u05e0\u05e9\u05d0\u05e8 30"}, {"answer": "\u05d4\u05e4\u05e7\u05d5\u05d3\u05d4 \u05d2\u05d5\u05e8\u05de\u05ea \u05dc\u05e9\u05d2\u05d9\u05d0\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
+</style></div><script type="application/javascript">var questionsTyjhvyXgGdRI=[{"question": "\u05de\u05d4 \u05d9\u05d5\u05d3\u05e4\u05e1 \u05d1\u05e7\u05d5\u05d3 \u05e9\u05dc\u05de\u05e2\u05dc\u05d4?", "type": "many_choice", "answers": [{"answer": "3 [20, 25, 30] 30 303", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "3 [20, 25] 30 303", "correct": false, "feedback": "add_reading \u05de\u05e9\u05e0\u05d4 \u05d0\u05ea \u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05e2\u05e6\u05de\u05d4, \u05d5\u05dc\u05db\u05df temps \u05db\u05d5\u05dc\u05dc\u05ea \u05d0\u05ea 30 \u05d2\u05dd \u05de\u05d7\u05d5\u05e5 \u05dc\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4"}, {"answer": "3 [20, 25, 30] 303 303", "correct": false, "feedback": "\u05d4\u05e9\u05d5\u05e8\u05d4 to_kelvin(T0) \u05de\u05d7\u05e9\u05d1\u05ea \u05e2\u05e8\u05da \u05d7\u05d3\u05e9 \u05d0\u05d1\u05dc \u05dc\u05d0 \u05e9\u05d5\u05de\u05e8\u05ea \u05d0\u05d5\u05ea\u05d5, \u05d5\u05dc\u05db\u05df T0 \u05e0\u05e9\u05d0\u05e8 30"}, {"answer": "\u05d4\u05e4\u05e7\u05d5\u05d3\u05d4 \u05d2\u05d5\u05e8\u05de\u05ea \u05dc\u05e9\u05d2\u05d9\u05d0\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2282,8 +2286,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("zZzbvmRkpWSf")) {
-    show_questions(questionszZzbvmRkpWSf, zZzbvmRkpWSf);
+  if (document.getElementById("TyjhvyXgGdRI")) {
+    show_questions(questionsTyjhvyXgGdRI, TyjhvyXgGdRI);
   } else {
     setTimeout(try_show, 200);
   }
