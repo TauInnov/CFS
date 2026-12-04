@@ -14,8 +14,9 @@ PROFILE_DIR is a Chrome profile directory: a new one gives a cold start
             compare each output with the output from the build: text exactly,
             tables by their text, figures by their size in pixels
   timing    open 10.1, press Run on its third code cell, time it until done
-  interact  editing, saving across reloads, restoring, errors, an error in an
-            earlier cell, stopping an endless loop, a new figure (on 10.1)
+  interact  outputs waiting for Run, editing, saving across reloads, restoring,
+            errors, an error in an earlier cell, stopping an endless loop, a new
+            figure (on 10.1)
   shots     screenshots in light and dark mode and at phone width (10.1)
 
 pages limits compare to the pages whose path matches it (fnmatch), for
@@ -212,6 +213,9 @@ def step_compare(p, base, site, pattern="*"):
     report, problems = [], 0
     for page in live_pages(site, pattern):
         p.goto(base + page)
+        # The build's outputs wait for Run (hidden on screen): show them to read them.
+        p.js("document.querySelectorAll('.cfs-await').forEach((e) => e.classList.remove('cfs-await')); true")
+        p.wait_for("[...document.querySelectorAll('.cell_output img')].every((i) => i.complete)", 30)
         static = p.js(OUTPUTS_JS + "(false)")
         t0 = time.time()
         results = p.js("cfsLive.runAllForCheck()", 900)
@@ -267,6 +271,15 @@ def step_interact(p, base):
     p.js("localStorage.clear(); true")
     p.goto(url)
 
+    # 0. Nothing shows under a visible cell before its Run button; the outputs
+    # of cells whose code is hidden (figures) stay
+    shown = "(e) => !!e && getComputedStyle(e).display !== 'none'"
+    checks["outputs_wait_for_run"] = {
+        "visible_cells_showing_output": p.js(f"[...document.querySelectorAll('.cfs-live-cell')].filter((n) => ({shown})(n.querySelector(':scope > .cell_output, :scope > details.below-input'))).length"),
+        "hidden_code_outputs_shown": p.js(f"[...document.querySelectorAll('[class*=\"cfs-cell-\"]:not(.cfs-live-cell) > .cell_output')].filter({shown}).length"),
+    }
+    checks["outputs_wait_for_run"]["ok"] = checks["outputs_wait_for_run"]["visible_cells_showing_output"] == 0
+
     # 1. Type into a cell with the keyboard and run it with Shift+Enter
     p.click(".cfs-cell-5 .cm-content")
     p.key("End", "End", 35, modifiers=2)                 # Ctrl+End: end of the cell
@@ -288,7 +301,8 @@ def step_interact(p, base):
     checks["edit_kept_after_reload"] = {
         "ok": p.js("cfsLive.cells.find((c) => c.i === 5).editor.getCode().includes(\"typed:\")"),
         "status": p.status(5),
-        "note_over_old_output": p.js("!!document.querySelector('.cfs-cell-5 .cfs-note')"),
+        "no_note_no_old_output": p.js("!document.querySelector('.cfs-cell-5 .cfs-note') && "
+                                      "getComputedStyle(document.querySelector('.cfs-cell-5 > .cell_output')).display === 'none'"),
         "reset_button_shown": p.js("!document.querySelector('.cfs-cell-5 .cfs-reset').hidden"),
     }
 

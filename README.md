@@ -48,8 +48,9 @@ The live code cells (below) need a server, not `file://`: run `python tools/serv
 
 ## Live code in the page (weeks 1 to 13)
 
-On the pages of weeks 1 to 13, every code cell can be edited in place and has a Run button under it. Python runs in the student's browser ([Pyodide](https://pyodide.org), in a Web Worker): no server, no new tab, nothing to launch. Until a cell runs, the page shows the outputs from the build, as before.
+On the pages of weeks 1 to 13, every code cell can be edited in place and has a Run button under it. Python runs in the student's browser ([Pyodide](https://pyodide.org), in a Web Worker): no server, no new tab, nothing to launch.
 
+- Nothing runs by itself. A cell's output appears only after the student presses its Run button (or Shift+Enter). The build's outputs stay in the page, hidden on screen: they are printed with the page, and they come back if Python cannot load (no internet, a blocked CDN). Outputs of cells whose code is hidden (`remove-input`, such as the figures of 10.1) are shown as before.
 - Running a cell first runs every cell above it that has not run yet, or that changed since. That includes the hidden cells that prepare a page's data, so a cell never fails because an earlier cell was skipped. The catch-up runs are silent, unless the student edited that cell.
 - Edits are kept in the browser per page (localStorage). The Restore button brings back the original code.
 - A floating status shows when Python is loading or running. Its Stop button ends an endless loop (Python restarts; the next run catches up by itself).

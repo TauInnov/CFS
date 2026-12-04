@@ -2,8 +2,10 @@
  *
  * Every visible code cell becomes editable in place, with a Run button under
  * it. Python (Pyodide) runs in a Web Worker in the student's browser: no
- * server, no new tab, nothing to launch. The page itself is unchanged until a
- * cell runs; until then each cell keeps the output from the build.
+ * server, no new tab, nothing to launch. Nothing runs by itself, and a cell's
+ * output appears only when the student runs that cell: the output from the
+ * build stays hidden on screen until then (it still prints, and it comes back
+ * if Python cannot load). Outputs of cells whose code is hidden stay as they are.
  *
  * Running a cell first runs every cell above it that has not run yet, or that
  * changed (or follows a cell that changed) since it last ran. That includes
@@ -143,6 +145,7 @@
             this.worker = null;
             this.ready = null;
             this.setStatus("failed");
+            showBookOutputs();
           });
         return ready;
       },
@@ -292,6 +295,18 @@
         c.staticOut.classList.remove("cfs-static-stale");
       }
       if (c.note) { c.note.remove(); c.note = null; }
+    }
+
+    // The build's output of a visible cell waits for its Run button (class
+    // cfs-await, hidden on screen, still printed). If Python cannot load, the
+    // book's outputs come back, so the page is still complete.
+    function staticShown(c) {
+      return !!c.staticOut && !c.staticOut.classList.contains("cfs-hidden") &&
+        !c.staticOut.classList.contains("cfs-await");
+    }
+
+    function showBookOutputs() {
+      for (const c of cells) if (c.staticOut) c.staticOut.classList.remove("cfs-await");
     }
 
     function beginOutput(c) {
@@ -466,7 +481,7 @@
       invalidateFrom(c);
       if (c.edited && !c.queued) setStatus(c, "edited");
       if (!c.edited && was && !c.queued) setStatus(c, "");
-      if (c.edited && c.staticOut && !c.staticOut.classList.contains("cfs-hidden") && !c.note) {
+      if (c.edited && staticShown(c) && !c.note) {
         c.staticOut.classList.add("cfs-static-stale");
         c.note = el("p", "cfs-note", T.staticNote);
         c.staticOut.before(c.note);
@@ -595,7 +610,11 @@
         if (!input) continue;
         c.el = node;
         c.inputEl = input;
-        c.staticOut = node.querySelector(":scope > .cell_output");
+        // The build's output: directly under the cell, or inside the toggle of a
+        // hide-output cell. It waits for this cell's Run button.
+        c.staticOut = node.querySelector(":scope > .cell_output") ||
+          node.querySelector(":scope > details.below-input");
+        if (c.staticOut && c.runnable) c.staticOut.classList.add("cfs-await");
         node.classList.add("cfs-live-cell");
         input.after(buildBar(c));
         // Start Python as soon as the student shows interest in a code cell
