@@ -661,7 +661,7 @@
 <img alt="Four steps: git branch partner, a commit on main, a commit on partner, and the merge commit" class="only-dark align-center" src="../../../_images/13_4_branch_merge-dark.svg" />
 <div class="cfs-widget" data-widget="gitgraph" dir="ltr" data-cfs='{"title":"נסו בעצמכם: branch ו-merge צעד אחר צעד","hint":"לחצו על \"הבא\" כדי להריץ את הפקודות של הצעד הבא, וראו איך הגרף והקובץ משתנים.","width":390,"height":150,"fileName":"cooling.py (the k line)","nodes":[{"id":"c0","x":36,"y":50,"color":"ax0","label":"k = 0.05"},{"id":"c1","x":136,"y":50,"color":"ax0","label":"k = 0.10"},{"id":"c2","x":136,"y":108,"color":"ax1","label":"k = 0.12","labelBelow":true},{"id":"m","x":272,"y":50,"color":"res","label":"k = 0.12"}],"steps":[{"code":["git add cooling.py","git commit -q -m \"...\"","git branch partner"],"caption":"commit ראשון על `main`. הפקודה `git branch partner` יוצרת שם חדש, `partner`, שמצביע על אותו commit. `HEAD` מצביע על `main`.","nodes":[{"id":"c0","labelColor":"muted"}],"edges":[],"refs":[{"text":"HEAD -\u003e main","color":"ax0","node":"c0"},{"text":"partner","color":"ax1","node":"c0","dy":30,"link":true}],"file":["k = 0.05    # cooling constant (1/min)"],"alt":"One commit, k = 0.05; HEAD -\u003e main and partner point to it"},{"code":["# cooling.py: k = 0.10","git add cooling.py","git commit -q -m \"...\""],"caption":"שותף א׳ משנה על `main` את `k` ל-0.10 ושומר commit חדש. `main` ו-`HEAD` עוברים אליו, ו-`partner` נשאר על ה-commit הראשון.","nodes":[{"id":"c0","labelColor":"muted"},{"id":"c1"}],"edges":[["c0","c1"]],"refs":[{"text":"HEAD -\u003e main","color":"ax0","node":"c1"},{"text":"partner","color":"ax1","node":"c0","dy":30,"link":true}],"file":["k = 0.10    # cooling constant (1/min)"],"alt":"A second commit on main, k = 0.10; partner stays on the first commit"},{"code":["git checkout -q partner","# cooling.py: k = 0.12","git add cooling.py","git commit -q -m \"...\""],"caption":"הפקודה `git checkout -q partner` מחזירה את הקובץ למצב של ה-commit הראשון. שותף ב׳ משנה את אותה שורה ל-0.12, וה-commit החדש מתפצל מה-commit הראשון.","nodes":[{"id":"c0","labelColor":"muted"},{"id":"c1"},{"id":"c2"}],"edges":[["c0","c1"],["c0","c2"]],"refs":[{"text":"main","color":"ax0","node":"c1"},{"text":"HEAD -\u003e partner","color":"ax1","node":"c2","dy":8}],"file":["k = 0.12    # cooling constant (1/min)"],"alt":"A commit on partner, k = 0.12, branching from the first commit"},{"code":["git checkout -q main","git merge partner -m \"...\"","!CONFLICT (content): Merge conflict in cooling.py"],"caption":"חזרה ל-`main` ומיזוג: שני ה-branches שינו את אותה שורה, ולכן המיזוג נעצר ב-`CONFLICT`. Git כותב לקובץ את שתי הגרסאות ומחכה להחלטה.","nodes":[{"id":"c0","labelColor":"muted"},{"id":"c1"},{"id":"c2"}],"edges":[["c0","c1"],["c0","c2"]],"refs":[{"text":"HEAD -\u003e main","color":"ax0","node":"c1"},{"text":"CONFLICT","color":"bad","fill":"bad-fill","node":"c1","dx":118},{"text":"partner","color":"ax1","node":"c2","dy":8}],"file":["\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD","k = 0.10    # cooling constant (1/min)","=======","k = 0.12    # cooling constant (1/min)","\u003e\u003e\u003e\u003e\u003e\u003e\u003e partner"],"alt":"The merge stops with a conflict; no merge commit yet"},{"code":["# cooling.py: keep k = 0.12","git add cooling.py","git commit -q --no-edit"],"caption":"אחרי שבוחרים ערך אחד ומוחקים את שורות הסימון, `git add` ו-`git commit` יוצרים commit מיזוג. יש לו שני הורים: ה-commit של `main` וה-commit של `partner`.","nodes":[{"id":"c0","labelColor":"muted"},{"id":"c1"},{"id":"c2"},{"id":"m"}],"edges":[["c0","c1"],["c0","c2"],["c1","m"],["c2","m"]],"refs":[{"text":"HEAD -\u003e main","color":"ax0","node":"m"},{"text":"partner","color":"ax1","node":"c2","dy":8}],"file":["k = 0.12    # cooling constant (1/min); main had 0.10"],"alt":"The merge commit, k = 0.12, with two parents; HEAD -\u003e main points to it"}]}'>
 <p dir="rtl"><strong>נסו בעצמכם: branch ו-merge צעד אחר צעד.</strong> באתר הקורס מופיע כאן רכיב אינטראקטיבי: מתקדמים צעד אחר צעד בפקודות של הדוגמה, ורואים אחרי כל צעד את גרף ה-commits, את ‎<code dir="ltr">HEAD</code>‎ ואת השורה של ‎<code dir="ltr">k</code>‎ בקובץ.</p>
-</div><div class="cell docutils container">
+</div><div class="cell cfs-cell-4 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span>
 
@@ -676,7 +676,7 @@
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-5 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> cooling.py
 <span class="n">T0</span> <span class="o">=</span> <span class="mf">90.0</span>   <span class="c1"># initial temperature (C)</span>
@@ -693,7 +693,7 @@
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-6 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>cooling.py
 <span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"סקריפט קירור ראשוני"</span>
@@ -703,7 +703,7 @@
 </div>
 </div>
 <p>‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span> <span class="pre">partner</span></code>‎ יצר branch חדש בשם ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎, מאותה נקודה בדיוק שבה אנחנו עכשיו. שם של branch, כמו ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎ או ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎, הוא רק שם שמצביע על commit, כמו משתנה שמצביע על אובייקט (שבוע 5), וגם ‎<code class="docutils literal notranslate"><span class="pre">HEAD</span></code>‎ הוא שם כזה: הוא מצביע על ה-commit שעליו אתם עובדים כרגע. עכשיו, על ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎, שותף א׳ מעדכן את ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-8 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> cooling.py
 <span class="n">T0</span> <span class="o">=</span> <span class="mf">90.0</span>   <span class="c1"># initial temperature (C)</span>
@@ -720,7 +720,7 @@
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-9 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>cooling.py
 <span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"עדכון k לפי המדידה של שותף א׳"</span>
@@ -729,14 +729,14 @@
 </div>
 </div>
 <p>עכשיו עוברים ל-branch ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎, <strong>מהנקודה המקורית</strong> (בלי העדכון של שותף א׳), ומעדכנים שם את ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ לערך שמדד שותף ב׳, באותה שורה:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-11 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>checkout<span class="w"> </span>-q<span class="w"> </span>partner
 </pre></div>
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-12 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> cooling.py
 <span class="n">T0</span> <span class="o">=</span> <span class="mf">90.0</span>   <span class="c1"># initial temperature (C)</span>
@@ -753,7 +753,7 @@
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-13 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>cooling.py
 <span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"עדכון k לפי המדידה של שותף ב׳"</span>
@@ -762,7 +762,7 @@
 </div>
 </div>
 <p>עכשיו חוזרים ל-‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎ ומנסים למזג את ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎ פנימה:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-15 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>checkout<span class="w"> </span>-q<span class="w"> </span>main
 <span class="o">!</span>git<span class="w"> </span>merge<span class="w"> </span>partner<span class="w"> </span>-m<span class="w"> </span><span class="s2">"merge partner into main"</span>
@@ -778,7 +778,7 @@ Automatic merge failed; fix conflicts and then commit the result.
 </div>
 </div>
 <p>‎<code class="docutils literal notranslate"><span class="pre">CONFLICT</span></code>‎ — בדיוק כמו שציפינו: שני ה-branches שינו את אותה שורה בדרכים שונות, ו-Git לא יכול להחליט לבד. נסתכל על הקובץ:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-17 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>status<span class="w"> </span>--short
 <span class="o">!</span>cat<span class="w"> </span>cooling.py
@@ -805,7 +805,7 @@ print(f"T after {n} min: {T:.1f} C")
 <img alt="The k line differs on main and partner, and the conflict markers in cooling.py separate the two versions" class="only-light align-center" src="../../../_images/13_4_conflict.svg" />
 <img alt="The k line differs on main and partner, and the conflict markers in cooling.py separate the two versions" class="only-dark align-center" src="../../../_images/13_4_conflict-dark.svg" />
 <p>בין שורת ה-HEAD לשורת ההפרדה נמצא מה שהיה ב-‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎ (‎<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0.10</span></code>‎), ובין שורת ההפרדה לשורת ה-partner נמצא מה שהיה ב-‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎ (‎<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0.12</span></code>‎). שאר השורות זהות בשני ה-branches, ולכן Git מיזג אותן בלי קונפליקט. כאן אי אפשר לשלב את שתי הגרסאות: יש לבחור ערך אחד. נניח שהשותפים החליטו לשמור את 0.12 ולתעד בהערה את הערך שהיה ב-‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎. נערוך את הקובץ (ידנית, כמו שהייתם עושים בעורך קוד), ונסיים את המיזוג:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-20 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> cooling.py
 <span class="n">T0</span> <span class="o">=</span> <span class="mf">90.0</span>   <span class="c1"># initial temperature (C)</span>
@@ -822,7 +822,7 @@ print(f"T after {n} min: {T:.1f} C")
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-21 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>cooling.py
 <span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>--no-edit
@@ -831,12 +831,12 @@ print(f"T after {n} min: {T:.1f} C")
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>*   ff3a2b4 (HEAD -&gt; main) merge partner into main
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>*   f5e0d75 (HEAD -&gt; main) merge partner into main
 |\  
-| * 0942fa5 (partner) עדכון k לפי המדידה של שותף ב׳
-* | 8307256 עדכון k לפי המדידה של שותף א׳
+| * fb24aef (partner) עדכון k לפי המדידה של שותף ב׳
+* | 5285ff1 עדכון k לפי המדידה של שותף א׳
 |/  
-* e9ebc15 סקריפט קירור ראשוני
+* 4fd84d8 סקריפט קירור ראשוני
 </pre></div>
 </div>
 </div>
@@ -845,10 +845,10 @@ print(f"T after {n} min: {T:.1f} C")
 </section>
 <section id="id2">
 <h2><span class="section-number">13.4.2. </span>בדקו את עצמכם<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-24 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="AtOxtrVcEHDz" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#AtOxtrVcEHDz {
+<div class="output text_html"><div id="cfLLIoxBzwkT" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#cfLLIoxBzwkT {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1071,7 +1071,7 @@ print(f"T after {n} min: {T:.1f} C")
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsAtOxtrVcEHDz=[{"question": "\u05d1\u05e7\u05d5\u05d1\u05e5 \u05e2\u05dd \u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8, \u05de\u05d4 \u05e0\u05de\u05e6\u05d0 \u05d1\u05d9\u05df \u05e9\u05d5\u05e8\u05ea \u05d4-HEAD \u05dc\u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05e4\u05e8\u05d3\u05d4?", "type": "multiple_choice", "answers": [{"answer": "\u05d4\u05ea\u05d5\u05db\u05df \u05de\u05d4-branch \u05e9\u05de\u05de\u05e0\u05d5 \u05de\u05d2\u05d9\u05e2\u05d9\u05dd \u05dc\u05ea\u05d5\u05da \u05d4\u05de\u05d9\u05d6\u05d5\u05d2 (partner, \u05d1\u05de\u05e7\u05e8\u05d4 \u05e9\u05dc\u05e0\u05d5: k = 0.12)", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d6\u05d4 \u05d1\u05d3\u05d9\u05d5\u05e7 \u05d4\u05d4\u05e4\u05da. \u05d6\u05d4 \u05de\u05d4 \u05e9\u05e0\u05de\u05e6\u05d0 \u05d0\u05d7\u05e8\u05d9 =======."}, {"answer": "\u05d4\u05ea\u05d5\u05db\u05df \u05de\u05d4-branch \u05e9\u05d0\u05ea\u05dd \u05e0\u05de\u05e6\u05d0\u05d9\u05dd \u05e2\u05dc\u05d9\u05d5 \u05db\u05e8\u05d2\u05e2 (main, \u05d1\u05de\u05e7\u05e8\u05d4 \u05e9\u05dc\u05e0\u05d5: k = 0.10)", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df \u2014 HEAD \u05de\u05e6\u05d9\u05d9\u05df \u05d0\u05ea \u05d4\u05e0\u05e7\u05d5\u05d3\u05d4 \u05e9\u05d1\u05d4 \u05d0\u05ea\u05dd \u05e0\u05de\u05e6\u05d0\u05d9\u05dd \u05e2\u05db\u05e9\u05d9\u05d5."}, {"answer": "\u05e9\u05d5\u05e8\u05d5\u05ea \u05e9\u05e0\u05de\u05d7\u05e7\u05d5 \u05dc\u05d2\u05de\u05e8\u05d9 \u05d5\u05dc\u05d0 \u05d9\u05d5\u05e4\u05d9\u05e2\u05d5 \u05d1\u05d2\u05e8\u05e1\u05d4 \u05d4\u05e1\u05d5\u05e4\u05d9\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05e9\u05ea\u05d9 \u05d4\u05d2\u05e8\u05e1\u05d0\u05d5\u05ea \u05e2\u05d3\u05d9\u05d9\u05df \u05e7\u05d9\u05d9\u05de\u05d5\u05ea, \u05d5\u05e6\u05e8\u05d9\u05da \u05dc\u05d1\u05d7\u05d5\u05e8/\u05dc\u05e9\u05dc\u05d1 \u05d1\u05d9\u05e0\u05d9\u05d4\u05df \u05d9\u05d3\u05e0\u05d9\u05ea."}, {"answer": "\u05d4\u05e2\u05e8\u05d5\u05ea \u05e9Git \u05d4\u05d5\u05e1\u05d9\u05e3 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea \u05d5\u05d0\u05d9\u05e0\u05df \u05d7\u05dc\u05e7 \u05de\u05d4\u05e7\u05d5\u05d3 \u05e2\u05e6\u05de\u05d5", "correct": false, "feedback": "\u05e8\u05e7 \u05e1\u05d9\u05de\u05d5\u05e0\u05d9 <<<</===/>>>> \u05e2\u05e6\u05de\u05dd \u05d4\u05dd \u05ea\u05d5\u05e1\u05e4\u05ea \u05e9\u05dc Git; \u05d4\u05ea\u05d5\u05db\u05df \u05d1\u05d9\u05e0\u05d9\u05d4\u05dd \u05d4\u05d5\u05d0 \u05e7\u05d5\u05d3 \u05d0\u05de\u05d9\u05ea\u05d9 \u05de\u05e9\u05e0\u05d9 \u05d4-branches, \u05e9\u05e6\u05e8\u05d9\u05da \u05dc\u05e2\u05e8\u05d5\u05da."}]}, {"question": "\u05de\u05d3\u05d5\u05e2 \u05d1\u05d3\u05d5\u05d2\u05de\u05d4 \u05dc\u05de\u05e2\u05dc\u05d4 \u05e0\u05d5\u05e6\u05e8 \u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8, \u05d5\u05dc\u05d0 \u05de\u05d9\u05d6\u05d5\u05d2 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9 \u05d7\u05dc\u05e7?", "type": "multiple_choice", "answers": [{"answer": "\u05db\u05d9 \u05e9\u05e0\u05d9 \u05d4-branches \u05e9\u05d9\u05e0\u05d5 \u05e7\u05d1\u05e6\u05d9\u05dd \u05e9\u05d5\u05e0\u05d9\u05dd \u05dc\u05d2\u05de\u05e8\u05d9", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d1\u05d3\u05d9\u05d5\u05e7 \u05d4\u05d4\u05e4\u05da: \u05d0\u05dd \u05d4\u05d9\u05d5 \u05de\u05e9\u05e0\u05d9\u05dd \u05e7\u05d1\u05e6\u05d9\u05dd \u05e9\u05d5\u05e0\u05d9\u05dd, Git \u05d4\u05d9\u05d4 \u05de\u05de\u05d6\u05d2 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea \u05d1\u05dc\u05d9 \u05d1\u05e2\u05d9\u05d4."}, {"answer": "\u05db\u05d9 \u05e9\u05e0\u05d9 \u05d4-branches \u05e9\u05d9\u05e0\u05d5 \u05d0\u05ea \u05d0\u05d5\u05ea\u05df \u05e9\u05d5\u05e8\u05d5\u05ea \u05d1\u05d0\u05d5\u05ea\u05d5 \u05e7\u05d5\u05d1\u05e5, \u05d1\u05d3\u05e8\u05db\u05d9\u05dd \u05e9\u05d5\u05e0\u05d5\u05ea \u05d6\u05d5 \u05de\u05d6\u05d5", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df \u2014 \u05d6\u05d4 \u05d1\u05d3\u05d9\u05d5\u05e7 \u05de\u05d4 \u05e9\u05d2\u05d5\u05e8\u05dd \u05dc-Git \u05dc\u05d0 \u05dc\u05d3\u05e2\u05ea \u05d0\u05d9\u05d6\u05d5 \u05d2\u05e8\u05e1\u05d4 \u05dc\u05d1\u05d7\u05d5\u05e8."}, {"answer": "\u05db\u05d9 \u05dc\u05d0 \u05d4\u05e8\u05e6\u05ea\u05dd git add \u05dc\u05e4\u05e0\u05d9 git merge", "correct": false, "feedback": "\u05dc\u05d0 \u05e7\u05e9\u05d5\u05e8 \u2014 git add \u05d3\u05e8\u05d5\u05e9 \u05e8\u05e7 \u05d0\u05d7\u05e8\u05d9 \u05e4\u05ea\u05e8\u05d5\u05df \u05d4\u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8, \u05dc\u05d0 \u05dc\u05e4\u05e0\u05d9 \u05d4\u05e0\u05d9\u05e1\u05d9\u05d5\u05df \u05dc\u05de\u05d6\u05d2."}, {"answer": "\u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8\u05d9\u05dd \u05e7\u05d5\u05e8\u05d9\u05dd \u05ea\u05de\u05d9\u05d3, \u05d1\u05db\u05dc \u05de\u05d9\u05d6\u05d5\u05d2, \u05dc\u05dc\u05d0 \u05e7\u05e9\u05e8 \u05dc\u05ea\u05d5\u05db\u05df \u05d4\u05e9\u05d9\u05e0\u05d5\u05d9\u05d9\u05dd", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df \u2014 \u05e8\u05d5\u05d1 \u05d4\u05de\u05d9\u05d6\u05d5\u05d2\u05d9\u05dd \u05d7\u05dc\u05e7\u05d9\u05dd \u05dc\u05d2\u05de\u05e8\u05d9; \u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8 \u05e7\u05d5\u05e8\u05d4 \u05e8\u05e7 \u05db\u05e9\u05e9\u05ea\u05d9 \u05d4\u05d2\u05e8\u05e1\u05d0\u05d5\u05ea \u05de\u05ea\u05e0\u05d2\u05e9\u05d5\u05ea \u05d1\u05d0\u05d5\u05ea\u05df \u05e9\u05d5\u05e8\u05d5\u05ea."}]}, {"question": "\u05de\u05d4 \u05d9\u05d5\u05e6\u05e8\u05ea \u05d4\u05e4\u05e7\u05d5\u05d3\u05d4 git branch partner?", "type": "multiple_choice", "answers": [{"answer": "\u05e2\u05d5\u05ea\u05e7 \u05e0\u05d5\u05e1\u05e3 \u05e9\u05dc \u05db\u05dc \u05e7\u05d1\u05e6\u05d9 \u05d4\u05e4\u05e8\u05d5\u05d9\u05e7\u05d8, \u05d1\u05ea\u05d9\u05e7\u05d9\u05d9\u05d4 \u05d7\u05d3\u05e9\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05e9\u05d5\u05dd \u05e7\u05d5\u05d1\u05e5 \u05d0\u05d9\u05e0\u05d5 \u05de\u05d5\u05e2\u05ea\u05e7; \u05e0\u05d5\u05e6\u05e8 \u05e8\u05e7 \u05e9\u05dd \u05d7\u05d3\u05e9."}, {"answer": "\u05e9\u05dd \u05d7\u05d3\u05e9 \u05e9\u05de\u05e6\u05d1\u05d9\u05e2 \u05e2\u05dc \u05d4-commit \u05d4\u05e0\u05d5\u05db\u05d7\u05d9, \u05db\u05de\u05d5 \u05de\u05e9\u05ea\u05e0\u05d4 \u05e9\u05de\u05e6\u05d1\u05d9\u05e2 \u05e2\u05dc \u05d0\u05d5\u05d1\u05d9\u05d9\u05e7\u05d8", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df \u2014 branch \u05d4\u05d5\u05d0 \u05e9\u05dd \u05e9\u05de\u05e6\u05d1\u05d9\u05e2 \u05e2\u05dc commit, \u05d5-HEAD \u05d4\u05d5\u05d0 \u05e9\u05dd \u05e9\u05de\u05e6\u05d1\u05d9\u05e2 \u05e2\u05dc \u05d4\u05de\u05e7\u05d5\u05dd \u05e9\u05d1\u05d5 \u05d0\u05ea\u05dd \u05e2\u05d5\u05d1\u05d3\u05d9\u05dd."}, {"answer": "commit \u05d7\u05d3\u05e9 \u05d1\u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u2014 git branch \u05d0\u05d9\u05e0\u05d5 \u05d9\u05d5\u05e6\u05e8 commit; \u05d4\u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4 \u05dc\u05d0 \u05de\u05e9\u05ea\u05e0\u05d4."}, {"answer": "\u05e8\u05d9\u05e4\u05d5 \u05de\u05e8\u05d5\u05d7\u05e7 \u05d7\u05d3\u05e9 \u05d1-GitHub", "correct": false, "feedback": "\u05dc\u05d0 \u2014 branch \u05e0\u05d5\u05e6\u05e8 \u05d1\u05e8\u05d9\u05e4\u05d5 \u05d4\u05de\u05e7\u05d5\u05de\u05d9 \u05d1\u05dc\u05d1\u05d3."}]}];
+</style></div><script type="application/javascript">var questionscfLLIoxBzwkT=[{"question": "\u05d1\u05e7\u05d5\u05d1\u05e5 \u05e2\u05dd \u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8, \u05de\u05d4 \u05e0\u05de\u05e6\u05d0 \u05d1\u05d9\u05df \u05e9\u05d5\u05e8\u05ea \u05d4-HEAD \u05dc\u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05e4\u05e8\u05d3\u05d4?", "type": "multiple_choice", "answers": [{"answer": "\u05d4\u05ea\u05d5\u05db\u05df \u05de\u05d4-branch \u05e9\u05de\u05de\u05e0\u05d5 \u05de\u05d2\u05d9\u05e2\u05d9\u05dd \u05dc\u05ea\u05d5\u05da \u05d4\u05de\u05d9\u05d6\u05d5\u05d2 (partner, \u05d1\u05de\u05e7\u05e8\u05d4 \u05e9\u05dc\u05e0\u05d5: k = 0.12)", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d6\u05d4 \u05d1\u05d3\u05d9\u05d5\u05e7 \u05d4\u05d4\u05e4\u05da. \u05d6\u05d4 \u05de\u05d4 \u05e9\u05e0\u05de\u05e6\u05d0 \u05d0\u05d7\u05e8\u05d9 =======."}, {"answer": "\u05d4\u05ea\u05d5\u05db\u05df \u05de\u05d4-branch \u05e9\u05d0\u05ea\u05dd \u05e0\u05de\u05e6\u05d0\u05d9\u05dd \u05e2\u05dc\u05d9\u05d5 \u05db\u05e8\u05d2\u05e2 (main, \u05d1\u05de\u05e7\u05e8\u05d4 \u05e9\u05dc\u05e0\u05d5: k = 0.10)", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df \u2014 HEAD \u05de\u05e6\u05d9\u05d9\u05df \u05d0\u05ea \u05d4\u05e0\u05e7\u05d5\u05d3\u05d4 \u05e9\u05d1\u05d4 \u05d0\u05ea\u05dd \u05e0\u05de\u05e6\u05d0\u05d9\u05dd \u05e2\u05db\u05e9\u05d9\u05d5."}, {"answer": "\u05e9\u05d5\u05e8\u05d5\u05ea \u05e9\u05e0\u05de\u05d7\u05e7\u05d5 \u05dc\u05d2\u05de\u05e8\u05d9 \u05d5\u05dc\u05d0 \u05d9\u05d5\u05e4\u05d9\u05e2\u05d5 \u05d1\u05d2\u05e8\u05e1\u05d4 \u05d4\u05e1\u05d5\u05e4\u05d9\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05e9\u05ea\u05d9 \u05d4\u05d2\u05e8\u05e1\u05d0\u05d5\u05ea \u05e2\u05d3\u05d9\u05d9\u05df \u05e7\u05d9\u05d9\u05de\u05d5\u05ea, \u05d5\u05e6\u05e8\u05d9\u05da \u05dc\u05d1\u05d7\u05d5\u05e8/\u05dc\u05e9\u05dc\u05d1 \u05d1\u05d9\u05e0\u05d9\u05d4\u05df \u05d9\u05d3\u05e0\u05d9\u05ea."}, {"answer": "\u05d4\u05e2\u05e8\u05d5\u05ea \u05e9Git \u05d4\u05d5\u05e1\u05d9\u05e3 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea \u05d5\u05d0\u05d9\u05e0\u05df \u05d7\u05dc\u05e7 \u05de\u05d4\u05e7\u05d5\u05d3 \u05e2\u05e6\u05de\u05d5", "correct": false, "feedback": "\u05e8\u05e7 \u05e1\u05d9\u05de\u05d5\u05e0\u05d9 <<<</===/>>>> \u05e2\u05e6\u05de\u05dd \u05d4\u05dd \u05ea\u05d5\u05e1\u05e4\u05ea \u05e9\u05dc Git; \u05d4\u05ea\u05d5\u05db\u05df \u05d1\u05d9\u05e0\u05d9\u05d4\u05dd \u05d4\u05d5\u05d0 \u05e7\u05d5\u05d3 \u05d0\u05de\u05d9\u05ea\u05d9 \u05de\u05e9\u05e0\u05d9 \u05d4-branches, \u05e9\u05e6\u05e8\u05d9\u05da \u05dc\u05e2\u05e8\u05d5\u05da."}]}, {"question": "\u05de\u05d3\u05d5\u05e2 \u05d1\u05d3\u05d5\u05d2\u05de\u05d4 \u05dc\u05de\u05e2\u05dc\u05d4 \u05e0\u05d5\u05e6\u05e8 \u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8, \u05d5\u05dc\u05d0 \u05de\u05d9\u05d6\u05d5\u05d2 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9 \u05d7\u05dc\u05e7?", "type": "multiple_choice", "answers": [{"answer": "\u05db\u05d9 \u05e9\u05e0\u05d9 \u05d4-branches \u05e9\u05d9\u05e0\u05d5 \u05e7\u05d1\u05e6\u05d9\u05dd \u05e9\u05d5\u05e0\u05d9\u05dd \u05dc\u05d2\u05de\u05e8\u05d9", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d1\u05d3\u05d9\u05d5\u05e7 \u05d4\u05d4\u05e4\u05da: \u05d0\u05dd \u05d4\u05d9\u05d5 \u05de\u05e9\u05e0\u05d9\u05dd \u05e7\u05d1\u05e6\u05d9\u05dd \u05e9\u05d5\u05e0\u05d9\u05dd, Git \u05d4\u05d9\u05d4 \u05de\u05de\u05d6\u05d2 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea \u05d1\u05dc\u05d9 \u05d1\u05e2\u05d9\u05d4."}, {"answer": "\u05db\u05d9 \u05e9\u05e0\u05d9 \u05d4-branches \u05e9\u05d9\u05e0\u05d5 \u05d0\u05ea \u05d0\u05d5\u05ea\u05df \u05e9\u05d5\u05e8\u05d5\u05ea \u05d1\u05d0\u05d5\u05ea\u05d5 \u05e7\u05d5\u05d1\u05e5, \u05d1\u05d3\u05e8\u05db\u05d9\u05dd \u05e9\u05d5\u05e0\u05d5\u05ea \u05d6\u05d5 \u05de\u05d6\u05d5", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df \u2014 \u05d6\u05d4 \u05d1\u05d3\u05d9\u05d5\u05e7 \u05de\u05d4 \u05e9\u05d2\u05d5\u05e8\u05dd \u05dc-Git \u05dc\u05d0 \u05dc\u05d3\u05e2\u05ea \u05d0\u05d9\u05d6\u05d5 \u05d2\u05e8\u05e1\u05d4 \u05dc\u05d1\u05d7\u05d5\u05e8."}, {"answer": "\u05db\u05d9 \u05dc\u05d0 \u05d4\u05e8\u05e6\u05ea\u05dd git add \u05dc\u05e4\u05e0\u05d9 git merge", "correct": false, "feedback": "\u05dc\u05d0 \u05e7\u05e9\u05d5\u05e8 \u2014 git add \u05d3\u05e8\u05d5\u05e9 \u05e8\u05e7 \u05d0\u05d7\u05e8\u05d9 \u05e4\u05ea\u05e8\u05d5\u05df \u05d4\u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8, \u05dc\u05d0 \u05dc\u05e4\u05e0\u05d9 \u05d4\u05e0\u05d9\u05e1\u05d9\u05d5\u05df \u05dc\u05de\u05d6\u05d2."}, {"answer": "\u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8\u05d9\u05dd \u05e7\u05d5\u05e8\u05d9\u05dd \u05ea\u05de\u05d9\u05d3, \u05d1\u05db\u05dc \u05de\u05d9\u05d6\u05d5\u05d2, \u05dc\u05dc\u05d0 \u05e7\u05e9\u05e8 \u05dc\u05ea\u05d5\u05db\u05df \u05d4\u05e9\u05d9\u05e0\u05d5\u05d9\u05d9\u05dd", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df \u2014 \u05e8\u05d5\u05d1 \u05d4\u05de\u05d9\u05d6\u05d5\u05d2\u05d9\u05dd \u05d7\u05dc\u05e7\u05d9\u05dd \u05dc\u05d2\u05de\u05e8\u05d9; \u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8 \u05e7\u05d5\u05e8\u05d4 \u05e8\u05e7 \u05db\u05e9\u05e9\u05ea\u05d9 \u05d4\u05d2\u05e8\u05e1\u05d0\u05d5\u05ea \u05de\u05ea\u05e0\u05d2\u05e9\u05d5\u05ea \u05d1\u05d0\u05d5\u05ea\u05df \u05e9\u05d5\u05e8\u05d5\u05ea."}]}, {"question": "\u05de\u05d4 \u05d9\u05d5\u05e6\u05e8\u05ea \u05d4\u05e4\u05e7\u05d5\u05d3\u05d4 git branch partner?", "type": "multiple_choice", "answers": [{"answer": "\u05e2\u05d5\u05ea\u05e7 \u05e0\u05d5\u05e1\u05e3 \u05e9\u05dc \u05db\u05dc \u05e7\u05d1\u05e6\u05d9 \u05d4\u05e4\u05e8\u05d5\u05d9\u05e7\u05d8, \u05d1\u05ea\u05d9\u05e7\u05d9\u05d9\u05d4 \u05d7\u05d3\u05e9\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05e9\u05d5\u05dd \u05e7\u05d5\u05d1\u05e5 \u05d0\u05d9\u05e0\u05d5 \u05de\u05d5\u05e2\u05ea\u05e7; \u05e0\u05d5\u05e6\u05e8 \u05e8\u05e7 \u05e9\u05dd \u05d7\u05d3\u05e9."}, {"answer": "\u05e9\u05dd \u05d7\u05d3\u05e9 \u05e9\u05de\u05e6\u05d1\u05d9\u05e2 \u05e2\u05dc \u05d4-commit \u05d4\u05e0\u05d5\u05db\u05d7\u05d9, \u05db\u05de\u05d5 \u05de\u05e9\u05ea\u05e0\u05d4 \u05e9\u05de\u05e6\u05d1\u05d9\u05e2 \u05e2\u05dc \u05d0\u05d5\u05d1\u05d9\u05d9\u05e7\u05d8", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df \u2014 branch \u05d4\u05d5\u05d0 \u05e9\u05dd \u05e9\u05de\u05e6\u05d1\u05d9\u05e2 \u05e2\u05dc commit, \u05d5-HEAD \u05d4\u05d5\u05d0 \u05e9\u05dd \u05e9\u05de\u05e6\u05d1\u05d9\u05e2 \u05e2\u05dc \u05d4\u05de\u05e7\u05d5\u05dd \u05e9\u05d1\u05d5 \u05d0\u05ea\u05dd \u05e2\u05d5\u05d1\u05d3\u05d9\u05dd."}, {"answer": "commit \u05d7\u05d3\u05e9 \u05d1\u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u2014 git branch \u05d0\u05d9\u05e0\u05d5 \u05d9\u05d5\u05e6\u05e8 commit; \u05d4\u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4 \u05dc\u05d0 \u05de\u05e9\u05ea\u05e0\u05d4."}, {"answer": "\u05e8\u05d9\u05e4\u05d5 \u05de\u05e8\u05d5\u05d7\u05e7 \u05d7\u05d3\u05e9 \u05d1-GitHub", "correct": false, "feedback": "\u05dc\u05d0 \u2014 branch \u05e0\u05d5\u05e6\u05e8 \u05d1\u05e8\u05d9\u05e4\u05d5 \u05d4\u05de\u05e7\u05d5\u05de\u05d9 \u05d1\u05dc\u05d1\u05d3."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2133,8 +2133,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("AtOxtrVcEHDz")) {
-    show_questions(questionsAtOxtrVcEHDz, AtOxtrVcEHDz);
+  if (document.getElementById("cfLLIoxBzwkT")) {
+    show_questions(questionscfLLIoxBzwkT, cfLLIoxBzwkT);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2150,7 +2150,7 @@ function try_show() {
 <section id="id3">
 <h2><span class="section-number">13.4.3. </span>תרגול עצמי<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>בנו תרחיש קונפליקט דומה בעצמכם: קובץ ‎<code class="docutils literal notranslate"><span class="pre">plot_config.py</span></code>‎ עם השורה ‎<code class="docutils literal notranslate"><span class="pre">title</span> <span class="pre">=</span> <span class="pre">&quot;Cooling</span> <span class="pre">curve&quot;</span></code>‎. על ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎, שנו את הכותרת ל-‎<code class="docutils literal notranslate"><span class="pre">&quot;Cooling</span> <span class="pre">curve,</span> <span class="pre">k</span> <span class="pre">=</span> <span class="pre">0.12&quot;</span></code>‎. על branch נפרד בשם ‎<code class="docutils literal notranslate"><span class="pre">alt</span></code>‎, שהסתעף <strong>מאותה נקודה</strong>, שנו את אותה שורה לכותרת ‎<code class="docutils literal notranslate"><span class="pre">&quot;Coffee</span> <span class="pre">cup</span> <span class="pre">cooling&quot;</span></code>‎. מזגו את ‎<code class="docutils literal notranslate"><span class="pre">alt</span></code>‎ לתוך ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎, פתרו את הקונפליקט (בחרו כותרת אחת, או שלבו), וסיימו את המיזוג.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-26 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># workdir2 = tempfile.mkdtemp(prefix="git_branch_practice_")</span>
 <span class="c1"># os.chdir(workdir2)</span>

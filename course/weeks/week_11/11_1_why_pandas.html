@@ -646,7 +646,7 @@
 <section id="id1">
 <h2><span class="section-number">11.1.1. </span>דוגמה: אותם נתונים, שתי דרכים לייצג אותם<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <p>בשבוע 9 בנינו מערך ‎<code class="docutils literal notranslate"><span class="pre">Y</span></code>‎ בצורה ‎<code class="docutils literal notranslate"><span class="pre">(ריצה,</span> <span class="pre">זמן)</span></code>‎. הפעם, במקום מסלול שלם לכל ריצה, יש לנו <strong>סיכום</strong> אחד לכל ריצה: הזווית שבה שוגרה, המהירות שנמדדה, והטווח שנמדד. אם ננסה לייצג את זה כמערכי NumPy נפרדים, נצטרך לזכור בעצמנו אילו שלושה מערכים “הולכים ביחד”:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-2 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -668,7 +668,7 @@
 </div>
 <p>זה עובד, אבל שביר: צריך לשמור ידנית על סנכרון בין ארבעה מערכים נפרדים, ואין שום דבר שמונע מהם “להיפרד” (למשל, אם ממיינים מערך אחד ושוכחים למיין את השאר). pandas פותר את זה — <strong>טבלה אחת</strong>, שבה כל שורה היא ריצה, וכל עמודה שומרת את השם והטיפוס שלה.</p>
 <p>בתא הבא הטבלה נבנית ממילון, כמו המילונים של שבוע 6: כל מפתח הופך לשם של עמודה, והערך שלו, רשימה או מערך של ערכים, הופך לעמודה עצמה.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-4 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
@@ -761,7 +761,7 @@
 <section id="id2">
 <h2><span class="section-number">11.1.2. </span>נסו בעצמכם<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>מה לדעתכם ‎<code class="docutils literal notranslate"><span class="pre">df.shape</span></code>‎ יחזיר? חזו את התשובה לפני שתריצו, ואז בדקו.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-8 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># predict: df.shape == ?</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
@@ -781,10 +781,10 @@
 </section>
 <section id="id3">
 <h2><span class="section-number">11.1.3. </span>בדקו את עצמכם<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-11 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="QgXjZyfvrTuA" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#QgXjZyfvrTuA {
+<div class="output text_html"><div id="DawQNHegOAXm" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#DawQNHegOAXm {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1007,7 +1007,7 @@
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsQgXjZyfvrTuA=[{"question": "\u05de\u05d4 \u05d4\u05d4\u05d1\u05d3\u05dc \u05d4\u05de\u05e8\u05db\u05d6\u05d9 \u05d1\u05d9\u05df \u05de\u05e2\u05e8\u05da NumPy \u05dc\u05d8\u05d1\u05dc\u05ea pandas (DataFrame)?", "type": "multiple_choice", "answers": [{"answer": "\u05d1\u05d8\u05d1\u05dc\u05d4 \u05db\u05dc \u05e2\u05de\u05d5\u05d3\u05d4 \u05d9\u05db\u05d5\u05dc\u05d4 \u05dc\u05d4\u05d9\u05d5\u05ea \u05de\u05d8\u05d9\u05e4\u05d5\u05e1 \u05e9\u05d5\u05e0\u05d4 \u05d5\u05d1\u05e2\u05dc\u05ea \u05e9\u05dd; \u05d1\u05de\u05e2\u05e8\u05da NumPy \u05db\u05dc \u05d4\u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05de\u05d0\u05d5\u05ea\u05d5 \u05d8\u05d9\u05e4\u05d5\u05e1", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}, {"answer": "\u05d0\u05d9\u05df \u05e9\u05d5\u05dd \u05d4\u05d1\u05d3\u05dc \u05de\u05d4\u05d5\u05ea\u05d9, \u05d6\u05d4 \u05e8\u05e7 \u05e9\u05dd \u05d0\u05d7\u05e8 \u05dc\u05d0\u05d5\u05ea\u05d5 \u05d3\u05d1\u05e8", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df \u2014 \u05d9\u05e9 \u05d4\u05d1\u05d3\u05dc\u05d9\u05dd \u05de\u05e9\u05de\u05e2\u05d5\u05ea\u05d9\u05d9\u05dd."}, {"answer": "\u05de\u05e2\u05e8\u05da NumPy \u05ea\u05de\u05d9\u05d3 \u05d2\u05d3\u05d5\u05dc \u05d9\u05d5\u05ea\u05e8 \u05de\u05d8\u05d1\u05dc\u05ea pandas", "correct": false, "feedback": "\u05dc\u05d0 \u05e7\u05e9\u05d5\u05e8 \u05dc\u05d2\u05d5\u05d3\u05dc."}, {"answer": "\u05d1\u05d8\u05d1\u05dc\u05ea pandas \u05d0\u05d9 \u05d0\u05e4\u05e9\u05e8 \u05dc\u05d1\u05e6\u05e2 \u05d7\u05d9\u05e9\u05d5\u05d1\u05d9\u05dd \u05de\u05ea\u05de\u05d8\u05d9\u05d9\u05dd, \u05e8\u05e7 \u05dc\u05d4\u05e6\u05d9\u05d2 \u05e0\u05ea\u05d5\u05e0\u05d9\u05dd", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df \u2014 pandas \u05ea\u05d5\u05de\u05da \u05d1\u05d7\u05d9\u05e9\u05d5\u05d1\u05d9\u05dd \u05de\u05ea\u05de\u05d8\u05d9\u05d9\u05dd \u05de\u05dc\u05d0\u05d9\u05dd \u05e2\u05dc \u05e2\u05de\u05d5\u05d3\u05d5\u05ea, \u05d1\u05d3\u05d9\u05d5\u05e7 \u05db\u05de\u05d5 NumPy."}]}];
+</style></div><script type="application/javascript">var questionsDawQNHegOAXm=[{"question": "\u05de\u05d4 \u05d4\u05d4\u05d1\u05d3\u05dc \u05d4\u05de\u05e8\u05db\u05d6\u05d9 \u05d1\u05d9\u05df \u05de\u05e2\u05e8\u05da NumPy \u05dc\u05d8\u05d1\u05dc\u05ea pandas (DataFrame)?", "type": "multiple_choice", "answers": [{"answer": "\u05d1\u05d8\u05d1\u05dc\u05d4 \u05db\u05dc \u05e2\u05de\u05d5\u05d3\u05d4 \u05d9\u05db\u05d5\u05dc\u05d4 \u05dc\u05d4\u05d9\u05d5\u05ea \u05de\u05d8\u05d9\u05e4\u05d5\u05e1 \u05e9\u05d5\u05e0\u05d4 \u05d5\u05d1\u05e2\u05dc\u05ea \u05e9\u05dd; \u05d1\u05de\u05e2\u05e8\u05da NumPy \u05db\u05dc \u05d4\u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05de\u05d0\u05d5\u05ea\u05d5 \u05d8\u05d9\u05e4\u05d5\u05e1", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}, {"answer": "\u05d0\u05d9\u05df \u05e9\u05d5\u05dd \u05d4\u05d1\u05d3\u05dc \u05de\u05d4\u05d5\u05ea\u05d9, \u05d6\u05d4 \u05e8\u05e7 \u05e9\u05dd \u05d0\u05d7\u05e8 \u05dc\u05d0\u05d5\u05ea\u05d5 \u05d3\u05d1\u05e8", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df \u2014 \u05d9\u05e9 \u05d4\u05d1\u05d3\u05dc\u05d9\u05dd \u05de\u05e9\u05de\u05e2\u05d5\u05ea\u05d9\u05d9\u05dd."}, {"answer": "\u05de\u05e2\u05e8\u05da NumPy \u05ea\u05de\u05d9\u05d3 \u05d2\u05d3\u05d5\u05dc \u05d9\u05d5\u05ea\u05e8 \u05de\u05d8\u05d1\u05dc\u05ea pandas", "correct": false, "feedback": "\u05dc\u05d0 \u05e7\u05e9\u05d5\u05e8 \u05dc\u05d2\u05d5\u05d3\u05dc."}, {"answer": "\u05d1\u05d8\u05d1\u05dc\u05ea pandas \u05d0\u05d9 \u05d0\u05e4\u05e9\u05e8 \u05dc\u05d1\u05e6\u05e2 \u05d7\u05d9\u05e9\u05d5\u05d1\u05d9\u05dd \u05de\u05ea\u05de\u05d8\u05d9\u05d9\u05dd, \u05e8\u05e7 \u05dc\u05d4\u05e6\u05d9\u05d2 \u05e0\u05ea\u05d5\u05e0\u05d9\u05dd", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df \u2014 pandas \u05ea\u05d5\u05de\u05da \u05d1\u05d7\u05d9\u05e9\u05d5\u05d1\u05d9\u05dd \u05de\u05ea\u05de\u05d8\u05d9\u05d9\u05dd \u05de\u05dc\u05d0\u05d9\u05dd \u05e2\u05dc \u05e2\u05de\u05d5\u05d3\u05d5\u05ea, \u05d1\u05d3\u05d9\u05d5\u05e7 \u05db\u05de\u05d5 NumPy."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2069,8 +2069,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("QgXjZyfvrTuA")) {
-    show_questions(questionsQgXjZyfvrTuA, QgXjZyfvrTuA);
+  if (document.getElementById("DawQNHegOAXm")) {
+    show_questions(questionsDawQNHegOAXm, DawQNHegOAXm);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2086,7 +2086,7 @@ function try_show() {
 <section id="id4">
 <h2><span class="section-number">11.1.4. </span>תרגול עצמי<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <p>בטבלה ‎<code class="docutils literal notranslate"><span class="pre">df</span></code>‎ שבנינו למעלה, איזו שאלה אפשר לענות עליה בקלות רבה יותר בעזרת טבלה מאשר בעזרת ארבעה מערכים נפרדים? כתבו במילים דוגמה אחת.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-13 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># answer in words (no code to run here)</span>
 </pre></div>
@@ -2119,6 +2119,10 @@ function try_show() {
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["numpy", "pandas"], "modules": ["numpy", "pandas"], "files": [], "cells": [{"i": 2, "code": "import numpy as np\n\nrun_id = np.array([1, 2, 3, 4, 5, 6])\nangle_deg = np.array([15, 15, 15, 15, 15, 15])\nv0_measured = np.array([20.3, 19.0, 20.8, 20.9, 18.0, 18.7])\nrange_measured = np.array([21.1, 18.2, 22.0, 22.1, 16.9, 18.1])\n\n# run 3's data: it is index 2 in each of the four arrays:\nprint(run_id[2], angle_deg[2], v0_measured[2], range_measured[2])", "role": "visible", "tags": []}, {"i": 4, "code": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"run_id\": run_id,\n    \"angle_deg\": angle_deg,\n    \"v0_measured\": v0_measured,\n    \"range_measured\": range_measured,\n})\ndf", "role": "visible", "tags": []}, {"i": 8, "code": "# predict: df.shape == ?\nprint(df.shape)", "role": "visible", "tags": []}, {"i": 11, "code": "from jupyterquiz import display_quiz\n\nquestions = [\n    {\n        \"question\": \"מה ההבדל המרכזי בין מערך NumPy לטבלת pandas (DataFrame)?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\"answer\": \"בטבלה כל עמודה יכולה להיות מטיפוס שונה ובעלת שם; במערך NumPy כל האיברים מאותו טיפוס\", \"correct\": True, \"feedback\": \"נכון.\"},\n            {\"answer\": \"אין שום הבדל מהותי, זה רק שם אחר לאותו דבר\", \"correct\": False, \"feedback\": \"לא נכון — יש הבדלים משמעותיים.\"},\n            {\"answer\": \"מערך NumPy תמיד גדול יותר מטבלת pandas\", \"correct\": False, \"feedback\": \"לא קשור לגודל.\"},\n            {\"answer\": \"בטבלת pandas אי אפשר לבצע חישובים מתמטיים, רק להציג נתונים\", \"correct\": False, \"feedback\": \"לא נכון — pandas תומך בחישובים מתמטיים מלאים על עמודות, בדיוק כמו NumPy.\"}\n        ]\n    }\n]\ndisplay_quiz(questions)", "role": "skip", "tags": ["remove-input"]}, {"i": 13, "code": "# answer in words (no code to run here)", "role": "visible", "tags": []}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

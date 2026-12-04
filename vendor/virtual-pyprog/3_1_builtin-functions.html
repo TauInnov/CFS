@@ -644,7 +644,7 @@
 <p>בפייתון יש כמה וכמה פונקציות מובנות. אלו פונקציות שלדעת מפתחי השפה שימושיות ביותר, ותוכניות רבות עושות בהן שימוש, ולכן הוחלט לממש אותן כחלק מובנה בשפת פייתון.</p>
 <p>ראינו למשל את הפונקציה המובנית <code class="docutils literal notranslate"><span class="pre">len</span></code>. פונקציה זו כאמור מקבלת מחרוזת, ומחזירה לנו את האורך שלה – כלומר מספר התווים במחרוזת. למעשה, הפונקציה הזו יכולה לקבל עוד כמה טיפוסי נתונים בפייתון שנפגוש בהמשך, כמו רשימה (<code class="docutils literal notranslate"><span class="pre">list</span></code>), מילון (<code class="docutils literal notranslate"><span class="pre">dict</span></code>) ועוד, אך לא נעסוק בזה כרגע.</p>
 <p>השימוש בפונקציה <code class="docutils literal notranslate"><span class="pre">len</span></code> כבר הודגם. למשל אם נכתוב את הפקודות:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-4 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="s2">"This is a string"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
@@ -660,7 +660,7 @@
 <p>אז מה קרה כאן? בפקודה הראשונה קראנו לפונקציה <code class="docutils literal notranslate"><span class="pre">len</span></code> ע”י כתיבת שמה ואז סוגריים עגולים. בתוך הסוגריים, רשמנו את קלט הפונקציה - המחרוזת שאת אורכה רצינו להדפיס. הפונקציה פעלה כפי שמפתחי שפת פייתון החליטו, מבחינתנו היא “קופסה שחורה”. ואכן, הפונקציה החזירה לנו כפלט את אורך המחרוזת, 16, אותו שמרנו במשתנה בשם n.</p>
 <p>בפקודה השניה קראנו לפונקציה מובנית נוספת בפייתון – הפונקציה <code class="docutils literal notranslate"><span class="pre">print</span></code>. זוהי פונקציה שמקבלת ערך מכל סוג כקלט. פעולתה של הפונקציה <code class="docutils literal notranslate"><span class="pre">print</span></code> היא הדפסת הערך שקיבלה (למסך, אם לא הגדרנו משהו אחר). ומה הפלט של הפונקציה <code class="docutils literal notranslate"><span class="pre">print</span></code>? כאן קורה משהו מעט מבלבל, אז בואו נחכה עם זה כמה רגעים. מבטיחים שנחזור לנקודה הזו.</p>
 <p>יכולנו גם לוותר על המשתנה n ולכתוב את שתי הפקודות כך:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-6 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="s2">"This is a string"</span><span class="p">))</span>
 </pre></div>
@@ -674,7 +674,7 @@
 </div>
 <p>התוצאה זהה. ההבדל הוא שבמקום לשמור את הפלט של len במשתנה ואז להעביר אותו לפונקציה print, עשינו זאת בבת אחת. את הפקודה הזו צריך לקרוא “מבפנים החוצה” – קודם קוראים ל-len, ואת מה שהיא מחזירה (16 בדוגמה הזו) מעבירים מיד ל-print לצורך הדפסה.</p>
 <p>אם כן, זיכרו: ערך שמוחזר מפונקציה יכול להישמר במשתנה, ואז ניתן לעשות שימוש במשתנה הזה ככל שדרוש, או לחילופין אפשר להשתמש בערך המוחזר מייד בלי משתנה עזר, ולמשל להעביר אותו ישירות כקלט לפונקציה אחרת. הדרך הראשונה (שימוש במשתנה) מתאימה כאשר אנחנו רוצים להשתמש בערך שאותו החזירה הפונקציה יותר מפעם אחת. למשל בקוד הבא:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-8 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">s</span> <span class="o">=</span> <span class="s2">"this is a string"</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"The letter T appears"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"T"</span><span class="p">),</span> <span class="s2">"times in:"</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
@@ -688,7 +688,7 @@
 </div>
 </div>
 <p>בדוגמה הזו, אילו לא שמרנו במשתנה s את המחרוזת באותיות גדולות, היה עלינו לקרוא לפונקציה upper פעמיים:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-10 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"The letter T appears"</span><span class="p">,</span>  <span class="s2">"this is a string"</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"T"</span><span class="p">),</span> <span class="s2">"times in:"</span><span class="p">,</span>  <span class="s2">"this is a string"</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
 </pre></div>
@@ -703,10 +703,10 @@
 <p>הקוד, כמובן, יותר קשה לקריאה, וגם ארוך יותר. בנוסף, אם פתאום נחליט לשנות את המחרוזת מ- this is a string למשהו אחר, למשל This is THE string, ניאלץ לשנות זאת בשני מקומות! מעבר לכך, אם הפונקציה ששכפלנו הייתה פונקציה ארוכה וקשה (לדוגמה פונקציה שעושה חישוב מסובך וארוך, ולא כמו פה - עריכה של מחרוזת קצרה), קריאה חוזרת לפונקציה הייתה מאריכה את זמן הריצה של התוכנית.</p>
 <section id="id2">
 <h2><span class="section-number">2.7.1. </span>לסיכום -<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-13 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="GKNyTlplMZcE" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#GKNyTlplMZcE {
+<div class="output text_html"><div id="GuAvcqScTMKk" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#GuAvcqScTMKk {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -929,7 +929,7 @@
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsGKNyTlplMZcE=[{"question": "\u05de\u05ea\u05d9 \u05e0\u05e8\u05e6\u05d4 \u05dc\u05e9\u05de\u05d5\u05e8 \u05e4\u05dc\u05d8 \u05e9\u05dc \u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 \u05d1\u05e9\u05dd \u05de\u05e9\u05ea\u05e0\u05d4?", "type": "many_choice", "answers": [{"answer": "\u05ea\u05de\u05d9\u05d3", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "\u05d0\u05dd \u05e0\u05e9\u05ea\u05de\u05e9 \u05d1\u05e2\u05e8\u05da \u05d9\u05d5\u05ea\u05e8 \u05de\u05e4\u05e2\u05dd \u05d0\u05d7\u05ea", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "\u05d0\u05e3 \u05e4\u05e2\u05dd \u05dc\u05d0", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
+</style></div><script type="application/javascript">var questionsGuAvcqScTMKk=[{"question": "\u05de\u05ea\u05d9 \u05e0\u05e8\u05e6\u05d4 \u05dc\u05e9\u05de\u05d5\u05e8 \u05e4\u05dc\u05d8 \u05e9\u05dc \u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 \u05d1\u05e9\u05dd \u05de\u05e9\u05ea\u05e0\u05d4?", "type": "many_choice", "answers": [{"answer": "\u05ea\u05de\u05d9\u05d3", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "\u05d0\u05dd \u05e0\u05e9\u05ea\u05de\u05e9 \u05d1\u05e2\u05e8\u05da \u05d9\u05d5\u05ea\u05e8 \u05de\u05e4\u05e2\u05dd \u05d0\u05d7\u05ea", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "\u05d0\u05e3 \u05e4\u05e2\u05dd \u05dc\u05d0", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -1991,8 +1991,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("GKNyTlplMZcE")) {
-    show_questions(questionsGKNyTlplMZcE, GKNyTlplMZcE);
+  if (document.getElementById("GuAvcqScTMKk")) {
+    show_questions(questionsGuAvcqScTMKk, GuAvcqScTMKk);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2009,7 +2009,7 @@ function try_show() {
 <h2><span class="section-number">2.7.2. </span>קלט לא חוקי<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>ראינו שיש פונקציות שעובדות על סוגים מסוימים. מה קורה אם ננסה לתת לפונקציה קלט שלא מתאים לה?
 לדוגמה, מה זה אומר לעשות len על מספר?</p>
-<div class="cell tag_raises-exception docutils container">
+<div class="cell tag_raises-exception cfs-cell-16 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">len</span><span class="p">(</span><span class="mf">5.5</span><span class="p">)</span>
 </pre></div>
@@ -2032,7 +2032,7 @@ function try_show() {
 <h2><span class="section-number">2.7.3. </span>מהו הפלט של <code class="docutils literal notranslate"><span class="pre">print</span></code>?<a class="headerlink" href="#print" title="Link to this heading">#</a></h2>
 <p>נחזור עכשיו לשאלה שדחינו - מהו הפלט של הפונקציה <code class="docutils literal notranslate"><span class="pre">print</span></code>?</p>
 <p>שימו לב לפקודות הבאות:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-20 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="nb">print</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="mi">2</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
@@ -2047,7 +2047,7 @@ None
 </div>
 </div>
 <p>ההדפסה הראשונה היא כמובן של הערך 3. ההדפסה השניה, של המשתנה result נתנה לנו את הערך <code class="docutils literal notranslate"><span class="pre">None</span></code>. זו הדרך של פייתון לומר “כלום”. זהו ערך מיוחד מסוג שלא הכרנו עד כה, שמשמש בדיוק למקרים כאלו, בהם פונקציה מסויימת לא מחזירה שום ערך.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-22 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
 </pre></div>
@@ -2062,7 +2062,7 @@ None
 <p>אז כתשובה לשאלה - מה הפלט של הפונקציה <code class="docutils literal notranslate"><span class="pre">print</span></code>? היא למעשה לא מחזירה שום פלט (או ליתר דיוק יש לה פלט ריק).</p>
 <p><strong>שימו לב</strong> - ההדפסה עצמה היא <strong>הפעולה</strong> של הפונקציה <code class="docutils literal notranslate"><span class="pre">print</span></code>, כמו שפעולתה של הפונקציה <code class="docutils literal notranslate"><span class="pre">len</span></code> היא חישוב האורך. מעבר לפעולת ההדפסה, אין ל-<code class="docutils literal notranslate"><span class="pre">print</span></code> שום פלט.
 זה יכול מעט לבלבל. אבל זיכרו - אל תשמרו או תנסו לבצע פעולות על הערך שמחזירה <code class="docutils literal notranslate"><span class="pre">print</span></code> אף פעם. הנה דוגמה:</p>
-<div class="cell tag_raises-exception docutils container">
+<div class="cell tag_raises-exception cfs-cell-24 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">+</span><span class="nb">print</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
 </pre></div>
@@ -2109,6 +2109,10 @@ None
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": [], "modules": [], "files": [], "cells": [{"i": 0, "code": "%%html\n<script>\n(function() {\n  // Create the toggle button\n  const rtlButton = document.createElement(\"button\");\n  rtlButton.textContent = \"Toggle LTR\";\n  rtlButton.id = \"top-rtl-toggle\";\n  rtlButton.style.marginLeft = \"8px\";\n  rtlButton.style.padding = \"4px 10px\";\n  rtlButton.style.fontSize = \"14px\";\n  rtlButton.style.cursor = \"pointer\";\n\n  // State\n  var rtlActive = false;\n\n  // Styling function\n  var applyStyleToEditor = (editor) => {\n    if (!editor) return;\n    var direction = getComputedStyle(editor).getPropertyValue('direction')=='rtl' ? 'ltr' : 'rtl';\n    var text_align = getComputedStyle(editor).getPropertyValue('text-align')=='right' ? 'left' : 'right';\n    editor.style.setProperty('direction', direction, 'important');\n    editor.style.setProperty('text-align', text_align, 'important');\n  };\n\n  // Toggle logic\n  rtlButton.onclick = () => {\n    rtlActive = !rtlActive;\n    rtlButton.textContent = rtlActive ? \"Toggle LTR\" : \"Toggle RTL\";\n    document.querySelectorAll('.jp-MarkdownCell .jp-InputArea-editor').forEach(applyStyleToEditor);\n    document.querySelectorAll('.jp-RenderedHTMLCommon code, .jp-RenderedHTMLCommon code span').forEach(applyStyleToEditor);\n    document.querySelectorAll('jp-RenderedHTMLCommon, .jp-RenderedHTMLCommon *').forEach(applyStyleToEditor);\n  };\n\n  // Watch for focus into editing Markdown cells\n  // document.addEventListener('focusin', (event) => {\n  //   const editor = event.target.closest('.jp-MarkdownCell .jp-InputArea-editor');\n  //    if (editor) applyStyleToEditor(editor);\n  // });\n\n  // Insert into top toolbar if not already present\n  var insertIntoToolbar = () => {\n    const toolbar = document.querySelector('.jp-NotebookPanel-toolbar');\n    if (toolbar && !document.getElementById(\"top-rtl-toggle\")) {\n      toolbar.appendChild(rtlButton);\n    } else {\n      // Try again in a moment if toolbar isn't ready yet\n      setTimeout(insertIntoToolbar, 300);\n    }\n  };\n\n  insertIntoToolbar();\n})();\n<\/script>", "role": "skip", "tags": ["remove-cell"]}, {"i": 1, "code": "%%html\n<!-- <style>\n  table {display: inline-block}\n<\/style> -->\n", "role": "skip", "tags": ["remove-cell"]}, {"i": 4, "code": "n = len(\"This is a string\")\nprint(n)", "role": "visible", "tags": []}, {"i": 6, "code": "print(len(\"This is a string\"))", "role": "visible", "tags": []}, {"i": 8, "code": "s = \"this is a string\".upper()\nprint(\"The letter T appears\", s.count(\"T\"), \"times in:\", s)", "role": "visible", "tags": []}, {"i": 10, "code": "print(\"The letter T appears\",  \"this is a string\".upper().count(\"T\"), \"times in:\",  \"this is a string\".upper())", "role": "visible", "tags": []}, {"i": 13, "code": "import json\nfrom jupyterquiz import display_quiz\nexample = \\\n'''\n   [{\n        \"question\": \"מתי נרצה לשמור פלט של פונקציה בשם משתנה?\",\n        \"type\": \"many_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"תמיד\",\n                \"correct\": false,\n                \"feedback\": \"לא נכון\"\n            },\n            {\n                \"answer\": \"אם נשתמש בערך יותר מפעם אחת\",\n                \"correct\": true,\n                \"feedback\": \"נכון!\"\n            },\n            {\n                \"answer\": \"אף פעם לא\",\n                \"correct\": false,\n                \"feedback\": \"לא נכון\"\n            }\n        ]\n    }]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 16, "code": "len(5.5)", "role": "visible", "tags": ["raises-exception"]}, {"i": 20, "code": "result = print(1+2)\nprint(result)", "role": "visible", "tags": []}, {"i": 22, "code": "print(type(result))", "role": "visible", "tags": []}, {"i": 24, "code": "print(3)+print(4)", "role": "visible", "tags": ["raises-exception"]}]}</script>
+<link rel="stylesheet" href="../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

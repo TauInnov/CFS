@@ -677,7 +677,7 @@
 <p>אך בניגוד לרשימות וטאפלים, <strong>כל אלמנט במילון הוא למעשה צמד של מפתח וערך</strong>.<br />
 המפתח והערך מופרדים ע”י נקודותיים (<code class="docutils literal notranslate"><span class="pre">:</span></code>) וכל זוג של מפתח וערך מופרד באמצעות פסיק (<code class="docutils literal notranslate"><span class="pre">,</span></code>).</p>
 <p>לכן המימוש של המילון המופיע באילוסטרציה ייראה כך:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-14 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">studs</span><span class="o">=</span><span class="p">{</span><span class="s2">"Avi"</span><span class="p">:</span> <span class="mi">90</span><span class="p">,</span> <span class="s2">"Moshe"</span><span class="p">:</span> <span class="mi">80</span><span class="p">,</span> <span class="s2">"Adam"</span><span class="p">:</span> <span class="mi">70</span><span class="p">}</span>
 </pre></div>
@@ -685,7 +685,7 @@
 </div>
 </div>
 <p>כדי לקבל את הערך של מפתח, כותבים את המפתח בסוגריים מרובעים אחרי שם המילון. למשל, הציון של משה:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-16 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">studs</span><span class="p">[</span><span class="s2">"Moshe"</span><span class="p">])</span>
 </pre></div>
@@ -700,7 +700,7 @@
 <p>הסוגריים המרובעים נראים כמו גישה לאיבר ברשימה, אבל בתוכם כותבים מפתח ולא אינדקס.</p>
 <p>ומה היה קורה אם היינו מנסים לגשת למפתח שלא קיים במילון?<br />
 בדומה לשגיאת ‎<code class="docutils literal notranslate"><span class="pre">index</span> <span class="pre">out</span> <span class="pre">of</span> <span class="pre">range</span></code>‎ שקיבלנו ברשימות באינדקסים שלא קיימים, במקרה של מפתח לא קיים נקבל ‎<code class="docutils literal notranslate"><span class="pre">key</span> <span class="pre">error</span></code>‎.</p>
-<div class="cell tag_raises-exception docutils container">
+<div class="cell tag_raises-exception cfs-cell-19 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">studs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Avi"</span><span class="p">:</span> <span class="mi">90</span><span class="p">,</span> <span class="s2">"Moshe"</span><span class="p">:</span> <span class="mi">80</span><span class="p">,</span> <span class="s2">"Adam"</span><span class="p">:</span> <span class="mi">70</span><span class="p">}</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">studs</span><span class="p">[</span><span class="s2">"Haim"</span><span class="p">])</span>
@@ -722,7 +722,7 @@
 <p>מאחר שגישה למפתח לא קיים תגרום לשגיאה, היינו רוצים לוודא שמפתח קיים במילון לפני שננסה לגשת לערך שלו.
 למזלנו, יש כזו אפשרות, על-ידי המילה השמורה <code class="docutils literal notranslate"><span class="pre">in</span></code> שכבר ראינו ברשימות ומחרוזות.</p>
 <p>במקרה של מילונים, הפקודה ‎<code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">in</span> <span class="pre">dict</span></code>‎ תחזיר <code class="docutils literal notranslate"><span class="pre">True</span></code> אם <code class="docutils literal notranslate"><span class="pre">a</span></code> הוא <strong>מפתח</strong> במילון, ו<code class="docutils literal notranslate"><span class="pre">False</span></code> אחרת.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-21 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">studs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Avi"</span><span class="p">:</span> <span class="mi">90</span><span class="p">,</span> <span class="s2">"Moshe"</span><span class="p">:</span> <span class="mi">80</span><span class="p">,</span> <span class="s2">"Adam"</span><span class="p">:</span> <span class="mi">70</span><span class="p">}</span>
 
@@ -744,7 +744,7 @@ False
 <p>אם המפתח קיים במילון - המתודה תחזיר לנו את הערך שמקושר לkey.<br />
 אם המפתח לא קיים במילון, המתודה תחזיר לנו None.<br />
 שימו לב כי ניתן לשנות את הערך שחוזר במקרים בהם המפתח לא קיים במילון לכל ערך אלטרנטיבי שנרצה ע”י העברתו בארגומנט השני בפונקציה <code class="docutils literal notranslate"><span class="pre">get</span></code>.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-23 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">studs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Avi"</span><span class="p">:</span> <span class="mi">90</span><span class="p">,</span> <span class="s2">"Moshe"</span><span class="p">:</span> <span class="mi">80</span><span class="p">,</span> <span class="s2">"Adam"</span><span class="p">:</span> <span class="mi">70</span><span class="p">}</span>
 
@@ -770,7 +770,7 @@ Student not found
 </pre></div>
 </div>
 <p>נגיד, נוסיף את ג’וני (Johnny) למילון הסטודנטים שלנו.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-25 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">studs</span><span class="p">[</span><span class="s2">"Johnny"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">95</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">studs</span><span class="p">)</span>
@@ -785,7 +785,7 @@ Student not found
 </div>
 <p>באופן דומה, אם נבצע השמה ל‎<code class="docutils literal notranslate"><span class="pre">d[key]</span></code>‎ עבור מפתח שכבר היה במילון, אנחנו <strong>נשנה</strong> את הערך שהיה קיים כבר - נדרוס אותו ונכניס ערך חדש.
 לדוגמה, אם נבצע השמה מחדש לציון של משה:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-27 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">studs</span><span class="p">[</span><span class="s2">"Moshe"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">90</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">studs</span><span class="p">)</span>
@@ -804,7 +804,7 @@ Student not found
 <ol class="arabic simple">
 <li><p>צרו מילון ריק בשם <code class="docutils literal notranslate"><span class="pre">grades</span></code>, והדפיסו אותו למסך.</p></li>
 </ol>
-<div class="cell docutils container">
+<div class="cell cfs-cell-30 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your code here</span>
 </pre></div>
@@ -825,7 +825,7 @@ Student not found
 <p class="admonition-title"><strong>רמז</strong></p>
 <p>האם תעדיפו לחפש סטודנט ולבדוק מה הציון שלו? או לחפש ציון ולבדוק איזה סטודנט קיבל אותו?</p>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-33 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your code here</span>
 </pre></div>
@@ -835,7 +835,7 @@ Student not found
 <ol class="arabic simple" start="3">
 <li><p>הדפיסו את הציון של מיכל.</p></li>
 </ol>
-<div class="cell docutils container">
+<div class="cell cfs-cell-35 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your code here</span>
 </pre></div>
@@ -850,7 +850,7 @@ Student not found
 </ul>
 </li>
 </ol>
-<div class="cell docutils container">
+<div class="cell cfs-cell-37 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your code here</span>
 </pre></div>
@@ -860,7 +860,7 @@ Student not found
 <ol class="arabic simple" start="5">
 <li><p>הוסיפו למילון את “Maya” שקיבלה ציון 76. הדפיסו שוב את המילון וודאו שמאיה מופיעה בו.</p></li>
 </ol>
-<div class="cell docutils container">
+<div class="cell cfs-cell-39 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your code here</span>
 </pre></div>
@@ -870,7 +870,7 @@ Student not found
 <ol class="arabic simple" start="6">
 <li><p>חגי עשה מועד ב’ והעלה את הציון שלו ל100! עדכנו את הציון שלו בהתאם. הדפיסו שוב את המילון כדי לוודא שהציון המעודכן של חגי מופיע.</p></li>
 </ol>
-<div class="cell docutils container">
+<div class="cell cfs-cell-41 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your code here</span>
 </pre></div>
@@ -913,14 +913,14 @@ Student not found
 <section id="id5">
 <h3><span class="section-number">6.3.3.2. </span>לולאה על מילון<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <p>לולאת <code class="docutils literal notranslate"><span class="pre">for</span></code> על מילון עוברת על <strong>המפתחות</strong> שלו, לפי הסדר שבו הוכנסו. בעזרת המפתח אפשר לקבל בתוך הלולאה גם את הערך:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-45 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">studs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Avi"</span><span class="p">:</span> <span class="mi">90</span><span class="p">,</span> <span class="s2">"Moshe"</span><span class="p">:</span> <span class="mi">80</span><span class="p">,</span> <span class="s2">"Adam"</span><span class="p">:</span> <span class="mi">70</span><span class="p">}</span>
 </pre></div>
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-46 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">studs</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">studs</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
@@ -936,7 +936,7 @@ Adam 70
 </div>
 </div>
 <p>כשצריך בכל איטרציה גם את המפתח וגם את הערך, נוח להשתמש במתודה <code class="docutils literal notranslate"><span class="pre">items</span></code>. היא נותנת בכל איטרציה זוג של מפתח וערך, והזוג מתפרק לשני משתנים, כמו שראינו בדף על טאפלים:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-48 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">studs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">":"</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
@@ -952,7 +952,7 @@ Adam : 70
 </div>
 </div>
 <p>קיימות גם המתודות <code class="docutils literal notranslate"><span class="pre">keys</span></code> ו-<code class="docutils literal notranslate"><span class="pre">values</span></code>, שנותנות רק את המפתחות או רק את הערכים. למשל, כך מחשבים את ממוצע הציונים (הפונקציה <code class="docutils literal notranslate"><span class="pre">len</span></code> של מילון מחזירה את מספר המפתחות שבו):</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-50 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">studs</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">studs</span><span class="p">))</span>
 </pre></div>
@@ -1059,10 +1059,10 @@ Adam : 70
 </pre></div>
 </div>
 <p>ענו על השאלות לפני שאתם מריצים את הקוד.</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-57 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="BRWpvubEIKCG" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#BRWpvubEIKCG {
+<div class="output text_html"><div id="KPYZXGYKOpPX" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#KPYZXGYKOpPX {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1285,7 +1285,7 @@ Adam : 70
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsBRWpvubEIKCG=[{"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4?", "type": "numeric", "answers": [{"type": "value", "value": 14.0, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! T \u05e7\u05d9\u05d1\u05dc \u05d0\u05ea \u05d4\u05de\u05e1\u05e4\u05e8 4.0 \u05dc\u05e4\u05e0\u05d9 \u05d4\u05e7\u05e8\u05d9\u05d0\u05d4 \u05dc\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4. \u05de\u05e1\u05e4\u05e8 \u05d4\u05d5\u05d0 immutable, \u05d5\u05dc\u05db\u05df \u05d4\u05e9\u05d9\u05e0\u05d5\u05d9 \u05d1\u05de\u05d9\u05dc\u05d5\u05df \u05dc\u05d0 \u05d4\u05e9\u05e4\u05d9\u05e2 \u05e2\u05dc T."}, {"type": "default", "feedback": "T \u05e7\u05d9\u05d1\u05dc \u05d0\u05ea \u05d4\u05de\u05e1\u05e4\u05e8 4.0 \u05dc\u05e4\u05e0\u05d9 \u05e9\u05d4\u05de\u05d9\u05dc\u05d5\u05df \u05d4\u05e9\u05ea\u05e0\u05d4, \u05d5\u05d0\u05d7\u05e8 \u05db\u05da \u05e0\u05d5\u05e1\u05e4\u05d5 \u05dc\u05d5 10.0."}]}, {"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05e9\u05e0\u05d9\u05d9\u05d4?", "type": "numeric", "answers": [{"type": "value", "value": 6.0, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05de\u05d9\u05dc\u05d5\u05df \u05d4\u05d5\u05d0 mutable. \u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 \u05db\u05ea\u05d1\u05d4 \u05dc\u05ea\u05d5\u05da \u05d4\u05de\u05d9\u05dc\u05d5\u05df \u05e9\u05e7\u05d9\u05d1\u05dc\u05d4, \u05d5\u05d6\u05d4 \u05d0\u05d5\u05ea\u05d5 \u05de\u05d9\u05dc\u05d5\u05df \u05e9\u05de\u05d7\u05d5\u05e5 \u05dc\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4, \u05d5\u05dc\u05db\u05df \u05d4\u05e9\u05d9\u05e0\u05d5\u05d9 \u05e0\u05e9\u05d0\u05e8 \u05d2\u05dd \u05d1\u05dc\u05d9 return."}, {"type": "default", "feedback": "\u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 \u05e7\u05d9\u05d1\u05dc\u05d4 \u05d0\u05ea \u05d4\u05de\u05d9\u05dc\u05d5\u05df \u05e2\u05e6\u05de\u05d5 \u05d5\u05dc\u05d0 \u05e2\u05d5\u05ea\u05e7 \u05e9\u05dc\u05d5, \u05d5\u05dc\u05db\u05df \u05d4\u05d4\u05e9\u05de\u05d4 \u05e9\u05d1\u05ea\u05d5\u05da \u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 \u05e9\u05d9\u05e0\u05ea\u05d4 \u05d0\u05d5\u05ea\u05d5."}]}, {"question": "\u05db\u05de\u05d4 \u05e9\u05d5\u05e8\u05d5\u05ea \u05ea\u05d3\u05e4\u05d9\u05e1 \u05d4\u05dc\u05d5\u05dc\u05d0\u05d4?", "type": "numeric", "answers": [{"type": "value", "value": 2, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05dc\u05d5\u05dc\u05d0\u05d4 \u05e2\u05dc \u05de\u05d9\u05dc\u05d5\u05df \u05e2\u05d5\u05d1\u05e8\u05ea \u05e2\u05dc \u05d4\u05de\u05e4\u05ea\u05d7\u05d5\u05ea \u05e9\u05dc\u05d5, \u05d5\u05d9\u05e9 \u05d1\u05de\u05d9\u05dc\u05d5\u05df \u05e9\u05e0\u05d9 \u05de\u05e4\u05ea\u05d7\u05d5\u05ea."}, {"type": "default", "feedback": "\u05d4\u05dc\u05d5\u05dc\u05d0\u05d4 \u05e2\u05d5\u05d1\u05e8\u05ea \u05e4\u05e2\u05dd \u05d0\u05d7\u05ea \u05e2\u05dc \u05db\u05dc \u05de\u05e4\u05ea\u05d7 \u05d1\u05de\u05d9\u05dc\u05d5\u05df. \u05db\u05de\u05d4 \u05de\u05e4\u05ea\u05d7\u05d5\u05ea \u05d9\u05e9 \u05d1\u05d5?"}]}];
+</style></div><script type="application/javascript">var questionsKPYZXGYKOpPX=[{"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4?", "type": "numeric", "answers": [{"type": "value", "value": 14.0, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! T \u05e7\u05d9\u05d1\u05dc \u05d0\u05ea \u05d4\u05de\u05e1\u05e4\u05e8 4.0 \u05dc\u05e4\u05e0\u05d9 \u05d4\u05e7\u05e8\u05d9\u05d0\u05d4 \u05dc\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4. \u05de\u05e1\u05e4\u05e8 \u05d4\u05d5\u05d0 immutable, \u05d5\u05dc\u05db\u05df \u05d4\u05e9\u05d9\u05e0\u05d5\u05d9 \u05d1\u05de\u05d9\u05dc\u05d5\u05df \u05dc\u05d0 \u05d4\u05e9\u05e4\u05d9\u05e2 \u05e2\u05dc T."}, {"type": "default", "feedback": "T \u05e7\u05d9\u05d1\u05dc \u05d0\u05ea \u05d4\u05de\u05e1\u05e4\u05e8 4.0 \u05dc\u05e4\u05e0\u05d9 \u05e9\u05d4\u05de\u05d9\u05dc\u05d5\u05df \u05d4\u05e9\u05ea\u05e0\u05d4, \u05d5\u05d0\u05d7\u05e8 \u05db\u05da \u05e0\u05d5\u05e1\u05e4\u05d5 \u05dc\u05d5 10.0."}]}, {"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05e9\u05e0\u05d9\u05d9\u05d4?", "type": "numeric", "answers": [{"type": "value", "value": 6.0, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05de\u05d9\u05dc\u05d5\u05df \u05d4\u05d5\u05d0 mutable. \u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 \u05db\u05ea\u05d1\u05d4 \u05dc\u05ea\u05d5\u05da \u05d4\u05de\u05d9\u05dc\u05d5\u05df \u05e9\u05e7\u05d9\u05d1\u05dc\u05d4, \u05d5\u05d6\u05d4 \u05d0\u05d5\u05ea\u05d5 \u05de\u05d9\u05dc\u05d5\u05df \u05e9\u05de\u05d7\u05d5\u05e5 \u05dc\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4, \u05d5\u05dc\u05db\u05df \u05d4\u05e9\u05d9\u05e0\u05d5\u05d9 \u05e0\u05e9\u05d0\u05e8 \u05d2\u05dd \u05d1\u05dc\u05d9 return."}, {"type": "default", "feedback": "\u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 \u05e7\u05d9\u05d1\u05dc\u05d4 \u05d0\u05ea \u05d4\u05de\u05d9\u05dc\u05d5\u05df \u05e2\u05e6\u05de\u05d5 \u05d5\u05dc\u05d0 \u05e2\u05d5\u05ea\u05e7 \u05e9\u05dc\u05d5, \u05d5\u05dc\u05db\u05df \u05d4\u05d4\u05e9\u05de\u05d4 \u05e9\u05d1\u05ea\u05d5\u05da \u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 \u05e9\u05d9\u05e0\u05ea\u05d4 \u05d0\u05d5\u05ea\u05d5."}]}, {"question": "\u05db\u05de\u05d4 \u05e9\u05d5\u05e8\u05d5\u05ea \u05ea\u05d3\u05e4\u05d9\u05e1 \u05d4\u05dc\u05d5\u05dc\u05d0\u05d4?", "type": "numeric", "answers": [{"type": "value", "value": 2, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05dc\u05d5\u05dc\u05d0\u05d4 \u05e2\u05dc \u05de\u05d9\u05dc\u05d5\u05df \u05e2\u05d5\u05d1\u05e8\u05ea \u05e2\u05dc \u05d4\u05de\u05e4\u05ea\u05d7\u05d5\u05ea \u05e9\u05dc\u05d5, \u05d5\u05d9\u05e9 \u05d1\u05de\u05d9\u05dc\u05d5\u05df \u05e9\u05e0\u05d9 \u05de\u05e4\u05ea\u05d7\u05d5\u05ea."}, {"type": "default", "feedback": "\u05d4\u05dc\u05d5\u05dc\u05d0\u05d4 \u05e2\u05d5\u05d1\u05e8\u05ea \u05e4\u05e2\u05dd \u05d0\u05d7\u05ea \u05e2\u05dc \u05db\u05dc \u05de\u05e4\u05ea\u05d7 \u05d1\u05de\u05d9\u05dc\u05d5\u05df. \u05db\u05de\u05d4 \u05de\u05e4\u05ea\u05d7\u05d5\u05ea \u05d9\u05e9 \u05d1\u05d5?"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2347,8 +2347,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("BRWpvubEIKCG")) {
-    show_questions(questionsBRWpvubEIKCG, BRWpvubEIKCG);
+  if (document.getElementById("KPYZXGYKOpPX")) {
+    show_questions(questionsKPYZXGYKOpPX, KPYZXGYKOpPX);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2364,7 +2364,7 @@ function try_show() {
 <section id="id8">
 <h2><span class="section-number">6.3.5. </span>כתבו בעצמכם: כיול המדחומים בכל המקומות<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
 <p>גם המדחומים שבמילון <code class="docutils literal notranslate"><span class="pre">rooms</span></code> מראים 0.5 מעלות פחות מדי. כתבו את הפונקציה ‎<code class="docutils literal notranslate"><span class="pre">calibrate_rooms</span></code>‎, שמוסיפה <code class="docutils literal notranslate"><span class="pre">dT</span></code> לטמפרטורה של <strong>כל</strong> מקום במילון. היא שונה מ-<code class="docutils literal notranslate"><span class="pre">warm_up</span></code> שלמעלה בדבר אחד: היא מטפלת בכל המפתחות ולא במפתח אחד. הפונקציה משנה את המילון עצמו ולא מחזירה ערך.</p>
-<div class="cell tag_remove-output docutils container">
+<div class="cell tag_remove-output cfs-cell-59 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">calibrate_rooms</span><span class="p">(</span><span class="n">rooms</span><span class="p">,</span> <span class="n">dT</span><span class="p">):</span>
     <span class="c1"># delete pass and fill in your code below</span>
@@ -2397,7 +2397,7 @@ function try_show() {
 <h2><span class="section-number">6.3.6. </span>דוגמא מסכמת: מונה תדירות תווים<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
 <p>בדוגמה זו נתרגל את המתודות שלמדנו על שימוש מעניין של מילון.</p>
 <p>ממשו את הפונקציה <code class="docutils literal notranslate"><span class="pre">get_char_count</span></code> אשר מקבלת מחרוזת, ומחזירה מילון המקשר בין אות לכמות ההופעות שלה במחרוזת.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-62 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_char_count</span><span class="p">(</span><span class="n">st</span><span class="p">):</span>
     <span class="c1"># Write your code here</span>
@@ -2417,7 +2417,7 @@ function try_show() {
 </ol>
 </div>
 <p>לאחר שסיימתם לממש את הקוד, בדקו את נכונותו בהרצות הבאות:</p>
-<div class="cell tag_remove-output tag_raises-exception docutils container">
+<div class="cell tag_remove-output tag_raises-exception cfs-cell-65 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">text</span> <span class="o">=</span> <span class="s1">'jerry'</span>
 <span class="n">get_char_count</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
@@ -2425,7 +2425,7 @@ function try_show() {
 </div>
 </div>
 </div>
-<div class="cell tag_remove-output tag_raises-exception docutils container">
+<div class="cell tag_remove-output tag_raises-exception cfs-cell-66 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">text</span> <span class="o">=</span> <span class="s1">'supercalifragilisticexpialidocious'</span>
 <span class="n">get_char_count</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
@@ -2457,7 +2457,7 @@ function try_show() {
 <p class="admonition-title"><strong>רמז</strong></p>
 <p>על-ידי שימוש נכון במתודה <code class="docutils literal notranslate"><span class="pre">get</span></code>, ניתן לממש את כל תוכן הפונקציה ב4 שורות קוד בלבד.</p>
 </div>
-<div class="cell tag_raises-exception tag_remove-output docutils container">
+<div class="cell tag_raises-exception tag_remove-output cfs-cell-72 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_char_count</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
     <span class="c1"># Write your code here</span>
@@ -2474,7 +2474,7 @@ function try_show() {
 תזכורת: יצירת איבר חדש נראית זהה לדריסה של ערך באיבר קיים.</p>
 </div>
 <p>לאחר שסיימתם לממש את הקוד, בדקו את נכונותו בהרצות הבאות:</p>
-<div class="cell tag_remove-output tag_raises-exception docutils container">
+<div class="cell tag_remove-output tag_raises-exception cfs-cell-75 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">text</span> <span class="o">=</span> <span class="s1">'jerry'</span>
 <span class="n">get_char_count</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
@@ -2482,7 +2482,7 @@ function try_show() {
 </div>
 </div>
 </div>
-<div class="cell tag_remove-output tag_raises-exception docutils container">
+<div class="cell tag_remove-output tag_raises-exception cfs-cell-76 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">text</span> <span class="o">=</span> <span class="s1">'supercalifragilisticexpialidocious'</span>
 <span class="n">get_char_count</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
@@ -2532,6 +2532,10 @@ function try_show() {
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": [], "modules": [], "files": [], "cells": [{"i": 0, "code": "%%html\n<!-- RTL Fix the jupyter notebook 7  -->\n<style>\n    .jp-RenderedHTMLCommon {\n        padding-top: 2em !important;\n  }   \n    .jp-RenderedHTMLCommon, .jp-RenderedHTMLCommon * {\n        direction: rtl !important;\n        text-align:right !important;\n  }\n    .jp-MarkdownCell .jp-InputArea-editor {\n        direction: rtl !important; \n        text-align:right !important;\n        padding-top: 2em !important;\n  } \n\n .jp-RenderedHTMLCommon code, .jp-RenderedHTMLCommon code span {\n        text-align:left !important;\n        direction: ltr !important;\n        unicode-bidi: embed !important;\n\n    }\n    .jp-RenderedHTMLCommon pre:has(code) {\n      direction: ltr !important;\n      text-align: left!important;\n    }\n\n<\/style> ", "role": "skip", "tags": ["remove-cell"]}, {"i": 1, "code": "%%html\n<script>\n(function() {\n  // Create the toggle button\n  const rtlButton = document.createElement(\"button\");\n  rtlButton.textContent = \"Toggle LTR\";\n  rtlButton.id = \"top-rtl-toggle\";\n  rtlButton.style.marginLeft = \"8px\";\n  rtlButton.style.padding = \"4px 10px\";\n  rtlButton.style.fontSize = \"14px\";\n  rtlButton.style.cursor = \"pointer\";\n\n  // State\n  var rtlActive = false;\n\n  // Styling function\n  var applyStyleToEditor = (editor) => {\n    if (!editor) return;\n    var direction = getComputedStyle(editor).getPropertyValue('direction')=='rtl' ? 'ltr' : 'rtl';\n    var text_align = getComputedStyle(editor).getPropertyValue('text-align')=='right' ? 'left' : 'right';\n    editor.style.setProperty('direction', direction, 'important');\n    editor.style.setProperty('text-align', text_align, 'important');\n  };\n\n  // Toggle logic\n  rtlButton.onclick = () => {\n    rtlActive = !rtlActive;\n    rtlButton.textContent = rtlActive ? \"Toggle LTR\" : \"Toggle RTL\";\n    document.querySelectorAll('.jp-MarkdownCell .jp-InputArea-editor').forEach(applyStyleToEditor);\n    document.querySelectorAll('.jp-RenderedHTMLCommon code, .jp-RenderedHTMLCommon code span').forEach(applyStyleToEditor);\n    document.querySelectorAll('jp-RenderedHTMLCommon, .jp-RenderedHTMLCommon *').forEach(applyStyleToEditor);\n  };\n\n  // Watch for focus into editing Markdown cells\n  // document.addEventListener('focusin', (event) => {\n  //   const editor = event.target.closest('.jp-MarkdownCell .jp-InputArea-editor');\n  //    if (editor) applyStyleToEditor(editor);\n  // });\n\n  // Insert into top toolbar if not already present\n  var insertIntoToolbar = () => {\n    const toolbar = document.querySelector('.jp-NotebookPanel-toolbar');\n    if (toolbar && !document.getElementById(\"top-rtl-toggle\")) {\n      toolbar.appendChild(rtlButton);\n    } else {\n      // Try again in a moment if toolbar isn't ready yet\n      setTimeout(insertIntoToolbar, 300);\n    }\n  };\n\n  insertIntoToolbar();\n})();\n<\/script>", "role": "skip", "tags": ["remove-cell"]}, {"i": 14, "code": "studs={\"Avi\": 90, \"Moshe\": 80, \"Adam\": 70}", "role": "visible", "tags": []}, {"i": 16, "code": "print(studs[\"Moshe\"])", "role": "visible", "tags": []}, {"i": 19, "code": "studs = {\"Avi\": 90, \"Moshe\": 80, \"Adam\": 70}\nprint(studs[\"Haim\"])", "role": "visible", "tags": ["raises-exception"]}, {"i": 21, "code": "studs = {\"Avi\": 90, \"Moshe\": 80, \"Adam\": 70}\n\nprint(\"Johnny\" in studs)\nprint(\"Avi\" in studs)\nprint(80 in studs) # 80 is a value, not a key, so that will be False.", "role": "visible", "tags": []}, {"i": 23, "code": "studs = {\"Avi\": 90, \"Moshe\": 80, \"Adam\": 70}\n\nprint(studs.get(\"Avi\")) # The key exists, so we'll get the value\n\nprint(studs.get(\"Johnny\")) # The key doesn't exist, so we'll get the default - None\n\nprint(studs.get(\"Johnny\", \"Student not found\")) # The key doesn't exist, so we'll get the default - \"not found\"", "role": "visible", "tags": []}, {"i": 25, "code": "studs[\"Johnny\"] = 95\nprint(studs)", "role": "visible", "tags": []}, {"i": 27, "code": "studs[\"Moshe\"] = 90\nprint(studs)", "role": "visible", "tags": []}, {"i": 30, "code": "# Write your code here", "role": "visible", "tags": []}, {"i": 33, "code": "# Write your code here", "role": "visible", "tags": []}, {"i": 35, "code": "# Write your code here", "role": "visible", "tags": []}, {"i": 37, "code": "# Write your code here", "role": "visible", "tags": []}, {"i": 39, "code": "# Write your code here", "role": "visible", "tags": []}, {"i": 41, "code": "# Write your code here", "role": "visible", "tags": []}, {"i": 45, "code": "studs = {\"Avi\": 90, \"Moshe\": 80, \"Adam\": 70}", "role": "visible", "tags": []}, {"i": 46, "code": "for name in studs:\n    print(name, studs[name])", "role": "visible", "tags": []}, {"i": 48, "code": "for key, value in studs.items():\n    print(key, \":\", value)", "role": "visible", "tags": []}, {"i": 50, "code": "print(sum(studs.values()) / len(studs))", "role": "visible", "tags": []}, {"i": 57, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = '''\n[\n  {\n    \"question\": \"מה תדפיס שורת ההדפסה הראשונה?\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 14.0,\n        \"correct\": true,\n        \"feedback\": \"נכון! T קיבל את המספר 4.0 לפני הקריאה לפונקציה. מספר הוא immutable, ולכן השינוי במילון לא השפיע על T.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"T קיבל את המספר 4.0 לפני שהמילון השתנה, ואחר כך נוספו לו 10.0.\"\n      }\n    ]\n  },\n  {\n    \"question\": \"מה תדפיס שורת ההדפסה השנייה?\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 6.0,\n        \"correct\": true,\n        \"feedback\": \"נכון! מילון הוא mutable. הפונקציה כתבה לתוך המילון שקיבלה, וזה אותו מילון שמחוץ לפונקציה, ולכן השינוי נשאר גם בלי return.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"הפונקציה קיבלה את המילון עצמו ולא עותק שלו, ולכן ההשמה שבתוך הפונקציה שינתה אותו.\"\n      }\n    ]\n  },\n  {\n    \"question\": \"כמה שורות תדפיס הלולאה?\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 2,\n        \"correct\": true,\n        \"feedback\": \"נכון! לולאה על מילון עוברת על המפתחות שלו, ויש במילון שני מפתחות.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"הלולאה עוברת פעם אחת על כל מפתח במילון. כמה מפתחות יש בו?\"\n      }\n    ]\n  }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 59, "code": "def calibrate_rooms(rooms, dT):\n    # delete pass and fill in your code below\n    pass\n\n\nrooms = {\"lab\": 20.0, \"fridge\": 4.0}\ncalibrate_rooms(rooms, 0.5)\nprint(rooms)   # should print {'lab': 20.5, 'fridge': 4.5}", "role": "visible", "tags": ["remove-output"]}, {"i": 62, "code": "def get_char_count(st):\n    # Write your code here\n    pass", "role": "visible", "tags": []}, {"i": 65, "code": "text = 'jerry'\nget_char_count(text)", "role": "visible", "tags": ["remove-output", "raises-exception"]}, {"i": 66, "code": "text = 'supercalifragilisticexpialidocious'\nget_char_count(text)", "role": "visible", "tags": ["remove-output", "raises-exception"]}, {"i": 72, "code": "def get_char_count(text):\n    # Write your code here", "role": "visible", "tags": ["raises-exception", "remove-output"]}, {"i": 75, "code": "text = 'jerry'\nget_char_count(text)", "role": "visible", "tags": ["remove-output", "raises-exception"]}, {"i": 76, "code": "text = 'supercalifragilisticexpialidocious'\nget_char_count(text)", "role": "visible", "tags": ["remove-output", "raises-exception"]}]}</script>
+<link rel="stylesheet" href="../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

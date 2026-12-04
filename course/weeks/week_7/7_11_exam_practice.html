@@ -651,7 +651,7 @@
 <p><strong>ב.</strong> השלימו את ‎<code class="docutils literal notranslate"><span class="pre">heights(v0,</span> <span class="pre">angles_deg,</span> <span class="pre">g)</span></code>‎: הגובה המרבי <span class="math notranslate nohighlight">\(H = (v_0 \sin\theta)^2 / (2g)\)</span> לכל זווית.</p>
 <p><strong>ג.</strong> השלימו את ‎<code class="docutils literal notranslate"><span class="pre">good_angles(v0,</span> <span class="pre">angles_deg,</span> <span class="pre">g,</span> <span class="pre">min_range,</span> <span class="pre">max_height)</span></code>‎: היא מחזירה את הזוויות שבהן הטווח הוא לפחות ‎<code class="docutils literal notranslate"><span class="pre">min_range</span></code>‎ <strong>וגם</strong> הגובה הוא לכל היותר ‎<code class="docutils literal notranslate"><span class="pre">max_height</span></code>‎. השתמשו בשתי הפונקציות הקודמות.</p>
 <p>שלוש שורות ההדפסה בסוף התא בודקות את שלושת החלקים מול הדוגמאות.</p>
-<div class="cell tag_raises-exception tag_remove-output docutils container">
+<div class="cell tag_raises-exception tag_remove-output cfs-cell-2 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -686,7 +686,7 @@
 </div>
 </div>
 <p><strong>ד.</strong> הקוד הבא משתמש בפונקציות מחלקים א–ג. <strong>בלי להריץ</strong>: מה ידפיסו שורות 3 ו-4?</p>
-<div class="cell tag_raises-exception tag_remove-output docutils container">
+<div class="cell tag_raises-exception tag_remove-output cfs-cell-4 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">r</span> <span class="o">=</span> <span class="n">ranges</span><span class="p">(</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">angles</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">)</span>
 <span class="linenos">2</span><span class="n">far</span> <span class="o">=</span> <span class="n">r</span> <span class="o">&gt;</span> <span class="mi">9</span>
@@ -722,7 +722,7 @@
 <section id="id3">
 <h2><span class="section-number">7.10.2. </span>משימה 2: חיזוי הפלט<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p><strong>בלי להריץ</strong>: מה ידפיסו שורות 3, 4 ו-5? כתבו כל שורה כפי ש-NumPy מדפיס אותה.</p>
-<div class="cell tag_remove-output docutils container">
+<div class="cell tag_remove-output cfs-cell-7 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span>   <span class="c1"># time (s)</span>
 <span class="linenos">2</span><span class="n">y</span> <span class="o">=</span> <span class="mf">10.0</span> <span class="o">*</span> <span class="n">t</span> <span class="o">-</span> <span class="mf">5.0</span> <span class="o">*</span> <span class="n">t</span><span class="o">**</span><span class="mi">2</span>                  <span class="c1"># height (m), with g = 10</span>
@@ -746,7 +746,7 @@
 <section id="id4">
 <h2><span class="section-number">7.10.3. </span>משימה 3: מצאו את השגיאות<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <p>מישהו כתב גרסה משלו ל-‎<code class="docutils literal notranslate"><span class="pre">heights</span></code>‎ ממשימה 1. הקריאה בשורה 5 צריכה להדפיס ‎<code class="docutils literal notranslate"><span class="pre">[5.]</span></code>‎ (בזריקה אנכית: <span class="math notranslate nohighlight">\(10^2/20 = 5\)</span> מטר), אבל היא מדפיסה ‎<code class="docutils literal notranslate"><span class="pre">[399.61501726]</span></code>‎. קראו את הקוד לפני שאתם מריצים אותו: יש בו שתי שגיאות. מצאו אותן, תקנו אותן, והסבירו כל אחת במשפט אחד.</p>
-<div class="cell tag_remove-output docutils container">
+<div class="cell tag_remove-output cfs-cell-10 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">heights_v2</span><span class="p">(</span><span class="n">v0</span><span class="p">,</span> <span class="n">angles_deg</span><span class="p">,</span> <span class="n">g</span><span class="p">):</span>
 <span class="linenos">2</span><span class="w">    </span><span class="sd">"""Maximum height (m) at each angle (degrees); v0 in m/s."""</span>
@@ -795,6 +795,10 @@
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["numpy"], "modules": ["numpy"], "files": [], "cells": [{"i": 2, "code": "import numpy as np\n\n\ndef ranges(v0, angles_deg, g):\n    \"\"\"Range (m) at each angle in angles_deg (degrees); v0 in m/s.\"\"\"\n    # part a: one line\n    pass\n\n\ndef heights(v0, angles_deg, g):\n    \"\"\"Maximum height (m) at each angle in angles_deg (degrees); v0 in m/s.\"\"\"\n    # part b: one line\n    pass\n\n\ndef good_angles(v0, angles_deg, g, min_range, max_height):\n    \"\"\"Angles with range >= min_range and height <= max_height (m).\"\"\"\n    # part c\n    pass\n\n\nangles = np.array([15.0, 30.0, 45.0, 60.0, 75.0])\n# expected: [ 5. 10.  5.]\nprint(ranges(10.0, np.array([15.0, 45.0, 75.0]), 10.0))\n# expected: [1.25 5.  ]\nprint(heights(10.0, np.array([30.0, 90.0]), 10.0))\n# expected: [30. 45.]\nprint(good_angles(10.0, angles, 10.0, 8.0, 3.0))", "role": "visible", "tags": ["raises-exception", "remove-output"]}, {"i": 4, "code": "r = ranges(10.0, angles, 10.0)\nfar = r > 9\nprint(angles[far])\nprint((r > 8).sum())", "role": "visible", "tags": ["raises-exception", "remove-output"]}, {"i": 7, "code": "t = np.array([0.0, 0.5, 1.0, 1.5, 2.0])   # time (s)\ny = 10.0 * t - 5.0 * t**2                  # height (m), with g = 10\nprint(y)\nprint(t[y >= 3])\nprint((y > 0).sum())", "role": "visible", "tags": ["remove-output"]}, {"i": 10, "code": "def heights_v2(v0, angles_deg, g):\n    \"\"\"Maximum height (m) at each angle (degrees); v0 in m/s.\"\"\"\n    return (v0 * np.sin(angles_deg))**2 / 2 * g\n\nprint(heights_v2(10.0, np.array([90.0]), 10.0))", "role": "visible", "tags": ["remove-output"]}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

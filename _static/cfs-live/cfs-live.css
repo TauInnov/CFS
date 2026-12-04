@@ -1,0 +1,131 @@
+/* In-page live cells (cfs-live.js). Colours come from the theme's own
+   variables (--pst-color-*), so light and dark mode follow the site. */
+
+/* The static code block stays in the page (no-JS fallback) but is hidden once
+   the editor that replaces it is ready. */
+.cfs-live-cell .cell_input > .cfs-replaced { display: none; }
+
+/* ---------- editor ---------- */
+.cfs-editor { position: relative; overflow: hidden; transition: box-shadow .15s; }
+/* The background of the theme's code blocks (pre), in light and dark mode. More
+   specific than the Pygments rule for .highlight, which the editor also carries. */
+html[data-theme] div.cfs-editor.highlight {
+  background-color: var(--pst-color-surface);
+  border-color: var(--pst-color-border);
+}
+.cfs-editor:hover { box-shadow: 0 0 0 1px var(--pst-color-border); }
+.cfs-editor:focus-within { box-shadow: 0 0 0 2px var(--pst-color-primary); }
+.cfs-editor .cm-editor { background: transparent; }
+.cfs-editor .cm-editor.cm-focused { outline: none; }
+.cfs-editor .cm-scroller { font-family: inherit; line-height: inherit; overflow-x: auto; }
+.cfs-editor .cm-content { padding: 0; caret-color: var(--pst-color-text-base); }
+.cfs-editor .cm-line { padding: 0; }
+.cfs-editor .cm-cursor { border-left: 2px solid var(--pst-color-text-base); }
+.cfs-editor .cm-selectionBackground { background: rgba(120, 150, 255, .22) !important; }
+.cfs-editor .cm-focused .cm-selectionBackground { background: rgba(120, 150, 255, .32) !important; }
+.cfs-editor .cm-matchingBracket { background: rgba(128, 128, 128, .28); outline: none; }
+.cfs-editor .cfs-error-line { background: rgba(220, 53, 69, .14); box-shadow: inset 3px 0 0 var(--pst-color-danger); }
+.cfs-editor, .cfs-editor * {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+
+/* ---------- the bar under each cell ---------- */
+.cfs-bar {
+  display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+  margin: .4rem 0 .3rem; font-size: .8rem; line-height: 1.4;
+  font-family: var(--pst-font-family-base);
+}
+.cfs-run {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .22rem .85rem .22rem .7rem; border-radius: 999px;
+  border: 1px solid var(--pst-color-primary);
+  background: var(--pst-color-primary); color: var(--pst-color-background);
+  font: inherit; font-weight: 700; cursor: pointer;
+  transition: filter .15s, transform .05s;
+}
+.cfs-run:hover { filter: brightness(1.1); }
+.cfs-run:active { transform: translateY(1px); }
+.cfs-run:focus-visible { outline: 2px solid var(--pst-color-primary); outline-offset: 2px; }
+.cfs-run:disabled { opacity: .45; cursor: not-allowed; }
+.cfs-bar.cfs-busy .cfs-run { opacity: .7; }
+.cfs-status {
+  display: inline-flex; align-items: center; gap: .35rem;
+  color: var(--pst-color-text-muted); direction: rtl;
+}
+.cfs-status.cfs-done { color: var(--pst-color-success); }
+.cfs-status.cfs-error { color: var(--pst-color-danger); font-weight: 700; }
+.cfs-status.cfs-edited::before {
+  content: ""; width: .45rem; height: .45rem; border-radius: 50%;
+  background: var(--pst-color-warning);
+}
+.cfs-spacer { flex: 1; }
+.cfs-tool {
+  display: inline-flex; align-items: center; gap: .3rem;
+  border: 0; background: transparent; color: var(--pst-color-text-muted);
+  padding: .2rem .45rem; border-radius: .35rem; font: inherit; cursor: pointer;
+}
+.cfs-tool:hover { background: var(--pst-color-surface); color: var(--pst-color-text-base); }
+.cfs-tool:focus-visible { outline: 2px solid var(--pst-color-primary); }
+.cfs-tool[hidden] { display: none; }
+.cfs-spinner {
+  width: .8em; height: .8em; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent;
+  animation: cfs-spin .7s linear infinite;
+}
+@keyframes cfs-spin { to { transform: rotate(360deg); } }
+
+/* ---------- output ---------- */
+.cfs-output { transition: opacity .15s; }
+.cfs-output[hidden] { display: none; }
+.cfs-output.cfs-pending { opacity: .4; }
+.cfs-output img { max-width: 100%; height: auto; }
+.cfs-output .output.stderr pre { color: var(--pst-color-danger); }
+.cfs-output .cfs-ename { color: var(--pst-color-danger); font-weight: 700; }
+.cell_output.cfs-hidden { display: none; }
+.cell_output.cfs-static-stale { opacity: .5; }
+.cfs-note {
+  direction: rtl; text-align: right; margin: .25rem 0 .4rem;
+  font-size: .82rem; color: var(--pst-color-text-muted);
+}
+.cfs-note-error { color: var(--pst-color-danger); }
+.cfs-note + .cfs-goto { margin-bottom: .4rem; }
+
+/* ---------- the status pill ---------- */
+.cfs-pill {
+  position: fixed; left: 1rem; bottom: 1rem; z-index: 1050;
+  display: flex; align-items: center; gap: .6rem;
+  max-width: min(26rem, calc(100vw - 2rem));
+  padding: .45rem .5rem .45rem .9rem; border-radius: 1.2rem;
+  background: var(--pst-color-surface); color: var(--pst-color-text-base);
+  border: 1px solid var(--pst-color-border);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .14);
+  font-family: var(--pst-font-family-base); font-size: .8rem; line-height: 1.35;
+  direction: rtl;
+}
+.cfs-pill[hidden] { display: none; }
+.cfs-dot { flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: var(--pst-color-text-muted); }
+.cfs-pill[data-state="loading"] .cfs-dot, .cfs-pill[data-state="off"] .cfs-dot,
+.cfs-pill[data-state="busy"] .cfs-dot { background: var(--pst-color-warning); animation: cfs-pulse 1s ease-in-out infinite; }
+.cfs-pill[data-state="ready"] .cfs-dot { background: var(--pst-color-success); }
+.cfs-pill[data-state="failed"] .cfs-dot { background: var(--pst-color-danger); }
+@keyframes cfs-pulse { 50% { opacity: .35; } }
+.cfs-pill-text { display: flex; flex-direction: column; }
+.cfs-pill-main { font-weight: 700; }
+.cfs-pill-detail { color: var(--pst-color-text-muted); }
+.cfs-pill-detail:empty { display: none; }
+.cfs-pill-btn {
+  flex: none; border: 1px solid var(--pst-color-border); background: var(--pst-color-background);
+  color: var(--pst-color-text-base); border-radius: 999px; padding: .15rem .7rem;
+  font: inherit; cursor: pointer;
+}
+.cfs-pill-btn:hover { border-color: var(--pst-color-primary); color: var(--pst-color-primary); }
+.cfs-pill[data-state="busy"] .cfs-pill-btn { border-color: var(--pst-color-danger); color: var(--pst-color-danger); }
+.cfs-pill-btn[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cfs-spinner, .cfs-dot { animation-duration: 2.5s !important; }
+}
+@media print {
+  .cfs-bar, .cfs-pill, .cfs-note { display: none !important; }
+}

@@ -640,7 +640,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="for">
 <h1><span class="section-number">4.2. </span>לולאת <code class="docutils literal notranslate"><span class="pre">for</span></code><a class="headerlink" href="#for" title="Link to this heading">#</a></h1>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-2 docutils container">
 <div class="cell_output docutils container">
 <div class="output text_html"><iframe width="560" height="315" src="https://www.youtube.com/embed/l6xoRiJsq2k?si=goTJYDXHsSJ6i_S3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div></div>
@@ -677,7 +677,7 @@
 <ol class="arabic simple">
 <li><p>השלימו את הפונקציה ‎<code class="docutils literal notranslate"><span class="pre">count_spaces(s)</span></code>‎, שמקבלת מחרוזת s ומחזירה כמה פעמים מופיע בה התו רווח (‎<code class="docutils literal notranslate"><span class="pre">&quot;</span> <span class="pre">&quot;</span></code>‎). המבנה של הפונקציה כבר כתוב בתא: חסר רק מה שקורה בכל סיבוב, במקום <code class="docutils literal notranslate"><span class="pre">pass</span></code>. במחרוזת ‎<code class="docutils literal notranslate"><span class="pre">&quot;a</span> <span class="pre">b</span> <span class="pre">c&quot;</span></code>‎ יש 2 רווחים, וזו הבדיקה שבתחתית התא.</p></li>
 </ol>
-<div class="cell tag_remove-output docutils container">
+<div class="cell tag_remove-output cfs-cell-8 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">count_spaces</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
     <span class="n">cnt</span> <span class="o">=</span> <span class="mi">0</span>                         <span class="c1"># before the loop: the count starts at 0</span>
@@ -713,7 +713,7 @@
 רמז: ניתן להיעזר בפונקציה הקודמת.</p></li>
 </ol>
 <p>לאחר שפתרתם את התרגיל, הריצו את הקוד וצפו בתוצאות בחלונית הפלט.</p>
-<div class="cell tag_remove-output docutils container">
+<div class="cell tag_remove-output cfs-cell-12 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">count_char</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>
     <span class="c1"># delete pass and fill in your code below</span>
@@ -767,13 +767,13 @@
 </div>
 </div>
 <p>עכשיו כשאנחנו יודעים איך נראית לולאת <code class="docutils literal notranslate"><span class="pre">for</span></code>, בואו נממש בעצמנו את הפונקציה שמוצאת מקסימום של רשימה.</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-15 docutils container">
 <div class="cell_output docutils container">
 <div class="output text_html"><iframe width="560" height="315" src="https://www.youtube.com/embed/tTy4ZxSliJQ?si=sSHuhJmfaeOjDSd8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div></div>
 </div>
 <p>לפניכם הקוד שראינו בסרטון. נסו לשנות אותו כך שהפונקציה תחזיר את האיבר המינימלי ברשימה. אל תשכחו לשנות את שם הפונקציה כך שתשקף את השינוי!</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-17 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">my_max</span><span class="p">(</span><span class="n">lst</span><span class="p">):</span>
     <span class="n">maximum</span> <span class="o">=</span> <span class="n">lst</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>        <span class="c1"># before the loop: the first element is the largest so far</span>
@@ -819,6 +819,10 @@
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": [], "modules": [], "files": [], "cells": [{"i": 0, "code": "%%html\n<script>\n(function() {\n  // Create the toggle button\n  const rtlButton = document.createElement(\"button\");\n  rtlButton.textContent = \"Toggle LTR\";\n  rtlButton.id = \"top-rtl-toggle\";\n  rtlButton.style.marginLeft = \"8px\";\n  rtlButton.style.padding = \"4px 10px\";\n  rtlButton.style.fontSize = \"14px\";\n  rtlButton.style.cursor = \"pointer\";\n\n  // State\n  var rtlActive = false;\n\n  // Styling function\n  var applyStyleToEditor = (editor) => {\n    if (!editor) return;\n    var direction = getComputedStyle(editor).getPropertyValue('direction')=='rtl' ? 'ltr' : 'rtl';\n    var text_align = getComputedStyle(editor).getPropertyValue('text-align')=='right' ? 'left' : 'right';\n    editor.style.setProperty('direction', direction, 'important');\n    editor.style.setProperty('text-align', text_align, 'important');\n  };\n\n  // Toggle logic\n  rtlButton.onclick = () => {\n    rtlActive = !rtlActive;\n    rtlButton.textContent = rtlActive ? \"Toggle LTR\" : \"Toggle RTL\";\n    document.querySelectorAll('.jp-MarkdownCell .jp-InputArea-editor').forEach(applyStyleToEditor);\n    document.querySelectorAll('.jp-RenderedHTMLCommon code, .jp-RenderedHTMLCommon code span').forEach(applyStyleToEditor);\n    document.querySelectorAll('jp-RenderedHTMLCommon, .jp-RenderedHTMLCommon *').forEach(applyStyleToEditor);\n  };\n\n  // Watch for focus into editing Markdown cells\n  // document.addEventListener('focusin', (event) => {\n  //   const editor = event.target.closest('.jp-MarkdownCell .jp-InputArea-editor');\n  //    if (editor) applyStyleToEditor(editor);\n  // });\n\n  // Insert into top toolbar if not already present\n  var insertIntoToolbar = () => {\n    const toolbar = document.querySelector('.jp-NotebookPanel-toolbar');\n    if (toolbar && !document.getElementById(\"top-rtl-toggle\")) {\n      toolbar.appendChild(rtlButton);\n    } else {\n      // Try again in a moment if toolbar isn't ready yet\n      setTimeout(insertIntoToolbar, 300);\n    }\n  };\n\n  insertIntoToolbar();\n})();\n<\/script>", "role": "skip", "tags": ["remove-cell"]}, {"i": 2, "code": "%%html\n<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/l6xoRiJsq2k?si=goTJYDXHsSJ6i_S3\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen><\/iframe>", "role": "skip", "tags": ["remove-input"]}, {"i": 8, "code": "def count_spaces(s):\n    cnt = 0                         # before the loop: the count starts at 0\n    for char in s:\n        # every round: add 1 to cnt if char is a space\n        pass\n    return cnt                      # after the loop: return the count\n\n\nprint(count_spaces(\"a b c\"))   # should print 2", "role": "visible", "tags": ["remove-output"]}, {"i": 12, "code": "def count_char(s, c):\n    # delete pass and fill in your code below\n    pass\n\n### TESTS ###\n\nprint(\"********************\")\nprint(\"Starting the test:\")\n\nprint(\"********************\")\nprint(\"Counting spaces in 'Hello world!'\")\nans = count_char(\"Hello world!\", \" \")\nif ans == 1:\n    print(\"CORRECT: Very good, 'Hello world!' has one space\")\nelse:\n    print(\"WRONG: 'Hello world!' has one space but the code returned\", ans)\n\nprint(\"********************\")\nprint(\"Counting 'a' in 'I hate bananas'\")\nans = count_char(\"I hate bananas\", \"a\")\nif ans == 4:\n    print(\"CORRECT: Very good, 'I hate bananas' has 4 a's\")\nelse:\n    print(\"WRONG: 'I hate bananas' has 4 a's but the code returned\", ans)\n\nprint(\"********************\")\nprint(\"Counting 'z' in 'it's not here'\")\nans = count_char(\"it's not here\", \"z\")\nif ans == 0:\n    print(\"CORRECT: Very good, 'it's not here' has no z's\")\nelse:\n    print(\"WRONG: 'it's not here' has no z's but the code returned\", ans)\n    \nprint(\"********************\")    \nprint(\"Tests concluded, add more tests of your own below!\")\nprint(\"********************\")\n\n", "role": "visible", "tags": ["remove-output"]}, {"i": 15, "code": "%%html\n<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/tTy4ZxSliJQ?si=sSHuhJmfaeOjDSd8\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen><\/iframe>", "role": "skip", "tags": ["remove-input"]}, {"i": 17, "code": "def my_max(lst):\n    maximum = lst[0]        # before the loop: the first element is the largest so far\n    for x in lst:\n        if x > maximum:     # every round: a larger element replaces it\n            maximum = x\n    return maximum          # after the loop: return the largest", "role": "visible", "tags": []}]}</script>
+<link rel="stylesheet" href="../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

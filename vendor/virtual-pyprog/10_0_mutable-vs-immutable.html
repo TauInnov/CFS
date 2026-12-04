@@ -665,7 +665,7 @@
 <section id="id2">
 <h3><span class="section-number">5.1.2.1. </span>השמה של רשימות<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <p>נראה כעת דוגמא שתעזור לנו להבין מה קורה מאחורי הקלעים:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-10 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">orig_list</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span>
 <span class="n">copy_list</span> <span class="o">=</span> <span class="n">orig_list</span> 
@@ -679,7 +679,7 @@
 <img alt="After orig_list = [6,7,8,9], orig_list points to a new list and copy_list still points to [1, 2, 3]" class="only-light align-center" src="../../_images/w5_10_0_rebind.svg" />
 <img alt="After orig_list = [6,7,8,9], orig_list points to a new list and copy_list still points to [1, 2, 3]" class="only-dark align-center" src="../../_images/w5_10_0_rebind-dark.svg" />
 <p>האם השורה השלישית, ‎<code class="docutils literal notranslate"><span class="pre">orig_list</span> <span class="pre">=</span> <span class="pre">[6,7,8,9]</span></code>‎, שינתה גם את <code class="docutils literal notranslate"><span class="pre">copy_list</span></code>? חשבו על כך לפני שאתם מריצים את החלונית הבאה.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-14 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">copy_list</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">orig_list</span><span class="p">)</span>
@@ -695,7 +695,7 @@
 </div>
 <p>התשובה היא לא. החץ המצביע בין <code class="docutils literal notranslate"><span class="pre">copy_list</span></code> לבין האובייקט נשאר זהה, והרשימה לא השתנתה.</p>
 <p>אבל מה יקרה אם נבצע עריכה ממשית של האובייקט המשותף?</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-16 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">orig_list</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]</span>
 <span class="n">copy_list</span> <span class="o">=</span> <span class="n">orig_list</span> 
@@ -707,7 +707,7 @@
 <p>במקרה זה, שתי השורות העליונות מתבצעות באופן זהה.<br />
 עם זאת, הפעם אנחנו עורכים את <strong>האובייקט</strong> עצמו, ולא משנים את ההצבעה למקום אחר.</p>
 <p>ולכן הערך של האיבר הראשון השתנה ל<code class="docutils literal notranslate"><span class="pre">copy_list</span></code> “מתחת לאף”.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-18 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">orig_list</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">copy_list</span><span class="p">)</span>
@@ -722,7 +722,7 @@
 </div>
 </div>
 <p>שימו לב שהשם <code class="docutils literal notranslate"><span class="pre">copy_list</span></code> מטעה: ההשמה ‎<code class="docutils literal notranslate"><span class="pre">copy_list</span> <span class="pre">=</span> <span class="pre">orig_list</span></code>‎ לא יצרה עותק של הרשימה, אלא שם נוסף לאותה רשימה. כדי לקבל רשימה נפרדת עם אותם איברים משתמשים במתודה <code class="docutils literal notranslate"><span class="pre">copy</span></code>:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-20 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">orig_list</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
 <span class="n">real_copy</span> <span class="o">=</span> <span class="n">orig_list</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -751,7 +751,7 @@
 <h2><span class="section-number">5.1.3. </span>משתנים ניתנים לשינוי (mutable) לעומת שאינם ניתנים לשינוי (immutable)<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>רשימה היא mutable: אפשר לשנות את <strong>האובייקט עצמו</strong>, כמו שראינו כששינינו את האיבר הראשון של <code class="docutils literal notranslate"><span class="pre">orig_list</span></code>.</p>
 <p>מספרים (<code class="docutils literal notranslate"><span class="pre">int</span></code>, <code class="docutils literal notranslate"><span class="pre">float</span></code>), ערכים בוליאניים (<code class="docutils literal notranslate"><span class="pre">bool</span></code>) ומחרוזות (<code class="docutils literal notranslate"><span class="pre">str</span></code>) הם immutable. אי אפשר לשנות אותם, וכל פעולה עליהם יוצרת <strong>אובייקט חדש</strong>:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-26 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span><span class="o">=</span><span class="mi">5</span>
 <span class="n">b</span><span class="o">=</span><span class="n">a</span>
@@ -771,15 +771,15 @@
 </section>
 <section id="immutable">
 <h2><span class="section-number">5.1.4. </span>דוגמה: השמה של ערך immutable<a class="headerlink" href="#immutable" title="Link to this heading">#</a></h2>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-29 docutils container">
 <div class="cell_output docutils container">
 <div class="output text_html"><iframe width="800" height="500" frameborder="0" src="https://pythontutor.com/iframe-embed.html#code=a%3D%22hello%22%0Ab%3Da%0Ac%3Da.upper%28%29&codeDivHeight=400&codeDivWidth=350&cumulative=false&curInstr=0&heapPrimitives=true&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe>
 </div></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-30 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="UCLgvscukhgu" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#UCLgvscukhgu {
+<div class="output text_html"><div id="ISjgPHJoBkgC" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#ISjgPHJoBkgC {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1002,7 +1002,7 @@
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsUCLgvscukhgu=[{"question": "\u05dc\u05d0\u05d7\u05e8 \u05e9\u05e8\u05e6\u05d5 \u05e9\u05ea\u05d9 \u05d4\u05e9\u05d5\u05e8\u05d5\u05ea \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d5\u05ea, \u05db\u05de\u05d4 \u05d0\u05d5\u05d1\u05d9\u05d9\u05e7\u05d8\u05d9\u05dd \u05e7\u05d9\u05d9\u05de\u05d9\u05dd \u05d1\u05e7\u05d5\u05d3?", "type": "numeric", "answers": [{"type": "value", "value": 1, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"type": "default", "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
+</style></div><script type="application/javascript">var questionsISjgPHJoBkgC=[{"question": "\u05dc\u05d0\u05d7\u05e8 \u05e9\u05e8\u05e6\u05d5 \u05e9\u05ea\u05d9 \u05d4\u05e9\u05d5\u05e8\u05d5\u05ea \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d5\u05ea, \u05db\u05de\u05d4 \u05d0\u05d5\u05d1\u05d9\u05d9\u05e7\u05d8\u05d9\u05dd \u05e7\u05d9\u05d9\u05de\u05d9\u05dd \u05d1\u05e7\u05d5\u05d3?", "type": "numeric", "answers": [{"type": "value", "value": 1, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"type": "default", "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2064,8 +2064,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("UCLgvscukhgu")) {
-    show_questions(questionsUCLgvscukhgu, UCLgvscukhgu);
+  if (document.getElementById("ISjgPHJoBkgC")) {
+    show_questions(questionsISjgPHJoBkgC, ISjgPHJoBkgC);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2077,10 +2077,10 @@ function try_show() {
 }
 </script></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-31 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="TCSjGWlRQxrr" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#TCSjGWlRQxrr {
+<div class="output text_html"><div id="SZvtECHLrcnX" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#SZvtECHLrcnX {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -2303,7 +2303,7 @@ function try_show() {
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsTCSjGWlRQxrr=[{"question": "\u05dc\u05d0\u05d7\u05e8 \u05e9\u05db\u05dc \u05d4\u05e7\u05d5\u05d3 \u05e8\u05e5, \u05db\u05de\u05d4 \u05d0\u05d5\u05d1\u05d9\u05d9\u05e7\u05d8\u05d9\u05dd \u05e7\u05d9\u05d9\u05de\u05d9\u05dd \u05d1\u05e7\u05d5\u05d3?", "type": "numeric", "answers": [{"type": "value", "value": 2, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d4\u05e4\u05e2\u05d5\u05dc\u05d4 upper \u05d9\u05e6\u05e8\u05d4 \u05d0\u05d5\u05d1\u05d9\u05d9\u05e7\u05d8 \u05d7\u05d3\u05e9 \u05de\u05d0\u05d7\u05e8 \u05e9\u05de\u05d7\u05e8\u05d5\u05d6\u05d5\u05ea \u05dc\u05d0 \u05e0\u05d9\u05ea\u05e0\u05d5\u05ea \u05dc\u05e2\u05e8\u05d9\u05db\u05d4"}, {"type": "default", "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
+</style></div><script type="application/javascript">var questionsSZvtECHLrcnX=[{"question": "\u05dc\u05d0\u05d7\u05e8 \u05e9\u05db\u05dc \u05d4\u05e7\u05d5\u05d3 \u05e8\u05e5, \u05db\u05de\u05d4 \u05d0\u05d5\u05d1\u05d9\u05d9\u05e7\u05d8\u05d9\u05dd \u05e7\u05d9\u05d9\u05de\u05d9\u05dd \u05d1\u05e7\u05d5\u05d3?", "type": "numeric", "answers": [{"type": "value", "value": 2, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d4\u05e4\u05e2\u05d5\u05dc\u05d4 upper \u05d9\u05e6\u05e8\u05d4 \u05d0\u05d5\u05d1\u05d9\u05d9\u05e7\u05d8 \u05d7\u05d3\u05e9 \u05de\u05d0\u05d7\u05e8 \u05e9\u05de\u05d7\u05e8\u05d5\u05d6\u05d5\u05ea \u05dc\u05d0 \u05e0\u05d9\u05ea\u05e0\u05d5\u05ea \u05dc\u05e2\u05e8\u05d9\u05db\u05d4"}, {"type": "default", "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -3365,8 +3365,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("TCSjGWlRQxrr")) {
-    show_questions(questionsTCSjGWlRQxrr, TCSjGWlRQxrr);
+  if (document.getElementById("SZvtECHLrcnX")) {
+    show_questions(questionsSZvtECHLrcnX, SZvtECHLrcnX);
   } else {
     setTimeout(try_show, 200);
   }
@@ -3382,7 +3382,7 @@ function try_show() {
 <section id="mutable">
 <h2><span class="section-number">5.1.5. </span>דוגמה: השמה של ערך mutable<a class="headerlink" href="#mutable" title="Link to this heading">#</a></h2>
 <p>עקבו כעת באמצעות Python Tutor אחר הקוד שלפניכם:</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-34 docutils container">
 <div class="cell_output docutils container">
 <div class="output text_html"><iframe width="800" height="500" frameborder="0" src="https://pythontutor.com/iframe-embed.html#code=L1%3D%5B1,2,3%5D%0AL2%3DL1%0AL1%5B1%5D%3D5&codeDivHeight=400&codeDivWidth=350&cumulative=false&curInstr=0&heapPrimitives=true&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe>
 </div></div>
@@ -3391,10 +3391,10 @@ function try_show() {
 בשלב הבא, כשנשנה את ‎<code class="docutils literal notranslate"><span class="pre">L1[1]</span></code>‎ ל5, אז השינוי יתבצע באיבר שבאינדקס 1 של הרשימה המשותפת. כלומר השינוי יבוא לידי ביטוי גם בL2.</p>
 <p>ומה יקרה אם עכשיו נוסיף את השורה ‎<code class="docutils literal notranslate"><span class="pre">L2</span> <span class="pre">=</span> <span class="pre">L2</span> <span class="pre">+</span> <span class="pre">[7]</span></code>‎?
 הוסיפו את השורה לpython tutor ובדקו.</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-37 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="nyeLijgRRlIO" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#nyeLijgRRlIO {
+<div class="output text_html"><div id="kQbRUBFHvngB" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#kQbRUBFHvngB {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -3617,7 +3617,7 @@ function try_show() {
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsnyeLijgRRlIO=[{"question": "\u05d4\u05d0\u05dd \u05d4\u05d0\u05d9\u05d1\u05e8 7 \u05e0\u05d5\u05e1\u05e3 \u05dc\u05e8\u05e9\u05d9\u05de\u05d4 L1?", "type": "many_choice", "answers": [{"answer": "7 \u05e0\u05d5\u05e1\u05e3 \u05d2\u05dd \u05dcL2 \u05d5\u05d2\u05dd \u05dcL1", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "7 \u05e0\u05d5\u05e1\u05e3 \u05e8\u05e7 \u05dcL2", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05e4\u05e2\u05d5\u05dc\u05d4 \u05db\u05de\u05d5 + \u05d9\u05d5\u05e6\u05e8\u05ea \u05e8\u05e9\u05d9\u05de\u05d4 \u05d7\u05d3\u05e9\u05d4, \u05d5\u05dc\u05db\u05df \u05d4\u05ea\u05d1\u05e6\u05e2\u05d4 \u05e4\u05d4 \u05d3\u05e8\u05d9\u05e1\u05d4 \u05e9\u05dc \u05d4\u05de\u05e9\u05ea\u05e0\u05d4 L2 \u05d5\u05dc\u05d0 \u05e2\u05e8\u05d9\u05db\u05d4 \u05e9\u05dc \u05d4\u05d0\u05d5\u05d1\u05d9\u05d9\u05e7\u05d8"}]}];
+</style></div><script type="application/javascript">var questionskQbRUBFHvngB=[{"question": "\u05d4\u05d0\u05dd \u05d4\u05d0\u05d9\u05d1\u05e8 7 \u05e0\u05d5\u05e1\u05e3 \u05dc\u05e8\u05e9\u05d9\u05de\u05d4 L1?", "type": "many_choice", "answers": [{"answer": "7 \u05e0\u05d5\u05e1\u05e3 \u05d2\u05dd \u05dcL2 \u05d5\u05d2\u05dd \u05dcL1", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "7 \u05e0\u05d5\u05e1\u05e3 \u05e8\u05e7 \u05dcL2", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05e4\u05e2\u05d5\u05dc\u05d4 \u05db\u05de\u05d5 + \u05d9\u05d5\u05e6\u05e8\u05ea \u05e8\u05e9\u05d9\u05de\u05d4 \u05d7\u05d3\u05e9\u05d4, \u05d5\u05dc\u05db\u05df \u05d4\u05ea\u05d1\u05e6\u05e2\u05d4 \u05e4\u05d4 \u05d3\u05e8\u05d9\u05e1\u05d4 \u05e9\u05dc \u05d4\u05de\u05e9\u05ea\u05e0\u05d4 L2 \u05d5\u05dc\u05d0 \u05e2\u05e8\u05d9\u05db\u05d4 \u05e9\u05dc \u05d4\u05d0\u05d5\u05d1\u05d9\u05d9\u05e7\u05d8"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -4679,8 +4679,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("nyeLijgRRlIO")) {
-    show_questions(questionsnyeLijgRRlIO, nyeLijgRRlIO);
+  if (document.getElementById("kQbRUBFHvngB")) {
+    show_questions(questionskQbRUBFHvngB, kQbRUBFHvngB);
   } else {
     setTimeout(try_show, 200);
   }
@@ -4714,6 +4714,10 @@ function try_show() {
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": [], "modules": [], "files": [], "cells": [{"i": 0, "code": "%%html\n<!-- RTL Fix the jupyter notebook 7  -->\n<style>\n    .jp-RenderedHTMLCommon {\n        padding-top: 2em !important;\n  }   \n    .jp-RenderedHTMLCommon, .jp-RenderedHTMLCommon * {\n        direction: rtl !important;\n        text-align:right !important;\n  }\n    .jp-MarkdownCell .jp-InputArea-editor {\n        direction: rtl !important; \n        text-align:right !important;\n        padding-top: 2em !important;\n  } \n\n .jp-RenderedHTMLCommon code, .jp-RenderedHTMLCommon code span {\n        text-align:left !important;\n        direction: ltr !important;\n        unicode-bidi: embed !important;\n\n    }\n    .jp-RenderedHTMLCommon pre:has(code) {\n      direction: ltr !important;\n      text-align: left!important;\n    }\n\n<\/style> ", "role": "skip", "tags": ["remove-cell"]}, {"i": 1, "code": "%%html\n<script>\n(function() {\n  // Create the toggle button\n  const rtlButton = document.createElement(\"button\");\n  rtlButton.textContent = \"Toggle LTR\";\n  rtlButton.id = \"top-rtl-toggle\";\n  rtlButton.style.marginLeft = \"8px\";\n  rtlButton.style.padding = \"4px 10px\";\n  rtlButton.style.fontSize = \"14px\";\n  rtlButton.style.cursor = \"pointer\";\n\n  // State\n  var rtlActive = false;\n\n  // Styling function\n  var applyStyleToEditor = (editor) => {\n    if (!editor) return;\n    var direction = getComputedStyle(editor).getPropertyValue('direction')=='rtl' ? 'ltr' : 'rtl';\n    var text_align = getComputedStyle(editor).getPropertyValue('text-align')=='right' ? 'left' : 'right';\n    editor.style.setProperty('direction', direction, 'important');\n    editor.style.setProperty('text-align', text_align, 'important');\n  };\n\n  // Toggle logic\n  rtlButton.onclick = () => {\n    rtlActive = !rtlActive;\n    rtlButton.textContent = rtlActive ? \"Toggle LTR\" : \"Toggle RTL\";\n    document.querySelectorAll('.jp-MarkdownCell .jp-InputArea-editor').forEach(applyStyleToEditor);\n    document.querySelectorAll('.jp-RenderedHTMLCommon code, .jp-RenderedHTMLCommon code span').forEach(applyStyleToEditor);\n    document.querySelectorAll('jp-RenderedHTMLCommon, .jp-RenderedHTMLCommon *').forEach(applyStyleToEditor);\n  };\n\n  // Watch for focus into editing Markdown cells\n  // document.addEventListener('focusin', (event) => {\n  //   const editor = event.target.closest('.jp-MarkdownCell .jp-InputArea-editor');\n  //    if (editor) applyStyleToEditor(editor);\n  // });\n\n  // Insert into top toolbar if not already present\n  var insertIntoToolbar = () => {\n    const toolbar = document.querySelector('.jp-NotebookPanel-toolbar');\n    if (toolbar && !document.getElementById(\"top-rtl-toggle\")) {\n      toolbar.appendChild(rtlButton);\n    } else {\n      // Try again in a moment if toolbar isn't ready yet\n      setTimeout(insertIntoToolbar, 300);\n    }\n  };\n\n  insertIntoToolbar();\n})();\n<\/script>", "role": "skip", "tags": ["remove-cell"]}, {"i": 10, "code": "orig_list = [1,2,3]\ncopy_list = orig_list \norig_list = [6,7,8,9]", "role": "visible", "tags": []}, {"i": 14, "code": "print(copy_list)\nprint(orig_list)", "role": "visible", "tags": []}, {"i": 16, "code": "orig_list = [1,2,3]\ncopy_list = orig_list \norig_list[0] = 1000", "role": "visible", "tags": []}, {"i": 18, "code": "print(orig_list)\nprint(copy_list)", "role": "visible", "tags": []}, {"i": 20, "code": "orig_list = [1, 2, 3]\nreal_copy = orig_list.copy()\norig_list[0] = 1000\n\nprint(orig_list)\nprint(real_copy)", "role": "visible", "tags": []}, {"i": 26, "code": "a=5\nb=a\na+=1\n\nprint(a, b)", "role": "visible", "tags": []}, {"i": 29, "code": "%%html\n<iframe width=\"800\" height=\"500\" frameborder=\"0\" src=\"https://pythontutor.com/iframe-embed.html#code=a%3D%22hello%22%0Ab%3Da%0Ac%3Da.upper%28%29&codeDivHeight=400&codeDivWidth=350&cumulative=false&curInstr=0&heapPrimitives=true&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false\"> <\/iframe>", "role": "skip", "tags": ["remove-input"]}, {"i": 30, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = \\\n'''\n   [{\n    \n        \"question\": \"לאחר שרצו שתי השורות הראשונות, כמה אובייקטים קיימים בקוד?\",\n        \"type\": \"numeric\",\n        \"answers\": [\n            {\n                \"type\": \"value\",\n                \"value\": 1,\n                \"correct\": true,\n                \"feedback\": \"נכון!\"\n            },\n            {\n                \"type\": \"default\",\n                \"feedback\": \"לא נכון\"\n            }\n        ]\n    }]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 31, "code": "example = \\\n'''\n   [{\n    \n        \"question\": \"לאחר שכל הקוד רץ, כמה אובייקטים קיימים בקוד?\",\n        \"type\": \"numeric\",\n        \"answers\": [\n            {\n                \"type\": \"value\",\n                \"value\": 2,\n                \"correct\": true,\n                \"feedback\": \"נכון! הפעולה upper יצרה אובייקט חדש מאחר שמחרוזות לא ניתנות לעריכה\"\n            },\n            {\n                \"type\": \"default\",\n                \"feedback\": \"לא נכון\"\n            }\n        ]\n    }]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 34, "code": "%%html\n<iframe width=\"800\" height=\"500\" frameborder=\"0\" src=\"https://pythontutor.com/iframe-embed.html#code=L1%3D%5B1,2,3%5D%0AL2%3DL1%0AL1%5B1%5D%3D5&codeDivHeight=400&codeDivWidth=350&cumulative=false&curInstr=0&heapPrimitives=true&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false\"> <\/iframe>", "role": "skip", "tags": ["remove-input"]}, {"i": 37, "code": "import json\nfrom jupyterquiz import display_quiz\nexample = \\\n'''\n   [{\n        \"question\": \"האם האיבר 7 נוסף לרשימה L1?\",\n        \"type\": \"many_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"7 נוסף גם לL2 וגם לL1\",\n                \"correct\": false,\n                \"feedback\": \"לא נכון\"\n            },\n            {\n                \"answer\": \"7 נוסף רק לL2\",\n                \"correct\": true,\n                \"feedback\": \"נכון! פעולה כמו + יוצרת רשימה חדשה, ולכן התבצעה פה דריסה של המשתנה L2 ולא עריכה של האובייקט\"\n            }\n        ]\n    }]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}]}</script>
+<link rel="stylesheet" href="../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

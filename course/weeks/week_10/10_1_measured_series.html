@@ -651,7 +651,7 @@
 <p>קצב השינוי מתקבל מההפרשים בין ערכים סמוכים, ו-n מדידות נותנות n-1 מרווחים, כמו בלולאות של החצי הראשון. במערך, ‎<code class="docutils literal notranslate"><span class="pre">x[1:]</span> <span class="pre">-</span> <span class="pre">x[:-1]</span></code>‎ מחסר מכל ערך את הערך שלפניו, ו-‎<code class="docutils literal notranslate"><span class="pre">np.diff(x)</span></code>‎ הוא קיצור לאותה פעולה. כל הפרש שייך למרווח שבין שתי מדידות, ולכן הזמן שלו הוא אמצע המרווח. בתא הבא כדור מתגלגל במורד מדרון, ומיקומו נמדד כל חצי שנייה:</p>
 <img alt="Four points bound three intervals; each value of np.diff sits at the middle of its interval" class="only-light align-center" src="../../../_images/10_1_diff_intervals.svg" />
 <img alt="Four points bound three intervals; each value of np.diff sits at the middle of its interval" class="only-dark align-center" src="../../../_images/10_1_diff_intervals-dark.svg" />
-<div class="cell docutils container">
+<div class="cell cfs-cell-2 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -679,9 +679,9 @@
 <section id="id2">
 <h2><span class="section-number">10.1.1. </span>דוגמה: שלוש זריקות שנמדדו בסרטון<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>שלוש זריקות של כדור, בזווית 45 מעלות, צולמו בסרטון של 20 תמונות בשנייה, ובכל תמונה נמדד מיקום הכדור במטרים (‎<code class="docutils literal notranslate"><span class="pre">t</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">x</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">y</span></code>‎). הכדור נזרק מגג, מגובה היד, והגובה נמדד מגובה הגג, ולכן בסוף הסרטון הגבהים שליליים. בתא הבא המהירות האנכית בכל מרווח, ומההפרש השני התאוצה, לאורך ציר הזמן, ‎<code class="docutils literal notranslate"><span class="pre">axis=1</span></code>‎.</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-4 docutils container">
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-5 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>           <span class="c1"># (time,) and (run, time)</span>
 <span class="n">dt</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>                  <span class="c1"># time between frames (s)</span>
@@ -701,7 +701,7 @@
 </div>
 </div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-6 docutils container">
 <div class="cell_output docutils container">
 <img alt="../../../_images/90003235f797c67ae9e0fcd74c5de89cc873317eaac1879bfb6f0ca1ed3dfe3e.png" src="../../../_images/90003235f797c67ae9e0fcd74c5de89cc873317eaac1879bfb6f0ca1ed3dfe3e.png" />
 </div>
@@ -711,7 +711,7 @@
 <section id="id3">
 <h2><span class="section-number">10.1.2. </span>אירועים: השיא והמעבר אל מתחת לגג<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>השיא הוא האינדקס של הגובה הגדול ביותר, ‎<code class="docutils literal notranslate"><span class="pre">argmax</span></code>‎ לאורך ציר הזמן, והזמן שלו הוא האינדקס כפול ‎<code class="docutils literal notranslate"><span class="pre">dt</span></code>‎, כי הסרטון מתחיל ב-0. הרגע שבו הכדור עובר אל מתחת לגג הוא הזמן הראשון שבו ‎<code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">&lt;</span> <span class="pre">0</span></code>‎: מסכה על הזמנים, כמו רגע הנחיתה בשבוע 7, לכל ריצה בנפרד.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-8 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">i_peak</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>         <span class="c1"># the highest frame of each run</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">i_peak</span><span class="p">,</span> <span class="n">i_peak</span> <span class="o">*</span> <span class="n">dt</span><span class="p">)</span>        <span class="c1"># its index and its time (s)</span>
@@ -736,9 +736,9 @@
 <section id="id4">
 <h2><span class="section-number">10.1.3. </span>דוגמה נוספת: עגלה מתנודדת על מסילת אוויר<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <p>עגלה על מסילת אוויר, קשורה לקפיץ, הוסטה 8 ס”מ מנקודת שיווי המשקל, ‎<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">0</span></code>‎, ושוחררה. חיישן תנועה מדד את מיקומה 50 פעמים בשנייה, במשך 5 שניות (‎<code class="docutils literal notranslate"><span class="pre">t_glider</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">x_glider</span></code>‎, במטרים). את המחזור מוצאים מהרגעים שבהם העגלה עוברת דרך 0: לשתי מדידות סמוכות עם סימנים שונים יש מכפלה שלילית, ולכן המסכה ‎<code class="docutils literal notranslate"><span class="pre">x[:-1]</span> <span class="pre">*</span> <span class="pre">x[1:]</span> <span class="pre">&lt;</span> <span class="pre">0</span></code>‎ מסמנת את המרווחים האלה, והזמן האמצעי שלהם הוא רגע המעבר. בין שני מעברים עובר חצי מחזור.</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-10 docutils container">
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-11 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">t_mid_glider</span> <span class="o">=</span> <span class="p">(</span><span class="n">t_glider</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">t_glider</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">/</span> <span class="mi">2</span>
 <span class="n">cross</span> <span class="o">=</span> <span class="n">x_glider</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">x_glider</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">&lt;</span> <span class="mi">0</span>    <span class="c1"># True where the sign changes</span>
@@ -758,7 +758,7 @@
 </div>
 </div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-12 docutils container">
 <div class="cell_output docutils container">
 <img alt="../../../_images/e3df934bda705dc148937bb362a2dbacf70e83688b5db6f492867fb281ee7c3d.png" src="../../../_images/e3df934bda705dc148937bb362a2dbacf70e83688b5db6f492867fb281ee7c3d.png" />
 </div>
@@ -776,9 +776,9 @@
 <section id="id5">
 <h2><span class="section-number">10.1.5. </span>נסו בעצמכם<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
 <p>עגלה משוחררת ממנוחה על מסילה משופעת בזווית של 5 מעלות, וחיישן מודד את מהירותה כל 0.1 שניות (‎<code class="docutils literal notranslate"><span class="pre">t_cart</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">v_cart</span></code>‎). בלי חיכוך, תאוצתה <span class="math notranslate nohighlight">\(g\sin\alpha\)</span>. השלימו את הפונקציה ‎<code class="docutils literal notranslate"><span class="pre">acceleration</span></code>‎, שמקבלת מהירויות ואת זמני המדידה ומחזירה את התאוצה <span class="math notranslate nohighlight">\(a\approx\Delta v/\Delta t\)</span> בכל מרווח. בדקו אותה על הדוגמה שבתא, ואחר כך השוו את ממוצע התאוצות של העגלה ל-<span class="math notranslate nohighlight">\(g\sin\alpha\)</span>.</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-14 docutils container">
 </div>
-<div class="cell tag_raises-exception tag_remove-output docutils container">
+<div class="cell tag_raises-exception tag_remove-output cfs-cell-15 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">acceleration</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Approximate acceleration (m/s^2) in each interval: one fewer than v."""</span>
@@ -818,10 +818,10 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>             <span class="c1"># line B</span>
 </pre></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-18 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="UupDFhfFWrCr" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#UupDFhfFWrCr {
+<div class="output text_html"><div id="fWWSrIvCsHrv" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#fWWSrIvCsHrv {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1044,7 +1044,7 @@
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsUupDFhfFWrCr=[{"question": "\u05db\u05de\u05d4 \u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05d4 A?", "type": "multiple_choice", "answers": [{"answer": "3", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d1\u05d9\u05df 4 \u05e2\u05e8\u05db\u05d9\u05dd \u05d9\u05e9 3 \u05d4\u05e4\u05e8\u05e9\u05d9\u05dd: 3, 5 \u05d5-7."}, {"answer": "4", "correct": false, "feedback": "\u05dc\u05d0: diff \u05de\u05d7\u05d6\u05d9\u05e8 \u05d0\u05ea \u05d4\u05d4\u05e4\u05e8\u05e9\u05d9\u05dd \u05d1\u05d9\u05df \u05e2\u05e8\u05db\u05d9\u05dd \u05e1\u05de\u05d5\u05db\u05d9\u05dd, \u05d5\u05d9\u05e9 \u05d0\u05d7\u05d3 \u05e4\u05d7\u05d5\u05ea \u05de\u05d4\u05dd."}, {"answer": "2", "correct": false, "feedback": "\u05dc\u05d0: diff \u05de\u05e7\u05e6\u05e8 \u05d0\u05ea \u05d4\u05de\u05e2\u05e8\u05da \u05d1\u05d0\u05d7\u05d3 \u05d1\u05dc\u05d1\u05d3."}, {"answer": "1", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05e4\u05e8\u05e9 \u05d1\u05d5\u05d3\u05d3 \u05d1\u05d9\u05df \u05d4\u05e2\u05e8\u05da \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05dc\u05d0\u05d7\u05e8\u05d5\u05df \u05dc\u05d0 \u05de\u05d7\u05d5\u05e9\u05d1 \u05db\u05d0\u05df."}]}, {"question": "\u05de\u05d4\u05d5 \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e9\u05e0\u05d9 \u05e9\u05e9\u05d5\u05e8\u05d4 B \u05ea\u05d3\u05e4\u05d9\u05e1?", "type": "multiple_choice", "answers": [{"answer": "3", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d1\u05e8\u05d9\u05e6\u05d4 \u05d4\u05e9\u05e0\u05d9\u05d9\u05d4 \u05d4\u05d2\u05d5\u05d1\u05d4 \u05d4\u05d2\u05d3\u05d5\u05dc \u05d1\u05d9\u05d5\u05ea\u05e8, 2.8, \u05e0\u05de\u05e6\u05d0 \u05d1\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 3."}, {"answer": "2", "correct": false, "feedback": "\u05dc\u05d0: 2 \u05d4\u05d5\u05d0 \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05e9\u05dc \u05d4\u05e9\u05d9\u05d0 \u05d1\u05e8\u05d9\u05e6\u05d4 \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4, \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05e4\u05dc\u05d8."}, {"answer": "2.8", "correct": false, "feedback": "\u05dc\u05d0: 2.8 \u05d4\u05d5\u05d0 \u05d4\u05d2\u05d5\u05d1\u05d4 \u05d1\u05e9\u05d9\u05d0; argmax \u05de\u05d7\u05d6\u05d9\u05e8 \u05d0\u05ea \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05e9\u05dc\u05d5."}, {"answer": "4", "correct": false, "feedback": "\u05dc\u05d0: \u05d1\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 4 \u05e0\u05de\u05e6\u05d0 \u05d4\u05e2\u05e8\u05da \u05d4\u05d0\u05d7\u05e8\u05d5\u05df, 2.0, \u05e9\u05d0\u05d9\u05e0\u05d5 \u05d4\u05d2\u05d3\u05d5\u05dc \u05d1\u05d9\u05d5\u05ea\u05e8."}]}];
+</style></div><script type="application/javascript">var questionsfWWSrIvCsHrv=[{"question": "\u05db\u05de\u05d4 \u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05d4 A?", "type": "multiple_choice", "answers": [{"answer": "3", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d1\u05d9\u05df 4 \u05e2\u05e8\u05db\u05d9\u05dd \u05d9\u05e9 3 \u05d4\u05e4\u05e8\u05e9\u05d9\u05dd: 3, 5 \u05d5-7."}, {"answer": "4", "correct": false, "feedback": "\u05dc\u05d0: diff \u05de\u05d7\u05d6\u05d9\u05e8 \u05d0\u05ea \u05d4\u05d4\u05e4\u05e8\u05e9\u05d9\u05dd \u05d1\u05d9\u05df \u05e2\u05e8\u05db\u05d9\u05dd \u05e1\u05de\u05d5\u05db\u05d9\u05dd, \u05d5\u05d9\u05e9 \u05d0\u05d7\u05d3 \u05e4\u05d7\u05d5\u05ea \u05de\u05d4\u05dd."}, {"answer": "2", "correct": false, "feedback": "\u05dc\u05d0: diff \u05de\u05e7\u05e6\u05e8 \u05d0\u05ea \u05d4\u05de\u05e2\u05e8\u05da \u05d1\u05d0\u05d7\u05d3 \u05d1\u05dc\u05d1\u05d3."}, {"answer": "1", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05e4\u05e8\u05e9 \u05d1\u05d5\u05d3\u05d3 \u05d1\u05d9\u05df \u05d4\u05e2\u05e8\u05da \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05dc\u05d0\u05d7\u05e8\u05d5\u05df \u05dc\u05d0 \u05de\u05d7\u05d5\u05e9\u05d1 \u05db\u05d0\u05df."}]}, {"question": "\u05de\u05d4\u05d5 \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e9\u05e0\u05d9 \u05e9\u05e9\u05d5\u05e8\u05d4 B \u05ea\u05d3\u05e4\u05d9\u05e1?", "type": "multiple_choice", "answers": [{"answer": "3", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d1\u05e8\u05d9\u05e6\u05d4 \u05d4\u05e9\u05e0\u05d9\u05d9\u05d4 \u05d4\u05d2\u05d5\u05d1\u05d4 \u05d4\u05d2\u05d3\u05d5\u05dc \u05d1\u05d9\u05d5\u05ea\u05e8, 2.8, \u05e0\u05de\u05e6\u05d0 \u05d1\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 3."}, {"answer": "2", "correct": false, "feedback": "\u05dc\u05d0: 2 \u05d4\u05d5\u05d0 \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05e9\u05dc \u05d4\u05e9\u05d9\u05d0 \u05d1\u05e8\u05d9\u05e6\u05d4 \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4, \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05e4\u05dc\u05d8."}, {"answer": "2.8", "correct": false, "feedback": "\u05dc\u05d0: 2.8 \u05d4\u05d5\u05d0 \u05d4\u05d2\u05d5\u05d1\u05d4 \u05d1\u05e9\u05d9\u05d0; argmax \u05de\u05d7\u05d6\u05d9\u05e8 \u05d0\u05ea \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05e9\u05dc\u05d5."}, {"answer": "4", "correct": false, "feedback": "\u05dc\u05d0: \u05d1\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 4 \u05e0\u05de\u05e6\u05d0 \u05d4\u05e2\u05e8\u05da \u05d4\u05d0\u05d7\u05e8\u05d5\u05df, 2.0, \u05e9\u05d0\u05d9\u05e0\u05d5 \u05d4\u05d2\u05d3\u05d5\u05dc \u05d1\u05d9\u05d5\u05ea\u05e8."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2106,8 +2106,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("UupDFhfFWrCr")) {
-    show_questions(questionsUupDFhfFWrCr, UupDFhfFWrCr);
+  if (document.getElementById("fWWSrIvCsHrv")) {
+    show_questions(questionsfWWSrIvCsHrv, fWWSrIvCsHrv);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2123,7 +2123,7 @@ function try_show() {
 <section id="id7">
 <h2><span class="section-number">10.1.7. </span>תרגול עצמי<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
 <p>מתי מהירות העגלה המתנודדת גדולה ביותר, ומה גודלה? חשבו את המהירות בכל מרווח מתוך ‎<code class="docutils literal notranslate"><span class="pre">x_glider</span></code>‎, ומצאו את הגודל המרבי שלה ואת הזמן שבו הוא מתקבל.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-20 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># dt_glider = ...</span>
 <span class="c1"># v_glider = ...</span>
@@ -2166,6 +2166,10 @@ function try_show() {
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["matplotlib", "numpy"], "modules": ["numpy", "matplotlib.pyplot"], "files": [], "cells": [{"i": 2, "code": "import numpy as np\n\nt = np.array([0.0, 0.5, 1.0, 1.5])      # time (s)\nx = np.array([0.0, 0.25, 1.0, 2.25])    # position (m)\nprint(x[1:] - x[:-1])                   # each value minus the one before\nprint(np.diff(x))                       # the same, with np.diff\nv = np.diff(x) / np.diff(t)             # velocity in each interval (m/s)\nt_mid = (t[:-1] + t[1:]) / 2            # the middle of each interval (s)\nprint(v)\nprint(t_mid)", "role": "visible", "tags": []}, {"i": 4, "code": "import numpy as np\n\n# \"measured\" positions (m) of three throws, from a video at 20 frames/s\nrng = np.random.default_rng(6)\nv0_true = np.array([19.0, 20.0, 21.0])       # launch speeds (m/s)\nangle = np.radians(45)\nt = np.round(np.arange(65) * 0.05, 2)        # frame times (s)\nx = v0_true[:, None] * np.cos(angle) * t\ny = 1.5 + v0_true[:, None] * np.sin(angle) * t - 4.9 * t**2\nx = np.round(x + rng.normal(0, 0.003, x.shape), 3)\ny = np.round(y + rng.normal(0, 0.003, y.shape), 3)", "role": "hidden", "tags": ["remove-input"]}, {"i": 5, "code": "print(t.shape, y.shape)           # (time,) and (run, time)\ndt = t[1] - t[0]                  # time between frames (s)\nt_mid = (t[:-1] + t[1:]) / 2\nvy = np.diff(y, axis=1) / dt      # velocity in each interval (m/s)\nay = np.diff(vy, axis=1) / dt     # the second difference (m/s^2)\nprint(vy.shape, ay.shape)\nprint(ay.mean(axis=1))            # one mean acceleration per run", "role": "visible", "tags": []}, {"i": 6, "code": "import matplotlib.pyplot as plt\n\nfig, axs = plt.subplots(1, 2, figsize=(10, 4))\nfor i in range(3):\n    axs[0].plot(t, y[i], \"o\", markersize=3, label=f\"Run {i + 1}\")\n    axs[1].plot(t_mid, vy[i], \"o\", markersize=3, label=f\"Run {i + 1}\")\naxs[0].set_xlabel(\"t (s)\")\naxs[0].set_ylabel(\"y (m)\")\naxs[0].set_title(\"Measured height\")\naxs[1].set_xlabel(\"t (s)\")\naxs[1].set_ylabel(r\"$v_y$ (m/s)\")\naxs[1].set_title(\"Velocity from np.diff, at the interval midpoints\")\naxs[0].legend()\nplt.show()", "role": "hidden", "tags": ["remove-input"]}, {"i": 8, "code": "i_peak = y.argmax(axis=1)         # the highest frame of each run\nprint(i_peak, i_peak * dt)        # its index and its time (s)\n\nfor i in range(3):\n    t_below = t[y[i] < 0]         # the times when run i is below the roof\n    print(t_below[0])             # the first of them (s)", "role": "visible", "tags": []}, {"i": 10, "code": "# \"measured\" position (m) of a glider on an air track, 50 readings/s\nrng = np.random.default_rng(5)\nt_glider = np.round(np.arange(251) * 0.02, 2)\nx_glider = 0.08 * np.cos(5.0 * t_glider)     # 8 cm, omega = 5 1/s\nx_glider = np.round(x_glider + rng.normal(0, 0.0002, t_glider.shape), 4)", "role": "hidden", "tags": ["remove-input"]}, {"i": 11, "code": "t_mid_glider = (t_glider[:-1] + t_glider[1:]) / 2\ncross = x_glider[:-1] * x_glider[1:] < 0    # True where the sign changes\nt_cross = t_mid_glider[cross]               # times of passing through 0\nprint(t_cross)\nhalf = np.diff(t_cross)                     # half a period each (s)\nprint(half)\nprint(round(2 * half.mean(), 3))            # the period (s)", "role": "visible", "tags": []}, {"i": 12, "code": "fig, ax = plt.subplots(figsize=(10, 3.5))\nax.plot(t_glider, x_glider * 100, color=\"tab:blue\")\nax.plot(t_cross, 0 * t_cross, \"o\", color=\"tab:red\",\n        label=\"Passing through 0\")\nax.axhline(0, color=\"gray\", linewidth=0.8)\nax.set_xlabel(\"t (s)\")\nax.set_ylabel(\"x (cm)\")\nax.legend()\nplt.show()", "role": "hidden", "tags": ["remove-input"]}, {"i": 14, "code": "# \"measured\" velocity (m/s) of a cart on a 5 degree slope, every 0.1 s\nrng = np.random.default_rng(0)\nt_cart = np.round(np.arange(21) * 0.1, 1)\nv_cart = 9.8 * np.sin(np.radians(5)) * t_cart\nv_cart = np.round(v_cart + rng.normal(0, 0.005, t_cart.shape), 3)\nv_cart[0] = 0.0                              # released from rest", "role": "hidden", "tags": ["remove-input"]}, {"i": 15, "code": "def acceleration(v, t):\n    \"\"\"Approximate acceleration (m/s^2) in each interval: one fewer than v.\"\"\"\n    pass   # replace with your code\n\nv_test = np.array([10.0, 9.0, 8.0])\nt_test = np.array([0.0, 0.1, 0.2])\nprint(acceleration(v_test, t_test))\n# expected: [-10. -10.]", "role": "visible", "tags": ["raises-exception", "remove-output"]}, {"i": 18, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = \\\n'''\n[\n    {\n        \"question\": \"כמה מספרים תדפיס שורה A?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"3\",\n                \"correct\": true,\n                \"feedback\": \"נכון: בין 4 ערכים יש 3 הפרשים: 3, 5 ו-7.\"\n            },\n            {\n                \"answer\": \"4\",\n                \"correct\": false,\n                \"feedback\": \"לא: diff מחזיר את ההפרשים בין ערכים סמוכים, ויש אחד פחות מהם.\"\n            },\n            {\n                \"answer\": \"2\",\n                \"correct\": false,\n                \"feedback\": \"לא: diff מקצר את המערך באחד בלבד.\"\n            },\n            {\n                \"answer\": \"1\",\n                \"correct\": false,\n                \"feedback\": \"לא: הפרש בודד בין הערך הראשון לאחרון לא מחושב כאן.\"\n            }\n        ]\n    },\n    {\n        \"question\": \"מהו המספר השני ששורה B תדפיס?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"3\",\n                \"correct\": true,\n                \"feedback\": \"נכון: בריצה השנייה הגובה הגדול ביותר, 2.8, נמצא באינדקס 3.\"\n            },\n            {\n                \"answer\": \"2\",\n                \"correct\": false,\n                \"feedback\": \"לא: 2 הוא האינדקס של השיא בריצה הראשונה, המספר הראשון בפלט.\"\n            },\n            {\n                \"answer\": \"2.8\",\n                \"correct\": false,\n                \"feedback\": \"לא: 2.8 הוא הגובה בשיא; argmax מחזיר את האינדקס שלו.\"\n            },\n            {\n                \"answer\": \"4\",\n                \"correct\": false,\n                \"feedback\": \"לא: באינדקס 4 נמצא הערך האחרון, 2.0, שאינו הגדול ביותר.\"\n            }\n        ]\n    }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 20, "code": "# dt_glider = ...\n# v_glider = ...\n# speed = abs(v_glider)\n# ...", "role": "visible", "tags": []}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

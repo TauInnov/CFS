@@ -654,7 +654,7 @@
 <p>‎<code class="docutils literal notranslate"><span class="pre">cumsum</span></code>‎ הפוך ל-‎<code class="docutils literal notranslate"><span class="pre">diff</span></code>‎: הסכום המצטבר של ההפרשים מחזיר את הערכים המקוריים, חוץ מהערך הראשון, ש-‎<code class="docutils literal notranslate"><span class="pre">diff</span></code>‎ מאבד ולכן מוסיפים אותו. בתא הבא מיקומים של כדור מתגלגל, החל מ-0.5 מטר:</p>
 <img alt="np.cumsum(d) stacks the steps: each element is the sum of the steps up to it" class="only-light align-center" src="../../../_images/10_2_cumsum_steps.svg" />
 <img alt="np.cumsum(d) stacks the steps: each element is the sum of the steps up to it" class="only-dark align-center" src="../../../_images/10_2_cumsum_steps-dark.svg" />
-<div class="cell docutils container">
+<div class="cell cfs-cell-2 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">integrate</span>
@@ -679,9 +679,9 @@
 <section id="id1">
 <h2><span class="section-number">10.2.1. </span>דוגמה: מהמהירות חזרה לגובה<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <p>אלה המדידות של שלוש הזריקות מ-10.1, והמהירויות מחושבות מהן כמו שם. הצבירה של ‎<code class="docutils literal notranslate"><span class="pre">vy</span> <span class="pre">*</span> <span class="pre">dt</span></code>‎ לאורך ציר הזמן, ועוד הגובה ההתחלתי, מחזירה את הגבהים; הסכום של ‎<code class="docutils literal notranslate"><span class="pre">vx</span> <span class="pre">*</span> <span class="pre">dt</span></code>‎ נותן את המרחק האופקי הכולל.</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-6 docutils container">
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-7 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dt</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 <span class="n">vx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">dt</span>                 <span class="c1"># as in 10.1: shape (3, 64)</span>
@@ -711,9 +711,9 @@
 <h2><span class="section-number">10.2.2. </span>דוגמה נוספת: דחף בהתנגשות<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>עגלה במסה 0.5 ק”ג נעה במהירות 0.8 מ’/ש’ לעבר חיישן כוח, פוגעת בו וחוזרת. החיישן מדד את הכוח על העגלה כל 5 מילישניות (‎<code class="docutils literal notranslate"><span class="pre">t_hit</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">F</span></code>‎, בניוטון). הכיוון החיובי הוא הכיוון שאליו העגלה חוזרת, ולכן התנע לפני הפגיעה הוא <span class="math notranslate nohighlight">\(p_0 = -0.4\)</span> ק”ג·מ’/ש’.</p>
 <p>הדחף, כלומר השינוי בתנע, הוא הצבירה של הכוח לאורך כל ההתנגשות: ‎<code class="docutils literal notranslate"><span class="pre">trapezoid</span></code>‎. התנע בכל רגע הוא <span class="math notranslate nohighlight">\(p_0\)</span> ועוד הצבירה עד אותו רגע: ‎<code class="docutils literal notranslate"><span class="pre">cumsum</span></code>‎ על הכוח של כל מרווח.</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-9 docutils container">
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-10 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m</span> <span class="o">=</span> <span class="mf">0.5</span>                                  <span class="c1"># mass of the cart (kg)</span>
 <span class="n">p0</span> <span class="o">=</span> <span class="n">m</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.8</span><span class="p">)</span>                          <span class="c1"># momentum before the hit</span>
@@ -734,7 +734,7 @@
 </div>
 </div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-11 docutils container">
 <div class="cell_output docutils container">
 <img alt="../../../_images/dc03a6eee71eb76ecc631625d8b5924a3b6850eb3761637d75747a33a5520565.png" src="../../../_images/dc03a6eee71eb76ecc631625d8b5924a3b6850eb3761637d75747a33a5520565.png" />
 </div>
@@ -744,7 +744,7 @@
 <section id="id3">
 <h2><span class="section-number">10.2.3. </span>באג נפוץ: צעד אחד יותר מדי<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>n מדידות ברגעים תוחמות n-1 מרווחים. ‎<code class="docutils literal notranslate"><span class="pre">cumsum</span></code>‎ או ‎<code class="docutils literal notranslate"><span class="pre">.sum()</span></code>‎ על כל n הערכים, כפול ‎<code class="docutils literal notranslate"><span class="pre">dt</span></code>‎, סופרים n פרוסות, ולכן מאריכים את זמן המדידה בצעד אחד. הדוגמה הפשוטה ביותר היא עגלה במהירות קבועה של 0.5 מ’/ש’, שנמדדת 11 פעמים במשך שנייה אחת: היא עברה 0.5 מטר.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-13 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">v_const</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span>              <span class="c1"># constant velocity (m/s)</span>
 <span class="n">t_const</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>          <span class="c1"># 11 readings in 1 s</span>
@@ -770,14 +770,14 @@
 <h2><span class="section-number">10.2.4. </span>נסו בעצמכם<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <p>מנוע מרים משא. מד הספק מדד את ההספק שהמנוע צורך כל חצי שנייה, במשך 10 שניות (‎<code class="docutils literal notranslate"><span class="pre">t_motor</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">P</span></code>‎, בוואט). האנרגיה היא הצבירה של ההספק בזמן.</p>
 <p>השלימו את הפונקציה ‎<code class="docutils literal notranslate"><span class="pre">half_energy_time</span></code>‎: היא מחשבת את האנרגיה הכוללת עם ‎<code class="docutils literal notranslate"><span class="pre">trapezoid</span></code>‎, את האנרגיה עד סוף כל מרווח עם ‎<code class="docutils literal notranslate"><span class="pre">cumsum</span></code>‎, ומחזירה את הזמן הראשון שבו נמסרה לפחות מחצית האנרגיה הכוללת. בדקו אותה על הדוגמה שבתא, ואחר כך הפעילו אותה על המדידות של המנוע.</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-15 docutils container">
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-16 docutils container">
 <div class="cell_output docutils container">
 <img alt="../../../_images/24dbc72cf6762a2169df2a6c5a62e9b93912ffbe3466beeb8a440121250a90fe.png" src="../../../_images/24dbc72cf6762a2169df2a6c5a62e9b93912ffbe3466beeb8a440121250a90fe.png" />
 </div>
 </div>
-<div class="cell tag_raises-exception tag_remove-output docutils container">
+<div class="cell tag_raises-exception tag_remove-output cfs-cell-17 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">half_energy_time</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""First time (s) by which half of the total energy was delivered."""</span>
@@ -820,10 +820,10 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">integrate</span><span class="o">.</span><span class="n">trapezoid</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>     <span class="c1"># line B</span>
 </pre></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-20 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="JkDyOFiyQorY" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#JkDyOFiyQorY {
+<div class="output text_html"><div id="KIlmxEydLQPL" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#KIlmxEydLQPL {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1046,7 +1046,7 @@
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsJkDyOFiyQorY=[{"question": "\u05de\u05d4\u05d5 \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e9\u05dc\u05d9\u05e9\u05d9 \u05e9\u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05d4 A?", "type": "multiple_choice", "answers": [{"answer": "14.0", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d4\u05e1\u05db\u05d5\u05dd \u05d4\u05de\u05e6\u05d8\u05d1\u05e8 \u05e2\u05d3 \u05d4\u05e2\u05e8\u05da \u05d4\u05e9\u05dc\u05d9\u05e9\u05d9 \u05d4\u05d5\u05d0 1 \u05d5\u05e2\u05d5\u05d3 4 \u05d5\u05e2\u05d5\u05d3 9."}, {"answer": "9.0", "correct": false, "feedback": "\u05dc\u05d0: 9.0 \u05d4\u05d5\u05d0 \u05d4\u05e2\u05e8\u05da \u05d4\u05e9\u05dc\u05d9\u05e9\u05d9 \u05e2\u05e6\u05de\u05d5; cumsum \u05de\u05d7\u05d1\u05e8 \u05d0\u05ea \u05db\u05dc \u05d4\u05e2\u05e8\u05db\u05d9\u05dd \u05e2\u05d3 \u05d0\u05dc\u05d9\u05d5."}, {"answer": "5.0", "correct": false, "feedback": "\u05dc\u05d0: 5.0 \u05d4\u05d5\u05d0 \u05d4\u05e1\u05db\u05d5\u05dd \u05d4\u05de\u05e6\u05d8\u05d1\u05e8 \u05d4\u05e9\u05e0\u05d9, 1 \u05d5\u05e2\u05d5\u05d3 4."}, {"answer": "30.0", "correct": false, "feedback": "\u05dc\u05d0: 30.0 \u05d4\u05d5\u05d0 \u05d4\u05e1\u05db\u05d5\u05dd \u05e9\u05dc \u05db\u05dc \u05d0\u05e8\u05d1\u05e2\u05ea \u05d4\u05e2\u05e8\u05db\u05d9\u05dd, \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df."}]}, {"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05d4 B?", "type": "multiple_choice", "answers": [{"answer": "4.0", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d4\u05e9\u05d8\u05d7 \u05de\u05ea\u05d7\u05ea \u05dc\u05e7\u05d5 \u05e9\u05e2\u05d5\u05dc\u05d4 \u05de-0 \u05dc-4 \u05dc\u05d0\u05d5\u05e8\u05da 2 \u05d9\u05d7\u05d9\u05d3\u05d5\u05ea \u05d4\u05d5\u05d0 \u05de\u05e9\u05d5\u05dc\u05e9, 2 \u05db\u05e4\u05d5\u05dc 4 \u05d7\u05dc\u05e7\u05d9 2."}, {"answer": "6.0", "correct": false, "feedback": "\u05dc\u05d0: 6 \u05d4\u05d5\u05d0 \u05e1\u05db\u05d5\u05dd \u05d4\u05e2\u05e8\u05db\u05d9\u05dd, \u05dc\u05d0 \u05d4\u05e9\u05d8\u05d7 \u05e9\u05de\u05ea\u05d7\u05ea\u05dd."}, {"answer": "8.0", "correct": false, "feedback": "\u05dc\u05d0: 8 \u05d4\u05d5\u05d0 \u05e9\u05d8\u05d7 \u05e9\u05dc \u05de\u05dc\u05d1\u05df \u05d1\u05d2\u05d5\u05d1\u05d4 4; \u05d4\u05e7\u05d5 \u05de\u05ea\u05d7\u05d9\u05dc \u05d1-0."}, {"answer": "2.0", "correct": false, "feedback": "\u05dc\u05d0: 2 \u05d4\u05d5\u05d0 \u05d0\u05d5\u05e8\u05da \u05d4\u05e7\u05d8\u05e2 \u05e2\u05dc \u05e6\u05d9\u05e8 x, \u05dc\u05d0 \u05d4\u05e9\u05d8\u05d7. \u05d4\u05e9\u05d8\u05d7 \u05d4\u05d5\u05d0 1 \u05d1\u05de\u05e8\u05d5\u05d5\u05d7 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d5\u05e2\u05d5\u05d3 3 \u05d1\u05e9\u05e0\u05d9."}]}];
+</style></div><script type="application/javascript">var questionsKIlmxEydLQPL=[{"question": "\u05de\u05d4\u05d5 \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e9\u05dc\u05d9\u05e9\u05d9 \u05e9\u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05d4 A?", "type": "multiple_choice", "answers": [{"answer": "14.0", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d4\u05e1\u05db\u05d5\u05dd \u05d4\u05de\u05e6\u05d8\u05d1\u05e8 \u05e2\u05d3 \u05d4\u05e2\u05e8\u05da \u05d4\u05e9\u05dc\u05d9\u05e9\u05d9 \u05d4\u05d5\u05d0 1 \u05d5\u05e2\u05d5\u05d3 4 \u05d5\u05e2\u05d5\u05d3 9."}, {"answer": "9.0", "correct": false, "feedback": "\u05dc\u05d0: 9.0 \u05d4\u05d5\u05d0 \u05d4\u05e2\u05e8\u05da \u05d4\u05e9\u05dc\u05d9\u05e9\u05d9 \u05e2\u05e6\u05de\u05d5; cumsum \u05de\u05d7\u05d1\u05e8 \u05d0\u05ea \u05db\u05dc \u05d4\u05e2\u05e8\u05db\u05d9\u05dd \u05e2\u05d3 \u05d0\u05dc\u05d9\u05d5."}, {"answer": "5.0", "correct": false, "feedback": "\u05dc\u05d0: 5.0 \u05d4\u05d5\u05d0 \u05d4\u05e1\u05db\u05d5\u05dd \u05d4\u05de\u05e6\u05d8\u05d1\u05e8 \u05d4\u05e9\u05e0\u05d9, 1 \u05d5\u05e2\u05d5\u05d3 4."}, {"answer": "30.0", "correct": false, "feedback": "\u05dc\u05d0: 30.0 \u05d4\u05d5\u05d0 \u05d4\u05e1\u05db\u05d5\u05dd \u05e9\u05dc \u05db\u05dc \u05d0\u05e8\u05d1\u05e2\u05ea \u05d4\u05e2\u05e8\u05db\u05d9\u05dd, \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df."}]}, {"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05d4 B?", "type": "multiple_choice", "answers": [{"answer": "4.0", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d4\u05e9\u05d8\u05d7 \u05de\u05ea\u05d7\u05ea \u05dc\u05e7\u05d5 \u05e9\u05e2\u05d5\u05dc\u05d4 \u05de-0 \u05dc-4 \u05dc\u05d0\u05d5\u05e8\u05da 2 \u05d9\u05d7\u05d9\u05d3\u05d5\u05ea \u05d4\u05d5\u05d0 \u05de\u05e9\u05d5\u05dc\u05e9, 2 \u05db\u05e4\u05d5\u05dc 4 \u05d7\u05dc\u05e7\u05d9 2."}, {"answer": "6.0", "correct": false, "feedback": "\u05dc\u05d0: 6 \u05d4\u05d5\u05d0 \u05e1\u05db\u05d5\u05dd \u05d4\u05e2\u05e8\u05db\u05d9\u05dd, \u05dc\u05d0 \u05d4\u05e9\u05d8\u05d7 \u05e9\u05de\u05ea\u05d7\u05ea\u05dd."}, {"answer": "8.0", "correct": false, "feedback": "\u05dc\u05d0: 8 \u05d4\u05d5\u05d0 \u05e9\u05d8\u05d7 \u05e9\u05dc \u05de\u05dc\u05d1\u05df \u05d1\u05d2\u05d5\u05d1\u05d4 4; \u05d4\u05e7\u05d5 \u05de\u05ea\u05d7\u05d9\u05dc \u05d1-0."}, {"answer": "2.0", "correct": false, "feedback": "\u05dc\u05d0: 2 \u05d4\u05d5\u05d0 \u05d0\u05d5\u05e8\u05da \u05d4\u05e7\u05d8\u05e2 \u05e2\u05dc \u05e6\u05d9\u05e8 x, \u05dc\u05d0 \u05d4\u05e9\u05d8\u05d7. \u05d4\u05e9\u05d8\u05d7 \u05d4\u05d5\u05d0 1 \u05d1\u05de\u05e8\u05d5\u05d5\u05d7 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d5\u05e2\u05d5\u05d3 3 \u05d1\u05e9\u05e0\u05d9."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2108,8 +2108,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("JkDyOFiyQorY")) {
-    show_questions(questionsJkDyOFiyQorY, JkDyOFiyQorY);
+  if (document.getElementById("KIlmxEydLQPL")) {
+    show_questions(questionsKIlmxEydLQPL, KIlmxEydLQPL);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2125,14 +2125,14 @@ function try_show() {
 <section id="id6">
 <h2><span class="section-number">10.2.6. </span>תרגול עצמי<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
 <p>אפליקציה בטלפון מדדה את התאוצה האנכית של מעלית כל 0.1 שניות, אחרי שהחסירה את תאוצת הכובד (‎<code class="docutils literal notranslate"><span class="pre">t_lift</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">a_lift</span></code>‎). המעלית מתחילה במנוחה. חשבו את מהירות המעלית בכל רגע בעזרת ‎<code class="docutils literal notranslate"><span class="pre">cumsum</span></code>‎, ומהמהירות את הגובה, שוב בעזרת ‎<code class="docutils literal notranslate"><span class="pre">cumsum</span></code>‎. מהי המהירות הגדולה ביותר, ולאיזה גובה עלתה המעלית?</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-22 docutils container">
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-23 docutils container">
 <div class="cell_output docutils container">
 <img alt="../../../_images/ed31baae2a2e0526622d5b8ff01eee9b01f5875a9e41d7843eb087444bad9863.png" src="../../../_images/ed31baae2a2e0526622d5b8ff01eee9b01f5875a9e41d7843eb087444bad9863.png" />
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-24 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># dt_lift = ...</span>
 <span class="c1"># a_mid = ...</span>
@@ -2176,6 +2176,10 @@ function try_show() {
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["matplotlib", "numpy", "scipy"], "modules": ["numpy", "scipy", "scipy.integrate", "matplotlib.pyplot"], "files": [], "cells": [{"i": 2, "code": "import numpy as np\nfrom scipy import integrate\n\nx = np.array([0.5, 0.75, 1.5, 2.75])    # position (m)\nd = np.diff(x)                          # three differences\nprint(np.cumsum(d))                     # x[1:] - x[0]\nprint(x[0] + np.cumsum(d))              # x[1:] itself", "role": "visible", "tags": []}, {"i": 6, "code": "import numpy as np\n\n# \"measured\" positions (m) of three throws, from a video at 20 frames/s\nrng = np.random.default_rng(6)\nv0_true = np.array([19.0, 20.0, 21.0])       # launch speeds (m/s)\nangle = np.radians(45)\nt = np.round(np.arange(65) * 0.05, 2)        # frame times (s)\nx = v0_true[:, None] * np.cos(angle) * t\ny = 1.5 + v0_true[:, None] * np.sin(angle) * t - 4.9 * t**2\nx = np.round(x + rng.normal(0, 0.003, x.shape), 3)\ny = np.round(y + rng.normal(0, 0.003, y.shape), 3)", "role": "hidden", "tags": ["remove-input"]}, {"i": 7, "code": "dt = t[1] - t[0]\nvx = np.diff(x, axis=1) / dt                 # as in 10.1: shape (3, 64)\nvy = np.diff(y, axis=1) / dt\n\ny0 = y[:, 0]                                 # the starting heights\ny_back = y0[:, None] + np.cumsum(vy * dt, axis=1)   # heights at t[1:]\nprint(y_back.shape)\nprint(abs(y_back - y[:, 1:]).max())          # compared with the measurement\nprint((vx * dt).sum(axis=1))                 # total horizontal distance (m)\nprint(x[:, -1] - x[:, 0])", "role": "visible", "tags": []}, {"i": 9, "code": "# \"measured\" force (N) on a cart that hits a force sensor, every 5 ms\nrng = np.random.default_rng(2)\nt_hit = np.round(np.arange(41) * 0.005, 3)\nF = np.where((t_hit > 0.05) & (t_hit < 0.15),\n             0.7 * np.pi / 0.2 * np.sin(np.pi * (t_hit - 0.05) / 0.1), 0.0)\nF = np.round(F + rng.normal(0, 0.03, t_hit.shape), 2)", "role": "hidden", "tags": ["remove-input"]}, {"i": 10, "code": "m = 0.5                                  # mass of the cart (kg)\np0 = m * (-0.8)                          # momentum before the hit\ndt_hit = t_hit[1] - t_hit[0]             # 0.005 s\n\nJ = integrate.trapezoid(F, t_hit)        # the impulse (N s)\nF_mid = (F[:-1] + F[1:]) / 2             # one force per interval\np = p0 + np.cumsum(F_mid * dt_hit)       # momentum after each interval\nprint(round(J, 3), round(p[-1] - p0, 3))\nprint(round(p[-1] / m, 2))               # velocity after the hit (m/s)", "role": "visible", "tags": []}, {"i": 11, "code": "import matplotlib.pyplot as plt\n\nfig, axs = plt.subplots(1, 2, figsize=(10, 4))\naxs[0].plot(t_hit * 1000, F, \"o-\", markersize=3)\naxs[0].set_xlabel(\"t (ms)\")\naxs[0].set_ylabel(\"F (N)\")\naxs[0].set_title(\"Force sensor\")\naxs[1].plot(t_hit[1:] * 1000, p, \"o-\", markersize=3, color=\"tab:green\")\naxs[1].axhline(0, color=\"gray\", linewidth=0.8)\naxs[1].set_xlabel(\"t (ms)\")\naxs[1].set_ylabel(\"p (kg m/s)\")\naxs[1].set_title(\"Momentum: p0 plus np.cumsum\")\nplt.show()", "role": "hidden", "tags": ["remove-input"]}, {"i": 13, "code": "v_const = 0.5 * np.ones(11)              # constant velocity (m/s)\nt_const = np.linspace(0, 1, 11)          # 11 readings in 1 s\ndt_const = t_const[1] - t_const[0]\nprint(np.cumsum(v_const * dt_const))     # wrong: 11 slices\nv_mid = (v_const[:-1] + v_const[1:]) / 2   # one value per interval\nprint(np.cumsum(v_mid * dt_const))       # right: 10 intervals\nprint(integrate.trapezoid(v_const, t_const))", "role": "visible", "tags": []}, {"i": 15, "code": "# \"measured\" power (W) of a motor, every 0.5 s\nrng = np.random.default_rng(1)\nt_motor = np.round(np.arange(21) * 0.5, 1)\nP = np.interp(t_motor, [0, 2, 6, 10], [0, 60, 60, 0])\nP = np.round(P + rng.normal(0, 0.5, t_motor.shape), 1)\nP[0] = 0.0\nP[-1] = 0.0", "role": "hidden", "tags": ["remove-input"]}, {"i": 16, "code": "fig, ax = plt.subplots()\nax.plot(t_motor, P, \"o-\")\nax.set_xlabel(\"t (s)\")\nax.set_ylabel(\"P (W)\")\nax.set_title(\"Measured power of the motor\")\nplt.show()", "role": "hidden", "tags": ["remove-input"]}, {"i": 17, "code": "def half_energy_time(P, t):\n    \"\"\"First time (s) by which half of the total energy was delivered.\"\"\"\n    pass   # replace with your code\n\nP_test = np.array([0.0, 10.0, 10.0, 10.0, 0.0])   # power (W)\nt_test = np.array([0.0, 1.0, 2.0, 3.0, 4.0])      # time (s)\nprint(integrate.trapezoid(P_test, t_test))        # total energy (J)\nprint(half_energy_time(P_test, t_test))\n# expected: 30.0, then 2.0", "role": "visible", "tags": ["raises-exception", "remove-output"]}, {"i": 20, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = \\\n'''\n[\n    {\n        \"question\": \"מהו המספר השלישי שתדפיס שורה A?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"14.0\",\n                \"correct\": true,\n                \"feedback\": \"נכון: הסכום המצטבר עד הערך השלישי הוא 1 ועוד 4 ועוד 9.\"\n            },\n            {\n                \"answer\": \"9.0\",\n                \"correct\": false,\n                \"feedback\": \"לא: 9.0 הוא הערך השלישי עצמו; cumsum מחבר את כל הערכים עד אליו.\"\n            },\n            {\n                \"answer\": \"5.0\",\n                \"correct\": false,\n                \"feedback\": \"לא: 5.0 הוא הסכום המצטבר השני, 1 ועוד 4.\"\n            },\n            {\n                \"answer\": \"30.0\",\n                \"correct\": false,\n                \"feedback\": \"לא: 30.0 הוא הסכום של כל ארבעת הערכים, המספר האחרון.\"\n            }\n        ]\n    },\n    {\n        \"question\": \"מה תדפיס שורה B?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"4.0\",\n                \"correct\": true,\n                \"feedback\": \"נכון: השטח מתחת לקו שעולה מ-0 ל-4 לאורך 2 יחידות הוא משולש, 2 כפול 4 חלקי 2.\"\n            },\n            {\n                \"answer\": \"6.0\",\n                \"correct\": false,\n                \"feedback\": \"לא: 6 הוא סכום הערכים, לא השטח שמתחתם.\"\n            },\n            {\n                \"answer\": \"8.0\",\n                \"correct\": false,\n                \"feedback\": \"לא: 8 הוא שטח של מלבן בגובה 4; הקו מתחיל ב-0.\"\n            },\n            {\n                \"answer\": \"2.0\",\n                \"correct\": false,\n                \"feedback\": \"לא: 2 הוא אורך הקטע על ציר x, לא השטח. השטח הוא 1 במרווח הראשון ועוד 3 בשני.\"\n            }\n        ]\n    }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 22, "code": "# \"measured\" vertical acceleration (m/s^2) of an elevator, every 0.1 s\nrng = np.random.default_rng(2)\nt_lift = np.round(np.arange(121) * 0.1, 1)\na_lift = np.interp(t_lift, [0, 0.75, 1.25, 2.75, 3.25, 8.75, 9.25, 10.75,\n                            11.25, 12], [0, 0, 1, 1, 0, 0, -1, -1, 0, 0])\na_lift = np.round(a_lift + rng.normal(0, 0.02, t_lift.shape), 2)", "role": "hidden", "tags": ["remove-input"]}, {"i": 23, "code": "fig, ax = plt.subplots()\nax.plot(t_lift, a_lift)\nax.set_xlabel(\"t (s)\")\nax.set_ylabel(r\"a (m/s$^2$)\")\nax.set_title(\"Acceleration of the elevator, from a phone\")\nplt.show()", "role": "hidden", "tags": ["remove-input"]}, {"i": 24, "code": "# dt_lift = ...\n# a_mid = ...\n# v_lift = np.concatenate([[0.0], ...])   # at rest at the start\n# ...", "role": "visible", "tags": []}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

@@ -673,7 +673,7 @@
 <li><p>‎<code class="docutils literal notranslate"><span class="pre">range(start,</span> <span class="pre">stop)</span></code>‎  - מייצר מספרים מstart (כולל) עד stop (לא כולל) בקפיצות של 1. כלומר, כשאין step, מניחים שמדובר בקפיצות של 1.</p></li>
 </ul>
 <p>כדי לראות את הערכים ש<code class="docutils literal notranslate"><span class="pre">range</span></code> מייצר, נצטרך להמיר אותו לרשימה.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-7 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)))</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span>
@@ -721,7 +721,7 @@
 <p>לא, אם נכתוב את הרשימה בעצמנו. אמנם הפונקציה <code class="docutils literal notranslate"><span class="pre">sum</span></code> של פייתון מאפשרת לחשב בפקודה אחת סכום של רשימת מספרים, אבל איך נבנה רשימה כזאת? לכתוב lst = [1, 2, 3, …, 1000000] יהיה מאוד מסורבל ולא יעיל. פתרון טוב יותר יהיה להשתמש ב-iterables (כמו <code class="docutils literal notranslate"><span class="pre">range</span></code>), שמייצג את המספרים מבלי לכתוב אותם במפורש ולשמור בזכרון. בהמשך הדף נראה ש-‎<code class="docutils literal notranslate"><span class="pre">sum</span></code>‎ יודעת לסכם גם ‎<code class="docutils literal notranslate"><span class="pre">range</span></code>‎, וכך אפשר לפתור את הבעיה בשורה אחת.</p>
 </div>
 <p>כעת נדגים בקוד הבא שימוש ב<code class="docutils literal notranslate"><span class="pre">range</span></code> עם לולאת <code class="docutils literal notranslate"><span class="pre">for</span></code>.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-18 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Simple for loop over range</span>
 <span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
@@ -744,10 +744,10 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-21 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="VUBDfiSOkYmu" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#VUBDfiSOkYmu {
+<div class="output text_html"><div id="uzDlLLDzlbbq" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#uzDlLLDzlbbq {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -970,7 +970,7 @@
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsVUBDfiSOkYmu=[{"question": "", "type": "numeric", "answers": [{"type": "value", "value": 24, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"type": "default", "feedback": "\u05e0\u05e1\u05d5 \u05e9\u05d5\u05d1. \u05d8\u05d9\u05e4: \u05de\u05d3\u05d5\u05d1\u05e8 \u05d1\u05de\u05db\u05e4\u05dc\u05d4 \u05e9\u05dc \u05d4\u05de\u05e1\u05e4\u05e8\u05d9\u05dd 1 \u05e2\u05d3 4."}]}];
+</style></div><script type="application/javascript">var questionsuzDlLLDzlbbq=[{"question": "", "type": "numeric", "answers": [{"type": "value", "value": 24, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"type": "default", "feedback": "\u05e0\u05e1\u05d5 \u05e9\u05d5\u05d1. \u05d8\u05d9\u05e4: \u05de\u05d3\u05d5\u05d1\u05e8 \u05d1\u05de\u05db\u05e4\u05dc\u05d4 \u05e9\u05dc \u05d4\u05de\u05e1\u05e4\u05e8\u05d9\u05dd 1 \u05e2\u05d3 4."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2032,8 +2032,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("VUBDfiSOkYmu")) {
-    show_questions(questionsVUBDfiSOkYmu, VUBDfiSOkYmu);
+  if (document.getElementById("uzDlLLDzlbbq")) {
+    show_questions(questionsuzDlLLDzlbbq, uzDlLLDzlbbq);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2053,7 +2053,7 @@ function try_show() {
 <li><p>הדפס את s.</p></li>
 </ol>
 <p>ובפייתון זה ייראה כך (הריצו ובידקו מהו הסכום המתקבל):</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-23 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Simple for loop summing over range</span>
 <span class="n">s</span> <span class="o">=</span> <span class="mi">0</span>
@@ -2083,7 +2083,7 @@ function try_show() {
 </pre></div>
 </div>
 <p>הריצו את הקוד הבא וצפו בתוצאה:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-26 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Executions of sum_range</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">sum_range</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">):</span>
@@ -2125,7 +2125,7 @@ And the sum of all the integers between -45 and 45 is 0
 <p>כיצד הצלחנו לחשב את הסכום הנדרש בשורה בודדת? מאחורי הקלעים, <strong>מימוש הפונקציה <code class="docutils literal notranslate"><span class="pre">sum</span></code> עוברת איבר-איבר על איברי הטווח</strong> ועושה חישוב מאוד דומה לחישוב שעשינו קודם באמצעות לולאה. עם זאת, <strong>לרוב, פונקציות מובנות של פייתון עובדות מהר יותר מאשר מימושים שלנו</strong>. ובאמת, אפשר לראות הבדלים ניכרים בזמן הריצה של <code class="docutils literal notranslate"><span class="pre">sum_range</span></code> שכתבנו קודם ל-<code class="docutils literal notranslate"><span class="pre">sum_range2</span></code> הזו.<br />
 ההבדלים זניחים על טווח מספרים קטן, אבל ככל שהטווח גדול יותר ההבדלים נעשים בולטים ומשמעותיים יותר. הריצו למשל את הקוד בחלונית הבאה, שמודד זמני ריצה של חישוב הסכום של הטווח בין 1 ל-‎<code class="docutils literal notranslate"><span class="pre">10**8</span></code>‎, כלומר מאה מיליון. אל תתעכבו על פרטי המימוש של מדידת הזמנים.</p>
 <p>הקוד מודד את שתי הפונקציות זו אחר זו. השוו את זמני הריצה שלהן.</p>
-<div class="cell tag_hide-input docutils container">
+<div class="cell tag_hide-input cfs-cell-30 docutils container">
 <details class="admonition hide above-input">
 <summary aria-label="Toggle hidden content">
 <p class="collapsed admonition-title">Show code cell source</p>
@@ -2145,7 +2145,7 @@ And the sum of all the integers between -45 and 45 is 0
 </div>
 </details>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-31 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Time comparison for summing over range</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">sum_range</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">):</span>
@@ -2164,8 +2164,8 @@ And the sum of all the integers between -45 and 45 is 0
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Execution of sum_range took 3.18 seconds. Returned value: 5000000050000000
-Execution of sum_range2 took 1.05 seconds. Returned value: 5000000050000000
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Execution of sum_range took 3.04 seconds. Returned value: 5000000050000000
+Execution of sum_range2 took 1.03 seconds. Returned value: 5000000050000000
 </pre></div>
 </div>
 </div>
@@ -2199,7 +2199,7 @@ Execution of sum_range2 took 1.05 seconds. Returned value: 5000000050000000
 <h3><span class="section-number">4.3.2.3. </span>תרגול לולאות עם <code class="docutils literal notranslate"><span class="pre">range</span></code><a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <p>צרו לולאה שמדפיסה את כל המספרים המתחלקים ב-3 מ30 (כולל) עד 102 (כולל).
 עליכם לממש את הקוד בשתי שורות בלבד!</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-35 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your code here</span>
 </pre></div>
@@ -2216,7 +2216,7 @@ Execution of sum_range2 took 1.05 seconds. Returned value: 5000000050000000
 </div>
 <p>ממשו את הפונקציה <code class="docutils literal notranslate"><span class="pre">countdown</span></code> אשר המקבלת מספר שלם חיובי n, ומדפיסה ספירה לאחור מהמספר n כולל עד 1 (כולל).
 עליכם לממש את תוכן הפונקציה בשתי שורות בלבד!</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-38 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">countdown</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
     <span class="c1"># Write your code here</span>
@@ -2275,10 +2275,10 @@ Execution of sum_range2 took 1.05 seconds. Returned value: 5000000050000000
         <span class="n">z</span> <span class="o">=</span> <span class="n">z</span><span class="o">+</span><span class="mi">2</span>
 </pre></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-44 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="UpUUnbpAjARl" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#UpUUnbpAjARl {
+<div class="output text_html"><div id="brkqoNUTDtBp" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#brkqoNUTDtBp {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -2501,7 +2501,7 @@ Execution of sum_range2 took 1.05 seconds. Returned value: 5000000050000000
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsUpUUnbpAjARl=[{"question": "\u05de\u05d4 \u05d4\u05e2\u05e8\u05da \u05d4\u05e1\u05d5\u05e4\u05d9 \u05e9\u05dc x \u05dc\u05d0\u05d7\u05e8 \u05d1\u05d9\u05e6\u05d5\u05e2 \u05d4\u05e7\u05d5\u05d3? (x \u05de\u05ea\u05d7\u05d9\u05dc \u05de-0)", "type": "numeric", "answers": [{"type": "value", "value": 4, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d4\u05dc\u05d5\u05dc\u05d0\u05d4 \u05e8\u05e6\u05d4 4 \u05e4\u05e2\u05de\u05d9\u05dd, \u05d5\u05db\u05dc \u05e4\u05e2\u05dd num > 5."}, {"type": "default", "feedback": "\u05e0\u05e1\u05d4 \u05dc\u05e2\u05e7\u05d5\u05d1 \u05d0\u05d7\u05e8\u05d9 \u05ea\u05e0\u05d0\u05d9 if num > 5."}]}, {"question": "\u05de\u05d4 \u05d4\u05e2\u05e8\u05da \u05d4\u05e1\u05d5\u05e4\u05d9 \u05e9\u05dc y \u05dc\u05d0\u05d7\u05e8 \u05d1\u05d9\u05e6\u05d5\u05e2 \u05d4\u05e7\u05d5\u05d3? (y \u05de\u05ea\u05d7\u05d9\u05dc \u05de-0)", "type": "numeric", "answers": [{"type": "value", "value": 0, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! num \u05dc\u05e2\u05d5\u05dc\u05dd \u05dc\u05d0 \u05e9\u05d5\u05d5\u05d4 \u05dc-3, \u05d5\u05dc\u05db\u05df \u05d4\u05ea\u05e0\u05d0\u05d9 \u05dc\u05d0 \u05de\u05ea\u05e7\u05d9\u05d9\u05dd."}, {"type": "default", "feedback": "\u05e0\u05e1\u05d4 \u05dc\u05d1\u05d3\u05d5\u05e7 \u05d0\u05dd num == 3 \u05d0\u05d9 \u05e4\u05e2\u05dd \u05de\u05ea\u05e7\u05d9\u05d9\u05dd."}]}, {"question": "\u05de\u05d4 \u05d4\u05e2\u05e8\u05da \u05d4\u05e1\u05d5\u05e4\u05d9 \u05e9\u05dc z \u05dc\u05d0\u05d7\u05e8 \u05d1\u05d9\u05e6\u05d5\u05e2 \u05d4\u05e7\u05d5\u05d3? (z \u05de\u05ea\u05d7\u05d9\u05dc \u05de-0)", "type": "numeric", "answers": [{"type": "value", "value": 8, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d4\u05ea\u05e0\u05d0\u05d9 else \u05de\u05ea\u05d1\u05e6\u05e2 \u05db\u05dc \u05e4\u05e2\u05dd, \u05d5\u05dc\u05db\u05df z \u05d2\u05d3\u05dc \u05d1-2 \u05d0\u05e8\u05d1\u05e2 \u05e4\u05e2\u05de\u05d9\u05dd."}, {"type": "default", "feedback": "\u05d1\u05d3\u05d5\u05e7 \u05db\u05de\u05d4 \u05e4\u05e2\u05de\u05d9\u05dd \u05de\u05ea\u05d1\u05e6\u05e2 else (\u05db\u05d0\u05e9\u05e8 num \u2260 3)."}]}];
+</style></div><script type="application/javascript">var questionsbrkqoNUTDtBp=[{"question": "\u05de\u05d4 \u05d4\u05e2\u05e8\u05da \u05d4\u05e1\u05d5\u05e4\u05d9 \u05e9\u05dc x \u05dc\u05d0\u05d7\u05e8 \u05d1\u05d9\u05e6\u05d5\u05e2 \u05d4\u05e7\u05d5\u05d3? (x \u05de\u05ea\u05d7\u05d9\u05dc \u05de-0)", "type": "numeric", "answers": [{"type": "value", "value": 4, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d4\u05dc\u05d5\u05dc\u05d0\u05d4 \u05e8\u05e6\u05d4 4 \u05e4\u05e2\u05de\u05d9\u05dd, \u05d5\u05db\u05dc \u05e4\u05e2\u05dd num > 5."}, {"type": "default", "feedback": "\u05e0\u05e1\u05d4 \u05dc\u05e2\u05e7\u05d5\u05d1 \u05d0\u05d7\u05e8\u05d9 \u05ea\u05e0\u05d0\u05d9 if num > 5."}]}, {"question": "\u05de\u05d4 \u05d4\u05e2\u05e8\u05da \u05d4\u05e1\u05d5\u05e4\u05d9 \u05e9\u05dc y \u05dc\u05d0\u05d7\u05e8 \u05d1\u05d9\u05e6\u05d5\u05e2 \u05d4\u05e7\u05d5\u05d3? (y \u05de\u05ea\u05d7\u05d9\u05dc \u05de-0)", "type": "numeric", "answers": [{"type": "value", "value": 0, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! num \u05dc\u05e2\u05d5\u05dc\u05dd \u05dc\u05d0 \u05e9\u05d5\u05d5\u05d4 \u05dc-3, \u05d5\u05dc\u05db\u05df \u05d4\u05ea\u05e0\u05d0\u05d9 \u05dc\u05d0 \u05de\u05ea\u05e7\u05d9\u05d9\u05dd."}, {"type": "default", "feedback": "\u05e0\u05e1\u05d4 \u05dc\u05d1\u05d3\u05d5\u05e7 \u05d0\u05dd num == 3 \u05d0\u05d9 \u05e4\u05e2\u05dd \u05de\u05ea\u05e7\u05d9\u05d9\u05dd."}]}, {"question": "\u05de\u05d4 \u05d4\u05e2\u05e8\u05da \u05d4\u05e1\u05d5\u05e4\u05d9 \u05e9\u05dc z \u05dc\u05d0\u05d7\u05e8 \u05d1\u05d9\u05e6\u05d5\u05e2 \u05d4\u05e7\u05d5\u05d3? (z \u05de\u05ea\u05d7\u05d9\u05dc \u05de-0)", "type": "numeric", "answers": [{"type": "value", "value": 8, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d4\u05ea\u05e0\u05d0\u05d9 else \u05de\u05ea\u05d1\u05e6\u05e2 \u05db\u05dc \u05e4\u05e2\u05dd, \u05d5\u05dc\u05db\u05df z \u05d2\u05d3\u05dc \u05d1-2 \u05d0\u05e8\u05d1\u05e2 \u05e4\u05e2\u05de\u05d9\u05dd."}, {"type": "default", "feedback": "\u05d1\u05d3\u05d5\u05e7 \u05db\u05de\u05d4 \u05e4\u05e2\u05de\u05d9\u05dd \u05de\u05ea\u05d1\u05e6\u05e2 else (\u05db\u05d0\u05e9\u05e8 num \u2260 3)."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -3563,8 +3563,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("UpUUnbpAjARl")) {
-    show_questions(questionsUpUUnbpAjARl, UpUUnbpAjARl);
+  if (document.getElementById("brkqoNUTDtBp")) {
+    show_questions(questionsbrkqoNUTDtBp, brkqoNUTDtBp);
   } else {
     setTimeout(try_show, 200);
   }
@@ -3581,10 +3581,10 @@ function try_show() {
     <span class="nb">print</span><span class="p">(</span><span class="s2">"Hello!"</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-46 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="dDkvOblGLKcy" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#dDkvOblGLKcy {
+<div class="output text_html"><div id="SRBHCaFHnekX" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#SRBHCaFHnekX {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -3807,7 +3807,7 @@ function try_show() {
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsdDkvOblGLKcy=[{"question": "\u05db\u05de\u05d4 \u05d0\u05d9\u05d8\u05e8\u05e6\u05d9\u05d5\u05ea \u05ea\u05d1\u05e6\u05e2 \u05dc\u05d5\u05dc\u05d0\u05ea \u05d4-for \u05d1\u05e7\u05d5\u05d3 \u05dc\u05e2\u05d9\u05dc?", "type": "numeric", "answers": [{"type": "value", "value": 0, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! range(10, 20, -1) \u05dc\u05d0 \u05de\u05e4\u05d9\u05e7\u05d4 \u05d0\u05e3 \u05e2\u05e8\u05da \u05db\u05d9 \u05d4\u05db\u05d9\u05d5\u05d5\u05df \u05d4\u05e4\u05d5\u05da."}, {"type": "default", "feedback": "\u05e0\u05e1\u05d4 \u05dc\u05d1\u05d3\u05d5\u05e7 \u05d0\u05dd \u05d4\u05db\u05d9\u05d5\u05d5\u05df \u05e9\u05dc \u05d4\u05d8\u05d5\u05d5\u05d7 (\u05de\u05d4-10 \u05e2\u05d3 20 \u05e2\u05dd \u05e6\u05e2\u05d3 \u05e9\u05dc\u05d9\u05dc\u05d9) \u05d0\u05e4\u05e9\u05e8\u05d9."}]}];
+</style></div><script type="application/javascript">var questionsSRBHCaFHnekX=[{"question": "\u05db\u05de\u05d4 \u05d0\u05d9\u05d8\u05e8\u05e6\u05d9\u05d5\u05ea \u05ea\u05d1\u05e6\u05e2 \u05dc\u05d5\u05dc\u05d0\u05ea \u05d4-for \u05d1\u05e7\u05d5\u05d3 \u05dc\u05e2\u05d9\u05dc?", "type": "numeric", "answers": [{"type": "value", "value": 0, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! range(10, 20, -1) \u05dc\u05d0 \u05de\u05e4\u05d9\u05e7\u05d4 \u05d0\u05e3 \u05e2\u05e8\u05da \u05db\u05d9 \u05d4\u05db\u05d9\u05d5\u05d5\u05df \u05d4\u05e4\u05d5\u05da."}, {"type": "default", "feedback": "\u05e0\u05e1\u05d4 \u05dc\u05d1\u05d3\u05d5\u05e7 \u05d0\u05dd \u05d4\u05db\u05d9\u05d5\u05d5\u05df \u05e9\u05dc \u05d4\u05d8\u05d5\u05d5\u05d7 (\u05de\u05d4-10 \u05e2\u05d3 20 \u05e2\u05dd \u05e6\u05e2\u05d3 \u05e9\u05dc\u05d9\u05dc\u05d9) \u05d0\u05e4\u05e9\u05e8\u05d9."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -4869,8 +4869,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("dDkvOblGLKcy")) {
-    show_questions(questionsdDkvOblGLKcy, dDkvOblGLKcy);
+  if (document.getElementById("SRBHCaFHnekX")) {
+    show_questions(questionsSRBHCaFHnekX, SRBHCaFHnekX);
   } else {
     setTimeout(try_show, 200);
   }
@@ -4885,13 +4885,13 @@ function try_show() {
 <section id="id5">
 <h3><span class="section-number">4.3.3.1. </span>מעבר על אינדקסים של רשימה או מחרוזת<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <p>עוד דרך שימושית להיעזר ב<code class="docutils literal notranslate"><span class="pre">range</span></code> בלולאות <code class="docutils literal notranslate"><span class="pre">for</span></code> היא לבצע איטרציה על ה<strong>אינדקסים</strong> של רשימה או מחרוזת נתונה. בואו נראה זאת:</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-49 docutils container">
 <div class="cell_output docutils container">
 <div class="output text_html"><iframe width="560" height="315" src="https://www.youtube.com/embed/QbCIn1Mw4QE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div></div>
 </div>
 <p><strong>לנוחיותכם חלונית עם הקוד שראינו בסרטון. מוזמנים להריץ בעצמכם:</strong></p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-51 docutils container">
 <div class="cell_output docutils container">
 <div class="output text_html"><iframe width="800" height="500" frameborder="0" src="https://pythontutor.com/iframe-embed.html#code=grades_lst%20%3D%20%5B90,%20100,%2085,%2085,%2075,%2095%5D%0A%0A%23%20for%20grade%20in%20grades_lst%3A%0A%23%20%20%20%20%20print%28grade%29%0An%20%3D%20len%28grades_lst%29%0Afor%20i%20in%20range%28n%29%3A%0A%20%20%20%20print%28grades_lst%5Bi%5D%29&codeDivHeight=400&codeDivWidth=350&cumulative=false&curInstr=0&heapPrimitives=true&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe>
 </div></div>
@@ -4906,10 +4906,10 @@ function try_show() {
 <span class="n">what</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="o">-</span><span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
 </pre></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-53 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="BgrkoiaipIfA" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#BgrkoiaipIfA {
+<div class="output text_html"><div id="RWkSSxiWvwdW" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#RWkSSxiWvwdW {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -5132,7 +5132,7 @@ function try_show() {
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsBgrkoiaipIfA=[{"question": "\u05de\u05d4 \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05e9\u05de\u05d5\u05d3\u05e4\u05e1 \u05e2\u05dc \u05d9\u05d3\u05d9 \u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 what?", "type": "numeric", "answers": [{"type": "value", "value": 0, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df (3) \u05d4\u05d5\u05d0 \u05d7\u05d9\u05d5\u05d1\u05d9 \u05d5\u05dc\u05db\u05df \u05d9\u05d5\u05d3\u05e4\u05e1 i=0."}, {"type": "default", "feedback": "\u05e0\u05e1\u05d4 \u05dc\u05d1\u05d3\u05d5\u05e7 \u05de\u05d4\u05d5 \u05d4\u05e2\u05e8\u05da \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d4\u05d7\u05d9\u05d5\u05d1\u05d9 \u05d1\u05e8\u05e9\u05d9\u05de\u05d4."}]}, {"question": "\u05de\u05d4 \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e9\u05e0\u05d9 \u05e9\u05de\u05d5\u05d3\u05e4\u05e1 \u05e2\u05dc \u05d9\u05d3\u05d9 \u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 what?", "type": "numeric", "answers": [{"type": "value", "value": 2, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05d7\u05d9\u05d5\u05d1\u05d9 \u05d4\u05d1\u05d0 \u05e0\u05de\u05e6\u05d0 \u05d1\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 2."}, {"type": "default", "feedback": "\u05e0\u05e1\u05d4 \u05dc\u05e2\u05e7\u05d5\u05d1 \u05d0\u05d7\u05e8\u05d9 \u05d4\u05dc\u05d5\u05dc\u05d0\u05d4 \u05d5\u05dc\u05d6\u05d4\u05d5\u05ea \u05de\u05ea\u05d9 lst[i] > 0."}]}, {"question": "\u05de\u05d4 \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e9\u05dc\u05d9\u05e9\u05d9 \u05e9\u05de\u05d5\u05d3\u05e4\u05e1 \u05e2\u05dc \u05d9\u05d3\u05d9 \u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 what?", "type": "numeric", "answers": [{"type": "value", "value": 3, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d6\u05d4\u05d5 \u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05e0\u05d5\u05e1\u05e3 \u05e9\u05dc \u05e2\u05e8\u05da \u05d7\u05d9\u05d5\u05d1\u05d9 (6)."}, {"type": "default", "feedback": "\u05d1\u05d3\u05d5\u05e7 \u05d0\u05ea \u05d4\u05e2\u05e8\u05db\u05d9\u05dd \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 \u05dc\u05e4\u05d9 \u05d4\u05e1\u05d3\u05e8."}]}, {"question": "\u05de\u05d4 \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e8\u05d1\u05d9\u05e2\u05d9 \u05e9\u05de\u05d5\u05d3\u05e4\u05e1 \u05e2\u05dc \u05d9\u05d3\u05d9 \u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 what?", "type": "numeric", "answers": [{"type": "value", "value": 6, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d4\u05e2\u05e8\u05da \u05d4\u05d7\u05d9\u05d5\u05d1\u05d9 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df \u05d4\u05d5\u05d0 \u05d1\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 6 (\u05d4\u05de\u05e1\u05e4\u05e8 1)."}, {"type": "default", "feedback": "\u05e2\u05d1\u05d5\u05e8 \u05db\u05dc \u05d0\u05d9\u05d1\u05e8 \u05d1\u05e8\u05e9\u05d9\u05de\u05d4, \u05d1\u05d3\u05d5\u05e7 \u05d4\u05d0\u05dd \u05d4\u05d5\u05d0 \u05d7\u05d9\u05d5\u05d1\u05d9 \u05d5\u05d4\u05d5\u05e1\u05e3 \u05d0\u05ea \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05e9\u05dc\u05d5."}]}];
+</style></div><script type="application/javascript">var questionsRWkSSxiWvwdW=[{"question": "\u05de\u05d4 \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05e9\u05de\u05d5\u05d3\u05e4\u05e1 \u05e2\u05dc \u05d9\u05d3\u05d9 \u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 what?", "type": "numeric", "answers": [{"type": "value", "value": 0, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df (3) \u05d4\u05d5\u05d0 \u05d7\u05d9\u05d5\u05d1\u05d9 \u05d5\u05dc\u05db\u05df \u05d9\u05d5\u05d3\u05e4\u05e1 i=0."}, {"type": "default", "feedback": "\u05e0\u05e1\u05d4 \u05dc\u05d1\u05d3\u05d5\u05e7 \u05de\u05d4\u05d5 \u05d4\u05e2\u05e8\u05da \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d4\u05d7\u05d9\u05d5\u05d1\u05d9 \u05d1\u05e8\u05e9\u05d9\u05de\u05d4."}]}, {"question": "\u05de\u05d4 \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e9\u05e0\u05d9 \u05e9\u05de\u05d5\u05d3\u05e4\u05e1 \u05e2\u05dc \u05d9\u05d3\u05d9 \u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 what?", "type": "numeric", "answers": [{"type": "value", "value": 2, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05d7\u05d9\u05d5\u05d1\u05d9 \u05d4\u05d1\u05d0 \u05e0\u05de\u05e6\u05d0 \u05d1\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 2."}, {"type": "default", "feedback": "\u05e0\u05e1\u05d4 \u05dc\u05e2\u05e7\u05d5\u05d1 \u05d0\u05d7\u05e8\u05d9 \u05d4\u05dc\u05d5\u05dc\u05d0\u05d4 \u05d5\u05dc\u05d6\u05d4\u05d5\u05ea \u05de\u05ea\u05d9 lst[i] > 0."}]}, {"question": "\u05de\u05d4 \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e9\u05dc\u05d9\u05e9\u05d9 \u05e9\u05de\u05d5\u05d3\u05e4\u05e1 \u05e2\u05dc \u05d9\u05d3\u05d9 \u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 what?", "type": "numeric", "answers": [{"type": "value", "value": 3, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d6\u05d4\u05d5 \u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05e0\u05d5\u05e1\u05e3 \u05e9\u05dc \u05e2\u05e8\u05da \u05d7\u05d9\u05d5\u05d1\u05d9 (6)."}, {"type": "default", "feedback": "\u05d1\u05d3\u05d5\u05e7 \u05d0\u05ea \u05d4\u05e2\u05e8\u05db\u05d9\u05dd \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 \u05dc\u05e4\u05d9 \u05d4\u05e1\u05d3\u05e8."}]}, {"question": "\u05de\u05d4 \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e8\u05d1\u05d9\u05e2\u05d9 \u05e9\u05de\u05d5\u05d3\u05e4\u05e1 \u05e2\u05dc \u05d9\u05d3\u05d9 \u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 what?", "type": "numeric", "answers": [{"type": "value", "value": 6, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d4\u05e2\u05e8\u05da \u05d4\u05d7\u05d9\u05d5\u05d1\u05d9 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df \u05d4\u05d5\u05d0 \u05d1\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 6 (\u05d4\u05de\u05e1\u05e4\u05e8 1)."}, {"type": "default", "feedback": "\u05e2\u05d1\u05d5\u05e8 \u05db\u05dc \u05d0\u05d9\u05d1\u05e8 \u05d1\u05e8\u05e9\u05d9\u05de\u05d4, \u05d1\u05d3\u05d5\u05e7 \u05d4\u05d0\u05dd \u05d4\u05d5\u05d0 \u05d7\u05d9\u05d5\u05d1\u05d9 \u05d5\u05d4\u05d5\u05e1\u05e3 \u05d0\u05ea \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05e9\u05dc\u05d5."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -6194,8 +6194,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("BgrkoiaipIfA")) {
-    show_questions(questionsBgrkoiaipIfA, BgrkoiaipIfA);
+  if (document.getElementById("RWkSSxiWvwdW")) {
+    show_questions(questionsRWkSSxiWvwdW, RWkSSxiWvwdW);
   } else {
     setTimeout(try_show, 200);
   }
@@ -6217,10 +6217,10 @@ function try_show() {
 </pre></div>
 </div>
 <p>ענו על השאלות לפני שאתם מריצים את הקוד.</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-55 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="gFVCiIoEcixm" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#gFVCiIoEcixm {
+<div class="output text_html"><div id="CdDtntHSMLmu" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#CdDtntHSMLmu {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -6443,7 +6443,7 @@ function try_show() {
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsgFVCiIoEcixm=[{"question": "\u05db\u05de\u05d4 \u05e9\u05d5\u05e8\u05d5\u05ea \u05d9\u05d3\u05e4\u05d9\u05e1 \u05d4\u05e7\u05d5\u05d3?", "type": "numeric", "answers": [{"type": "value", "value": 3, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! 4 \u05de\u05d3\u05d9\u05d3\u05d5\u05ea \u05e0\u05d5\u05ea\u05e0\u05d5\u05ea 3 \u05d4\u05e4\u05e8\u05e9\u05d9\u05dd, \u05d5\u05dc\u05db\u05df \u05d4\u05dc\u05d5\u05dc\u05d0\u05d4 \u05e8\u05e6\u05d4 \u05e2\u05d3 len(T2) - 1."}, {"type": "default", "feedback": "\u05e9\u05d9\u05de\u05d5 \u05dc\u05d1 \u05dc\u05d8\u05d5\u05d5\u05d7: range(len(T2) - 1) \u05d4\u05d5\u05d0 range(3)."}]}, {"question": "\u05de\u05d4 \u05ea\u05d4\u05d9\u05d4 \u05d4\u05e9\u05d5\u05e8\u05d4 \u05d4\u05d0\u05d7\u05e8\u05d5\u05e0\u05d4 \u05e9\u05ea\u05d5\u05d3\u05e4\u05e1?", "type": "many_choice", "answers": [{"answer": "5.0", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! 55.0 - 50.0 \u05d4\u05d5\u05d0 5.0, \u05d5\u05d4\u05d7\u05d9\u05e1\u05d5\u05e8 \u05e9\u05dc \u05e9\u05e0\u05d9 \u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05e2\u05e9\u05e8\u05d5\u05e0\u05d9\u05d9\u05dd \u05e0\u05d5\u05ea\u05df \u05de\u05e1\u05e4\u05e8 \u05e2\u05e9\u05e8\u05d5\u05e0\u05d9."}, {"answer": "5", "correct": false, "feedback": "\u05db\u05de\u05e2\u05d8. \u05d4\u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 \u05d4\u05dd \u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05e2\u05e9\u05e8\u05d5\u05e0\u05d9\u05d9\u05dd (float), \u05d5\u05dc\u05db\u05df \u05d2\u05dd \u05d4\u05d4\u05e4\u05e8\u05e9 \u05e2\u05e9\u05e8\u05d5\u05e0\u05d9."}, {"answer": "55.0", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05de\u05d5\u05d3\u05e4\u05e1 \u05d4\u05d4\u05e4\u05e8\u05e9 \u05d1\u05d9\u05df \u05e9\u05ea\u05d9 \u05de\u05d3\u05d9\u05d3\u05d5\u05ea, \u05dc\u05d0 \u05d4\u05de\u05d3\u05d9\u05d3\u05d4 \u05e2\u05e6\u05de\u05d4."}, {"answer": "15.0", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05d1\u05db\u05dc \u05d0\u05d9\u05d8\u05e8\u05e6\u05d9\u05d4 \u05de\u05d7\u05e1\u05e8\u05d9\u05dd \u05e9\u05ea\u05d9 \u05de\u05d3\u05d9\u05d3\u05d5\u05ea \u05e1\u05de\u05d5\u05db\u05d5\u05ea \u05d1\u05dc\u05d1\u05d3."}]}, {"question": "\u05de\u05d4 \u05d9\u05e7\u05e8\u05d4 \u05d0\u05dd \u05d4\u05dc\u05d5\u05dc\u05d0\u05d4 \u05ea\u05e2\u05d1\u05d5\u05e8 \u05e2\u05dc \u05db\u05dc \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1\u05d9\u05dd \u05e9\u05dc \u05d4\u05e8\u05e9\u05d9\u05de\u05d4, \u05db\u05dc\u05d5\u05de\u05e8 \u05d0\u05e8\u05d1\u05e2 \u05d0\u05d9\u05d8\u05e8\u05e6\u05d9\u05d5\u05ea \u05d1\u05de\u05e7\u05d5\u05dd \u05e9\u05dc\u05d5\u05e9?", "type": "many_choice", "answers": [{"answer": "\u05d9\u05d5\u05d3\u05e4\u05e1\u05d5 \u05e9\u05dc\u05d5\u05e9 \u05e9\u05d5\u05e8\u05d5\u05ea \u05d5\u05d0\u05d6 \u05ea\u05ea\u05e7\u05d1\u05dc \u05e9\u05d2\u05d9\u05d0\u05ea IndexError", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d1\u05d0\u05d9\u05d8\u05e8\u05e6\u05d9\u05d4 \u05d4\u05d0\u05d7\u05e8\u05d5\u05e0\u05d4 i \u05e9\u05d5\u05d5\u05d4 3, \u05d5-T2[i + 1] \u05d4\u05d5\u05d0 T2[4], \u05de\u05d7\u05d5\u05e5 \u05dc\u05e8\u05e9\u05d9\u05de\u05d4."}, {"answer": "\u05d9\u05d5\u05d3\u05e4\u05e1\u05d5 \u05d0\u05e8\u05d1\u05e2 \u05e9\u05d5\u05e8\u05d5\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05e0\u05e1\u05d5 \u05dc\u05d7\u05e9\u05d1 \u05de\u05d4 \u05d6\u05d4 T2[i + 1] \u05db\u05e9-i \u05e9\u05d5\u05d5\u05d4 3."}, {"answer": "\u05d9\u05d5\u05d3\u05e4\u05e1\u05d5 \u05e9\u05dc\u05d5\u05e9 \u05e9\u05d5\u05e8\u05d5\u05ea \u05d5\u05d4\u05dc\u05d5\u05dc\u05d0\u05d4 \u05ea\u05e1\u05ea\u05d9\u05d9\u05dd \u05db\u05e8\u05d2\u05d9\u05dc", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05e0\u05e1\u05d5 \u05dc\u05d7\u05e9\u05d1 \u05de\u05d4 \u05d6\u05d4 T2[i + 1] \u05db\u05e9-i \u05e9\u05d5\u05d5\u05d4 3."}, {"answer": "\u05dc\u05d0 \u05d9\u05d5\u05d3\u05e4\u05e1 \u05db\u05dc\u05d5\u05dd", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05e9\u05dc\u05d5\u05e9 \u05d4\u05d0\u05d9\u05d8\u05e8\u05e6\u05d9\u05d5\u05ea \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d5\u05ea \u05ea\u05e7\u05d9\u05e0\u05d5\u05ea."}]}];
+</style></div><script type="application/javascript">var questionsCdDtntHSMLmu=[{"question": "\u05db\u05de\u05d4 \u05e9\u05d5\u05e8\u05d5\u05ea \u05d9\u05d3\u05e4\u05d9\u05e1 \u05d4\u05e7\u05d5\u05d3?", "type": "numeric", "answers": [{"type": "value", "value": 3, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! 4 \u05de\u05d3\u05d9\u05d3\u05d5\u05ea \u05e0\u05d5\u05ea\u05e0\u05d5\u05ea 3 \u05d4\u05e4\u05e8\u05e9\u05d9\u05dd, \u05d5\u05dc\u05db\u05df \u05d4\u05dc\u05d5\u05dc\u05d0\u05d4 \u05e8\u05e6\u05d4 \u05e2\u05d3 len(T2) - 1."}, {"type": "default", "feedback": "\u05e9\u05d9\u05de\u05d5 \u05dc\u05d1 \u05dc\u05d8\u05d5\u05d5\u05d7: range(len(T2) - 1) \u05d4\u05d5\u05d0 range(3)."}]}, {"question": "\u05de\u05d4 \u05ea\u05d4\u05d9\u05d4 \u05d4\u05e9\u05d5\u05e8\u05d4 \u05d4\u05d0\u05d7\u05e8\u05d5\u05e0\u05d4 \u05e9\u05ea\u05d5\u05d3\u05e4\u05e1?", "type": "many_choice", "answers": [{"answer": "5.0", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! 55.0 - 50.0 \u05d4\u05d5\u05d0 5.0, \u05d5\u05d4\u05d7\u05d9\u05e1\u05d5\u05e8 \u05e9\u05dc \u05e9\u05e0\u05d9 \u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05e2\u05e9\u05e8\u05d5\u05e0\u05d9\u05d9\u05dd \u05e0\u05d5\u05ea\u05df \u05de\u05e1\u05e4\u05e8 \u05e2\u05e9\u05e8\u05d5\u05e0\u05d9."}, {"answer": "5", "correct": false, "feedback": "\u05db\u05de\u05e2\u05d8. \u05d4\u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 \u05d4\u05dd \u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05e2\u05e9\u05e8\u05d5\u05e0\u05d9\u05d9\u05dd (float), \u05d5\u05dc\u05db\u05df \u05d2\u05dd \u05d4\u05d4\u05e4\u05e8\u05e9 \u05e2\u05e9\u05e8\u05d5\u05e0\u05d9."}, {"answer": "55.0", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05de\u05d5\u05d3\u05e4\u05e1 \u05d4\u05d4\u05e4\u05e8\u05e9 \u05d1\u05d9\u05df \u05e9\u05ea\u05d9 \u05de\u05d3\u05d9\u05d3\u05d5\u05ea, \u05dc\u05d0 \u05d4\u05de\u05d3\u05d9\u05d3\u05d4 \u05e2\u05e6\u05de\u05d4."}, {"answer": "15.0", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05d1\u05db\u05dc \u05d0\u05d9\u05d8\u05e8\u05e6\u05d9\u05d4 \u05de\u05d7\u05e1\u05e8\u05d9\u05dd \u05e9\u05ea\u05d9 \u05de\u05d3\u05d9\u05d3\u05d5\u05ea \u05e1\u05de\u05d5\u05db\u05d5\u05ea \u05d1\u05dc\u05d1\u05d3."}]}, {"question": "\u05de\u05d4 \u05d9\u05e7\u05e8\u05d4 \u05d0\u05dd \u05d4\u05dc\u05d5\u05dc\u05d0\u05d4 \u05ea\u05e2\u05d1\u05d5\u05e8 \u05e2\u05dc \u05db\u05dc \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1\u05d9\u05dd \u05e9\u05dc \u05d4\u05e8\u05e9\u05d9\u05de\u05d4, \u05db\u05dc\u05d5\u05de\u05e8 \u05d0\u05e8\u05d1\u05e2 \u05d0\u05d9\u05d8\u05e8\u05e6\u05d9\u05d5\u05ea \u05d1\u05de\u05e7\u05d5\u05dd \u05e9\u05dc\u05d5\u05e9?", "type": "many_choice", "answers": [{"answer": "\u05d9\u05d5\u05d3\u05e4\u05e1\u05d5 \u05e9\u05dc\u05d5\u05e9 \u05e9\u05d5\u05e8\u05d5\u05ea \u05d5\u05d0\u05d6 \u05ea\u05ea\u05e7\u05d1\u05dc \u05e9\u05d2\u05d9\u05d0\u05ea IndexError", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d1\u05d0\u05d9\u05d8\u05e8\u05e6\u05d9\u05d4 \u05d4\u05d0\u05d7\u05e8\u05d5\u05e0\u05d4 i \u05e9\u05d5\u05d5\u05d4 3, \u05d5-T2[i + 1] \u05d4\u05d5\u05d0 T2[4], \u05de\u05d7\u05d5\u05e5 \u05dc\u05e8\u05e9\u05d9\u05de\u05d4."}, {"answer": "\u05d9\u05d5\u05d3\u05e4\u05e1\u05d5 \u05d0\u05e8\u05d1\u05e2 \u05e9\u05d5\u05e8\u05d5\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05e0\u05e1\u05d5 \u05dc\u05d7\u05e9\u05d1 \u05de\u05d4 \u05d6\u05d4 T2[i + 1] \u05db\u05e9-i \u05e9\u05d5\u05d5\u05d4 3."}, {"answer": "\u05d9\u05d5\u05d3\u05e4\u05e1\u05d5 \u05e9\u05dc\u05d5\u05e9 \u05e9\u05d5\u05e8\u05d5\u05ea \u05d5\u05d4\u05dc\u05d5\u05dc\u05d0\u05d4 \u05ea\u05e1\u05ea\u05d9\u05d9\u05dd \u05db\u05e8\u05d2\u05d9\u05dc", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05e0\u05e1\u05d5 \u05dc\u05d7\u05e9\u05d1 \u05de\u05d4 \u05d6\u05d4 T2[i + 1] \u05db\u05e9-i \u05e9\u05d5\u05d5\u05d4 3."}, {"answer": "\u05dc\u05d0 \u05d9\u05d5\u05d3\u05e4\u05e1 \u05db\u05dc\u05d5\u05dd", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05e9\u05dc\u05d5\u05e9 \u05d4\u05d0\u05d9\u05d8\u05e8\u05e6\u05d9\u05d5\u05ea \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d5\u05ea \u05ea\u05e7\u05d9\u05e0\u05d5\u05ea."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -7505,8 +7505,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("gFVCiIoEcixm")) {
-    show_questions(questionsgFVCiIoEcixm, gFVCiIoEcixm);
+  if (document.getElementById("CdDtntHSMLmu")) {
+    show_questions(questionsCdDtntHSMLmu, CdDtntHSMLmu);
   } else {
     setTimeout(try_show, 200);
   }
@@ -7519,7 +7519,7 @@ function try_show() {
 </script></div>
 </div>
 <p>אותה לולאה יכולה גם לשמור את ההפרשים במקום להדפיס אותם: לפני הלולאה יוצרים רשימה ריקה, ובכל סיבוב מוסיפים לה הפרש אחד בעזרת <code class="docutils literal notranslate"><span class="pre">append</span></code>. אחרי הלולאה הרשימה מלאה.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-57 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">T2</span> <span class="o">=</span> <span class="p">[</span><span class="mf">20.0</span><span class="p">,</span> <span class="mf">40.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">55.0</span><span class="p">]</span>   <span class="c1"># temperature of the cold body, once a minute</span>
 <span class="n">rises</span> <span class="o">=</span> <span class="p">[]</span>                          <span class="c1"># before the loop: an empty list</span>
@@ -7545,7 +7545,7 @@ function try_show() {
 <p>החלק הזה, עד סוף הדף, אינו חלק מהמסלול המרכזי של השבוע, ואפשר לדלג עליו.</p>
 </div>
 <p>לפעמים צריך בכל איטרציה גם את האינדקס וגם את האיבר עצמו. אפשר לעבור על ‎<code class="docutils literal notranslate"><span class="pre">range(len(T2))</span></code>‎ ולכתוב ‎<code class="docutils literal notranslate"><span class="pre">T2[i]</span></code>‎, אבל יש דרך קצרה יותר: <code class="docutils literal notranslate"><span class="pre">enumerate</span></code>. כותבים אחרי <code class="docutils literal notranslate"><span class="pre">for</span></code> שני משתנים מופרדים בפסיק. בכל איטרציה הראשון מקבל את האינדקס והשני את האיבר. שתי הלולאות בחלונית הבאה מדפיסות בדיוק אותו דבר:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-60 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">T2</span> <span class="o">=</span> <span class="p">[</span><span class="mf">20.0</span><span class="p">,</span> <span class="mf">40.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">55.0</span><span class="p">]</span>
 
@@ -7581,10 +7581,10 @@ function try_show() {
         <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-62 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="YIBVMmYQgGZw" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#YIBVMmYQgGZw {
+<div class="output text_html"><div id="GFUvmGlnNOqg" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#GFUvmGlnNOqg {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -7807,7 +7807,7 @@ function try_show() {
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsYIBVMmYQgGZw=[{"question": "\u05de\u05d4 \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05e9\u05d9\u05d5\u05d3\u05e4\u05e1?", "type": "numeric", "answers": [{"type": "value", "value": 2, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d4\u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05d4 \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4 \u05de\u05e2\u05dc 45 \u05d4\u05d9\u05d0 50.0, \u05d1\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 2."}, {"type": "default", "feedback": "\u05e9\u05d9\u05de\u05d5 \u05dc\u05d1: \u05de\u05d5\u05d3\u05e4\u05e1 \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 i \u05d5\u05dc\u05d0 \u05d4\u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05d4 T."}]}, {"question": "\u05db\u05de\u05d4 \u05e9\u05d5\u05e8\u05d5\u05ea \u05d9\u05d5\u05d3\u05e4\u05e1\u05d5?", "type": "numeric", "answers": [{"type": "value", "value": 2, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05e8\u05e7 50.0 \u05d5-55.0 \u05d2\u05d3\u05d5\u05dc\u05d5\u05ea \u05de-45, \u05d5\u05dc\u05db\u05df \u05d9\u05d5\u05d3\u05e4\u05e1\u05d5 2 \u05d5-3."}, {"type": "default", "feedback": "\u05e1\u05e4\u05e8\u05d5 \u05db\u05de\u05d4 \u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05d5\u05ea \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 \u05d2\u05d3\u05d5\u05dc\u05d5\u05ea \u05de-45."}]}];
+</style></div><script type="application/javascript">var questionsGFUvmGlnNOqg=[{"question": "\u05de\u05d4 \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05e9\u05d9\u05d5\u05d3\u05e4\u05e1?", "type": "numeric", "answers": [{"type": "value", "value": 2, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d4\u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05d4 \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4 \u05de\u05e2\u05dc 45 \u05d4\u05d9\u05d0 50.0, \u05d1\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 2."}, {"type": "default", "feedback": "\u05e9\u05d9\u05de\u05d5 \u05dc\u05d1: \u05de\u05d5\u05d3\u05e4\u05e1 \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 i \u05d5\u05dc\u05d0 \u05d4\u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05d4 T."}]}, {"question": "\u05db\u05de\u05d4 \u05e9\u05d5\u05e8\u05d5\u05ea \u05d9\u05d5\u05d3\u05e4\u05e1\u05d5?", "type": "numeric", "answers": [{"type": "value", "value": 2, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05e8\u05e7 50.0 \u05d5-55.0 \u05d2\u05d3\u05d5\u05dc\u05d5\u05ea \u05de-45, \u05d5\u05dc\u05db\u05df \u05d9\u05d5\u05d3\u05e4\u05e1\u05d5 2 \u05d5-3."}, {"type": "default", "feedback": "\u05e1\u05e4\u05e8\u05d5 \u05db\u05de\u05d4 \u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05d5\u05ea \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 \u05d2\u05d3\u05d5\u05dc\u05d5\u05ea \u05de-45."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -8869,8 +8869,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("YIBVMmYQgGZw")) {
-    show_questions(questionsYIBVMmYQgGZw, YIBVMmYQgGZw);
+  if (document.getElementById("GFUvmGlnNOqg")) {
+    show_questions(questionsGFUvmGlnNOqg, GFUvmGlnNOqg);
   } else {
     setTimeout(try_show, 200);
   }
@@ -8905,6 +8905,10 @@ function try_show() {
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": [], "modules": [], "files": [], "cells": [{"i": 0, "code": "%%html\n<script>\n(function() {\n  // Create the toggle button\n  const rtlButton = document.createElement(\"button\");\n  rtlButton.textContent = \"Toggle LTR\";\n  rtlButton.id = \"top-rtl-toggle\";\n  rtlButton.style.marginLeft = \"8px\";\n  rtlButton.style.padding = \"4px 10px\";\n  rtlButton.style.fontSize = \"14px\";\n  rtlButton.style.cursor = \"pointer\";\n\n  // State\n  var rtlActive = false;\n\n  // Styling function\n  var applyStyleToEditor = (editor) => {\n    if (!editor) return;\n    var direction = getComputedStyle(editor).getPropertyValue('direction')=='rtl' ? 'ltr' : 'rtl';\n    var text_align = getComputedStyle(editor).getPropertyValue('text-align')=='right' ? 'left' : 'right';\n    editor.style.setProperty('direction', direction, 'important');\n    editor.style.setProperty('text-align', text_align, 'important');\n  };\n\n  // Toggle logic\n  rtlButton.onclick = () => {\n    rtlActive = !rtlActive;\n    rtlButton.textContent = rtlActive ? \"Toggle LTR\" : \"Toggle RTL\";\n    document.querySelectorAll('.jp-MarkdownCell .jp-InputArea-editor').forEach(applyStyleToEditor);\n    document.querySelectorAll('.jp-RenderedHTMLCommon code, .jp-RenderedHTMLCommon code span').forEach(applyStyleToEditor);\n    document.querySelectorAll('jp-RenderedHTMLCommon, .jp-RenderedHTMLCommon *').forEach(applyStyleToEditor);\n  };\n\n  // Watch for focus into editing Markdown cells\n  // document.addEventListener('focusin', (event) => {\n  //   const editor = event.target.closest('.jp-MarkdownCell .jp-InputArea-editor');\n  //    if (editor) applyStyleToEditor(editor);\n  // });\n\n  // Insert into top toolbar if not already present\n  var insertIntoToolbar = () => {\n    const toolbar = document.querySelector('.jp-NotebookPanel-toolbar');\n    if (toolbar && !document.getElementById(\"top-rtl-toggle\")) {\n      toolbar.appendChild(rtlButton);\n    } else {\n      // Try again in a moment if toolbar isn't ready yet\n      setTimeout(insertIntoToolbar, 300);\n    }\n  };\n\n  insertIntoToolbar();\n})();\n<\/script>", "role": "skip", "tags": ["remove-cell"]}, {"i": 7, "code": "print(list(range(10)))\nprint(list(range(3,10, 2)))", "role": "visible", "tags": []}, {"i": 18, "code": "# Simple for loop over range\nfor num in range(1, 3):\n\tprint(num)\n", "role": "visible", "tags": []}, {"i": 21, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = '''\n[\n  {\n    \"question\": \"\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 24,\n        \"correct\": true,\n        \"feedback\": \"נכון!\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"נסו שוב. טיפ: מדובר במכפלה של המספרים 1 עד 4.\"\n      }\n    ]\n  }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)\n", "role": "skip", "tags": ["remove-input"]}, {"i": 23, "code": "# Simple for loop summing over range\ns = 0\nfor num in range(1, 10**6+1):\n    s = s+num\nprint(s)\n", "role": "visible", "tags": []}, {"i": 26, "code": "\n# Executions of sum_range\ndef sum_range(start, end):\n    s = 0\n    for num in range(start, end+1):\n        s = s+num\n    return s\n\n\nres = sum_range(1, 10**6)\nprint('The sum of all the integers between 1 and 1,000,000 is', res)\nprint('But the sum of all the integers between 3 and 3756 is', sum_range(3, 3756))\nprint('And the sum of all the integers between -45 and 45 is', sum_range(-45, 45))", "role": "visible", "tags": []}, {"i": 30, "code": "# Time measurement. You can ignore this code block\nimport time\ndef timing(foo, *args):\n    start=time.perf_counter()\n    res = foo(*args)\n    end = time.perf_counter()\n    exec_time=round(end-start,2)\n    print(f'Execution of {foo.__name__} took {exec_time} seconds. Returned value: {res}')", "role": "visible", "tags": ["hide-input"]}, {"i": 31, "code": "# Time comparison for summing over range\ndef sum_range(start, end):\n    s = 0\n    for num in range(start, end+1):\n        s = s+num\n    return s\n\ndef sum_range2(start, end):\n    return sum(range(start, end+1))\n\n# This code timing \ntiming(sum_range, 1 , 10**8)\ntiming(sum_range2, 1 , 10**8)", "role": "visible", "tags": []}, {"i": 35, "code": "# Write your code here", "role": "visible", "tags": []}, {"i": 38, "code": "def countdown(n):\n    # Write your code here\n    pass\n    ", "role": "visible", "tags": []}, {"i": 44, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = '''\n[\n  {\n    \"question\": \"מה הערך הסופי של x לאחר ביצוע הקוד? (x מתחיל מ-0)\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 4,\n        \"correct\": true,\n        \"feedback\": \"נכון! הלולאה רצה 4 פעמים, וכל פעם num > 5.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"נסה לעקוב אחרי תנאי if num > 5.\"\n      }\n    ]\n  },\n  {\n    \"question\": \"מה הערך הסופי של y לאחר ביצוע הקוד? (y מתחיל מ-0)\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 0,\n        \"correct\": true,\n        \"feedback\": \"נכון! num לעולם לא שווה ל-3, ולכן התנאי לא מתקיים.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"נסה לבדוק אם num == 3 אי פעם מתקיים.\"\n      }\n    ]\n  },\n  {\n    \"question\": \"מה הערך הסופי של z לאחר ביצוע הקוד? (z מתחיל מ-0)\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 8,\n        \"correct\": true,\n        \"feedback\": \"נכון! התנאי else מתבצע כל פעם, ולכן z גדל ב-2 ארבע פעמים.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"בדוק כמה פעמים מתבצע else (כאשר num ≠ 3).\"\n      }\n    ]\n  }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)\n", "role": "skip", "tags": ["remove-input"]}, {"i": 46, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = '''\n[\n  {\n    \"question\": \"כמה איטרציות תבצע לולאת ה-for בקוד לעיל?\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 0,\n        \"correct\": true,\n        \"feedback\": \"נכון! range(10, 20, -1) לא מפיקה אף ערך כי הכיוון הפוך.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"נסה לבדוק אם הכיוון של הטווח (מה-10 עד 20 עם צעד שלילי) אפשרי.\"\n      }\n    ]\n  }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)\n", "role": "skip", "tags": ["remove-input"]}, {"i": 49, "code": "%%html\n<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/QbCIn1Mw4QE\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen><\/iframe>", "role": "skip", "tags": ["remove-input"]}, {"i": 51, "code": "%%html\n<iframe width=\"800\" height=\"500\" frameborder=\"0\" src=\"https://pythontutor.com/iframe-embed.html#code=grades_lst%20%3D%20%5B90,%20100,%2085,%2085,%2075,%2095%5D%0A%0A%23%20for%20grade%20in%20grades_lst%3A%0A%23%20%20%20%20%20print%28grade%29%0An%20%3D%20len%28grades_lst%29%0Afor%20i%20in%20range%28n%29%3A%0A%20%20%20%20print%28grades_lst%5Bi%5D%29&codeDivHeight=400&codeDivWidth=350&cumulative=false&curInstr=0&heapPrimitives=true&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false\"> <\/iframe>", "role": "skip", "tags": ["remove-input"]}, {"i": 53, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = '''\n[\n  {\n    \"question\": \"מה המספר הראשון שמודפס על ידי הפונקציה what?\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 0,\n        \"correct\": true,\n        \"feedback\": \"נכון! האיבר הראשון (3) הוא חיובי ולכן יודפס i=0.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"נסה לבדוק מהו הערך הראשון החיובי ברשימה.\"\n      }\n    ]\n  },\n  {\n    \"question\": \"מה המספר השני שמודפס על ידי הפונקציה what?\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 2,\n        \"correct\": true,\n        \"feedback\": \"נכון! האיבר החיובי הבא נמצא באינדקס 2.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"נסה לעקוב אחרי הלולאה ולזהות מתי lst[i] > 0.\"\n      }\n    ]\n  },\n  {\n    \"question\": \"מה המספר השלישי שמודפס על ידי הפונקציה what?\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 3,\n        \"correct\": true,\n        \"feedback\": \"נכון! זהו אינדקס נוסף של ערך חיובי (6).\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"בדוק את הערכים ברשימה לפי הסדר.\"\n      }\n    ]\n  },\n  {\n    \"question\": \"מה המספר הרביעי שמודפס על ידי הפונקציה what?\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 6,\n        \"correct\": true,\n        \"feedback\": \"נכון! הערך החיובי האחרון הוא באינדקס 6 (המספר 1).\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"עבור כל איבר ברשימה, בדוק האם הוא חיובי והוסף את האינדקס שלו.\"\n      }\n    ]\n  }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)\n", "role": "skip", "tags": ["remove-input"]}, {"i": 55, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = '''\n[\n  {\n    \"question\": \"כמה שורות ידפיס הקוד?\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 3,\n        \"correct\": true,\n        \"feedback\": \"נכון! 4 מדידות נותנות 3 הפרשים, ולכן הלולאה רצה עד len(T2) - 1.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"שימו לב לטווח: range(len(T2) - 1) הוא range(3).\"\n      }\n    ]\n  },\n  {\n    \"question\": \"מה תהיה השורה האחרונה שתודפס?\",\n    \"type\": \"many_choice\",\n    \"answers\": [\n      {\n        \"answer\": \"5.0\",\n        \"correct\": true,\n        \"feedback\": \"נכון! 55.0 - 50.0 הוא 5.0, והחיסור של שני מספרים עשרוניים נותן מספר עשרוני.\"\n      },\n      {\n        \"answer\": \"5\",\n        \"correct\": false,\n        \"feedback\": \"כמעט. האיברים ברשימה הם מספרים עשרוניים (float), ולכן גם ההפרש עשרוני.\"\n      },\n      {\n        \"answer\": \"55.0\",\n        \"correct\": false,\n        \"feedback\": \"לא נכון. מודפס ההפרש בין שתי מדידות, לא המדידה עצמה.\"\n      },\n      {\n        \"answer\": \"15.0\",\n        \"correct\": false,\n        \"feedback\": \"לא נכון. בכל איטרציה מחסרים שתי מדידות סמוכות בלבד.\"\n      }\n    ]\n  },\n  {\n    \"question\": \"מה יקרה אם הלולאה תעבור על כל האינדקסים של הרשימה, כלומר ארבע איטרציות במקום שלוש?\",\n    \"type\": \"many_choice\",\n    \"answers\": [\n      {\n        \"answer\": \"יודפסו שלוש שורות ואז תתקבל שגיאת IndexError\",\n        \"correct\": true,\n        \"feedback\": \"נכון! באיטרציה האחרונה i שווה 3, ו-T2[i + 1] הוא T2[4], מחוץ לרשימה.\"\n      },\n      {\n        \"answer\": \"יודפסו ארבע שורות\",\n        \"correct\": false,\n        \"feedback\": \"לא נכון. נסו לחשב מה זה T2[i + 1] כש-i שווה 3.\"\n      },\n      {\n        \"answer\": \"יודפסו שלוש שורות והלולאה תסתיים כרגיל\",\n        \"correct\": false,\n        \"feedback\": \"לא נכון. נסו לחשב מה זה T2[i + 1] כש-i שווה 3.\"\n      },\n      {\n        \"answer\": \"לא יודפס כלום\",\n        \"correct\": false,\n        \"feedback\": \"לא נכון. שלוש האיטרציות הראשונות תקינות.\"\n      }\n    ]\n  }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 57, "code": "T2 = [20.0, 40.0, 50.0, 55.0]   # temperature of the cold body, once a minute\nrises = []                          # before the loop: an empty list\nfor i in range(len(T2) - 1):\n    rises.append(T2[i + 1] - T2[i]) # every round: add one difference\nprint(rises)                        # after the loop: the full list", "role": "visible", "tags": []}, {"i": 60, "code": "T2 = [20.0, 40.0, 50.0, 55.0]\n\nfor i in range(len(T2)):\n    print(i, T2[i])\n\nprint(\"---\")\n\nfor i, T in enumerate(T2):\n    print(i, T)", "role": "visible", "tags": []}, {"i": 62, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = '''\n[\n  {\n    \"question\": \"מה המספר הראשון שיודפס?\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 2,\n        \"correct\": true,\n        \"feedback\": \"נכון! הטמפרטורה הראשונה מעל 45 היא 50.0, באינדקס 2.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"שימו לב: מודפס האינדקס i ולא הטמפרטורה T.\"\n      }\n    ]\n  },\n  {\n    \"question\": \"כמה שורות יודפסו?\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 2,\n        \"correct\": true,\n        \"feedback\": \"נכון! רק 50.0 ו-55.0 גדולות מ-45, ולכן יודפסו 2 ו-3.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"ספרו כמה טמפרטורות ברשימה גדולות מ-45.\"\n      }\n    ]\n  }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}]}</script>
+<link rel="stylesheet" href="../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

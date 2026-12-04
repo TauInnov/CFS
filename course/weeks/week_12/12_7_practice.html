@@ -643,7 +643,7 @@
   <section id="id1">
 <h1><span class="section-number">12.7. </span>תרגול מסכם<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
 <p>שתי שאלות שמשלבות כלים מסעיף 9.7 ומשבוע 12. שאלה 1 עוסקת בהולכת שגיאות. שאלה 2 היא שאלה מלאה שמתחילה בתיאור פיזיקלי ומסתיימת בקוד: מודל של גוף מתקרר, χ² של המודל מול מדידות, ובחירת הפרמטר הטוב ביותר מתוך רשימת ערכים. לכל שאלה יש תא עבודה ופתרון מלא בהמשך. נסו לפתור לבד לפני שאתם פותחים את הפתרון.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-1 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -661,7 +661,7 @@
 <div class="math notranslate nohighlight">
 \[\Delta R = \left|\frac{dR}{dv_0}\right| \Delta v_0, \qquad \frac{dR}{dv_0} = \frac{2 v_0 \sin(2\theta)}{g}\]</div>
 <p>כאשר <span class="math notranslate nohighlight">\(\Delta v_0\)</span> היא שגיאת הממוצע ‎<code class="docutils literal notranslate"><span class="pre">v0_sem</span></code>‎. מהו הטווח התאורטי, בצורה ‎<code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">±</span> <span class="pre">dR</span></code>‎?</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-3 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># question 1: your code here</span>
 </pre></div>
@@ -697,7 +697,7 @@
 <p><strong>ב.</strong> ‎<code class="docutils literal notranslate"><span class="pre">chi2_of(k,</span> <span class="pre">T0,</span> <span class="pre">minutes,</span> <span class="pre">T_meas,</span> <span class="pre">dT)</span></code>‎ מחזירה את χ² של המודל מול המדידות, כלומר את הסכום של ‎<code class="docutils literal notranslate"><span class="pre">((T_meas</span> <span class="pre">-</span> <span class="pre">model(T0,</span> <span class="pre">k,</span> <span class="pre">minutes))</span> <span class="pre">/</span> <span class="pre">dT)**2</span></code>‎ על כל המדידות.</p>
 <p><strong>ג.</strong> ‎<code class="docutils literal notranslate"><span class="pre">best_k(k_values,</span> <span class="pre">T0,</span> <span class="pre">minutes,</span> <span class="pre">T_meas,</span> <span class="pre">dT)</span></code>‎ מחזירה את הערך מתוך ‎<code class="docutils literal notranslate"><span class="pre">k_values</span></code>‎ שעבורו χ² הקטן ביותר.</p>
 <p>שלוש שורות ההדפסה בסוף התא בודקות את שלושת הסעיפים מול דוגמאות שאפשר לחשב בראש.</p>
-<div class="cell tag_raises-exception tag_remove-output docutils container">
+<div class="cell tag_raises-exception tag_remove-output cfs-cell-6 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">model</span><span class="p">(</span><span class="n">T0</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">minutes</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Temperature (deg C) after minutes; minutes can be an array."""</span>
@@ -790,6 +790,10 @@
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["numpy", "pandas"], "modules": ["numpy", "pandas"], "files": ["lab_measurements.csv"], "cells": [{"i": 1, "code": "import numpy as np\nimport pandas as pd\n\ng = 9.8\ndf = pd.read_csv(\"lab_measurements.csv\")\ndf_clean = df.dropna()", "role": "visible", "tags": []}, {"i": 3, "code": "# question 1: your code here\n", "role": "visible", "tags": []}, {"i": 6, "code": "def model(T0, k, minutes):\n    \"\"\"Temperature (deg C) after minutes; minutes can be an array.\"\"\"\n    pass   # part a: replace with your code\n\n\ndef chi2_of(k, T0, minutes, T_meas, dT):\n    \"\"\"chi2 of the model with T0 and k against T_meas with errors dT.\"\"\"\n    pass   # part b\n\n\ndef best_k(k_values, T0, minutes, T_meas, dT):\n    \"\"\"The value in k_values with the smallest chi2.\"\"\"\n    pass   # part c\n\n\nminutes_test = np.array([0, 1, 2])\nT_test = np.array([60.0, 41.0, 29.0])\n# expected: [60. 40. 30.]\nprint(model(60.0, 0.5, minutes_test))\n# expected: 2.0\nprint(chi2_of(0.5, 60.0, minutes_test, T_test, 1.0))\n# expected: 0.5\nprint(best_k([0.4, 0.5, 0.6], 60.0, minutes_test, T_test, 1.0))", "role": "visible", "tags": ["raises-exception", "remove-output"]}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

@@ -665,7 +665,7 @@
 משתנים אשר לא שייכים לאף פונקציה נקראים משתנים גלובליים (global).</p>
 <p>בואו נראה דוגמה לכך.
 הנה פונקציה שמגדירה משתנה בתוך הפונקציה.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-7 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">my_func</span><span class="p">():</span>
     <span class="n">n</span><span class="o">=</span><span class="mi">5</span>
@@ -674,7 +674,7 @@
 </div>
 </div>
 <p>כעת נגדיר משתנה מחוץ לפונקציה בשם n:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-9 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n</span><span class="o">=</span><span class="mi">6</span>
 </pre></div>
@@ -682,7 +682,7 @@
 </div>
 </div>
 <p>מדובר בשני משתנים שונים לחלוטין עבור המחשב. יש את <code class="docutils literal notranslate"><span class="pre">n</span></code> הגלובלי ואת ה<code class="docutils literal notranslate"><span class="pre">n</span></code> של הפונקציה <code class="docutils literal notranslate"><span class="pre">my_func</span></code>. שינוי באחד לא ישנה את השני.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-11 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="mi">6</span>
 <span class="n">my_func</span><span class="p">()</span>
@@ -697,20 +697,20 @@
 </div>
 </div>
 <p><strong>צפו בסרטון הבא המדגים כיצד פרמטרים עוברים בין scopes</strong></p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-13 docutils container">
 <div class="cell_output docutils container">
 <div class="output text_html"><iframe width="560" height="315" src="https://www.youtube.com/embed/YKBTuyCLuPo?si=7GYEZtkwq278KDx_" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div></div>
 </div>
 <p><strong>לנוחיותכם חלונית עם הקוד שראינו בסרטון בpython tutor. מוזמנים להריץ בעצמכם:</strong></p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-15 docutils container">
 <div class="cell_output docutils container">
 <div class="output text_html"><iframe width="800" height="500" frameborder="0" src="https://pythontutor.com/iframe-embed.html#code=def%20max3_v1%28a,b,c%29%3A%0A%20%20%20%20if%20a%20%3E%20b%3A%0A%20%20%20%20%20%20%20%20if%20a%20%3E%20c%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20a%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20c%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20if%20b%20%3E%20c%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20b%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20c%0A%0Aa%20%3D%201%0Ab%20%3D%202%0Ac%20%3D%203%0Aresult%20%3D%20max3_v1%28a,b,c%29&codeDivHeight=400&codeDivWidth=350&cumulative=false&curInstr=0&heapPrimitives=true&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false"> </iframe>
 </div></div>
 </div>
 <p>בסרטון ראינו איך הפרמטרים הפורמליים של הפונקציה מקבלים את הערכים שמועברים אליה בזמן הקריאה.</p>
 <p>הנה פונקציה שמשנה את הפרמטר הלוקאלי שלה <code class="docutils literal notranslate"><span class="pre">n</span></code> (מגדילה אותו ב-1). אחרי ההגדרה מופיעות שלוש שורות הדפסה. ענו על השאלות שאחרי הקוד לפני שאתם מריצים אותו.</p>
-<div class="cell tag_remove-output docutils container">
+<div class="cell tag_remove-output cfs-cell-18 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">add1</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
     <span class="n">n</span> <span class="o">=</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span>
@@ -725,10 +725,10 @@
 </div>
 </div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-19 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="nhyPxJUvqAxI" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#nhyPxJUvqAxI {
+<div class="output text_html"><div id="glMPkXwbElfD" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#glMPkXwbElfD {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -951,7 +951,7 @@
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsnhyPxJUvqAxI=[{"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4?", "type": "numeric", "answers": [{"type": "value", "value": 7, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"type": "default", "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
+</style></div><script type="application/javascript">var questionsglMPkXwbElfD=[{"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4?", "type": "numeric", "answers": [{"type": "value", "value": 7, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"type": "default", "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2013,8 +2013,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("nhyPxJUvqAxI")) {
-    show_questions(questionsnhyPxJUvqAxI, nhyPxJUvqAxI);
+  if (document.getElementById("glMPkXwbElfD")) {
+    show_questions(questionsglMPkXwbElfD, glMPkXwbElfD);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2026,10 +2026,10 @@ function try_show() {
 }
 </script></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-20 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="XSHvPqjHerLN" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#XSHvPqjHerLN {
+<div class="output text_html"><div id="ryXySidQgqvG" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#ryXySidQgqvG {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -2252,7 +2252,7 @@ function try_show() {
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsXSHvPqjHerLN=[{"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05e9\u05e0\u05d9\u05d9\u05d4?", "type": "numeric", "answers": [{"type": "value", "value": 7, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"type": "default", "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
+</style></div><script type="application/javascript">var questionsryXySidQgqvG=[{"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05e9\u05e0\u05d9\u05d9\u05d4?", "type": "numeric", "answers": [{"type": "value", "value": 7, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"type": "default", "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -3314,8 +3314,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("XSHvPqjHerLN")) {
-    show_questions(questionsXSHvPqjHerLN, XSHvPqjHerLN);
+  if (document.getElementById("ryXySidQgqvG")) {
+    show_questions(questionsryXySidQgqvG, ryXySidQgqvG);
   } else {
     setTimeout(try_show, 200);
   }
@@ -3327,10 +3327,10 @@ function try_show() {
 }
 </script></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-21 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="BtrQThfHsFpk" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#BtrQThfHsFpk {
+<div class="output text_html"><div id="tZsUORBqFuQN" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#tZsUORBqFuQN {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -3553,7 +3553,7 @@ function try_show() {
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsBtrQThfHsFpk=[{"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05e9\u05dc\u05d9\u05e9\u05d9\u05ea?", "type": "numeric", "answers": [{"type": "value", "value": 6, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"type": "default", "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
+</style></div><script type="application/javascript">var questionstZsUORBqFuQN=[{"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05e9\u05dc\u05d9\u05e9\u05d9\u05ea?", "type": "numeric", "answers": [{"type": "value", "value": 6, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"type": "default", "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -4615,8 +4615,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("BtrQThfHsFpk")) {
-    show_questions(questionsBtrQThfHsFpk, BtrQThfHsFpk);
+  if (document.getElementById("tZsUORBqFuQN")) {
+    show_questions(questionstZsUORBqFuQN, tZsUORBqFuQN);
   } else {
     setTimeout(try_show, 200);
   }
@@ -4638,7 +4638,7 @@ function try_show() {
 <section id="id3">
 <h2><span class="section-number">5.2.3. </span>משתנים מקומיים וגלובליים<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>שלוש דוגמאות קצרות מסכמות את מה שראינו. משתנה מקומי (local) קיים רק בתוך הפונקציה שבה הוא הוגדר, ולכן אי אפשר לגשת אליו מבחוץ:</p>
-<div class="cell tag_raises-exception docutils container">
+<div class="cell tag_raises-exception cfs-cell-26 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">my_func</span><span class="p">():</span>
     <span class="n">local_var</span> <span class="o">=</span> <span class="mi">6</span>
@@ -4662,7 +4662,7 @@ function try_show() {
 </div>
 </div>
 <p>לעומת זאת, משתנה גלובלי (global) מוגדר מחוץ לפונקציות, ולכן אפשר להשתמש בו מכל מקום בתוכנית – גם מתוך פונקציות.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-28 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">global_var</span> <span class="o">=</span> <span class="mi">6</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">my_func</span><span class="p">():</span>
@@ -4679,7 +4679,7 @@ function try_show() {
 </div>
 </div>
 <p>שימו לב! אם בתוך פונקציה נגדיר משתנה בשם זהה למשתנה גלובלי, המשתנה המקומי “מסתיר” את הגלובלי, והקוד בפונקציה יתייחס אך ורק אליו.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-30 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">var</span> <span class="o">=</span> <span class="mi">6</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">my_func</span><span class="p">():</span>
@@ -4703,7 +4703,7 @@ function try_show() {
 <p>השאלה המעניינת היא – <strong>האם הפונקציה יכולה לשנות את האובייקט שהיא מקבלת כפרמטר?</strong>
 מדובר בדיוק במקרה שראינו בפרק הקודם - שני שמות מצביעים לאותו אובייקט.</p>
 <p>כלומר, היכולת לשנות תלויה בסוג האובייקט: אם מדובר באובייקט immutable, הפונקציה לא תוכל לשנות אותו. לעומת זאת, אם האובייקט שהועבר כקלט הוא mutable, הפונקציה כן יכולה לבצע עליו שינויים, ו<strong>שינויים אלו יישארו בתוקף גם לאחר שהפונקציה סיימה לרוץ</strong>.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-33 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">func</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
     <span class="n">x</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span>
@@ -4768,10 +4768,10 @@ function try_show() {
 </pre></div>
 </div>
 <p>ענו על השאלות לפני שאתם מריצים את הקוד.</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-40 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="tkakGHhLZlpL" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#tkakGHhLZlpL {
+<div class="output text_html"><div id="cOIdDjYvVbuC" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#cOIdDjYvVbuC {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -4994,7 +4994,7 @@ function try_show() {
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionstkakGHhLZlpL=[{"question": "\u05de\u05d4\u05d5 \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 \u05e9\u05de\u05d5\u05d3\u05e4\u05e1\u05ea \u05d1\u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4?", "type": "numeric", "answers": [{"type": "value", "value": 80.0, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! cooled \u05d1\u05d5\u05e0\u05d4 \u05e8\u05e9\u05d9\u05de\u05d4 \u05d7\u05d3\u05e9\u05d4 \u05d5\u05de\u05d7\u05d6\u05d9\u05e8\u05d4 \u05d0\u05d5\u05ea\u05d4, \u05d5\u05d4\u05e8\u05e9\u05d9\u05de\u05d4 a \u05dc\u05d0 \u05d4\u05e9\u05ea\u05e0\u05ea\u05d4."}, {"type": "default", "feedback": "cooled \u05dc\u05d0 \u05db\u05d5\u05ea\u05d1\u05ea \u05dc\u05ea\u05d5\u05da \u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05e9\u05e7\u05d9\u05d1\u05dc\u05d4, \u05d0\u05dc\u05d0 \u05d1\u05d5\u05e0\u05d4 \u05e8\u05e9\u05d9\u05de\u05d4 \u05d7\u05d3\u05e9\u05d4."}]}, {"question": "\u05de\u05d4\u05d5 \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 \u05e9\u05de\u05d5\u05d3\u05e4\u05e1\u05ea \u05d1\u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05e9\u05dc\u05d9\u05e9\u05d9\u05ea?", "type": "numeric", "answers": [{"type": "value", "value": 50.0, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! cool_all \u05db\u05d5\u05ea\u05d1\u05ea \u05dc\u05ea\u05d5\u05da \u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05e2\u05e6\u05de\u05d4 \u05d3\u05e8\u05da \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1, \u05d5\u05dc\u05db\u05df a \u05d4\u05e9\u05ea\u05e0\u05ea\u05d4."}, {"type": "default", "feedback": "\u05d4\u05e9\u05d5\u05e8\u05d4 temps[i] = ... \u05db\u05d5\u05ea\u05d1\u05ea \u05dc\u05ea\u05d5\u05da \u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05e9\u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 \u05e7\u05d9\u05d1\u05dc\u05d4, \u05d5\u05d6\u05d5 \u05d0\u05d5\u05ea\u05d4 \u05e8\u05e9\u05d9\u05de\u05d4 \u05db\u05de\u05d5 a."}]}, {"question": "\u05de\u05d4\u05d5 \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 \u05e9\u05de\u05d5\u05d3\u05e4\u05e1\u05ea \u05d1\u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05d0\u05d7\u05e8\u05d5\u05e0\u05d4?", "type": "numeric", "answers": [{"type": "value", "value": 50.0, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! cooled \u05d4\u05d7\u05d6\u05d9\u05e8\u05d4 \u05e8\u05e9\u05d9\u05de\u05d4 \u05d7\u05d3\u05e9\u05d4, \u05d0\u05d1\u05dc \u05d0\u05e3 \u05de\u05e9\u05ea\u05e0\u05d4 \u05dc\u05d0 \u05e7\u05d9\u05d1\u05dc \u05d0\u05d5\u05ea\u05d4, \u05d5\u05dc\u05db\u05df \u05d4\u05e7\u05e8\u05d9\u05d0\u05d4 \u05dc\u05d0 \u05d4\u05e9\u05e4\u05d9\u05e2\u05d4 \u05e2\u05dc a."}, {"type": "default", "feedback": "cooled \u05dc\u05d0 \u05de\u05e9\u05e0\u05d4 \u05d0\u05ea \u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05e9\u05e7\u05d9\u05d1\u05dc\u05d4, \u05d5\u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05d4\u05d7\u05d3\u05e9\u05d4 \u05e9\u05d4\u05d9\u05d0 \u05d4\u05d7\u05d6\u05d9\u05e8\u05d4 \u05dc\u05d0 \u05e0\u05e9\u05de\u05e8\u05d4 \u05d1\u05d0\u05e3 \u05de\u05e9\u05ea\u05e0\u05d4."}]}];
+</style></div><script type="application/javascript">var questionscOIdDjYvVbuC=[{"question": "\u05de\u05d4\u05d5 \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 \u05e9\u05de\u05d5\u05d3\u05e4\u05e1\u05ea \u05d1\u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4?", "type": "numeric", "answers": [{"type": "value", "value": 80.0, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! cooled \u05d1\u05d5\u05e0\u05d4 \u05e8\u05e9\u05d9\u05de\u05d4 \u05d7\u05d3\u05e9\u05d4 \u05d5\u05de\u05d7\u05d6\u05d9\u05e8\u05d4 \u05d0\u05d5\u05ea\u05d4, \u05d5\u05d4\u05e8\u05e9\u05d9\u05de\u05d4 a \u05dc\u05d0 \u05d4\u05e9\u05ea\u05e0\u05ea\u05d4."}, {"type": "default", "feedback": "cooled \u05dc\u05d0 \u05db\u05d5\u05ea\u05d1\u05ea \u05dc\u05ea\u05d5\u05da \u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05e9\u05e7\u05d9\u05d1\u05dc\u05d4, \u05d0\u05dc\u05d0 \u05d1\u05d5\u05e0\u05d4 \u05e8\u05e9\u05d9\u05de\u05d4 \u05d7\u05d3\u05e9\u05d4."}]}, {"question": "\u05de\u05d4\u05d5 \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 \u05e9\u05de\u05d5\u05d3\u05e4\u05e1\u05ea \u05d1\u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05e9\u05dc\u05d9\u05e9\u05d9\u05ea?", "type": "numeric", "answers": [{"type": "value", "value": 50.0, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! cool_all \u05db\u05d5\u05ea\u05d1\u05ea \u05dc\u05ea\u05d5\u05da \u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05e2\u05e6\u05de\u05d4 \u05d3\u05e8\u05da \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1, \u05d5\u05dc\u05db\u05df a \u05d4\u05e9\u05ea\u05e0\u05ea\u05d4."}, {"type": "default", "feedback": "\u05d4\u05e9\u05d5\u05e8\u05d4 temps[i] = ... \u05db\u05d5\u05ea\u05d1\u05ea \u05dc\u05ea\u05d5\u05da \u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05e9\u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 \u05e7\u05d9\u05d1\u05dc\u05d4, \u05d5\u05d6\u05d5 \u05d0\u05d5\u05ea\u05d4 \u05e8\u05e9\u05d9\u05de\u05d4 \u05db\u05de\u05d5 a."}]}, {"question": "\u05de\u05d4\u05d5 \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 \u05e9\u05de\u05d5\u05d3\u05e4\u05e1\u05ea \u05d1\u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05d0\u05d7\u05e8\u05d5\u05e0\u05d4?", "type": "numeric", "answers": [{"type": "value", "value": 50.0, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! cooled \u05d4\u05d7\u05d6\u05d9\u05e8\u05d4 \u05e8\u05e9\u05d9\u05de\u05d4 \u05d7\u05d3\u05e9\u05d4, \u05d0\u05d1\u05dc \u05d0\u05e3 \u05de\u05e9\u05ea\u05e0\u05d4 \u05dc\u05d0 \u05e7\u05d9\u05d1\u05dc \u05d0\u05d5\u05ea\u05d4, \u05d5\u05dc\u05db\u05df \u05d4\u05e7\u05e8\u05d9\u05d0\u05d4 \u05dc\u05d0 \u05d4\u05e9\u05e4\u05d9\u05e2\u05d4 \u05e2\u05dc a."}, {"type": "default", "feedback": "cooled \u05dc\u05d0 \u05de\u05e9\u05e0\u05d4 \u05d0\u05ea \u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05e9\u05e7\u05d9\u05d1\u05dc\u05d4, \u05d5\u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05d4\u05d7\u05d3\u05e9\u05d4 \u05e9\u05d4\u05d9\u05d0 \u05d4\u05d7\u05d6\u05d9\u05e8\u05d4 \u05dc\u05d0 \u05e0\u05e9\u05de\u05e8\u05d4 \u05d1\u05d0\u05e3 \u05de\u05e9\u05ea\u05e0\u05d4."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -6056,8 +6056,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("tkakGHhLZlpL")) {
-    show_questions(questionstkakGHhLZlpL, tkakGHhLZlpL);
+  if (document.getElementById("cOIdDjYvVbuC")) {
+    show_questions(questionscOIdDjYvVbuC, cOIdDjYvVbuC);
   } else {
     setTimeout(try_show, 200);
   }
@@ -6089,7 +6089,7 @@ function try_show() {
 </pre></div>
 </div>
 <p>קראו את הקוד <strong>לפני</strong> שאתם מריצים אותו. מצאו את שלוש השגיאות, תקנו אותן, והסבירו במשפט אחד מה הבעיה בכל אחת. איזו שגיאה תראו ראשונה כשתריצו את הקוד, ואילו שגיאות היא מסתירה?</p>
-<div class="cell tag_remove-output docutils container">
+<div class="cell tag_remove-output cfs-cell-43 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">cool</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
     <span class="n">T</span> <span class="o">=</span> <span class="n">T</span> <span class="o">-</span> <span class="n">k</span> <span class="o">*</span> <span class="p">(</span><span class="n">T</span> <span class="o">-</span> <span class="mi">20</span><span class="p">)</span>
@@ -6140,7 +6140,7 @@ function try_show() {
 <li><p>‏‎<code class="docutils literal notranslate"><span class="pre">calibrated(temps,</span> <span class="pre">dT)</span></code>‎ מחזירה רשימה חדשה שבה כל איבר גדול ב-<code class="docutils literal notranslate"><span class="pre">dT</span></code>, ולא משנה את <code class="docutils literal notranslate"><span class="pre">temps</span></code>.</p></li>
 </ol>
 <p>שלוש שורות ההדפסה בתחתית התא בודקות את שתי הפונקציות. השוו את הפלט לערכים שבהערות.</p>
-<div class="cell tag_remove-output docutils container">
+<div class="cell tag_remove-output cfs-cell-46 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">calibrate_all</span><span class="p">(</span><span class="n">temps</span><span class="p">,</span> <span class="n">dT</span><span class="p">):</span>
     <span class="c1"># delete pass and fill in your code below</span>
@@ -6206,6 +6206,10 @@ function try_show() {
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": [], "modules": [], "files": [], "cells": [{"i": 0, "code": "%%html\n<!-- RTL Fix the jupyter notebook 7  -->\n<style>\n    .jp-RenderedHTMLCommon {\n        padding-top: 2em !important;\n  }   \n    .jp-RenderedHTMLCommon, .jp-RenderedHTMLCommon * {\n        direction: rtl !important;\n        text-align:right !important;\n  }\n    .jp-MarkdownCell .jp-InputArea-editor {\n        direction: rtl !important; \n        text-align:right !important;\n        padding-top: 2em !important;\n  } \n\n .jp-RenderedHTMLCommon code, .jp-RenderedHTMLCommon code span {\n        text-align:left !important;\n        direction: ltr !important;\n        unicode-bidi: embed !important;\n\n    }\n    .jp-RenderedHTMLCommon pre:has(code) {\n      direction: ltr !important;\n      text-align: left!important;\n    }\n\n<\/style> ", "role": "skip", "tags": ["remove-cell"]}, {"i": 1, "code": "%%html\n<script>\n(function() {\n  // Create the toggle button\n  const rtlButton = document.createElement(\"button\");\n  rtlButton.textContent = \"Toggle LTR\";\n  rtlButton.id = \"top-rtl-toggle\";\n  rtlButton.style.marginLeft = \"8px\";\n  rtlButton.style.padding = \"4px 10px\";\n  rtlButton.style.fontSize = \"14px\";\n  rtlButton.style.cursor = \"pointer\";\n\n  // State\n  var rtlActive = false;\n\n  // Styling function\n  var applyStyleToEditor = (editor) => {\n    if (!editor) return;\n    var direction = getComputedStyle(editor).getPropertyValue('direction')=='rtl' ? 'ltr' : 'rtl';\n    var text_align = getComputedStyle(editor).getPropertyValue('text-align')=='right' ? 'left' : 'right';\n    editor.style.setProperty('direction', direction, 'important');\n    editor.style.setProperty('text-align', text_align, 'important');\n  };\n\n  // Toggle logic\n  rtlButton.onclick = () => {\n    rtlActive = !rtlActive;\n    rtlButton.textContent = rtlActive ? \"Toggle LTR\" : \"Toggle RTL\";\n    document.querySelectorAll('.jp-MarkdownCell .jp-InputArea-editor').forEach(applyStyleToEditor);\n    document.querySelectorAll('.jp-RenderedHTMLCommon code, .jp-RenderedHTMLCommon code span').forEach(applyStyleToEditor);\n    document.querySelectorAll('jp-RenderedHTMLCommon, .jp-RenderedHTMLCommon *').forEach(applyStyleToEditor);\n  };\n\n  // Watch for focus into editing Markdown cells\n  // document.addEventListener('focusin', (event) => {\n  //   const editor = event.target.closest('.jp-MarkdownCell .jp-InputArea-editor');\n  //    if (editor) applyStyleToEditor(editor);\n  // });\n\n  // Insert into top toolbar if not already present\n  var insertIntoToolbar = () => {\n    const toolbar = document.querySelector('.jp-NotebookPanel-toolbar');\n    if (toolbar && !document.getElementById(\"top-rtl-toggle\")) {\n      toolbar.appendChild(rtlButton);\n    } else {\n      // Try again in a moment if toolbar isn't ready yet\n      setTimeout(insertIntoToolbar, 300);\n    }\n  };\n\n  insertIntoToolbar();\n})();\n<\/script>", "role": "skip", "tags": ["remove-cell"]}, {"i": 7, "code": "def my_func():\n    n=5", "role": "visible", "tags": []}, {"i": 9, "code": "n=6", "role": "visible", "tags": []}, {"i": 11, "code": "n = 6\nmy_func()\nprint(n) # we will get 6 because we didn't change the global n.", "role": "visible", "tags": []}, {"i": 13, "code": "%%html\n<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/YKBTuyCLuPo?si=7GYEZtkwq278KDx_\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen><\/iframe>", "role": "skip", "tags": ["remove-input"]}, {"i": 15, "code": "%%html\n<iframe width=\"800\" height=\"500\" frameborder=\"0\" src=\"https://pythontutor.com/iframe-embed.html#code=def%20max3_v1%28a,b,c%29%3A%0A%20%20%20%20if%20a%20%3E%20b%3A%0A%20%20%20%20%20%20%20%20if%20a%20%3E%20c%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20a%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20c%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20if%20b%20%3E%20c%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20b%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20c%0A%0Aa%20%3D%201%0Ab%20%3D%202%0Ac%20%3D%203%0Aresult%20%3D%20max3_v1%28a,b,c%29&codeDivHeight=400&codeDivWidth=350&cumulative=false&curInstr=0&heapPrimitives=true&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false\"> <\/iframe>", "role": "skip", "tags": ["remove-input"]}, {"i": 18, "code": "def add1(n):\n    n = n + 1\n    return n\n\nn = 6\n\nprint(add1(6))   # print 1\nprint(add1(n))   # print 2\nprint(n)         # print 3", "role": "visible", "tags": ["remove-output"]}, {"i": 19, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = \\\n'''\n   [{\n    \n        \"question\": \"מה תדפיס שורת ההדפסה הראשונה?\",\n        \"type\": \"numeric\",\n        \"answers\": [\n            {\n                \"type\": \"value\",\n                \"value\": 7,\n                \"correct\": true,\n                \"feedback\": \"נכון!\"\n            },\n            {\n                \"type\": \"default\",\n                \"feedback\": \"לא נכון\"\n            }\n        ]\n    }]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 20, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = \\\n'''\n   [{\n    \n        \"question\": \"מה תדפיס שורת ההדפסה השנייה?\",\n        \"type\": \"numeric\",\n        \"answers\": [\n            {\n                \"type\": \"value\",\n                \"value\": 7,\n                \"correct\": true,\n                \"feedback\": \"נכון!\"\n            },\n            {\n                \"type\": \"default\",\n                \"feedback\": \"לא נכון\"\n            }\n        ]\n    }]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 21, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = \\\n'''\n   [{\n    \n        \"question\": \"מה תדפיס שורת ההדפסה השלישית?\",\n        \"type\": \"numeric\",\n        \"answers\": [\n            {\n                \"type\": \"value\",\n                \"value\": 6,\n                \"correct\": true,\n                \"feedback\": \"נכון!\"\n            },\n            {\n                \"type\": \"default\",\n                \"feedback\": \"לא נכון\"\n            }\n        ]\n    }]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 26, "code": "def my_func():\n    local_var = 6\n\nprint(local_var) # Error", "role": "visible", "tags": ["raises-exception"]}, {"i": 28, "code": "global_var = 6\ndef my_func():\n    print(global_var)\n\nmy_func()", "role": "visible", "tags": []}, {"i": 30, "code": "var = 6\ndef my_func():\n    var = 5\n    print(var)\n\nmy_func()", "role": "visible", "tags": []}, {"i": 33, "code": "def func(x):\n    x.append(9)\n    \na=[4,5,6,7,8]\n\nprint(a)\nfunc(a)\nprint(a)", "role": "visible", "tags": []}, {"i": 40, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = '''\n[\n  {\n    \"question\": \"מהו האיבר הראשון ברשימה שמודפסת בשורת ההדפסה הראשונה?\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 80.0,\n        \"correct\": true,\n        \"feedback\": \"נכון! cooled בונה רשימה חדשה ומחזירה אותה, והרשימה a לא השתנתה.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"cooled לא כותבת לתוך הרשימה שקיבלה, אלא בונה רשימה חדשה.\"\n      }\n    ]\n  },\n  {\n    \"question\": \"מהו האיבר הראשון ברשימה שמודפסת בשורת ההדפסה השלישית?\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 50.0,\n        \"correct\": true,\n        \"feedback\": \"נכון! cool_all כותבת לתוך הרשימה עצמה דרך האינדקס, ולכן a השתנתה.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"השורה temps[i] = ... כותבת לתוך הרשימה שהפונקציה קיבלה, וזו אותה רשימה כמו a.\"\n      }\n    ]\n  },\n  {\n    \"question\": \"מהו האיבר הראשון ברשימה שמודפסת בשורת ההדפסה האחרונה?\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 50.0,\n        \"correct\": true,\n        \"feedback\": \"נכון! cooled החזירה רשימה חדשה, אבל אף משתנה לא קיבל אותה, ולכן הקריאה לא השפיעה על a.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"cooled לא משנה את הרשימה שקיבלה, והרשימה החדשה שהיא החזירה לא נשמרה באף משתנה.\"\n      }\n    ]\n  }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 43, "code": "def cool(T, k):\n    T = T - k * (T - 20)\n\n\ndef cool_all(temps, k):\n    for T in temps:\n        T = cool(T, k)\n\n\ntemps = [80.0, 50.0]\ntemps = cool_all(temps, 0.5)\nprint(temps)", "role": "visible", "tags": ["remove-output"]}, {"i": 46, "code": "def calibrate_all(temps, dT):\n    # delete pass and fill in your code below\n    pass\n\n\ndef calibrated(temps, dT):\n    # delete pass and fill in your code below\n    pass\n\n\ntemps = [20.0, 30.0]\nprint(calibrated(temps, 0.5))   # should print [20.5, 30.5]\nprint(temps)                    # should print [20.0, 30.0]\ncalibrate_all(temps, 0.5)\nprint(temps)                    # should print [20.5, 30.5]", "role": "visible", "tags": ["remove-output"]}]}</script>
+<link rel="stylesheet" href="../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

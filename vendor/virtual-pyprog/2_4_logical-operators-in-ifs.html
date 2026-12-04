@@ -626,7 +626,7 @@
   <section id="id1">
 <h1><span class="section-number">2.5. </span>שימוש באופרטורים לוגיים בתנאים<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
 <p>נניח שאנחנו מעוניינים לבדוק האם משתנים להלן שווים כולם זה לזה.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-4 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">111111111111</span> <span class="o">*</span> <span class="mi">111111111111</span>
 <span class="n">b</span> <span class="o">=</span> <span class="mi">12345679012308641986431</span> <span class="o">+</span> <span class="mi">12345667890</span>
@@ -637,7 +637,7 @@
 </div>
 <p>אפשר כמובן להדפיס את המספרים ולבדוק זאת בעין, אבל המספרים האלו גדולים וזה לא יהיה כיף גדול (וגם אנחנו עלולים לטעות בקלות).</p>
 <p>לעומת זאת, בעזרת שימוש בתנאים, ישנה דרך פשוטה לבדוק אם כל המספרים שווים זה לזה מבלי להדפיס אותם. הנה תוכנית בפייתון שעושה זאת:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-6 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">a</span> <span class="o">==</span> <span class="n">b</span><span class="p">:</span>
     <span class="k">if</span> <span class="n">b</span> <span class="o">==</span> <span class="n">c</span><span class="p">:</span>
@@ -657,7 +657,7 @@
 </div>
 <p>שימו לב שאין צורך לבדוק האם <code class="docutils literal notranslate"><span class="pre">a==c</span></code> כי ברגע שגילינו שגם <code class="docutils literal notranslate"><span class="pre">a==b</span></code> וגם <code class="docutils literal notranslate"><span class="pre">b==c</span></code> מתחייב ש-<code class="docutils literal notranslate"><span class="pre">a==c</span></code> הוא אמת.</p>
 <p>את התוכנית הזאת היה אפשר לכתוב באופן מעט יותר נעים לעין, וגם לחסוך פקודת הדפסה אחת, ע”י שימוש באופרטור הלוגי <code class="docutils literal notranslate"><span class="pre">and</span></code> (וגם):</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-8 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">a</span> <span class="o">==</span> <span class="n">b</span> <span class="ow">and</span> <span class="n">b</span> <span class="o">==</span> <span class="n">c</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"All numbers are equal"</span><span class="p">)</span>
@@ -674,7 +674,7 @@
 </div>
 <p>המילה and משמשת כ”דבק” שמחבר שני תנאים בסיסיים לתנאי אחד מורכב.</p>
 <p>כפי שלמדנו, ניתן לחבר באמצעות <code class="docutils literal notranslate"><span class="pre">and</span></code> יותר מספר ערכים בוליאניים. למשל:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-10 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">111111111111</span> <span class="o">*</span> <span class="mi">111111111111</span>
 <span class="n">b</span> <span class="o">=</span> <span class="mi">12345679012308641986431</span> <span class="o">+</span> <span class="mi">12345667890</span>
@@ -695,7 +695,7 @@
 </div>
 </div>
 <p>באופן דומה, ניתן להשתמש באופרטור הלוגי <code class="docutils literal notranslate"><span class="pre">or</span></code> (או) כדי לבדוק אם <strong>לפחות אחד התנאים מתקיים</strong>. במקרה שלנו, היינו משתמשים ב<code class="docutils literal notranslate"><span class="pre">or</span></code> אילו רצינו לבדוק אם מבין המספרים <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code> ו-<code class="docutils literal notranslate"><span class="pre">c</span></code> יש שניים ששווים זה לזה:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-12 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">a</span> <span class="o">==</span> <span class="n">b</span> <span class="ow">or</span> <span class="n">b</span> <span class="o">==</span> <span class="n">c</span> <span class="ow">or</span> <span class="n">a</span> <span class="o">==</span> <span class="n">c</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"Some of the numbers are equal"</span><span class="p">)</span>
@@ -712,7 +712,7 @@
 </div>
 <p>שימו לב שכדי לבדוק אם יש שני ערכים שווים מבין <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">c</span></code> היינו צריכים לבדוק את כל שלוש האפשרויות, כפי שרואים בקוד.</p>
 <p>הנה עוד דוגמה:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-15 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">12</span>
 <span class="k">if</span> <span class="n">a</span> <span class="o">==</span> <span class="mi">10</span> <span class="ow">or</span> <span class="n">a</span> <span class="o">==</span> <span class="mi">11</span> <span class="ow">or</span> <span class="n">a</span> <span class="o">==</span> <span class="mi">12</span> <span class="ow">or</span> <span class="n">a</span> <span class="o">==</span> <span class="mi">13</span><span class="p">:</span>
@@ -741,10 +741,10 @@
     <span class="nb">print</span><span class="p">(</span><span class="s2">"what a nice day!"</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-19 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="JhzIYAcJmSrS" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#JhzIYAcJmSrS {
+<div class="output text_html"><div id="FSpnVFbRtvrr" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#FSpnVFbRtvrr {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -967,7 +967,7 @@
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsJhzIYAcJmSrS=[{"question": "\u05de\u05d4 \u05d9\u05d3\u05e4\u05d9\u05e1 \u05e7\u05d8\u05e2 \u05d4\u05e7\u05d5\u05d3 \u05d0\u05dd \u05e0\u05d7\u05dc\u05d9\u05e3 \u05d0\u05ea \u05e1\u05d9\u05de\u05e0\u05d9 \u05d4\u05e9\u05d0\u05dc\u05d4 (???) \u05d1'abcde'?", "type": "many_choice", "answers": [{"answer": "\u05dc\u05d0 \u05d9\u05d5\u05d7\u05d6\u05e8 \u05db\u05dc\u05d5\u05dd (None)", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "abcdeabcde", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "!what a nice day", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "abcde", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
+</style></div><script type="application/javascript">var questionsFSpnVFbRtvrr=[{"question": "\u05de\u05d4 \u05d9\u05d3\u05e4\u05d9\u05e1 \u05e7\u05d8\u05e2 \u05d4\u05e7\u05d5\u05d3 \u05d0\u05dd \u05e0\u05d7\u05dc\u05d9\u05e3 \u05d0\u05ea \u05e1\u05d9\u05de\u05e0\u05d9 \u05d4\u05e9\u05d0\u05dc\u05d4 (???) \u05d1'abcde'?", "type": "many_choice", "answers": [{"answer": "\u05dc\u05d0 \u05d9\u05d5\u05d7\u05d6\u05e8 \u05db\u05dc\u05d5\u05dd (None)", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "abcdeabcde", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "!what a nice day", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "abcde", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2029,8 +2029,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("JhzIYAcJmSrS")) {
-    show_questions(questionsJhzIYAcJmSrS, JhzIYAcJmSrS);
+  if (document.getElementById("FSpnVFbRtvrr")) {
+    show_questions(questionsFSpnVFbRtvrr, FSpnVFbRtvrr);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2042,10 +2042,10 @@ function try_show() {
 }
 </script></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-20 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="APzfdtNgOnAB" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#APzfdtNgOnAB {
+<div class="output text_html"><div id="ZUPXrlnonkgz" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#ZUPXrlnonkgz {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -2268,7 +2268,7 @@ function try_show() {
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsAPzfdtNgOnAB=[{"question": "\u05e2\u05d1\u05d5\u05e8 \u05e2\u05e8\u05da \u05db\u05dc\u05e9\u05d4\u05d5 \u05e9\u05dc st, \u05d4\u05d0\u05dd \u05d9\u05d9\u05ea\u05db\u05df \u05db\u05d9 \u05e0\u05d2\u05d9\u05e2 \u05dcelif \u05d5\u05d4\u05ea\u05e0\u05d0\u05d9 \u05d4\u05e9\u05e0\u05d9 \u05d1\u05d5 (\u05dc\u05d0\u05d7\u05e8 \u05d4or) \u05d9\u05d4\u05d9\u05d4 \u05e0\u05db\u05d5\u05df?", "type": "many_choice", "answers": [{"answer": "\u05db\u05df", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05d4\u05d0\u05dd \u05e0\u05d2\u05d9\u05e2 \u05dcelif \u05d0\u05dd 'A' \u05d4\u05d5\u05d0 \u05d4\u05ea\u05d5 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05de\u05d7\u05e8\u05d5\u05d6\u05ea?"}, {"answer": "\u05dc\u05d0", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d0\u05dd 'A' \u05d4\u05d5\u05d0 \u05d4\u05ea\u05d5 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05de\u05d7\u05e8\u05d5\u05d6\u05ea, \u05d0\u05d6 \u05d4\u05d5\u05d0 \u05d1\u05d5\u05d5\u05d3\u05d0\u05d9 \u05e0\u05de\u05e6\u05d0 \u05d1\u05de\u05d7\u05e8\u05d5\u05d6\u05ea. \u05dc\u05db\u05df \u05d4if \u05d9\u05ea\u05e7\u05d9\u05d9\u05dd \u05d5\u05dc\u05d0 \u05e0\u05d2\u05d9\u05e2 \u05dcelif."}]}];
+</style></div><script type="application/javascript">var questionsZUPXrlnonkgz=[{"question": "\u05e2\u05d1\u05d5\u05e8 \u05e2\u05e8\u05da \u05db\u05dc\u05e9\u05d4\u05d5 \u05e9\u05dc st, \u05d4\u05d0\u05dd \u05d9\u05d9\u05ea\u05db\u05df \u05db\u05d9 \u05e0\u05d2\u05d9\u05e2 \u05dcelif \u05d5\u05d4\u05ea\u05e0\u05d0\u05d9 \u05d4\u05e9\u05e0\u05d9 \u05d1\u05d5 (\u05dc\u05d0\u05d7\u05e8 \u05d4or) \u05d9\u05d4\u05d9\u05d4 \u05e0\u05db\u05d5\u05df?", "type": "many_choice", "answers": [{"answer": "\u05db\u05df", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05d4\u05d0\u05dd \u05e0\u05d2\u05d9\u05e2 \u05dcelif \u05d0\u05dd 'A' \u05d4\u05d5\u05d0 \u05d4\u05ea\u05d5 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05de\u05d7\u05e8\u05d5\u05d6\u05ea?"}, {"answer": "\u05dc\u05d0", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d0\u05dd 'A' \u05d4\u05d5\u05d0 \u05d4\u05ea\u05d5 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05de\u05d7\u05e8\u05d5\u05d6\u05ea, \u05d0\u05d6 \u05d4\u05d5\u05d0 \u05d1\u05d5\u05d5\u05d3\u05d0\u05d9 \u05e0\u05de\u05e6\u05d0 \u05d1\u05de\u05d7\u05e8\u05d5\u05d6\u05ea. \u05dc\u05db\u05df \u05d4if \u05d9\u05ea\u05e7\u05d9\u05d9\u05dd \u05d5\u05dc\u05d0 \u05e0\u05d2\u05d9\u05e2 \u05dcelif."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -3330,8 +3330,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("APzfdtNgOnAB")) {
-    show_questions(questionsAPzfdtNgOnAB, APzfdtNgOnAB);
+  if (document.getElementById("ZUPXrlnonkgz")) {
+    show_questions(questionsZUPXrlnonkgz, ZUPXrlnonkgz);
   } else {
     setTimeout(try_show, 200);
   }
@@ -3364,6 +3364,10 @@ function try_show() {
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": [], "modules": [], "files": [], "cells": [{"i": 0, "code": "%%html\n<script>\n(function() {\n  // Create the toggle button\n  const rtlButton = document.createElement(\"button\");\n  rtlButton.textContent = \"Toggle LTR\";\n  rtlButton.id = \"top-rtl-toggle\";\n  rtlButton.style.marginLeft = \"8px\";\n  rtlButton.style.padding = \"4px 10px\";\n  rtlButton.style.fontSize = \"14px\";\n  rtlButton.style.cursor = \"pointer\";\n\n  // State\n  var rtlActive = false;\n\n  // Styling function\n  var applyStyleToEditor = (editor) => {\n    if (!editor) return;\n    var direction = getComputedStyle(editor).getPropertyValue('direction')=='rtl' ? 'ltr' : 'rtl';\n    var text_align = getComputedStyle(editor).getPropertyValue('text-align')=='right' ? 'left' : 'right';\n    editor.style.setProperty('direction', direction, 'important');\n    editor.style.setProperty('text-align', text_align, 'important');\n  };\n\n  // Toggle logic\n  rtlButton.onclick = () => {\n    rtlActive = !rtlActive;\n    rtlButton.textContent = rtlActive ? \"Toggle LTR\" : \"Toggle RTL\";\n    document.querySelectorAll('.jp-MarkdownCell .jp-InputArea-editor').forEach(applyStyleToEditor);\n    document.querySelectorAll('.jp-RenderedHTMLCommon code, .jp-RenderedHTMLCommon code span').forEach(applyStyleToEditor);\n    document.querySelectorAll('jp-RenderedHTMLCommon, .jp-RenderedHTMLCommon *').forEach(applyStyleToEditor);\n  };\n\n  // Watch for focus into editing Markdown cells\n  // document.addEventListener('focusin', (event) => {\n  //   const editor = event.target.closest('.jp-MarkdownCell .jp-InputArea-editor');\n  //    if (editor) applyStyleToEditor(editor);\n  // });\n\n  // Insert into top toolbar if not already present\n  var insertIntoToolbar = () => {\n    const toolbar = document.querySelector('.jp-NotebookPanel-toolbar');\n    if (toolbar && !document.getElementById(\"top-rtl-toggle\")) {\n      toolbar.appendChild(rtlButton);\n    } else {\n      // Try again in a moment if toolbar isn't ready yet\n      setTimeout(insertIntoToolbar, 300);\n    }\n  };\n\n  insertIntoToolbar();\n})();\n<\/script>", "role": "skip", "tags": ["remove-cell"]}, {"i": 1, "code": "%%html\n<!-- <style>\n  table {display: inline-block}\n<\/style> -->\n", "role": "skip", "tags": ["remove-cell"]}, {"i": 4, "code": "a = 111111111111 * 111111111111\nb = 12345679012308641986431 + 12345667890\nc = 12345679110300785634118 - 979797979797979", "role": "visible", "tags": []}, {"i": 6, "code": "if a == b:\n    if b == c:\n        print(\"All numbers are equal\")\n    else:\n        print(\"Not all numbers are equal\")\nelse:\n    print(\"Not all numbers are equal\")", "role": "visible", "tags": []}, {"i": 8, "code": "if a == b and b == c:\n    print(\"All numbers are equal\")\nelse:\n    print(\"Not all numbers are equal\")\n", "role": "visible", "tags": []}, {"i": 10, "code": "a = 111111111111 * 111111111111\nb = 12345679012308641986431 + 12345667890\nc = 12345679110300785634118 - 979797979797979\nd = 12345679110300785634118 - 97979797979797\n\nif a == b and b == c and c == d:\n    print(\"All numbers are equal\")\nelse:\n    print(\"Not all numbers are equal\")", "role": "visible", "tags": []}, {"i": 12, "code": "if a == b or b == c or a == c:\n    print(\"Some of the numbers are equal\")\nelse:\n    print(\"All numbers are different\")", "role": "visible", "tags": []}, {"i": 15, "code": "a = 12\nif a == 10 or a == 11 or a == 12 or a == 13:\n    print(\"a is between 10-13\")", "role": "visible", "tags": []}, {"i": 19, "code": "import json\nfrom jupyterquiz import display_quiz\nexample = \\\n'''\n   [{\n    \n        \"question\": \"מה ידפיס קטע הקוד אם נחליף את סימני השאלה (???) ב'abcde'?\",\n        \"type\": \"many_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"לא יוחזר כלום (None)\",\n                \"correct\": false,\n                \"feedback\": \"לא נכון\"\n            },\n            {\n                \"answer\": \"abcdeabcde\",\n                \"correct\": true,\n                \"feedback\": \"נכון!\"\n            },\n            { \n                \"answer\": \"!what a nice day\",\n                \"correct\": false,\n                \"feedback\": \"לא נכון\"\n\n            },\n            { \n                \"answer\": \"abcde\",\n                \"correct\": false,\n                \"feedback\": \"לא נכון\"\n\n            }\n        ]\n    }]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 20, "code": "import json\nfrom jupyterquiz import display_quiz\nexample = \\\n'''\n   [{\n    \n        \"question\": \"עבור ערך כלשהו של st, האם ייתכן כי נגיע לelif והתנאי השני בו (לאחר הor) יהיה נכון?\",\n        \"type\": \"many_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"כן\",\n                \"correct\": false,\n                \"feedback\": \"לא נכון. האם נגיע לelif אם 'A' הוא התו הראשון במחרוזת?\"\n            },\n            {\n                \"answer\": \"לא\",\n                \"correct\": true,\n                \"feedback\": \"נכון! אם 'A' הוא התו הראשון במחרוזת, אז הוא בוודאי נמצא במחרוזת. לכן הif יתקיים ולא נגיע לelif.\"\n            }\n        ]\n    }]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}]}</script>
+<link rel="stylesheet" href="../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

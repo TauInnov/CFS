@@ -646,7 +646,7 @@
 <section id="id1">
 <h2><span class="section-number">7.5.1. </span>דוגמה: “ניקוי” נתוני מדידה<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <p>יש לנו יומן מדידות גובה גולמי מניסוי נפילה חופשית, וברצוננו לתקן רק את שלוש המדידות האמצעיות (שהיו שגויות עקב רעש רגעי במכשיר):</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-2 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -669,7 +669,7 @@ after: [20.  18.8 17.6 12.4  8.9  5.2  0.1]
 </div>
 <p>בשורה הראשונה של הפלט, NumPy הדפיס את המערך בכתיב מדעי, משום שיש בו מספרים בסדרי גודל שונים מאוד: ‎<code class="docutils literal notranslate"><span class="pre">2.00e+01</span></code>‎ פירושו 20, ו-‎<code class="docutils literal notranslate"><span class="pre">1.00e-01</span></code>‎ פירושו 0.1.</p>
 <p>במקרה הזה זה בדיוק מה שרצינו — אבל אם המטרה הייתה לשמור עותק נקי לצד המקור לצורך השוואה, זו טעות שקטה. הפתרון: לבקש ‎<code class="docutils literal notranslate"><span class="pre">.copy()</span></code>‎ באופן מפורש.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-4 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">raw_log2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">20.0</span><span class="p">,</span> <span class="mf">18.8</span><span class="p">,</span> <span class="o">-</span><span class="mf">999.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">999.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">999.0</span><span class="p">,</span> <span class="mf">5.2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">])</span>
 <span class="n">cleaned</span> <span class="o">=</span> <span class="n">raw_log2</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>   <span class="c1"># a real copy</span>
@@ -698,10 +698,10 @@ cleaned: [17.6 12.4  8.9]
 <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
 </pre></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-7 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="eWvgDqQwVztc" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#eWvgDqQwVztc {
+<div class="output text_html"><div id="vpMJIvROtOme" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#vpMJIvROtOme {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -924,7 +924,7 @@ cleaned: [17.6 12.4  8.9]
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionseWvgDqQwVztc=[{"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4?", "type": "multiple_choice", "answers": [{"answer": "99", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05e4\u05e8\u05d9\u05e1\u05d4 \u05e9\u05dc \u05de\u05e2\u05e8\u05da NumPy \u05de\u05d7\u05d6\u05d9\u05e8\u05d4 \u05ea\u05e6\u05d5\u05d2\u05d4, \u05d5\u05dc\u05db\u05df \u05d4\u05e9\u05d9\u05e0\u05d5\u05d9 \u05d1-b \u05de\u05e9\u05e0\u05d4 \u05d2\u05dd \u05d0\u05ea a."}, {"answer": "2", "correct": false, "feedback": "\u05dc\u05d0: b \u05d4\u05d9\u05d0 \u05ea\u05e6\u05d5\u05d2\u05d4 \u05e9\u05dc a, \u05dc\u05d0 \u05e2\u05d5\u05ea\u05e7."}, {"answer": "1", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05e9\u05dc b \u05d4\u05d5\u05d0 \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05e9\u05e0\u05d9 \u05e9\u05dc a, \u05d5\u05d0\u05d5\u05ea\u05d5 \u05e9\u05d9\u05e0\u05d9\u05e0\u05d5."}, {"answer": "\u05e9\u05d2\u05d9\u05d0\u05d4", "correct": false, "feedback": "\u05dc\u05d0: \u05d6\u05d4 \u05e7\u05d5\u05d3 \u05d7\u05d5\u05e7\u05d9 \u05dc\u05d7\u05dc\u05d5\u05d8\u05d9\u05df."}]}];
+</style></div><script type="application/javascript">var questionsvpMJIvROtOme=[{"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4?", "type": "multiple_choice", "answers": [{"answer": "99", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05e4\u05e8\u05d9\u05e1\u05d4 \u05e9\u05dc \u05de\u05e2\u05e8\u05da NumPy \u05de\u05d7\u05d6\u05d9\u05e8\u05d4 \u05ea\u05e6\u05d5\u05d2\u05d4, \u05d5\u05dc\u05db\u05df \u05d4\u05e9\u05d9\u05e0\u05d5\u05d9 \u05d1-b \u05de\u05e9\u05e0\u05d4 \u05d2\u05dd \u05d0\u05ea a."}, {"answer": "2", "correct": false, "feedback": "\u05dc\u05d0: b \u05d4\u05d9\u05d0 \u05ea\u05e6\u05d5\u05d2\u05d4 \u05e9\u05dc a, \u05dc\u05d0 \u05e2\u05d5\u05ea\u05e7."}, {"answer": "1", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05e9\u05dc b \u05d4\u05d5\u05d0 \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05e9\u05e0\u05d9 \u05e9\u05dc a, \u05d5\u05d0\u05d5\u05ea\u05d5 \u05e9\u05d9\u05e0\u05d9\u05e0\u05d5."}, {"answer": "\u05e9\u05d2\u05d9\u05d0\u05d4", "correct": false, "feedback": "\u05dc\u05d0: \u05d6\u05d4 \u05e7\u05d5\u05d3 \u05d7\u05d5\u05e7\u05d9 \u05dc\u05d7\u05dc\u05d5\u05d8\u05d9\u05df."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -1986,8 +1986,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("eWvgDqQwVztc")) {
-    show_questions(questionseWvgDqQwVztc, eWvgDqQwVztc);
+  if (document.getElementById("vpMJIvROtOme")) {
+    show_questions(questionsvpMJIvROtOme, vpMJIvROtOme);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2012,7 +2012,7 @@ function try_show() {
 </pre></div>
 </div>
 <p>קראו את הקוד לפני שאתם מריצים אותו: באיזו שורה השגיאה? תקנו אותה בעזרת ‎<code class="docutils literal notranslate"><span class="pre">.copy()</span></code>‎.</p>
-<div class="cell tag_remove-output docutils container">
+<div class="cell tag_remove-output cfs-cell-9 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">v_measured</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">12.0</span><span class="p">,</span> <span class="mf">15.5</span><span class="p">,</span> <span class="mf">9.8</span><span class="p">,</span> <span class="mf">20.1</span><span class="p">])</span>   <span class="c1"># speeds (m/s)</span>
 <span class="linenos">2</span><span class="n">v_normalized</span> <span class="o">=</span> <span class="n">v_measured</span><span class="p">[:]</span>   <span class="c1"># meant as an independent copy</span>
@@ -2073,6 +2073,10 @@ function try_show() {
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["numpy"], "modules": ["numpy"], "files": [], "cells": [{"i": 2, "code": "import numpy as np\n\nraw_log = np.array([20.0, 18.8, -999.0, -999.0, -999.0, 5.2, 0.1])  # -999 = a bad reading\nprint(\"before:\", raw_log)\n\nmiddle = raw_log[2:5]     # this is a view, not a copy!\nmiddle[:] = [17.6, 12.4, 8.9]   # \"fix\" the view\n\nprint(\"after:\", raw_log)   # the raw log itself changed, through the view", "role": "visible", "tags": []}, {"i": 4, "code": "raw_log2 = np.array([20.0, 18.8, -999.0, -999.0, -999.0, 5.2, 0.1])\ncleaned = raw_log2[2:5].copy()   # a real copy\ncleaned[:] = [17.6, 12.4, 8.9]\n\nprint(\"raw (unchanged):\", raw_log2)\nprint(\"cleaned:\", cleaned)", "role": "visible", "tags": []}, {"i": 7, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = \\\n'''\n[\n    {\n        \"question\": \"מה תדפיס שורת ההדפסה?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"99\",\n                \"correct\": true,\n                \"feedback\": \"נכון: פריסה של מערך NumPy מחזירה תצוגה, ולכן השינוי ב-b משנה גם את a.\"\n            },\n            {\n                \"answer\": \"2\",\n                \"correct\": false,\n                \"feedback\": \"לא: b היא תצוגה של a, לא עותק.\"\n            },\n            {\n                \"answer\": \"1\",\n                \"correct\": false,\n                \"feedback\": \"לא: האיבר הראשון של b הוא האיבר השני של a, ואותו שינינו.\"\n            },\n            {\n                \"answer\": \"שגיאה\",\n                \"correct\": false,\n                \"feedback\": \"לא: זה קוד חוקי לחלוטין.\"\n            }\n        ]\n    }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 9, "code": "v_measured = np.array([12.0, 15.5, 9.8, 20.1])   # speeds (m/s)\nv_normalized = v_measured[:]   # meant as an independent copy\nv_normalized -= v_normalized.mean()\nprint(v_measured)", "role": "visible", "tags": ["remove-output"]}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

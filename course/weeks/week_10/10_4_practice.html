@@ -648,7 +648,7 @@
 <h2><span class="section-number">10.4.1. </span>פריט 1: באגים בלולאת עדכון<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>הפונקציה ‎<code class="docutils literal notranslate"><span class="pre">simulate_cooling</span></code>‎ אמורה לחשב, דקה אחר דקה, את הטמפרטורה של גוף מתקרר, לפי הכלל מסעיף 10.3: <span class="math notranslate nohighlight">\(T_{n+1} = T_n - k\,(T_n - T_{room})\)</span>. הפונקציה ‎<code class="docutils literal notranslate"><span class="pre">first_below</span></code>‎ אמורה להחזיר את הדקה הראשונה שבה הטמפרטורה נמוכה מ-‎<code class="docutils literal notranslate"><span class="pre">T_limit</span></code>‎, או ‎<code class="docutils literal notranslate"><span class="pre">-1</span></code>‎ אם אין כזו. בקוד ארבעה באגים: שלושה ב-‎<code class="docutils literal notranslate"><span class="pre">simulate_cooling</span></code>‎ ואחד ב-‎<code class="docutils literal notranslate"><span class="pre">first_below</span></code>‎.</p>
 <p>הקוד, כפי שקיבלתם אותו:</p>
-<div class="cell tag_raises-exception tag_remove-output docutils container">
+<div class="cell tag_raises-exception tag_remove-output cfs-cell-1 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="linenos"> 2</span>
@@ -750,7 +750,7 @@
 <h2><span class="section-number">10.4.2. </span>פריט 2: שאלה מלאה — מצאו את שלוש הטעויות<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>גוף נע לאורך קו ישר, ומיקומו ‎<code class="docutils literal notranslate"><span class="pre">x</span></code>‎ נמדד בזמנים ‎<code class="docutils literal notranslate"><span class="pre">t</span></code>‎. הפונקציה ‎<code class="docutils literal notranslate"><span class="pre">velocity</span></code>‎ אמורה להחזיר את המהירות בין כל שתי מדידות סמוכות, והפונקציה ‎<code class="docutils literal notranslate"><span class="pre">distance_so_far</span></code>‎ את המרחק שהגוף עבר מההתחלה ועד כל מדידה. הפלט הצפוי כתוב בהערות של שתי שורות ההדפסה.</p>
 <p>בקוד שלוש טעויות. <strong>קראו אותו בלי להריץ</strong>: מצאו כל טעות לפי מספר השורה, תקנו אותה, והסבירו במשפט אחד מה היה לא נכון. ציינו גם איזו טעות מתגלה ראשונה כשמריצים את הקוד.</p>
-<div class="cell tag_raises-exception tag_remove-output docutils container">
+<div class="cell tag_raises-exception tag_remove-output cfs-cell-5 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="linenos"> 2</span>
@@ -805,9 +805,9 @@
 <section id="id4">
 <h2><span class="section-number">10.4.3. </span>פריט 3: תחזית מול מדידה (דוגמה פתורה)<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <p>כדור נזרק ישר למעלה במהירות 15 מ’/ש’, וגובהו נמדד בסרטון של 20 תמונות בשנייה, במשך 2.5 שניות (‎<code class="docutils literal notranslate"><span class="pre">t_video</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">y_video</span></code>‎, במטרים). קבוע ההתנגדות ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ לא ידוע, ולכן הקוד מחשב בלולאה של 10.3 תחזית לשלושה ערכים של ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ בבת אחת, ומשווה כל אחת למדידה. צעד הזמן של התחזית קטן פי 10 מהזמן שבין שתי תמונות, כדי ששגיאת הצעד תהיה קטנה, ו-‎<code class="docutils literal notranslate"><span class="pre">y[:,</span> <span class="pre">::10]</span></code>‎ לוקח כל ערך עשירי לאורך ציר הזמן: את התחזית ברגעי הצילום.</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-8 docutils container">
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-9 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">g</span><span class="p">,</span> <span class="n">v0</span> <span class="o">=</span> <span class="mf">9.8</span><span class="p">,</span> <span class="mf">15.0</span>
 <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">])</span>          <span class="c1"># three guesses for k (1/s)</span>
@@ -835,7 +835,7 @@
 </div>
 </div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-10 docutils container">
 <div class="cell_output docutils container">
 <img alt="../../../_images/c4f7adaa2bce10f29c04e5cf90c545b90a95dfdba18917bde858ac33869447d6.png" src="../../../_images/c4f7adaa2bce10f29c04e5cf90c545b90a95dfdba18917bde858ac33869447d6.png" />
 </div>
@@ -864,6 +864,10 @@
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["matplotlib", "numpy"], "modules": ["numpy", "matplotlib.pyplot"], "files": [], "cells": [{"i": 1, "code": "import numpy as np\n\ndef simulate_cooling(T0, k, T_room, n_steps):\n    \"\"\"Temperature (°C) of a cooling body, minute by minute.\"\"\"\n    T = np.zeros(n_steps)\n    for i in range(n_steps):\n        T[i + 1] = T[i] - k * (T[i + 1] - T_room)\n    return T\n\ndef first_below(T, T_limit):\n    \"\"\"First minute with T below T_limit, or -1 if there is none.\"\"\"\n    for i in range(len(T)):\n        if T[i] < T_limit:\n            return i\n        return -1\n\nT = simulate_cooling(80.0, 0.1, 20.0, 4)\nprint(T)\nprint(first_below(np.array([80.0, 74.0, 68.6, 63.74]), 70.0))", "role": "visible", "tags": ["raises-exception", "remove-output"]}, {"i": 5, "code": "import numpy as np\n\ndef velocity(t, x):\n    \"\"\"Velocity (m/s) between consecutive measurements.\"\"\"\n    return np.diff(t) / np.diff(x)\n\ndef distance_so_far(t, x):\n    \"\"\"Distance (m) traveled from the start up to each measurement.\"\"\"\n    v = velocity(t, x)\n    dt = t[1] - t[0]\n    steps = abs(v) * dt\n    return np.concatenate([0.0, np.cumsum(steps)])\n\nt = np.array([0.0, 1.0, 2.0, 4.0])   # time (s)\nx = np.array([0.0, 4.0, 6.0, 8.0])   # position (m)\nprint(velocity(t, x))          # expected: [4. 2. 1.]\nprint(distance_so_far(t, x))   # expected: [0. 4. 6. 8.]", "role": "visible", "tags": ["raises-exception", "remove-output"]}, {"i": 8, "code": "# \"measured\" height (m) of a ball thrown up at 15 m/s, video at 20 frames/s\nrng = np.random.default_rng(0)\nt_video = np.round(np.arange(51) * 0.05, 2)\nk_video = 0.14\nv_end = 9.8 / k_video\ny_video = ((15.0 + v_end) / k_video * (1 - np.exp(-k_video * t_video))\n           - v_end * t_video)\ny_video = np.round(y_video + rng.normal(0, 0.01, t_video.shape), 3)\ny_video[0] = 0.0", "role": "hidden", "tags": ["remove-input"]}, {"i": 9, "code": "g, v0 = 9.8, 15.0\nk = np.array([0.0, 0.1, 0.2])          # three guesses for k (1/s)\ndt = 0.005                             # 10 steps between two frames\nn_steps = 10 * (len(t_video) - 1) + 1\n\nv = np.zeros((3, n_steps))             # (k value, step)\ny = np.zeros((3, n_steps))\nv[:, 0] = v0\nfor n in range(n_steps - 1):\n    v[:, n + 1] = v[:, n] - (g + k * v[:, n]) * dt\n    y[:, n + 1] = y[:, n] + v[:, n] * dt\n\ny_frames = y[:, ::10]                  # the prediction at the frame times\ngap = y_frames - y_video               # prediction minus measurement\nprint(y_frames.shape, gap.shape)\nprint(gap[:, -1])                      # the gap at the last frame (m)", "role": "visible", "tags": []}, {"i": 10, "code": "import matplotlib.pyplot as plt\n\nfig, axs = plt.subplots(1, 2, figsize=(10, 4))\naxs[0].plot(t_video, y_video, \"o\", markersize=3, color=\"black\",\n            label=\"Measured\")\nfor j in range(3):\n    axs[0].plot(t_video, y_frames[j], label=f\"k = {k[j]} 1/s\")\n    axs[1].plot(t_video, gap[j], label=f\"k = {k[j]} 1/s\")\naxs[1].axhline(0, color=\"gray\", linewidth=0.8)\naxs[0].set_xlabel(\"t (s)\")\naxs[0].set_ylabel(\"y (m)\")\naxs[0].set_title(\"Height: measurement and predictions\")\naxs[1].set_xlabel(\"t (s)\")\naxs[1].set_ylabel(\"Prediction minus measurement (m)\")\naxs[1].set_title(\"The gap along the time axis\")\naxs[0].legend()\naxs[1].legend()\nplt.show()", "role": "hidden", "tags": ["remove-input"]}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

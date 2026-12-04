@@ -659,7 +659,7 @@
 <p>באמצעות מנגנון זה, ניתן ליצור רשימה חדשה, ליצור לולאה, למלא את הרשימה ואף להוסיף תנאים - והכל בשורה אחת!</p>
 <p>המבנה הכי פשוט של List comprehension נראה כך: ‎<code class="docutils literal notranslate"><span class="pre">[expression</span> <span class="pre">for</span> <span class="pre">item</span> <span class="pre">in</span> <span class="pre">list]</span></code>‎</p>
 <p>נדגים מבנה זה ע”י מימוש הדוגמא הראשונה לעיל עם List comprehension:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-4 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">i</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">11</span><span class="p">)]</span>
 </pre></div>
@@ -674,7 +674,7 @@
 <p>בList comprehension אנו כותבים את כל הפעולות בשורה אחת אך בסדר מעט שונה. תחילה אנו כותבים את הערך שרוצים להוסיף לרשימה ורק לאחריו את הלולאה (for). לבסוף, שימו לב כי כל הביטוי עטוף בסוגריים מרובעים, המייצגים את הרשימה החדשה שנוצרה</p>
 <p>מבנה יותר מורכב של List comprehension יראה כך: ‎<code class="docutils literal notranslate"><span class="pre">[expression</span> <span class="pre">for</span> <span class="pre">item</span> <span class="pre">in</span> <span class="pre">list</span> <span class="pre">if</span> <span class="pre">condition]</span></code>‎<br />
 נדגים אותו באמצעות הדוגמא השנייה שהצגנו לעיל:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-7 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lst_included</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">12</span><span class="p">]</span>
 <span class="p">[</span><span class="n">i</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">11</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">lst_included</span><span class="p">]</span>
@@ -711,7 +711,7 @@
 </pre></div>
 </div>
 <p>המימוש האלטרנטיבי עם List comprehension יראה כך</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-13 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lst_included</span><span class="o">=</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">12</span><span class="p">]</span>
 <span class="p">[</span><span class="n">i</span><span class="o">**</span><span class="mi">2</span> <span class="k">if</span> <span class="n">i</span><span class="o">%</span><span class="k">2</span>==0 else i*2 for i in range(1,11) if i in lst_included]
@@ -730,7 +730,7 @@
 <p>במימוש החדש, מכיוון שחלקי הביטוי הקשורים לערך החדש שיתווסף לרשימה יופיעו תחילה, אנו מתחילים בכתיבת ‎<code class="docutils literal notranslate"><span class="pre">i**2</span> <span class="pre">if</span> <span class="pre">i%2==0</span> <span class="pre">else</span> <span class="pre">i*2</span></code>‎ ולאחר מכן מופיעה פקודת ה<code class="docutils literal notranslate"><span class="pre">for</span></code> וה<code class="docutils literal notranslate"><span class="pre">if</span></code> שאחראי על הסינון (‎<code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">i</span> <span class="pre">in</span> <span class="pre">lst_included</span></code>‎).</p>
 </div>
 <p>דוגמה נוספת לצורה הזו: ‎<code class="docutils literal notranslate"><span class="pre">if</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">else</span></code>‎ לפני ה-‎<code class="docutils literal notranslate"><span class="pre">for</span></code>‎ קובעים את הערך, ו-‎<code class="docutils literal notranslate"><span class="pre">if</span></code>‎ נוסף בסוף מסנן את האיברים.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-16 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">i</span> <span class="o">**</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">i</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">i</span> <span class="o">**</span> <span class="mi">3</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span> <span class="o">%</span> <span class="mi">6</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">]</span>
 </pre></div>
@@ -745,7 +745,7 @@
 <section id="id1">
 <h2><span class="section-number">4.11.1. </span>דוגמאות נוספות<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <p>נגדיר רשימת המחרוזות הבאה:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-19 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">l</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'The'</span><span class="p">,</span> <span class="s1">'quick'</span><span class="p">,</span> <span class="s1">'brown'</span><span class="p">,</span> <span class="s1">'fox'</span><span class="p">,</span> <span class="s1">'jumps'</span><span class="p">,</span> <span class="s1">'over'</span><span class="p">,</span> <span class="s1">'the'</span><span class="p">,</span> <span class="s1">'lazy'</span><span class="p">,</span> <span class="s1">'dog'</span><span class="p">]</span>
 </pre></div>
@@ -754,7 +754,7 @@
 </div>
 <p>כעת, נסו להבין, עבור כל דוגמא, מה היא אמורה לבצע.<br />
 לאחר מכן, נסו לשנות את הדוגמאות ולהתאימן לצרכים אחרים.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-21 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">word</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">l</span><span class="p">]</span>
 </pre></div>
@@ -766,7 +766,7 @@
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-22 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">word</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">l</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">]</span>
 </pre></div>
@@ -789,10 +789,10 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">above</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-24 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="olFvvgIWETpm" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#olFvvgIWETpm {
+<div class="output text_html"><div id="pZdSufoAfyJJ" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#pZdSufoAfyJJ {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1015,7 +1015,7 @@
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsolFvvgIWETpm=[{"question": "\u05db\u05de\u05d4 \u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05d9\u05e9 \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 hot?", "type": "numeric", "answers": [{"type": "value", "value": 3, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05e8\u05e7 100.0, 80.0 \u05d5-70.0 \u05d2\u05d3\u05d5\u05dc\u05d9\u05dd \u05de-68."}, {"type": "default", "feedback": "\u05d4\u05ea\u05e0\u05d0\u05d9 \u05e9\u05d1\u05e1\u05d5\u05e3 \u05d4\u05d1\u05d9\u05d8\u05d5\u05d9 \u05de\u05e1\u05e0\u05df: \u05e8\u05e7 \u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05e9\u05d2\u05d3\u05d5\u05dc\u05d9\u05dd \u05de-68 \u05e0\u05db\u05e0\u05e1\u05d9\u05dd \u05dc\u05e8\u05e9\u05d9\u05de\u05d4."}]}, {"question": "\u05db\u05de\u05d4 \u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05d9\u05e9 \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 above?", "type": "numeric", "answers": [{"type": "value", "value": 4, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d0\u05d9\u05df \u05ea\u05e0\u05d0\u05d9, \u05d5\u05dc\u05db\u05df \u05db\u05dc \u05d0\u05d9\u05d1\u05e8 \u05d1-history \u05e0\u05d5\u05ea\u05df \u05d0\u05d9\u05d1\u05e8 \u05d0\u05d7\u05d3 \u05d1-above."}, {"type": "default", "feedback": "\u05d1\u05d1\u05d9\u05d8\u05d5\u05d9 \u05d4\u05d6\u05d4 \u05d0\u05d9\u05df if, \u05d5\u05dc\u05db\u05df \u05d0\u05e3 \u05d0\u05d9\u05d1\u05e8 \u05dc\u05d0 \u05de\u05e1\u05d5\u05e0\u05df."}]}, {"question": "\u05de\u05d4 \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 above?", "type": "many_choice", "answers": [{"answer": "5.0", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! 65.0 - 60 \u05d4\u05d5\u05d0 5.0."}, {"answer": "5", "correct": false, "feedback": "\u05db\u05de\u05e2\u05d8. \u05d4\u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05d1-history \u05d4\u05dd float, \u05d5\u05dc\u05db\u05df \u05d2\u05dd \u05d4\u05ea\u05d5\u05e6\u05d0\u05d4."}, {"answer": "65.0", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05d4\u05d1\u05d9\u05d8\u05d5\u05d9 \u05e9\u05d1\u05ea\u05d7\u05d9\u05dc\u05ea \u05d4-comprehension \u05d4\u05d5\u05d0 T - 60, \u05d5\u05dc\u05d0 T."}, {"answer": "10.0", "correct": false, "feedback": "\u05d6\u05d4 \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05dc\u05e4\u05e0\u05d9 \u05d0\u05d7\u05e8\u05d5\u05df (70.0 - 60)."}]}];
+</style></div><script type="application/javascript">var questionspZdSufoAfyJJ=[{"question": "\u05db\u05de\u05d4 \u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05d9\u05e9 \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 hot?", "type": "numeric", "answers": [{"type": "value", "value": 3, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05e8\u05e7 100.0, 80.0 \u05d5-70.0 \u05d2\u05d3\u05d5\u05dc\u05d9\u05dd \u05de-68."}, {"type": "default", "feedback": "\u05d4\u05ea\u05e0\u05d0\u05d9 \u05e9\u05d1\u05e1\u05d5\u05e3 \u05d4\u05d1\u05d9\u05d8\u05d5\u05d9 \u05de\u05e1\u05e0\u05df: \u05e8\u05e7 \u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05e9\u05d2\u05d3\u05d5\u05dc\u05d9\u05dd \u05de-68 \u05e0\u05db\u05e0\u05e1\u05d9\u05dd \u05dc\u05e8\u05e9\u05d9\u05de\u05d4."}]}, {"question": "\u05db\u05de\u05d4 \u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05d9\u05e9 \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 above?", "type": "numeric", "answers": [{"type": "value", "value": 4, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! \u05d0\u05d9\u05df \u05ea\u05e0\u05d0\u05d9, \u05d5\u05dc\u05db\u05df \u05db\u05dc \u05d0\u05d9\u05d1\u05e8 \u05d1-history \u05e0\u05d5\u05ea\u05df \u05d0\u05d9\u05d1\u05e8 \u05d0\u05d7\u05d3 \u05d1-above."}, {"type": "default", "feedback": "\u05d1\u05d1\u05d9\u05d8\u05d5\u05d9 \u05d4\u05d6\u05d4 \u05d0\u05d9\u05df if, \u05d5\u05dc\u05db\u05df \u05d0\u05e3 \u05d0\u05d9\u05d1\u05e8 \u05dc\u05d0 \u05de\u05e1\u05d5\u05e0\u05df."}]}, {"question": "\u05de\u05d4 \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df \u05d1\u05e8\u05e9\u05d9\u05de\u05d4 above?", "type": "many_choice", "answers": [{"answer": "5.0", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! 65.0 - 60 \u05d4\u05d5\u05d0 5.0."}, {"answer": "5", "correct": false, "feedback": "\u05db\u05de\u05e2\u05d8. \u05d4\u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05d1-history \u05d4\u05dd float, \u05d5\u05dc\u05db\u05df \u05d2\u05dd \u05d4\u05ea\u05d5\u05e6\u05d0\u05d4."}, {"answer": "65.0", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05d4\u05d1\u05d9\u05d8\u05d5\u05d9 \u05e9\u05d1\u05ea\u05d7\u05d9\u05dc\u05ea \u05d4-comprehension \u05d4\u05d5\u05d0 T - 60, \u05d5\u05dc\u05d0 T."}, {"answer": "10.0", "correct": false, "feedback": "\u05d6\u05d4 \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05dc\u05e4\u05e0\u05d9 \u05d0\u05d7\u05e8\u05d5\u05df (70.0 - 60)."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2077,8 +2077,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("olFvvgIWETpm")) {
-    show_questions(questionsolFvvgIWETpm, olFvvgIWETpm);
+  if (document.getElementById("pZdSufoAfyJJ")) {
+    show_questions(questionspZdSufoAfyJJ, pZdSufoAfyJJ);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2091,7 +2091,7 @@ function try_show() {
 </script></div>
 </div>
 <p>כתבו בשורה אחת, עם list comprehension, רשימה של ההפרשים ‎<code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">-</span> <span class="pre">60</span></code>‎ רק עבור הטמפרטורות ב-<code class="docutils literal notranslate"><span class="pre">history</span></code> שגדולות מ-68. התוצאה צריכה להיות ‎<code class="docutils literal notranslate"><span class="pre">[40.0,</span> <span class="pre">20.0,</span> <span class="pre">10.0]</span></code>‎.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-26 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">history</span> <span class="o">=</span> <span class="p">[</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">80.0</span><span class="p">,</span> <span class="mf">70.0</span><span class="p">,</span> <span class="mf">65.0</span><span class="p">]</span>
 <span class="c1"># Write your code here</span>
@@ -2129,6 +2129,10 @@ function try_show() {
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": [], "modules": [], "files": [], "cells": [{"i": 0, "code": "%%html\n<!-- RTL Fix the jupyter notebook 7  -->\n<style>\n    .jp-RenderedHTMLCommon {\n        padding-top: 2em !important;\n  }   \n    .jp-RenderedHTMLCommon, .jp-RenderedHTMLCommon * {\n        direction: rtl !important;\n        text-align:right !important;\n  }\n    .jp-MarkdownCell .jp-InputArea-editor {\n        direction: rtl !important; \n        text-align:right !important;\n        padding-top: 2em !important;\n  } \n\n .jp-RenderedHTMLCommon code, .jp-RenderedHTMLCommon code span {\n        text-align:left !important;\n        direction: ltr !important;\n        unicode-bidi: embed !important;\n\n    }\n    .jp-RenderedHTMLCommon pre:has(code) {\n      direction: ltr !important;\n      text-align: left!important;\n    }\n\n<\/style> ", "role": "skip", "tags": ["remove-cell"]}, {"i": 1, "code": "%%html\n<script>\n(function() {\n  // Create the toggle button\n  const rtlButton = document.createElement(\"button\");\n  rtlButton.textContent = \"Toggle LTR\";\n  rtlButton.id = \"top-rtl-toggle\";\n  rtlButton.style.marginLeft = \"8px\";\n  rtlButton.style.padding = \"4px 10px\";\n  rtlButton.style.fontSize = \"14px\";\n  rtlButton.style.cursor = \"pointer\";\n\n  // State\n  var rtlActive = false;\n\n  // Styling function\n  var applyStyleToEditor = (editor) => {\n    if (!editor) return;\n    var direction = getComputedStyle(editor).getPropertyValue('direction')=='rtl' ? 'ltr' : 'rtl';\n    var text_align = getComputedStyle(editor).getPropertyValue('text-align')=='right' ? 'left' : 'right';\n    editor.style.setProperty('direction', direction, 'important');\n    editor.style.setProperty('text-align', text_align, 'important');\n  };\n\n  // Toggle logic\n  rtlButton.onclick = () => {\n    rtlActive = !rtlActive;\n    rtlButton.textContent = rtlActive ? \"Toggle LTR\" : \"Toggle RTL\";\n    document.querySelectorAll('.jp-MarkdownCell .jp-InputArea-editor').forEach(applyStyleToEditor);\n    document.querySelectorAll('.jp-RenderedHTMLCommon code, .jp-RenderedHTMLCommon code span').forEach(applyStyleToEditor);\n    document.querySelectorAll('jp-RenderedHTMLCommon, .jp-RenderedHTMLCommon *').forEach(applyStyleToEditor);\n  };\n\n  // Watch for focus into editing Markdown cells\n  // document.addEventListener('focusin', (event) => {\n  //   const editor = event.target.closest('.jp-MarkdownCell .jp-InputArea-editor');\n  //    if (editor) applyStyleToEditor(editor);\n  // });\n\n  // Insert into top toolbar if not already present\n  var insertIntoToolbar = () => {\n    const toolbar = document.querySelector('.jp-NotebookPanel-toolbar');\n    if (toolbar && !document.getElementById(\"top-rtl-toggle\")) {\n      toolbar.appendChild(rtlButton);\n    } else {\n      // Try again in a moment if toolbar isn't ready yet\n      setTimeout(insertIntoToolbar, 300);\n    }\n  };\n\n  insertIntoToolbar();\n})();\n<\/script>", "role": "skip", "tags": ["remove-cell"]}, {"i": 4, "code": "[i**2 for i in range(1,11)]", "role": "visible", "tags": []}, {"i": 7, "code": "lst_included=[2,5,11,12]\n[i**2 for i in range(1,11) if i in lst_included]", "role": "visible", "tags": []}, {"i": 13, "code": "lst_included=[2,5,11,12]\n[i**2 if i%2==0 else i*2 for i in range(1,11) if i in lst_included]", "role": "visible", "tags": []}, {"i": 16, "code": "[i ** 2 if i % 3 == 0 else i ** 3 for i in range(2, 13) if i % 6 != 0]", "role": "visible", "tags": []}, {"i": 19, "code": "l = ['The', 'quick', 'brown', 'fox', 'jumps', 'over', 'the', 'lazy', 'dog']", "role": "visible", "tags": []}, {"i": 21, "code": "[word.upper() for word in l]", "role": "visible", "tags": []}, {"i": 22, "code": "[word for word in l if len(word) < 4]", "role": "visible", "tags": []}, {"i": 24, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = '''\n[\n  {\n    \"question\": \"כמה איברים יש ברשימה hot?\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 3,\n        \"correct\": true,\n        \"feedback\": \"נכון! רק 100.0, 80.0 ו-70.0 גדולים מ-68.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"התנאי שבסוף הביטוי מסנן: רק איברים שגדולים מ-68 נכנסים לרשימה.\"\n      }\n    ]\n  },\n  {\n    \"question\": \"כמה איברים יש ברשימה above?\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 4,\n        \"correct\": true,\n        \"feedback\": \"נכון! אין תנאי, ולכן כל איבר ב-history נותן איבר אחד ב-above.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"בביטוי הזה אין if, ולכן אף איבר לא מסונן.\"\n      }\n    ]\n  },\n  {\n    \"question\": \"מה האיבר האחרון ברשימה above?\",\n    \"type\": \"many_choice\",\n    \"answers\": [\n      {\n        \"answer\": \"5.0\",\n        \"correct\": true,\n        \"feedback\": \"נכון! 65.0 - 60 הוא 5.0.\"\n      },\n      {\n        \"answer\": \"5\",\n        \"correct\": false,\n        \"feedback\": \"כמעט. האיברים ב-history הם float, ולכן גם התוצאה.\"\n      },\n      {\n        \"answer\": \"65.0\",\n        \"correct\": false,\n        \"feedback\": \"לא נכון. הביטוי שבתחילת ה-comprehension הוא T - 60, ולא T.\"\n      },\n      {\n        \"answer\": \"10.0\",\n        \"correct\": false,\n        \"feedback\": \"זה האיבר הלפני אחרון (70.0 - 60).\"\n      }\n    ]\n  }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 26, "code": "history = [100.0, 80.0, 70.0, 65.0]\n# Write your code here", "role": "visible", "tags": []}]}</script>
+<link rel="stylesheet" href="../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

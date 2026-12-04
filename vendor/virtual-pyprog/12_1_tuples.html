@@ -642,7 +642,7 @@
 <p><code class="docutils literal notranslate"><span class="pre">tuple</span></code> (טאפל) הוא טיפוס מאוד דומה לרשימה - גם הוא אוסף של איברים שיש להם סדר קבוע, ואפשר לגשת לכל איבר לפי האינדקס שלו או לעבור עליהם בלולאה.
 אבל, לעומת רשימה שהיא ניתנת לשינוי (mutable), <strong>טאפל הוא immutable</strong>. כלומר, לא ניתן לשנות טאפל אחרי שיצרנו אותו.</p>
 <p>בדומה לרשימות - ניתן להגדיר טאפל חדש על ידי כתיבת האיברים שלו. הפעם, במקום סוגריים מרובעים <code class="docutils literal notranslate"><span class="pre">[]</span></code>, נכתוב עם סוגריים עגולים <code class="docutils literal notranslate"><span class="pre">()</span></code>.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-5 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"don't"</span><span class="p">,</span> <span class="s2">"worry"</span><span class="p">,</span> <span class="s2">"be"</span><span class="p">,</span> <span class="s2">"happy"</span><span class="p">)</span> <span class="c1"># definition</span>
 </pre></div>
@@ -650,7 +650,7 @@
 </div>
 </div>
 <p>בדומה לרשימות - ניתן לגשת לאיברים בטאפל באמצעות אינדקסים (חיוביים ושליליים), ואפילו לבצע slicing!</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-7 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="c1"># indexing</span>
 </pre></div>
@@ -662,7 +662,7 @@
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-8 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">t</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="c1"># backwards indexing</span>
 </pre></div>
@@ -674,7 +674,7 @@
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-9 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span> 	<span class="c1"># slicing</span>
 </pre></div>
@@ -688,7 +688,7 @@
 </div>
 <p>אז היכן מתבטא ההבדל בין טאפלים לסתם רשימות?</p>
 <p>נבחן את קטע הקוד הבא:</p>
-<div class="cell tag_raises-exception docutils container">
+<div class="cell tag_raises-exception cfs-cell-11 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">10</span>
 </pre></div>
@@ -708,10 +708,10 @@
 <p>מדוע קיבלנו שגיאה?</p>
 <p>בקטע הקוד לעיל ניסינו לבצע <strong>השמה</strong> של הערך 10 לתוך המקום השני של הטאפל <code class="docutils literal notranslate"><span class="pre">t</span></code>, אך פעולת השמת איבר ל<code class="docutils literal notranslate"><span class="pre">tuple</span></code> קיים <strong>אינה חוקית</strong> מכיוון שהיא משנה את אובייקט <code class="docutils literal notranslate"><span class="pre">tuple</span></code> שכבר יצרנו, וכפי שאמרנו, <strong>הטיפוס <code class="docutils literal notranslate"><span class="pre">tuple</span></code> הוא immutable</strong>.</p>
 <p>באופן כללי, פעולות שאינן משנות את הרשימה, כמו גישה לפי אינדקס, חיתוך, ‎<code class="docutils literal notranslate"><span class="pre">len</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">in</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">sorted</span></code>‎, עובדות גם על טאפלים, ואילו פעולות שמשנות את הרשימה לא קיימות לטאפל.</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-13 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="aalJkeuZytDb" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#aalJkeuZytDb {
+<div class="output text_html"><div id="OAfiuDuNEWJw" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#OAfiuDuNEWJw {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -934,7 +934,7 @@
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsaalJkeuZytDb=[{"question": "\u05d0\u05d9\u05dc\u05d5 \u05de\u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d5\u05ea/\u05de\u05ea\u05d5\u05d3\u05d5\u05ea \u05d4\u05d1\u05d0\u05d5\u05ea \u05d4\u05d2\u05d9\u05d5\u05e0\u05d9 \u05e9\u05d9\u05d4\u05d9\u05d4 \u05dc\u05d8\u05d0\u05e4\u05dc?", "type": "many_choice", "answers": [{"answer": "append", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05d4\u05de\u05ea\u05d5\u05d3\u05d4 \u05e2\u05d5\u05e8\u05db\u05ea \u05d8\u05d0\u05e4\u05dc \u05e7\u05d9\u05d9\u05dd."}, {"answer": "remove", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05d4\u05de\u05ea\u05d5\u05d3\u05d4 \u05e2\u05d5\u05e8\u05db\u05ea \u05d8\u05d0\u05e4\u05dc \u05e7\u05d9\u05d9\u05dd."}, {"answer": "len", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "sorted (\u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4)", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}]}];
+</style></div><script type="application/javascript">var questionsOAfiuDuNEWJw=[{"question": "\u05d0\u05d9\u05dc\u05d5 \u05de\u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d5\u05ea/\u05de\u05ea\u05d5\u05d3\u05d5\u05ea \u05d4\u05d1\u05d0\u05d5\u05ea \u05d4\u05d2\u05d9\u05d5\u05e0\u05d9 \u05e9\u05d9\u05d4\u05d9\u05d4 \u05dc\u05d8\u05d0\u05e4\u05dc?", "type": "many_choice", "answers": [{"answer": "append", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05d4\u05de\u05ea\u05d5\u05d3\u05d4 \u05e2\u05d5\u05e8\u05db\u05ea \u05d8\u05d0\u05e4\u05dc \u05e7\u05d9\u05d9\u05dd."}, {"answer": "remove", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05d4\u05de\u05ea\u05d5\u05d3\u05d4 \u05e2\u05d5\u05e8\u05db\u05ea \u05d8\u05d0\u05e4\u05dc \u05e7\u05d9\u05d9\u05dd."}, {"answer": "len", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "sorted (\u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4)", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -1996,8 +1996,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("aalJkeuZytDb")) {
-    show_questions(questionsaalJkeuZytDb, aalJkeuZytDb);
+  if (document.getElementById("OAfiuDuNEWJw")) {
+    show_questions(questionsOAfiuDuNEWJw, OAfiuDuNEWJw);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2015,7 +2015,7 @@ function try_show() {
 <h2><span class="section-number">6.2.1. </span>החזרת כמה ערכים מפונקציה<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <p>כשלמדנו על פונקציות ראינו שאחרי פקודת <code class="docutils literal notranslate"><span class="pre">return</span></code> הפונקציה מסיימת את ריצתה, ולכן אי אפשר לכתוב שתי פקודות <code class="docutils literal notranslate"><span class="pre">return</span></code> אחת אחרי השנייה. במקום זאת כותבים ‎<code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">a,</span> <span class="pre">b</span></code>‎, ופייתון מחזירה <code class="docutils literal notranslate"><span class="pre">tuple</span></code> שמכיל את שני הערכים.</p>
 <p>לדוגמה, שני גופים מחליפים חום. בכל צעד זמן עובר מהגוף החם לגוף הקר החום <code class="docutils literal notranslate"><span class="pre">flow</span></code> (השורה הראשונה בפונקציה), והפונקציה <code class="docutils literal notranslate"><span class="pre">step</span></code> מחזירה את שתי הטמפרטורות החדשות כ-<code class="docutils literal notranslate"><span class="pre">tuple</span></code>:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-16 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="n">T1</span><span class="p">,</span> <span class="n">T2</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">dt</span><span class="p">):</span>
     <span class="n">flow</span> <span class="o">=</span> <span class="n">k</span> <span class="o">*</span> <span class="p">(</span><span class="n">T1</span> <span class="o">-</span> <span class="n">T2</span><span class="p">)</span> <span class="o">*</span> <span class="n">dt</span>
@@ -2049,10 +2049,10 @@ function try_show() {
 <p>את אותו פירוק נפגוש בדף הבא, בלולאה על מילון: בכל איטרציה מתקבל <code class="docutils literal notranslate"><span class="pre">tuple</span></code> של מפתח וערך, והוא מתפרק לשני משתנים.</p>
 <img alt="step returns one tuple: keep it in r, or unpack it into T1 and T2" class="only-light align-center" src="../../_images/w6_12_1_return_tuple.svg" />
 <img alt="step returns one tuple: keep it in r, or unpack it into T1 and T2" class="only-dark align-center" src="../../_images/w6_12_1_return_tuple-dark.svg" />
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-19 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="NNSCZfzgnICk" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#NNSCZfzgnICk {
+<div class="output text_html"><div id="QggFdPdhzDIW" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#QggFdPdhzDIW {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -2275,7 +2275,7 @@ function try_show() {
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsNNSCZfzgnICk=[{"question": "\u05db\u05de\u05d4 \u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05d9\u05e9 \u05d1-r?", "type": "numeric", "answers": [{"type": "value", "value": 2, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! return \u05e2\u05dd \u05e9\u05e0\u05d9 \u05e2\u05e8\u05db\u05d9\u05dd \u05de\u05d7\u05d6\u05d9\u05e8 tuple \u05e2\u05dd \u05e9\u05e0\u05d9 \u05d0\u05d9\u05d1\u05e8\u05d9\u05dd."}, {"type": "default", "feedback": "return T1 - flow, T2 + flow \u05de\u05d7\u05d6\u05d9\u05e8 tuple \u05d0\u05d7\u05d3 \u05e9\u05de\u05db\u05d9\u05dc \u05d0\u05ea \u05e9\u05e0\u05d9 \u05d4\u05e2\u05e8\u05db\u05d9\u05dd."}]}, {"question": "\u05de\u05d4 \u05d9\u05e7\u05e8\u05d4 \u05d0\u05dd \u05e0\u05e0\u05e1\u05d4 \u05dc\u05db\u05ea\u05d5\u05d1 90.0 \u05dc\u05ea\u05d5\u05da \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05e9\u05dc r?", "type": "many_choice", "answers": [{"answer": "\u05ea\u05ea\u05e7\u05d1\u05dc \u05e9\u05d2\u05d9\u05d0\u05d4, \u05db\u05d9 \u05d0\u05d9 \u05d0\u05e4\u05e9\u05e8 \u05dc\u05e9\u05e0\u05d5\u05ea tuple", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! tuple \u05d4\u05d5\u05d0 immutable. \u05db\u05d3\u05d9 \u05dc\u05e7\u05d1\u05dc \u05e2\u05e8\u05da \u05d0\u05d7\u05e8 \u05e6\u05e8\u05d9\u05da \u05dc\u05d9\u05e6\u05d5\u05e8 tuple \u05d7\u05d3\u05e9."}, {"answer": "\u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1-r \u05d9\u05e9\u05ea\u05e0\u05d4 \u05dc-90.0", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05db\u05da \u05e2\u05d5\u05d1\u05d3\u05ea \u05e8\u05e9\u05d9\u05de\u05d4, \u05d0\u05d1\u05dc tuple \u05d0\u05d9\u05e0\u05d5 \u05e0\u05d9\u05ea\u05df \u05dc\u05e9\u05d9\u05e0\u05d5\u05d9."}, {"answer": "\u05d4\u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05d4 \u05d1\u05ea\u05d5\u05da \u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 step \u05ea\u05e9\u05ea\u05e0\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. r \u05d4\u05d5\u05d0 \u05d4\u05e2\u05e8\u05da \u05e9\u05d7\u05d6\u05e8 \u05de\u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4, \u05d5\u05d0\u05d9\u05df \u05dc\u05d5 \u05e7\u05e9\u05e8 \u05dc\u05de\u05e9\u05ea\u05e0\u05d9\u05dd \u05e9\u05d1\u05ea\u05d5\u05db\u05d4."}]}];
+</style></div><script type="application/javascript">var questionsQggFdPdhzDIW=[{"question": "\u05db\u05de\u05d4 \u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05d9\u05e9 \u05d1-r?", "type": "numeric", "answers": [{"type": "value", "value": 2, "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! return \u05e2\u05dd \u05e9\u05e0\u05d9 \u05e2\u05e8\u05db\u05d9\u05dd \u05de\u05d7\u05d6\u05d9\u05e8 tuple \u05e2\u05dd \u05e9\u05e0\u05d9 \u05d0\u05d9\u05d1\u05e8\u05d9\u05dd."}, {"type": "default", "feedback": "return T1 - flow, T2 + flow \u05de\u05d7\u05d6\u05d9\u05e8 tuple \u05d0\u05d7\u05d3 \u05e9\u05de\u05db\u05d9\u05dc \u05d0\u05ea \u05e9\u05e0\u05d9 \u05d4\u05e2\u05e8\u05db\u05d9\u05dd."}]}, {"question": "\u05de\u05d4 \u05d9\u05e7\u05e8\u05d4 \u05d0\u05dd \u05e0\u05e0\u05e1\u05d4 \u05dc\u05db\u05ea\u05d5\u05d1 90.0 \u05dc\u05ea\u05d5\u05da \u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05e9\u05dc r?", "type": "many_choice", "answers": [{"answer": "\u05ea\u05ea\u05e7\u05d1\u05dc \u05e9\u05d2\u05d9\u05d0\u05d4, \u05db\u05d9 \u05d0\u05d9 \u05d0\u05e4\u05e9\u05e8 \u05dc\u05e9\u05e0\u05d5\u05ea tuple", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df! tuple \u05d4\u05d5\u05d0 immutable. \u05db\u05d3\u05d9 \u05dc\u05e7\u05d1\u05dc \u05e2\u05e8\u05da \u05d0\u05d7\u05e8 \u05e6\u05e8\u05d9\u05da \u05dc\u05d9\u05e6\u05d5\u05e8 tuple \u05d7\u05d3\u05e9."}, {"answer": "\u05d4\u05d0\u05d9\u05d1\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1-r \u05d9\u05e9\u05ea\u05e0\u05d4 \u05dc-90.0", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. \u05db\u05da \u05e2\u05d5\u05d1\u05d3\u05ea \u05e8\u05e9\u05d9\u05de\u05d4, \u05d0\u05d1\u05dc tuple \u05d0\u05d9\u05e0\u05d5 \u05e0\u05d9\u05ea\u05df \u05dc\u05e9\u05d9\u05e0\u05d5\u05d9."}, {"answer": "\u05d4\u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05d4 \u05d1\u05ea\u05d5\u05da \u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4 step \u05ea\u05e9\u05ea\u05e0\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df. r \u05d4\u05d5\u05d0 \u05d4\u05e2\u05e8\u05da \u05e9\u05d7\u05d6\u05e8 \u05de\u05d4\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4, \u05d5\u05d0\u05d9\u05df \u05dc\u05d5 \u05e7\u05e9\u05e8 \u05dc\u05de\u05e9\u05ea\u05e0\u05d9\u05dd \u05e9\u05d1\u05ea\u05d5\u05db\u05d4."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -3337,8 +3337,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("NNSCZfzgnICk")) {
-    show_questions(questionsNNSCZfzgnICk, NNSCZfzgnICk);
+  if (document.getElementById("QggFdPdhzDIW")) {
+    show_questions(questionsQggFdPdhzDIW, QggFdPdhzDIW);
   } else {
     setTimeout(try_show, 200);
   }
@@ -3372,6 +3372,10 @@ function try_show() {
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": [], "modules": [], "files": [], "cells": [{"i": 0, "code": "%%html\n<!-- RTL Fix the jupyter notebook 7  -->\n<style>\n    .jp-RenderedHTMLCommon {\n        padding-top: 2em !important;\n  }   \n    .jp-RenderedHTMLCommon, .jp-RenderedHTMLCommon * {\n        direction: rtl !important;\n        text-align:right !important;\n  }\n    .jp-MarkdownCell .jp-InputArea-editor {\n        direction: rtl !important; \n        text-align:right !important;\n        padding-top: 2em !important;\n  } \n\n .jp-RenderedHTMLCommon code, .jp-RenderedHTMLCommon code span {\n        text-align:left !important;\n        direction: ltr !important;\n        unicode-bidi: embed !important;\n\n    }\n    .jp-RenderedHTMLCommon pre:has(code) {\n      direction: ltr !important;\n      text-align: left!important;\n    }\n\n<\/style> ", "role": "skip", "tags": ["remove-cell"]}, {"i": 1, "code": "%%html\n<script>\n(function() {\n  // Create the toggle button\n  const rtlButton = document.createElement(\"button\");\n  rtlButton.textContent = \"Toggle LTR\";\n  rtlButton.id = \"top-rtl-toggle\";\n  rtlButton.style.marginLeft = \"8px\";\n  rtlButton.style.padding = \"4px 10px\";\n  rtlButton.style.fontSize = \"14px\";\n  rtlButton.style.cursor = \"pointer\";\n\n  // State\n  var rtlActive = false;\n\n  // Styling function\n  var applyStyleToEditor = (editor) => {\n    if (!editor) return;\n    var direction = getComputedStyle(editor).getPropertyValue('direction')=='rtl' ? 'ltr' : 'rtl';\n    var text_align = getComputedStyle(editor).getPropertyValue('text-align')=='right' ? 'left' : 'right';\n    editor.style.setProperty('direction', direction, 'important');\n    editor.style.setProperty('text-align', text_align, 'important');\n  };\n\n  // Toggle logic\n  rtlButton.onclick = () => {\n    rtlActive = !rtlActive;\n    rtlButton.textContent = rtlActive ? \"Toggle LTR\" : \"Toggle RTL\";\n    document.querySelectorAll('.jp-MarkdownCell .jp-InputArea-editor').forEach(applyStyleToEditor);\n    document.querySelectorAll('.jp-RenderedHTMLCommon code, .jp-RenderedHTMLCommon code span').forEach(applyStyleToEditor);\n    document.querySelectorAll('jp-RenderedHTMLCommon, .jp-RenderedHTMLCommon *').forEach(applyStyleToEditor);\n  };\n\n  // Watch for focus into editing Markdown cells\n  // document.addEventListener('focusin', (event) => {\n  //   const editor = event.target.closest('.jp-MarkdownCell .jp-InputArea-editor');\n  //    if (editor) applyStyleToEditor(editor);\n  // });\n\n  // Insert into top toolbar if not already present\n  var insertIntoToolbar = () => {\n    const toolbar = document.querySelector('.jp-NotebookPanel-toolbar');\n    if (toolbar && !document.getElementById(\"top-rtl-toggle\")) {\n      toolbar.appendChild(rtlButton);\n    } else {\n      // Try again in a moment if toolbar isn't ready yet\n      setTimeout(insertIntoToolbar, 300);\n    }\n  };\n\n  insertIntoToolbar();\n})();\n<\/script>", "role": "skip", "tags": ["remove-cell"]}, {"i": 5, "code": "t = (\"don't\", \"worry\", \"be\", \"happy\") # definition", "role": "visible", "tags": []}, {"i": 7, "code": "t[0] # indexing", "role": "visible", "tags": []}, {"i": 8, "code": "t[-1] # backwards indexing", "role": "visible", "tags": []}, {"i": 9, "code": "t[1:3] \t# slicing", "role": "visible", "tags": []}, {"i": 11, "code": "t[1] = 10", "role": "visible", "tags": ["raises-exception"]}, {"i": 13, "code": "import json\nfrom jupyterquiz import display_quiz\nexample = \\\n'''\n   [{\n    \n        \"question\": \"אילו מהפונקציות/מתודות הבאות הגיוני שיהיה לטאפל?\",\n        \"type\": \"many_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"append\",\n                \"correct\": false,\n                \"feedback\": \"לא נכון. המתודה עורכת טאפל קיים.\"\n            },\n            {\n                \"answer\": \"remove\",\n                \"correct\": false,\n                \"feedback\": \"לא נכון. המתודה עורכת טאפל קיים.\"\n            },\n            { \n                \"answer\": \"len\",\n                \"correct\": true,\n                \"feedback\": \"נכון!\"\n\n            },\n            { \n                \"answer\": \"sorted (הפונקציה)\",\n                \"correct\": true,\n                \"feedback\": \"נכון!\"\n\n            }\n        ]\n    }]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 16, "code": "def step(T1, T2, k, dt):\n    flow = k * (T1 - T2) * dt\n    return T1 - flow, T2 + flow\n\n\nr = step(100.0, 20.0, 0.25, 1)\nprint(r)\nprint(r[0])\n\nT1, T2 = step(100.0, 20.0, 0.25, 1)\nprint(T1)\nprint(T2)", "role": "visible", "tags": []}, {"i": 19, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = '''\n[\n  {\n    \"question\": \"כמה איברים יש ב-r?\",\n    \"type\": \"numeric\",\n    \"answers\": [\n      {\n        \"type\": \"value\",\n        \"value\": 2,\n        \"correct\": true,\n        \"feedback\": \"נכון! return עם שני ערכים מחזיר tuple עם שני איברים.\"\n      },\n      {\n        \"type\": \"default\",\n        \"feedback\": \"return T1 - flow, T2 + flow מחזיר tuple אחד שמכיל את שני הערכים.\"\n      }\n    ]\n  },\n  {\n    \"question\": \"מה יקרה אם ננסה לכתוב 90.0 לתוך האיבר הראשון של r?\",\n    \"type\": \"many_choice\",\n    \"answers\": [\n      {\n        \"answer\": \"תתקבל שגיאה, כי אי אפשר לשנות tuple\",\n        \"correct\": true,\n        \"feedback\": \"נכון! tuple הוא immutable. כדי לקבל ערך אחר צריך ליצור tuple חדש.\"\n      },\n      {\n        \"answer\": \"האיבר הראשון ב-r ישתנה ל-90.0\",\n        \"correct\": false,\n        \"feedback\": \"לא נכון. כך עובדת רשימה, אבל tuple אינו ניתן לשינוי.\"\n      },\n      {\n        \"answer\": \"הטמפרטורה בתוך הפונקציה step תשתנה\",\n        \"correct\": false,\n        \"feedback\": \"לא נכון. r הוא הערך שחזר מהפונקציה, ואין לו קשר למשתנים שבתוכה.\"\n      }\n    ]\n  }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}]}</script>
+<link rel="stylesheet" href="../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

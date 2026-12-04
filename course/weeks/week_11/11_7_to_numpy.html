@@ -644,7 +644,7 @@
   <section id="numpy-to-numpy">
 <h1><span class="section-number">11.7. </span>מעבר ל-NumPy: to_numpy()<a class="headerlink" href="#numpy-to-numpy" title="Link to this heading">#</a></h1>
 <p>זו החוליה לשבוע 12: pandas טוב לקריאה, סינון וקיבוץ של נתונים גולמיים — אבל כל החישוב הכבד (הולכת שגיאות, התאמה ליניארית, שילוב עם broadcasting) חוזר להיות <strong>מערכי NumPy</strong>, כמו בשבועות 7–10. ‎<code class="docutils literal notranslate"><span class="pre">.to_numpy()</span></code>‎ הוא הגשר.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-1 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -656,7 +656,7 @@
 <section id="id1">
 <h2><span class="section-number">11.7.1. </span>דוגמה: חילוץ מדגם לניתוח נומרי<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <p>נניח שרוצים את כל ערכי הטווח שנמדדו בזווית ‎45°‎, כמערך NumPy רגיל — כדי לחשב עליו ישירות עם הכלים שכבר מכירים.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-3 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">range_45</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"angle_deg"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">45</span><span class="p">][</span><span class="s2">"range_measured"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">range_45</span><span class="p">),</span> <span class="n">range_45</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
@@ -681,7 +681,7 @@ mean (pandas directly, for comparison): 41.59583333333333
 <p>זה ההבדל המושגי החשוב ביותר בין pandas ל-NumPy: כשמחסרים שני מערכי NumPy, ההתאמה היא <strong>לפי מיקום</strong>. כשמחסרים שני <code class="docutils literal notranslate"><span class="pre">Series</span></code> של pandas, ההתאמה היא <strong>לפי index</strong> — ואם שני ה-<code class="docutils literal notranslate"><span class="pre">Series</span></code> עברו סינון שונה (ויש להם index שונה), pandas “מיישר” אותם לפי תווית ה-index, לא לפי מיקום — והתוצאה מלאה ב-<code class="docutils literal notranslate"><span class="pre">NaN</span></code> איפה שאין התאמה.</p>
 <img alt="s1 - s2 lines up by index label and gives only NaN, while the NumPy arrays line up by position" class="only-light align-center" src="../../../_images/11_7_index_alignment.svg" />
 <img alt="s1 - s2 lines up by index label and gives only NaN, while the NumPy arrays line up by position" class="only-dark align-center" src="../../../_images/11_7_index_alignment-dark.svg" />
-<div class="cell docutils container">
+<div class="cell cfs-cell-6 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">s1</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"angle_deg"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">45</span><span class="p">][</span><span class="s2">"range_measured"</span><span class="p">]</span>   <span class="c1"># index: 12 ... 17</span>
 <span class="n">s2</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"angle_deg"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">60</span><span class="p">][</span><span class="s2">"range_measured"</span><span class="p">]</span>   <span class="c1"># index: 18 ... 23, different!</span>
@@ -698,7 +698,7 @@ mean (pandas directly, for comparison): 41.59583333333333
 </div>
 </div>
 <p>‎<code class="docutils literal notranslate"><span class="pre">s1</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">s2</span></code>‎ מגיעות מקבוצות <strong>שונות לגמרי</strong> של שורות, כך שאין אף תווית index משותפת ביניהן — pandas לא “מוצא” זוגות תואמים, ולכן התוצאה מכילה את כל 12 התוויות של שתי הקבוצות, ובכל אחת מהן הערך ‎<code class="docutils literal notranslate"><span class="pre">NaN</span></code>‎. הפתרון: להמיר קודם ל-NumPy עם ‎<code class="docutils literal notranslate"><span class="pre">.to_numpy()</span></code>‎, ואז ההתאמה חוזרת להיות לפי מיקום (ואחריות המתכנת לוודא שהאורכים תואמים ומשמעותיים).</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-8 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">diff_right</span> <span class="o">=</span> <span class="n">s1</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">-</span> <span class="n">s2</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>   <span class="c1"># by position, not by index</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">diff_right</span><span class="p">)</span>
@@ -715,7 +715,7 @@ mean (pandas directly, for comparison): 41.59583333333333
 <section id="id2">
 <h2><span class="section-number">11.7.3. </span>נסו בעצמכם<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>חלצו את ‎<code class="docutils literal notranslate"><span class="pre">v0_measured</span></code>‎ בזווית ‎30°‎ כמערך NumPy, וחשבו את סטיית התקן שלו (‎<code class="docutils literal notranslate"><span class="pre">.std()</span></code>‎) - השוו לתוצאה שמתקבלת ישירות מ-pandas (‎<code class="docutils literal notranslate"><span class="pre">df[...]['v0_measured'].std()</span></code>‎).</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-10 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># v0_30 = df[df["angle_deg"] == 30]["v0_measured"].to_numpy()</span>
 <span class="c1"># print("NumPy:", ...)</span>
@@ -739,10 +739,10 @@ mean (pandas directly, for comparison): 41.59583333333333
 </section>
 <section id="id3">
 <h2><span class="section-number">11.7.4. </span>בדקו את עצמכם<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-13 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="sTXwPgjmRhbV" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#sTXwPgjmRhbV {
+<div class="output text_html"><div id="fNixZuIszLEZ" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#fNixZuIszLEZ {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -965,7 +965,7 @@ mean (pandas directly, for comparison): 41.59583333333333
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionssTXwPgjmRhbV=[{"question": "\u05de\u05d3\u05d5\u05e2 \u05d7\u05d9\u05e1\u05d5\u05e8 \u05d1\u05d9\u05df \u05e9\u05e0\u05d9 \u05de\u05e2\u05e8\u05db\u05d9 NumPy \u05de\u05ea\u05e0\u05d4\u05d2 \u05e9\u05d5\u05e0\u05d4 \u05de\u05d7\u05d9\u05e1\u05d5\u05e8 \u05d1\u05d9\u05df \u05e9\u05e0\u05d9 Series \u05e9\u05dc pandas \u05e9\u05e2\u05d1\u05e8\u05d5 \u05e1\u05d9\u05e0\u05d5\u05df \u05e9\u05d5\u05e0\u05d4?", "type": "multiple_choice", "answers": [{"answer": "\u05d0\u05d9\u05df \u05d4\u05d1\u05d3\u05dc, \u05d6\u05d5 \u05d0\u05d5\u05ea\u05d4 \u05d4\u05ea\u05e0\u05d4\u05d2\u05d5\u05ea \u05d1\u05d3\u05d9\u05d5\u05e7", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05e8\u05d0\u05d9\u05e0\u05d5 \u05d3\u05d5\u05d2\u05de\u05d4 \u05e9\u05d4\u05ea\u05d5\u05e6\u05d0\u05d4 \u05e9\u05d5\u05e0\u05d4 \u05dc\u05d2\u05de\u05e8\u05d9 (NaN)."}, {"answer": "pandas \u05dc\u05d0 \u05ea\u05d5\u05de\u05da \u05d1\u05d7\u05d9\u05e1\u05d5\u05e8 \u05d1\u05db\u05dc\u05dc", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df."}, {"answer": "NumPy \u05de\u05ea\u05d0\u05d9\u05dd \u05dc\u05e4\u05d9 \u05de\u05d9\u05e7\u05d5\u05dd; pandas Series \u05de\u05ea\u05d0\u05d9\u05dd \u05dc\u05e4\u05d9 index, \u05e9\u05e2\u05dc\u05d5\u05dc \u05dc\u05d4\u05d9\u05d5\u05ea \u05e9\u05d5\u05e0\u05d4 \u05d1\u05d9\u05df \u05e9\u05e0\u05d9 \u05d4-Series", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}, {"answer": "\u05db\u05d9 NumPy \u05ea\u05d5\u05de\u05da \u05e8\u05e7 \u05d1\u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05e9\u05dc\u05de\u05d9\u05dd", "correct": false, "feedback": "\u05dc\u05d0 \u05e7\u05e9\u05d5\u05e8 \u2014 \u05e9\u05e0\u05d9 \u05d4\u05db\u05dc\u05d9\u05dd \u05ea\u05d5\u05de\u05db\u05d9\u05dd \u05d1\u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05e2\u05e9\u05e8\u05d5\u05e0\u05d9\u05d9\u05dd \u05dc\u05dc\u05d0 \u05d1\u05e2\u05d9\u05d4; \u05d4\u05d4\u05d1\u05d3\u05dc \u05d4\u05d5\u05d0 \u05d1\u05e9\u05d9\u05d8\u05ea \u05d4\u05d4\u05ea\u05d0\u05de\u05d4, \u05dc\u05d0 \u05d1\u05d8\u05d9\u05e4\u05d5\u05e1\u05d9 \u05d4\u05e0\u05ea\u05d5\u05e0\u05d9\u05dd."}]}];
+</style></div><script type="application/javascript">var questionsfNixZuIszLEZ=[{"question": "\u05de\u05d3\u05d5\u05e2 \u05d7\u05d9\u05e1\u05d5\u05e8 \u05d1\u05d9\u05df \u05e9\u05e0\u05d9 \u05de\u05e2\u05e8\u05db\u05d9 NumPy \u05de\u05ea\u05e0\u05d4\u05d2 \u05e9\u05d5\u05e0\u05d4 \u05de\u05d7\u05d9\u05e1\u05d5\u05e8 \u05d1\u05d9\u05df \u05e9\u05e0\u05d9 Series \u05e9\u05dc pandas \u05e9\u05e2\u05d1\u05e8\u05d5 \u05e1\u05d9\u05e0\u05d5\u05df \u05e9\u05d5\u05e0\u05d4?", "type": "multiple_choice", "answers": [{"answer": "\u05d0\u05d9\u05df \u05d4\u05d1\u05d3\u05dc, \u05d6\u05d5 \u05d0\u05d5\u05ea\u05d4 \u05d4\u05ea\u05e0\u05d4\u05d2\u05d5\u05ea \u05d1\u05d3\u05d9\u05d5\u05e7", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05e8\u05d0\u05d9\u05e0\u05d5 \u05d3\u05d5\u05d2\u05de\u05d4 \u05e9\u05d4\u05ea\u05d5\u05e6\u05d0\u05d4 \u05e9\u05d5\u05e0\u05d4 \u05dc\u05d2\u05de\u05e8\u05d9 (NaN)."}, {"answer": "pandas \u05dc\u05d0 \u05ea\u05d5\u05de\u05da \u05d1\u05d7\u05d9\u05e1\u05d5\u05e8 \u05d1\u05db\u05dc\u05dc", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df."}, {"answer": "NumPy \u05de\u05ea\u05d0\u05d9\u05dd \u05dc\u05e4\u05d9 \u05de\u05d9\u05e7\u05d5\u05dd; pandas Series \u05de\u05ea\u05d0\u05d9\u05dd \u05dc\u05e4\u05d9 index, \u05e9\u05e2\u05dc\u05d5\u05dc \u05dc\u05d4\u05d9\u05d5\u05ea \u05e9\u05d5\u05e0\u05d4 \u05d1\u05d9\u05df \u05e9\u05e0\u05d9 \u05d4-Series", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}, {"answer": "\u05db\u05d9 NumPy \u05ea\u05d5\u05de\u05da \u05e8\u05e7 \u05d1\u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05e9\u05dc\u05de\u05d9\u05dd", "correct": false, "feedback": "\u05dc\u05d0 \u05e7\u05e9\u05d5\u05e8 \u2014 \u05e9\u05e0\u05d9 \u05d4\u05db\u05dc\u05d9\u05dd \u05ea\u05d5\u05de\u05db\u05d9\u05dd \u05d1\u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05e2\u05e9\u05e8\u05d5\u05e0\u05d9\u05d9\u05dd \u05dc\u05dc\u05d0 \u05d1\u05e2\u05d9\u05d4; \u05d4\u05d4\u05d1\u05d3\u05dc \u05d4\u05d5\u05d0 \u05d1\u05e9\u05d9\u05d8\u05ea \u05d4\u05d4\u05ea\u05d0\u05de\u05d4, \u05dc\u05d0 \u05d1\u05d8\u05d9\u05e4\u05d5\u05e1\u05d9 \u05d4\u05e0\u05ea\u05d5\u05e0\u05d9\u05dd."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2027,8 +2027,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("sTXwPgjmRhbV")) {
-    show_questions(questionssTXwPgjmRhbV, sTXwPgjmRhbV);
+  if (document.getElementById("fNixZuIszLEZ")) {
+    show_questions(questionsfNixZuIszLEZ, fNixZuIszLEZ);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2044,7 +2044,7 @@ function try_show() {
 <section id="id4">
 <h2><span class="section-number">11.7.5. </span>תרגול עצמי<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <p>חלצו את <code class="docutils literal notranslate"><span class="pre">range_measured</span></code> לזווית ‎75°‎, כמערך NumPy, וחשבו את הטווח המרבי פחות הטווח המזערי (<code class="docutils literal notranslate"><span class="pre">ptp</span></code>, “peak to peak”) שנמדדו באותה זווית.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-15 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># range_75 = ...</span>
 <span class="c1"># print(range_75.max() - range_75.min())   # expected: about 4.88</span>
@@ -2081,6 +2081,10 @@ function try_show() {
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["numpy", "pandas"], "modules": ["numpy", "pandas"], "files": ["launch_log.csv"], "cells": [{"i": 1, "code": "import numpy as np\nimport pandas as pd\ndf = pd.read_csv(\"launch_log.csv\")", "role": "visible", "tags": []}, {"i": 3, "code": "range_45 = df[df[\"angle_deg\"] == 45][\"range_measured\"].to_numpy()\nprint(type(range_45), range_45.shape)\n\n# now every NumPy tool you know works:\nprint(\"mean (NumPy):\", range_45.mean())\nprint(\"mean (pandas directly, for comparison):\", df[df[\"angle_deg\"] == 45][\"range_measured\"].mean())", "role": "visible", "tags": []}, {"i": 6, "code": "s1 = df[df[\"angle_deg\"] == 45][\"range_measured\"]   # index: 12 ... 17\ns2 = df[df[\"angle_deg\"] == 60][\"range_measured\"]   # index: 18 ... 23, different!\n\ndiff_wrong = s1 - s2\nprint(diff_wrong.to_numpy())   # all NaN! the two groups share no index", "role": "visible", "tags": []}, {"i": 8, "code": "diff_right = s1.to_numpy() - s2.to_numpy()   # by position, not by index\nprint(diff_right)", "role": "visible", "tags": []}, {"i": 10, "code": "# v0_30 = df[df[\"angle_deg\"] == 30][\"v0_measured\"].to_numpy()\n# print(\"NumPy:\", ...)\n# print(\"pandas:\", ...)   # expected: about 0.74 (NumPy) and 0.81 (pandas)", "role": "visible", "tags": []}, {"i": 13, "code": "from jupyterquiz import display_quiz\n\nquestions = [\n    {\n        \"question\": \"מדוע חיסור בין שני מערכי NumPy מתנהג שונה מחיסור בין שני Series של pandas שעברו סינון שונה?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\"answer\": \"אין הבדל, זו אותה התנהגות בדיוק\", \"correct\": False, \"feedback\": \"לא — ראינו דוגמה שהתוצאה שונה לגמרי (NaN).\"},\n            {\"answer\": \"pandas לא תומך בחיסור בכלל\", \"correct\": False, \"feedback\": \"לא נכון.\"},\n            {\"answer\": \"NumPy מתאים לפי מיקום; pandas Series מתאים לפי index, שעלול להיות שונה בין שני ה-Series\", \"correct\": True, \"feedback\": \"נכון.\"},\n            {\"answer\": \"כי NumPy תומך רק במספרים שלמים\", \"correct\": False, \"feedback\": \"לא קשור — שני הכלים תומכים במספרים עשרוניים ללא בעיה; ההבדל הוא בשיטת ההתאמה, לא בטיפוסי הנתונים.\"}\n        ]\n    }\n]\ndisplay_quiz(questions)", "role": "skip", "tags": ["remove-input"]}, {"i": 15, "code": "# range_75 = ...\n# print(range_75.max() - range_75.min())   # expected: about 4.88", "role": "visible", "tags": []}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

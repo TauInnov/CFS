@@ -645,7 +645,7 @@
 <section id="git">
 <h2><span class="section-number">13.5.1. </span>פריט 1: שאלת Git מדורגת<a class="headerlink" href="#git" title="Link to this heading">#</a></h2>
 <p>קיבלתם מעמית ריפו עם סקריפט קצר, ‎<code class="docutils literal notranslate"><span class="pre">speed.py</span></code>‎, שמחשב את המהירות הממוצעת <span class="math notranslate nohighlight">\(v = d/t\)</span> של כדור שעבר 7 מטרים ב-2 שניות. הסקריפט רץ בלי שגיאה, אבל התוצאה שהוא מדפיס חשודה. הפקודה ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code>‎ מדפיסה:</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-2 docutils container">
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>45a6a02 (HEAD -&gt; main) שיפור הודעת ההדפסה
 d01b58b פישוט: הסרת נקודות עשרוניות מיותרות
@@ -655,7 +655,7 @@ d01b58b פישוט: הסרת נקודות עשרוניות מיותרות
 </div>
 </div>
 <p>הפקודה ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">1530822</span> <span class="pre">d01b58b</span> <span class="pre">--</span> <span class="pre">speed.py</span></code>‎, שמשווה את שני ה-commit-ים הראשונים, מדפיסה:</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-4 docutils container">
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>diff --git a/speed.py b/speed.py
 index b6de3c1..96e7c47 100644
@@ -704,7 +704,7 @@ index b6de3c1..96e7c47 100644
 <h2><span class="section-number">13.5.2. </span>פריט 2: שאלה מלאה — מצאו את שלוש הטעויות<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>גוף חם מתקרר בחדר שהטמפרטורה בו 20 מעלות. הפונקציה ‎<code class="docutils literal notranslate"><span class="pre">cool</span></code>‎ אמורה להחזיר את הטמפרטורה דקה אחת אחר כך, <span class="math notranslate nohighlight">\(T - k(T - 20)\)</span>. הפונקציה ‎<code class="docutils literal notranslate"><span class="pre">cooling_curve</span></code>‎ אמורה למלא, צעד אחרי צעד, מערך של הטמפרטורות בדקות ‎<code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">...,</span> <span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code>‎, והפונקציה ‎<code class="docutils literal notranslate"><span class="pre">first_minute_below</span></code>‎ אמורה להחזיר, בעזרת מסכה, את הדקה הראשונה שבה הטמפרטורה נמוכה מ-‎<code class="docutils literal notranslate"><span class="pre">limit</span></code>‎. הפלט הצפוי כתוב בהערות של שתי שורות ההדפסה.</p>
 <p>בקוד שלוש טעויות. <strong>קראו אותו בלי להריץ</strong>: מצאו כל טעות לפי מספר השורה, תקנו אותה, והסבירו במשפט אחד מה היה לא נכון. ציינו גם איזו טעות מתגלה ראשונה כשמריצים את הקוד, ואילו טעויות היא מסתירה.</p>
-<div class="cell tag_raises-exception tag_remove-output docutils container">
+<div class="cell tag_raises-exception tag_remove-output cfs-cell-8 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="linenos"> 2</span>

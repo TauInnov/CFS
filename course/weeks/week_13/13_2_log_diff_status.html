@@ -655,7 +655,7 @@
 <section id="id1">
 <h2><span class="section-number">13.2.1. </span>התרחיש: ריפו שקיבלתם, עם באג מוסתר<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <p>דמיינו שקיבלתם מעמית למעבדה ריפו עם קוד לחישוב תקופת מטוטלת פשוטה, <span class="math notranslate nohighlight">\(T = 2\pi\sqrt{L/g}\)</span>, ושלושה קומיטים בהיסטוריה. הקוד רץ בלי שגיאה — אבל כדאי לבדוק את התוצאה לפני שסומכים עליה.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-2 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span>
 
@@ -670,7 +670,7 @@
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-3 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> pendulum.py
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -688,7 +688,7 @@
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-4 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>pendulum.py
 <span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"חישוב תקופת מטוטלת פשוטה"</span>
@@ -696,7 +696,7 @@
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-5 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> pendulum.py
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -714,7 +714,7 @@
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-6 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>pendulum.py
 <span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"ניקוי קוד: פישוט ביטוי החישוב"</span>
@@ -722,7 +722,7 @@
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-7 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> pendulum.py
 <span class="sd">'''חישוב תקופת מטוטלת פשוטה.'''</span>
@@ -741,7 +741,7 @@
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-8 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>pendulum.py
 <span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"הוספת docstring"</span>
@@ -750,7 +750,7 @@
 </div>
 </div>
 <p>שלושה קומיטים, אף אחד מהם לא נשמע חשוד — “ניקוי קוד” ו”הוספת docstring” נשמעים כמו שינויים תמימים לגמרי. נריץ את הקובץ כפי שהוא עכשיו:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-10 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>python3<span class="w"> </span>pendulum.py
 </pre></div>
@@ -763,22 +763,22 @@
 </div>
 </div>
 <p>תקופה של <span class="math notranslate nohighlight">\(T \approx 0.64\)</span> שניות למטוטלת באורך מטר אחד אינה סבירה: בדיקת סבירות (שלב 4 בתהליך שלמדנו בסעיף 7.9) מראה שלמטוטלת באורך מטר צפויה תקופה של כשתי שניות. נמצא בעזרת ההיסטוריה <strong>מתי</strong> נכנסה השגיאה.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-12 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>log<span class="w"> </span>--oneline
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>f25e174 (HEAD -&gt; main) הוספת docstring
-7d5b7a8 ניקוי קוד: פישוט ביטוי החישוב
-a5e7e1d חישוב תקופת מטוטלת פשוטה
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>151e717 (HEAD -&gt; main) הוספת docstring
+ed6936f ניקוי קוד: פישוט ביטוי החישוב
+1fbaaed חישוב תקופת מטוטלת פשוטה
 </pre></div>
 </div>
 </div>
 </div>
 <p>נלכוד את רשימת ה-hashes ישירות ל-Python (עם תחביר הלכידה של IPython, <code class="docutils literal notranslate"><span class="pre">!פקודה</span></code>), כדי שנוכל להשתמש בהם ב-<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>/<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span></code> בלי להעתיק-להדביק ידנית. ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--format=%H</span></code>‎ מדפיס רק את ה-hash המלא של כל קומיט, מהחדש לישן, ו-‎<code class="docutils literal notranslate"><span class="pre">reversed</span></code>‎ הופך את הסדר, כך שבאינדקס 0 נמצא הקומיט הראשון:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-14 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">hashes</span> <span class="o">=</span> <span class="o">!</span>git<span class="w"> </span>log<span class="w"> </span>--format<span class="o">=</span>%H
 <span class="n">oldest_first</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">hashes</span><span class="p">))</span>
@@ -788,14 +788,14 @@ a5e7e1d חישוב תקופת מטוטלת פשוטה
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0 a5e7e1d12e51193b57d167fa99614804a831dc0b
-1 7d5b7a8758994d812d8d3ec934510f3ed8dfff68
-2 f25e17419863aff20b89507e82344361e59d1e61
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0 1fbaaed9197834dbd8d0d8c40e57a328489b8058
+1 ed6936ff8c49e64775095b62b5bbcc89a66592a0
+2 151e717b915a58211b4b3c2921b9179b890b85f8
 </pre></div>
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-15 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># the file in the first commit (before any change)</span>
 <span class="o">!</span>git<span class="w"> </span>show<span class="w"> </span><span class="o">{</span>oldest_first<span class="o">[</span><span class="m">0</span><span class="o">]}</span>:pendulum.py
@@ -813,7 +813,7 @@ print(f"T = {T:.4f} s")
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-16 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># what changed between the first and second commit?</span>
 <span class="o">!</span>git<span class="w"> </span>diff<span class="w"> </span><span class="o">{</span>oldest_first<span class="o">[</span><span class="m">0</span><span class="o">]}</span><span class="w"> </span><span class="o">{</span>oldest_first<span class="o">[</span><span class="m">1</span><span class="o">]}</span><span class="w"> </span>--<span class="w"> </span>pendulum.py
@@ -842,10 +842,10 @@ index 483da6e..2f57468 100644
 </section>
 <section id="id2">
 <h2><span class="section-number">13.2.2. </span>בדקו את עצמכם<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-20 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="fsRVDsWuJAlX" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#fsRVDsWuJAlX {
+<div class="output text_html"><div id="xzsYtQHBQCcY" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#xzsYtQHBQCcY {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1068,7 +1068,7 @@ index 483da6e..2f57468 100644
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsfsRVDsWuJAlX=[{"question": "\u05d0\u05d7\u05e8\u05d9 git status \u05e9\u05de\u05e8\u05d0\u05d4 \u05e9\u05d9\u05e0\u05d5\u05d9\u05d9\u05dd \u05dc\u05d0-commit-\u05d9\u05dd, \u05de\u05d4 \u05d4\u05d4\u05d1\u05d3\u05dc \u05d1\u05d9\u05df git diff (\u05d1\u05dc\u05d9 \u05d0\u05e8\u05d2\u05d5\u05de\u05e0\u05d8\u05d9\u05dd) \u05dc\u05d1\u05d9\u05df git diff <hash1> <hash2>?", "type": "multiple_choice", "answers": [{"answer": "\u05d0\u05d9\u05df \u05d4\u05d1\u05d3\u05dc, \u05e9\u05ea\u05d9 \u05d4\u05e4\u05e7\u05d5\u05d3\u05d5\u05ea \u05d6\u05d4\u05d5\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05df \u05de\u05e9\u05d5\u05d5\u05ea \u05d3\u05d1\u05e8\u05d9\u05dd \u05e9\u05d5\u05e0\u05d9\u05dd \u05dc\u05d2\u05de\u05e8\u05d9."}, {"answer": "git diff \u05dc\u05d1\u05d3 \u05de\u05e6\u05d9\u05d2 \u05e9\u05d9\u05e0\u05d5\u05d9\u05d9\u05dd \u05d1\u05ea\u05d9\u05e7\u05d9\u05d9\u05ea \u05d4\u05e2\u05d1\u05d5\u05d3\u05d4 \u05e9\u05e2\u05d5\u05d3 \u05dc\u05d0 \u05e2\u05d1\u05e8\u05d5 git add; git diff \u05e2\u05dd \u05e9\u05e0\u05d9 hash-\u05d9\u05dd \u05de\u05e9\u05d5\u05d5\u05d4 \u05d1\u05d9\u05df \u05e9\u05e0\u05d9 \u05e7\u05d5\u05de\u05d9\u05d8\u05d9\u05dd \u05d1\u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df. \u05db\u05e9\u05e2\u05d5\u05d3 \u05dc\u05d0 \u05d4\u05e8\u05e6\u05ea\u05dd git add, \u05d6\u05d5 \u05d4\u05e9\u05d5\u05d5\u05d0\u05d4 \u05de\u05d5\u05dc \u05d4\u05e7\u05d5\u05de\u05d9\u05d8 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df."}, {"answer": "git diff \u05dc\u05d1\u05d3 \u05e2\u05d5\u05d1\u05d3 \u05e8\u05e7 \u05e2\u05dc \u05e7\u05d1\u05e6\u05d9 \u05d8\u05e7\u05e1\u05d8, \u05d5\u05d2\u05dd \u05e2\u05dd hash-\u05d9\u05dd \u05e2\u05d5\u05d1\u05d3 \u05e2\u05dc \u05db\u05dc \u05e7\u05d5\u05d1\u05e5", "correct": false, "feedback": "\u05dc\u05d0 \u05e7\u05e9\u05d5\u05e8 \u2014 \u05e9\u05ea\u05d9 \u05d4\u05e6\u05d5\u05e8\u05d5\u05ea \u05e2\u05d5\u05d1\u05d3\u05d5\u05ea \u05e2\u05dc \u05d0\u05d5\u05ea\u05dd \u05e1\u05d5\u05d2\u05d9 \u05e7\u05d1\u05e6\u05d9\u05dd."}, {"answer": "git diff \u05e2\u05dd hash-\u05d9\u05dd \u05d3\u05d5\u05e8\u05e9 \u05d7\u05d9\u05d1\u05d5\u05e8 \u05dc\u05d0\u05d9\u05e0\u05d8\u05e8\u05e0\u05d8, \u05d1\u05dc\u05e2\u05d3\u05d9\u05d4\u05dd \u05dc\u05d0", "correct": false, "feedback": "\u05db\u05dc \u05d4\u05e4\u05e7\u05d5\u05d3\u05d5\u05ea \u05e4\u05d5\u05e2\u05dc\u05d5\u05ea \u05de\u05e7\u05d5\u05de\u05d9\u05ea \u05d1\u05dc\u05d1\u05d3, \u05dc\u05dc\u05d0 \u05e6\u05d5\u05e8\u05da \u05d1\u05d0\u05d9\u05e0\u05d8\u05e8\u05e0\u05d8."}]}, {"question": "\u05de\u05d3\u05d5\u05e2 \u05d7\u05e9\u05d5\u05d1 \u05dc\u05d1\u05d3\u05d5\u05e7 \u05d0\u05ea \u05e1\u05d1\u05d9\u05e8\u05d5\u05ea \u05d4\u05ea\u05d5\u05e6\u05d0\u05d4 \u05d4\u05e4\u05d9\u05d6\u05d9\u05e7\u05dc\u05d9\u05ea (\u05db\u05de\u05d5 T=0.64s \u05dc\u05de\u05d8\u05d5\u05d8\u05dc\u05ea \u05e9\u05dc \u05de\u05d8\u05e8) \u05db\u05d3\u05d9 \u05dc\u05d2\u05dc\u05d5\u05ea \u05d1\u05d0\u05d2 \u05db\u05d6\u05d4?", "type": "multiple_choice", "answers": [{"answer": "\u05db\u05d9 \u05d4\u05e7\u05d5\u05d3 \u05d6\u05e8\u05e7 \u05e9\u05d2\u05d9\u05d0\u05d4 \u05d1\u05e8\u05d5\u05e8\u05d4 \u05e9\u05d4\u05e6\u05d1\u05d9\u05e2\u05d4 \u05d1\u05d3\u05d9\u05d5\u05e7 \u05e2\u05dc \u05d4\u05e9\u05d5\u05e8\u05d4 \u05d4\u05d1\u05e2\u05d9\u05d9\u05ea\u05d9\u05ea", "correct": false, "feedback": "\u05d1\u05d3\u05d9\u05d5\u05e7 \u05d4\u05d4\u05e4\u05da \u2014 \u05d4\u05e7\u05d5\u05d3 \u05e8\u05e5 \u05d1\u05dc\u05d9 \u05e9\u05d5\u05dd \u05e9\u05d2\u05d9\u05d0\u05d4, \u05d6\u05d4 \u05de\u05d4 \u05e9\u05d4\u05d5\u05e4\u05da \u05d0\u05d5\u05ea\u05d5 \u05dc\u05de\u05e1\u05d5\u05db\u05df."}, {"answer": "\u05db\u05d9 \u05d0\u05d9\u05df \u05e9\u05d5\u05dd \u05d3\u05e8\u05da \u05d0\u05d7\u05e8\u05ea \u05dc\u05d2\u05dc\u05d5\u05ea \u05d1\u05d0\u05d2\u05d9\u05dd \u05de\u05e1\u05d5\u05d2 \u05d4\u05d6\u05d4", "correct": false, "feedback": "\u05d9\u05e9 \u05d3\u05e8\u05db\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d5\u05ea (\u05db\u05de\u05d5 \u05d1\u05d3\u05d9\u05e7\u05d5\u05ea \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05d5\u05ea), \u05d0\u05d1\u05dc \u05d1\u05d3\u05d9\u05e7\u05ea \u05e1\u05d1\u05d9\u05e8\u05d5\u05ea \u05e4\u05d9\u05d6\u05d9\u05e7\u05dc\u05d9\u05ea \u05d4\u05d9\u05d0 \u05d4\u05db\u05d9 \u05e0\u05d2\u05d9\u05e9\u05d4 \u05d5\u05d6\u05de\u05d9\u05e0\u05d4 \u05ea\u05de\u05d9\u05d3."}, {"answer": "\u05db\u05d9 \u05d1\u05d0\u05d2\u05d9\u05dd \u05e9\u05dc \u05e7\u05d3\u05d9\u05de\u05d5\u05ea \u05e4\u05e2\u05d5\u05dc\u05d5\u05ea \u05d5\u05e1\u05d3\u05e8 \u05d7\u05d9\u05e9\u05d5\u05d1 \u05dc\u05d0 \u05d6\u05d5\u05e8\u05e7\u05d9\u05dd \u05e9\u05d2\u05d9\u05d0\u05d4 \u2014 \u05e8\u05e7 \u05ea\u05d5\u05e6\u05d0\u05d4 \u05e9\u05d2\u05d5\u05d9\u05d4 \u05d1\u05e9\u05e7\u05d8, \u05d5\u05e8\u05e7 \u05d4\u05d9\u05db\u05e8\u05d5\u05ea \u05e2\u05dd \u05e1\u05d3\u05e8 \u05d4\u05d2\u05d5\u05d3\u05dc \u05d4\u05e6\u05e4\u05d5\u05d9 \u05d7\u05d5\u05e9\u05e4\u05ea \u05d0\u05d5\u05ea\u05dd", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df \u2014 \u05d6\u05d5 \u05d1\u05d3\u05d9\u05d5\u05e7 \u05d4\u05e0\u05e7\u05d5\u05d3\u05d4 \u05e9\u05d2\u05dd 7.9 \u05d4\u05d3\u05d2\u05d9\u05e9\u05d4."}, {"answer": "\u05d4\u05d9\u05d0 \u05dc\u05d0 \u05d7\u05e9\u05d5\u05d1\u05d4, \u05d6\u05d5 \u05e8\u05e7 \u05ea\u05d5\u05e1\u05e4\u05ea \u05e0\u05d7\u05de\u05d3\u05d4", "correct": false, "feedback": "\u05d4\u05d9\u05d0 \u05e7\u05e8\u05d9\u05d8\u05d9\u05ea \u2014 \u05d1\u05dc\u05e2\u05d3\u05d9\u05d4, \u05db\u05dc\u05dc \u05dc\u05d0 \u05d4\u05d9\u05d9\u05ea\u05dd \u05d9\u05d5\u05d3\u05e2\u05d9\u05dd \u05e9\u05d9\u05e9 \u05d1\u05e2\u05d9\u05d4."}]}];
+</style></div><script type="application/javascript">var questionsxzsYtQHBQCcY=[{"question": "\u05d0\u05d7\u05e8\u05d9 git status \u05e9\u05de\u05e8\u05d0\u05d4 \u05e9\u05d9\u05e0\u05d5\u05d9\u05d9\u05dd \u05dc\u05d0-commit-\u05d9\u05dd, \u05de\u05d4 \u05d4\u05d4\u05d1\u05d3\u05dc \u05d1\u05d9\u05df git diff (\u05d1\u05dc\u05d9 \u05d0\u05e8\u05d2\u05d5\u05de\u05e0\u05d8\u05d9\u05dd) \u05dc\u05d1\u05d9\u05df git diff <hash1> <hash2>?", "type": "multiple_choice", "answers": [{"answer": "\u05d0\u05d9\u05df \u05d4\u05d1\u05d3\u05dc, \u05e9\u05ea\u05d9 \u05d4\u05e4\u05e7\u05d5\u05d3\u05d5\u05ea \u05d6\u05d4\u05d5\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05df \u05de\u05e9\u05d5\u05d5\u05ea \u05d3\u05d1\u05e8\u05d9\u05dd \u05e9\u05d5\u05e0\u05d9\u05dd \u05dc\u05d2\u05de\u05e8\u05d9."}, {"answer": "git diff \u05dc\u05d1\u05d3 \u05de\u05e6\u05d9\u05d2 \u05e9\u05d9\u05e0\u05d5\u05d9\u05d9\u05dd \u05d1\u05ea\u05d9\u05e7\u05d9\u05d9\u05ea \u05d4\u05e2\u05d1\u05d5\u05d3\u05d4 \u05e9\u05e2\u05d5\u05d3 \u05dc\u05d0 \u05e2\u05d1\u05e8\u05d5 git add; git diff \u05e2\u05dd \u05e9\u05e0\u05d9 hash-\u05d9\u05dd \u05de\u05e9\u05d5\u05d5\u05d4 \u05d1\u05d9\u05df \u05e9\u05e0\u05d9 \u05e7\u05d5\u05de\u05d9\u05d8\u05d9\u05dd \u05d1\u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df. \u05db\u05e9\u05e2\u05d5\u05d3 \u05dc\u05d0 \u05d4\u05e8\u05e6\u05ea\u05dd git add, \u05d6\u05d5 \u05d4\u05e9\u05d5\u05d5\u05d0\u05d4 \u05de\u05d5\u05dc \u05d4\u05e7\u05d5\u05de\u05d9\u05d8 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df."}, {"answer": "git diff \u05dc\u05d1\u05d3 \u05e2\u05d5\u05d1\u05d3 \u05e8\u05e7 \u05e2\u05dc \u05e7\u05d1\u05e6\u05d9 \u05d8\u05e7\u05e1\u05d8, \u05d5\u05d2\u05dd \u05e2\u05dd hash-\u05d9\u05dd \u05e2\u05d5\u05d1\u05d3 \u05e2\u05dc \u05db\u05dc \u05e7\u05d5\u05d1\u05e5", "correct": false, "feedback": "\u05dc\u05d0 \u05e7\u05e9\u05d5\u05e8 \u2014 \u05e9\u05ea\u05d9 \u05d4\u05e6\u05d5\u05e8\u05d5\u05ea \u05e2\u05d5\u05d1\u05d3\u05d5\u05ea \u05e2\u05dc \u05d0\u05d5\u05ea\u05dd \u05e1\u05d5\u05d2\u05d9 \u05e7\u05d1\u05e6\u05d9\u05dd."}, {"answer": "git diff \u05e2\u05dd hash-\u05d9\u05dd \u05d3\u05d5\u05e8\u05e9 \u05d7\u05d9\u05d1\u05d5\u05e8 \u05dc\u05d0\u05d9\u05e0\u05d8\u05e8\u05e0\u05d8, \u05d1\u05dc\u05e2\u05d3\u05d9\u05d4\u05dd \u05dc\u05d0", "correct": false, "feedback": "\u05db\u05dc \u05d4\u05e4\u05e7\u05d5\u05d3\u05d5\u05ea \u05e4\u05d5\u05e2\u05dc\u05d5\u05ea \u05de\u05e7\u05d5\u05de\u05d9\u05ea \u05d1\u05dc\u05d1\u05d3, \u05dc\u05dc\u05d0 \u05e6\u05d5\u05e8\u05da \u05d1\u05d0\u05d9\u05e0\u05d8\u05e8\u05e0\u05d8."}]}, {"question": "\u05de\u05d3\u05d5\u05e2 \u05d7\u05e9\u05d5\u05d1 \u05dc\u05d1\u05d3\u05d5\u05e7 \u05d0\u05ea \u05e1\u05d1\u05d9\u05e8\u05d5\u05ea \u05d4\u05ea\u05d5\u05e6\u05d0\u05d4 \u05d4\u05e4\u05d9\u05d6\u05d9\u05e7\u05dc\u05d9\u05ea (\u05db\u05de\u05d5 T=0.64s \u05dc\u05de\u05d8\u05d5\u05d8\u05dc\u05ea \u05e9\u05dc \u05de\u05d8\u05e8) \u05db\u05d3\u05d9 \u05dc\u05d2\u05dc\u05d5\u05ea \u05d1\u05d0\u05d2 \u05db\u05d6\u05d4?", "type": "multiple_choice", "answers": [{"answer": "\u05db\u05d9 \u05d4\u05e7\u05d5\u05d3 \u05d6\u05e8\u05e7 \u05e9\u05d2\u05d9\u05d0\u05d4 \u05d1\u05e8\u05d5\u05e8\u05d4 \u05e9\u05d4\u05e6\u05d1\u05d9\u05e2\u05d4 \u05d1\u05d3\u05d9\u05d5\u05e7 \u05e2\u05dc \u05d4\u05e9\u05d5\u05e8\u05d4 \u05d4\u05d1\u05e2\u05d9\u05d9\u05ea\u05d9\u05ea", "correct": false, "feedback": "\u05d1\u05d3\u05d9\u05d5\u05e7 \u05d4\u05d4\u05e4\u05da \u2014 \u05d4\u05e7\u05d5\u05d3 \u05e8\u05e5 \u05d1\u05dc\u05d9 \u05e9\u05d5\u05dd \u05e9\u05d2\u05d9\u05d0\u05d4, \u05d6\u05d4 \u05de\u05d4 \u05e9\u05d4\u05d5\u05e4\u05da \u05d0\u05d5\u05ea\u05d5 \u05dc\u05de\u05e1\u05d5\u05db\u05df."}, {"answer": "\u05db\u05d9 \u05d0\u05d9\u05df \u05e9\u05d5\u05dd \u05d3\u05e8\u05da \u05d0\u05d7\u05e8\u05ea \u05dc\u05d2\u05dc\u05d5\u05ea \u05d1\u05d0\u05d2\u05d9\u05dd \u05de\u05e1\u05d5\u05d2 \u05d4\u05d6\u05d4", "correct": false, "feedback": "\u05d9\u05e9 \u05d3\u05e8\u05db\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d5\u05ea (\u05db\u05de\u05d5 \u05d1\u05d3\u05d9\u05e7\u05d5\u05ea \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05d5\u05ea), \u05d0\u05d1\u05dc \u05d1\u05d3\u05d9\u05e7\u05ea \u05e1\u05d1\u05d9\u05e8\u05d5\u05ea \u05e4\u05d9\u05d6\u05d9\u05e7\u05dc\u05d9\u05ea \u05d4\u05d9\u05d0 \u05d4\u05db\u05d9 \u05e0\u05d2\u05d9\u05e9\u05d4 \u05d5\u05d6\u05de\u05d9\u05e0\u05d4 \u05ea\u05de\u05d9\u05d3."}, {"answer": "\u05db\u05d9 \u05d1\u05d0\u05d2\u05d9\u05dd \u05e9\u05dc \u05e7\u05d3\u05d9\u05de\u05d5\u05ea \u05e4\u05e2\u05d5\u05dc\u05d5\u05ea \u05d5\u05e1\u05d3\u05e8 \u05d7\u05d9\u05e9\u05d5\u05d1 \u05dc\u05d0 \u05d6\u05d5\u05e8\u05e7\u05d9\u05dd \u05e9\u05d2\u05d9\u05d0\u05d4 \u2014 \u05e8\u05e7 \u05ea\u05d5\u05e6\u05d0\u05d4 \u05e9\u05d2\u05d5\u05d9\u05d4 \u05d1\u05e9\u05e7\u05d8, \u05d5\u05e8\u05e7 \u05d4\u05d9\u05db\u05e8\u05d5\u05ea \u05e2\u05dd \u05e1\u05d3\u05e8 \u05d4\u05d2\u05d5\u05d3\u05dc \u05d4\u05e6\u05e4\u05d5\u05d9 \u05d7\u05d5\u05e9\u05e4\u05ea \u05d0\u05d5\u05ea\u05dd", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df \u2014 \u05d6\u05d5 \u05d1\u05d3\u05d9\u05d5\u05e7 \u05d4\u05e0\u05e7\u05d5\u05d3\u05d4 \u05e9\u05d2\u05dd 7.9 \u05d4\u05d3\u05d2\u05d9\u05e9\u05d4."}, {"answer": "\u05d4\u05d9\u05d0 \u05dc\u05d0 \u05d7\u05e9\u05d5\u05d1\u05d4, \u05d6\u05d5 \u05e8\u05e7 \u05ea\u05d5\u05e1\u05e4\u05ea \u05e0\u05d7\u05de\u05d3\u05d4", "correct": false, "feedback": "\u05d4\u05d9\u05d0 \u05e7\u05e8\u05d9\u05d8\u05d9\u05ea \u2014 \u05d1\u05dc\u05e2\u05d3\u05d9\u05d4, \u05db\u05dc\u05dc \u05dc\u05d0 \u05d4\u05d9\u05d9\u05ea\u05dd \u05d9\u05d5\u05d3\u05e2\u05d9\u05dd \u05e9\u05d9\u05e9 \u05d1\u05e2\u05d9\u05d4."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2130,8 +2130,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("fsRVDsWuJAlX")) {
-    show_questions(questionsfsRVDsWuJAlX, fsRVDsWuJAlX);
+  if (document.getElementById("xzsYtQHBQCcY")) {
+    show_questions(questionsxzsYtQHBQCcY, xzsYtQHBQCcY);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2148,7 +2148,7 @@ function try_show() {
 <h2><span class="section-number">13.2.3. </span>נסו בעצמכם<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>התאים הבאים יוצרים repo חדש עם קובץ קצר בן שלוש שורות, ‎<code class="docutils literal notranslate"><span class="pre">free_fall.py</span></code>‎, ושומרים אותו ב-commit. אחר כך הם משנים בקובץ שורה אחת, ‎<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">2.0</span></code>‎ הופכת ל-‎<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">3.0</span></code>‎, ומריצים ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>‎ בלי ארגומנטים. השינוי עוד לא עבר ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code>‎, ולכן הפקודה משווה את הקובץ בתיקיית העבודה ל-commit האחרון.</p>
 <p><strong>לפני שאתם מריצים את התא האחרון</strong>, כתבו אילו שורות בפלט של ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>‎ יתחילו ב-‎<code class="docutils literal notranslate"><span class="pre">-</span></code>‎, אילו יתחילו ב-‎<code class="docutils literal notranslate"><span class="pre">+</span></code>‎, ומה יופיע בתחילת שתי השורות שלא השתנו.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-22 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">workdir2</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"git_diff_"</span><span class="p">)</span>
 <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">workdir2</span><span class="p">)</span>
@@ -2161,7 +2161,7 @@ function try_show() {
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-23 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> free_fall.py
 <span class="n">g</span> <span class="o">=</span> <span class="mf">9.8</span>     <span class="c1"># m/s^2</span>
@@ -2176,7 +2176,7 @@ function try_show() {
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-24 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>free_fall.py
 <span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"מהירות בנפילה חופשית"</span>
@@ -2184,7 +2184,7 @@ function try_show() {
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-25 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> free_fall.py
 <span class="n">g</span> <span class="o">=</span> <span class="mf">9.8</span>     <span class="c1"># m/s^2</span>
@@ -2199,7 +2199,7 @@ function try_show() {
 </div>
 </div>
 </div>
-<div class="cell tag_remove-output docutils container">
+<div class="cell tag_remove-output cfs-cell-26 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>diff
 </pre></div>

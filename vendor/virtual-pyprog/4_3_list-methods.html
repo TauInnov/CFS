@@ -675,7 +675,7 @@ immutable (בלתי־ניתן לשינוי) – לא ניתן לשנות את ה
 <section id="append">
 <h2><span class="section-number">3.4.2. </span><code class="docutils literal notranslate"><span class="pre">append</span></code>: הוספת איבר לרשימה<a class="headerlink" href="#append" title="Link to this heading">#</a></h2>
 <p>הוספת איבר ל<strong>סוף</strong> הרשימה.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-7 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">hello_list</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'h'</span><span class="p">,</span><span class="s1">'e'</span><span class="p">,</span><span class="s1">'l'</span><span class="p">,</span><span class="s1">'l'</span><span class="p">,</span><span class="s1">'o'</span><span class="p">]</span>
 <span class="n">hello_list_new</span><span class="o">=</span><span class="n">hello_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'!'</span><span class="p">)</span>
@@ -695,7 +695,7 @@ immutable (בלתי־ניתן לשינוי) – לא ניתן לשנות את ה
 </div>
 <section id="id3">
 <h3><span class="section-number">3.4.2.1. </span>אז מה מחזיר <code class="docutils literal notranslate"><span class="pre">append</span></code>?<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
-<div class="cell docutils container">
+<div class="cell cfs-cell-10 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">hello_list</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'h'</span><span class="p">,</span><span class="s1">'e'</span><span class="p">,</span><span class="s1">'l'</span><span class="p">,</span><span class="s1">'l'</span><span class="p">,</span><span class="s1">'o'</span><span class="p">]</span>
 <span class="n">hello_list_new</span><span class="o">=</span><span class="n">hello_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'!'</span><span class="p">)</span>
@@ -709,7 +709,7 @@ immutable (בלתי־ניתן לשינוי) – לא ניתן לשנות את ה
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell cfs-cell-11 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">hello_list_new</span><span class="p">)</span>
 </pre></div>
@@ -722,7 +722,7 @@ immutable (בלתי־ניתן לשינוי) – לא ניתן לשנות את ה
 </div>
 </div>
 <p>כלומר הפונקציה לא החזירה כלום, וההשמה לאחר <code class="docutils literal notranslate"><span class="pre">append</span></code> מיותרת.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-13 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">hello_list</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'h'</span><span class="p">,</span><span class="s1">'e'</span><span class="p">,</span><span class="s1">'l'</span><span class="p">,</span><span class="s1">'l'</span><span class="p">,</span><span class="s1">'o'</span><span class="p">]</span>
 <span class="n">hello_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'!'</span><span class="p">)</span>
@@ -741,7 +741,7 @@ immutable (בלתי־ניתן לשינוי) – לא ניתן לשנות את ה
 <p>אם מתודה משנה את האובייקט המקורי, היא כנראה לא תחזיר אותו. למה לעשות פעמיים?</p>
 </div>
 <p>מה קורה אם מתעלמים מהכלל הזה? אחרי ההשמה <code class="docutils literal notranslate"><span class="pre">lst</span> <span class="pre">=</span> <span class="pre">lst.append(3)</span></code> המשתנה <code class="docutils literal notranslate"><span class="pre">lst</span></code> כבר אינו רשימה, ושגיאה תופיע רק בפעם הבאה שמשתמשים בו:</p>
-<div class="cell tag_raises-exception docutils container">
+<div class="cell tag_raises-exception cfs-cell-16 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lst</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
 <span class="n">lst</span> <span class="o">=</span> <span class="n">lst</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>   <span class="c1"># lst is now None</span>
@@ -771,7 +771,7 @@ immutable (בלתי־ניתן לשינוי) – לא ניתן לשנות את ה
 <section id="remove">
 <h2><span class="section-number">3.4.3. </span><code class="docutils literal notranslate"><span class="pre">remove</span></code>: הסרת איבר מרשימה<a class="headerlink" href="#remove" title="Link to this heading">#</a></h2>
 <p>המתודה מסירה את האיבר הראשון המתאים לערך שהועבר בקלט</p>
-<div class="cell tag_raises-exception docutils container">
+<div class="cell tag_raises-exception cfs-cell-20 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">hello_list</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'h'</span><span class="p">,</span><span class="s1">'e'</span><span class="p">,</span><span class="s1">'l'</span><span class="p">,</span><span class="s1">'l'</span><span class="p">,</span><span class="s1">'o'</span><span class="p">]</span>
 <span class="n">hello_list</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s1">'e'</span><span class="p">)</span>
@@ -786,7 +786,7 @@ immutable (בלתי־ניתן לשינוי) – לא ניתן לשנות את ה
 </div>
 </div>
 <p>מה יקרה אם ננסה להסיר איבר שלא קיים ברשימה?</p>
-<div class="cell tag_raises-exception docutils container">
+<div class="cell tag_raises-exception cfs-cell-22 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">hello_list</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'h'</span><span class="p">,</span><span class="s1">'e'</span><span class="p">,</span><span class="s1">'l'</span><span class="p">,</span><span class="s1">'l'</span><span class="p">,</span><span class="s1">'o'</span><span class="p">]</span>
 <span class="n">hello_list</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s1">'e'</span><span class="p">)</span>
@@ -824,7 +824,7 @@ immutable (בלתי־ניתן לשינוי) – לא ניתן לשנות את ה
 <li><p>היא מחזירה לנו את הערך שהיה באינדקס i, כך שנוכל להשתמש בו מיד או לשמור אותו במשתנה.</p></li>
 </ol>
 <p>כך אפשר לעבוד עם איברים ברשימה בלי לאבד אותם, וגם לעדכן את הרשימה בו-זמנית.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-25 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">hello_list</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'h'</span><span class="p">,</span><span class="s1">'e'</span><span class="p">,</span><span class="s1">'l'</span><span class="p">,</span><span class="s1">'l'</span><span class="p">,</span><span class="s1">'o'</span><span class="p">]</span>
 <span class="n">res</span><span class="o">=</span><span class="n">hello_list</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
@@ -850,7 +850,7 @@ immutable (בלתי־ניתן לשינוי) – לא ניתן לשנות את ה
 <h2><span class="section-number">3.4.5. </span><code class="docutils literal notranslate"><span class="pre">sort</span></code>: מיון רשימה<a class="headerlink" href="#sort" title="Link to this heading">#</a></h2>
 <p>המתודה ממיינת את <strong>הרשימה המקורית</strong>.</p>
 <p>שימו לב שכאשר משתמשים ב<strong>פונקציה המובנית (built-in function)</strong> <code class="docutils literal notranslate"><span class="pre">sorted</span></code> שראינו כבר, ערך ההחזר הוא <strong>רשימה חדשה</strong> ממויינת</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-30 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span>
 <span class="n">b</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
@@ -867,7 +867,7 @@ immutable (בלתי־ניתן לשינוי) – לא ניתן לשנות את ה
 </div>
 </div>
 <p>לעומת זאת, ה<strong>מתודה</strong> <code class="docutils literal notranslate"><span class="pre">sort</span></code>  ממיינת את <strong>הרשימה המקורית</strong> ואינה מחזירה דבר</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-32 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span>
 <span class="n">b</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
@@ -942,7 +942,7 @@ None
 </table>
 </div>
 <p><strong>*שיטות מודגשות אינן משנות את הרשימה</strong></p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-38 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Try these methods!</span>
 <span class="n">lst</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"hello"</span><span class="p">,</span> <span class="s2">"world"</span><span class="p">,</span> <span class="s2">"python"</span><span class="p">]</span>
@@ -954,7 +954,7 @@ None
 <section id="id5">
 <h2><span class="section-number">3.4.7. </span>רשימה כארגומנט של פונקציה<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
 <p>כשמעבירים רשימה לפונקציה, הפונקציה מקבלת את הרשימה עצמה ולא עותק שלה. לכן פעולה שמשנה את הרשימה, כמו השמה לאיבר (‎<code class="docutils literal notranslate"><span class="pre">values[0]</span> <span class="pre">=</span> <span class="pre">...</span></code>‎) או מתודה כמו <code class="docutils literal notranslate"><span class="pre">append</span></code>, נראית גם מחוץ לפונקציה. לעומת זאת, השמה לפרמטר עצמו (‎<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">...</span></code>‎) משנה רק את המשתנה המקומי של הפונקציה:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-40 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">reset_first</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
     <span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
@@ -998,10 +998,10 @@ None
 <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">temps</span><span class="p">,</span> <span class="n">T0</span><span class="p">,</span> <span class="n">to_kelvin</span><span class="p">(</span><span class="n">T0</span><span class="p">))</span>
 </pre></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-44 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="mWjTjHEGxxYc" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#mWjTjHEGxxYc {
+<div class="output text_html"><div id="sXrlJvNCxHTh" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#sXrlJvNCxHTh {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1224,7 +1224,7 @@ None
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsmWjTjHEGxxYc=[{"question": "\u05de\u05d4 \u05d9\u05d5\u05d3\u05e4\u05e1 \u05d1\u05e7\u05d5\u05d3 \u05e9\u05dc\u05de\u05e2\u05dc\u05d4?", "type": "many_choice", "answers": [{"answer": "3 [20, 25, 30] 30 303", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "3 [20, 25] 30 303", "correct": false, "feedback": "add_reading \u05de\u05e9\u05e0\u05d4 \u05d0\u05ea \u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05e2\u05e6\u05de\u05d4, \u05d5\u05dc\u05db\u05df temps \u05db\u05d5\u05dc\u05dc\u05ea \u05d0\u05ea 30 \u05d2\u05dd \u05de\u05d7\u05d5\u05e5 \u05dc\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4"}, {"answer": "3 [20, 25, 30] 303 303", "correct": false, "feedback": "\u05d4\u05e9\u05d5\u05e8\u05d4 to_kelvin(T0) \u05de\u05d7\u05e9\u05d1\u05ea \u05e2\u05e8\u05da \u05d7\u05d3\u05e9 \u05d0\u05d1\u05dc \u05dc\u05d0 \u05e9\u05d5\u05de\u05e8\u05ea \u05d0\u05d5\u05ea\u05d5, \u05d5\u05dc\u05db\u05df T0 \u05e0\u05e9\u05d0\u05e8 30"}, {"answer": "\u05d4\u05e4\u05e7\u05d5\u05d3\u05d4 \u05d2\u05d5\u05e8\u05de\u05ea \u05dc\u05e9\u05d2\u05d9\u05d0\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
+</style></div><script type="application/javascript">var questionssXrlJvNCxHTh=[{"question": "\u05de\u05d4 \u05d9\u05d5\u05d3\u05e4\u05e1 \u05d1\u05e7\u05d5\u05d3 \u05e9\u05dc\u05de\u05e2\u05dc\u05d4?", "type": "many_choice", "answers": [{"answer": "3 [20, 25, 30] 30 303", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "3 [20, 25] 30 303", "correct": false, "feedback": "add_reading \u05de\u05e9\u05e0\u05d4 \u05d0\u05ea \u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05e2\u05e6\u05de\u05d4, \u05d5\u05dc\u05db\u05df temps \u05db\u05d5\u05dc\u05dc\u05ea \u05d0\u05ea 30 \u05d2\u05dd \u05de\u05d7\u05d5\u05e5 \u05dc\u05e4\u05d5\u05e0\u05e7\u05e6\u05d9\u05d4"}, {"answer": "3 [20, 25, 30] 303 303", "correct": false, "feedback": "\u05d4\u05e9\u05d5\u05e8\u05d4 to_kelvin(T0) \u05de\u05d7\u05e9\u05d1\u05ea \u05e2\u05e8\u05da \u05d7\u05d3\u05e9 \u05d0\u05d1\u05dc \u05dc\u05d0 \u05e9\u05d5\u05de\u05e8\u05ea \u05d0\u05d5\u05ea\u05d5, \u05d5\u05dc\u05db\u05df T0 \u05e0\u05e9\u05d0\u05e8 30"}, {"answer": "\u05d4\u05e4\u05e7\u05d5\u05d3\u05d4 \u05d2\u05d5\u05e8\u05de\u05ea \u05dc\u05e9\u05d2\u05d9\u05d0\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2286,8 +2286,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("mWjTjHEGxxYc")) {
-    show_questions(questionsmWjTjHEGxxYc, mWjTjHEGxxYc);
+  if (document.getElementById("sXrlJvNCxHTh")) {
+    show_questions(questionssXrlJvNCxHTh, sXrlJvNCxHTh);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2311,7 +2311,7 @@ function try_show() {
 <li><p>תיצור עותק חדש של הרשימה, ותחזיר את הרשימה <strong>בסדר הפוך</strong> (בלי לשנות את הרשימה המקורית!)</p></li>
 </ol>
 <p>מלאו את שלד הפונקציה שלפניכם. אם הפונקציה מומשה כהלכה, יודפסו למסך שני <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-47 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">update_playlist</span><span class="p">(</span><span class="n">playlist</span><span class="p">):</span>
     <span class="c1"># Replace the pass with your code</span>
@@ -2347,7 +2347,7 @@ False
 <h3><span class="section-number">3.4.8.1. </span>מצאו את השגיאות<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <p>כדור מופל ממנוחה מגובה 4.9 מטר, וזמן הנפילה נמדד ארבע פעמים. המדידה השלישית (אינדקס 2) שגויה, ולכן מוציאים אותה מהרשימה, ממצעים את שאר הזמנים ומחשבים את תאוצת הנפילה לפי <span class="math notranslate nohighlight">\(g = 2h/t^2\)</span>.</p>
 <p>הקוד שלפניכם אמור להדפיס <code class="docutils literal notranslate"><span class="pre">g</span> <span class="pre">=</span> <span class="pre">9.8</span> <span class="pre">m/s^2</span></code>, אבל יש בו <strong>שלוש שגיאות</strong>. קראו את הקוד לפני שאתם מריצים אותו, מצאו את השגיאות, תקנו אותן והסבירו במשפט אחד מה הייתה הבעיה בכל אחת.</p>
-<div class="cell tag_raises-exception tag_remove-output docutils container">
+<div class="cell tag_raises-exception tag_remove-output cfs-cell-50 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">remove_outlier</span><span class="p">(</span><span class="n">times</span><span class="p">,</span> <span class="n">bad_index</span><span class="p">):</span>
     <span class="n">times</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">bad_index</span><span class="p">)</span>
@@ -2415,6 +2415,10 @@ False
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": [], "modules": [], "files": [], "cells": [{"i": 0, "code": "%%html\n<script>\n(function() {\n  // Create the toggle button\n  const rtlButton = document.createElement(\"button\");\n  rtlButton.textContent = \"Toggle LTR\";\n  rtlButton.id = \"top-rtl-toggle\";\n  rtlButton.style.marginLeft = \"8px\";\n  rtlButton.style.padding = \"4px 10px\";\n  rtlButton.style.fontSize = \"14px\";\n  rtlButton.style.cursor = \"pointer\";\n\n  // State\n  var rtlActive = false;\n\n  // Styling function\n  var applyStyleToEditor = (editor) => {\n    if (!editor) return;\n    var direction = getComputedStyle(editor).getPropertyValue('direction')=='rtl' ? 'ltr' : 'rtl';\n    var text_align = getComputedStyle(editor).getPropertyValue('text-align')=='right' ? 'left' : 'right';\n    editor.style.setProperty('direction', direction, 'important');\n    editor.style.setProperty('text-align', text_align, 'important');\n  };\n\n  // Toggle logic\n  rtlButton.onclick = () => {\n    rtlActive = !rtlActive;\n    rtlButton.textContent = rtlActive ? \"Toggle LTR\" : \"Toggle RTL\";\n    document.querySelectorAll('.jp-MarkdownCell .jp-InputArea-editor').forEach(applyStyleToEditor);\n    document.querySelectorAll('.jp-RenderedHTMLCommon code, .jp-RenderedHTMLCommon code span').forEach(applyStyleToEditor);\n    document.querySelectorAll('jp-RenderedHTMLCommon, .jp-RenderedHTMLCommon *').forEach(applyStyleToEditor);\n  };\n\n  // Watch for focus into editing Markdown cells\n  // document.addEventListener('focusin', (event) => {\n  //   const editor = event.target.closest('.jp-MarkdownCell .jp-InputArea-editor');\n  //    if (editor) applyStyleToEditor(editor);\n  // });\n\n  // Insert into top toolbar if not already present\n  var insertIntoToolbar = () => {\n    const toolbar = document.querySelector('.jp-NotebookPanel-toolbar');\n    if (toolbar && !document.getElementById(\"top-rtl-toggle\")) {\n      toolbar.appendChild(rtlButton);\n    } else {\n      // Try again in a moment if toolbar isn't ready yet\n      setTimeout(insertIntoToolbar, 300);\n    }\n  };\n\n  insertIntoToolbar();\n})();\n<\/script>", "role": "skip", "tags": ["remove-cell"]}, {"i": 7, "code": "hello_list = ['h','e','l','l','o']\nhello_list_new=hello_list.append('!')\nprint(hello_list) # This is the original list!!", "role": "visible", "tags": []}, {"i": 10, "code": "hello_list = ['h','e','l','l','o']\nhello_list_new=hello_list.append('!')\nprint(hello_list)", "role": "visible", "tags": []}, {"i": 11, "code": "print(hello_list_new)", "role": "visible", "tags": []}, {"i": 13, "code": "hello_list = ['h','e','l','l','o']\nhello_list.append('!')\nprint(hello_list)", "role": "visible", "tags": []}, {"i": 16, "code": "lst = [1, 2]\nlst = lst.append(3)   # lst is now None\nlst.append(4)", "role": "visible", "tags": ["raises-exception"]}, {"i": 20, "code": "hello_list = ['h','e','l','l','o']\nhello_list.remove('e')\nprint(hello_list)", "role": "visible", "tags": ["raises-exception"]}, {"i": 22, "code": "hello_list = ['h','e','l','l','o']\nhello_list.remove('e')\nprint(hello_list)\nhello_list.remove('e')\nprint(hello_list)", "role": "visible", "tags": ["raises-exception"]}, {"i": 25, "code": "hello_list = ['h','e','l','l','o']\nres=hello_list.pop(0)\nprint(hello_list, res)\nhello_list.pop() # Note that here we do not assign the popped element to res\nprint(hello_list, res)", "role": "visible", "tags": []}, {"i": 30, "code": "a = [3,7,1]\nb = sorted(a)\nprint(a)\nprint(b)", "role": "visible", "tags": []}, {"i": 32, "code": "a = [3,7,1]\nb = a.sort()\nprint(a)\nprint(b)", "role": "visible", "tags": []}, {"i": 38, "code": "# Try these methods!\nlst = [\"hello\", \"world\", \"python\"]", "role": "visible", "tags": []}, {"i": 40, "code": "def reset_first(values):\n    values[0] = 0.0\n\ndef reset(x):\n    x = 0.0\n\ndata = [3.5, 2.0]\nv = 3.5\nreset_first(data)\nreset(v)\nprint(data, v)", "role": "visible", "tags": []}, {"i": 44, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = \\\n'''\n[{\n    \"question\": \"מה יודפס בקוד שלמעלה?\",\n    \"type\": \"many_choice\",\n    \"answers\": [\n        {\n            \"answer\": \"3 [20, 25, 30] 30 303\",\n            \"correct\": true,\n            \"feedback\": \"נכון!\"\n        },\n        {\n            \"answer\": \"3 [20, 25] 30 303\",\n            \"correct\": false,\n            \"feedback\": \"add_reading משנה את הרשימה עצמה, ולכן temps כוללת את 30 גם מחוץ לפונקציה\"\n        },\n        {\n            \"answer\": \"3 [20, 25, 30] 303 303\",\n            \"correct\": false,\n            \"feedback\": \"השורה to_kelvin(T0) מחשבת ערך חדש אבל לא שומרת אותו, ולכן T0 נשאר 30\"\n        },\n        {\n            \"answer\": \"הפקודה גורמת לשגיאה\",\n            \"correct\": false,\n            \"feedback\": \"לא נכון\"\n        }\n    ]\n}]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 47, "code": "def update_playlist(playlist):\n    # Replace the pass with your code\n    pass\n\nold_playlist = [\"Piano man\", \"Bohemian Rhapsody\", \"Hey Jude\"]\nprint(update_playlist(old_playlist) == ['Imagine', 'Hey Jude', 'Iris', 'Bohemian Rhapsody'])\nprint(old_playlist == ['Bohemian Rhapsody', 'Iris', 'Hey Jude', 'Imagine'])", "role": "visible", "tags": []}, {"i": 50, "code": "def remove_outlier(times, bad_index):\n    times.remove(bad_index)\n\ndef mean(values):\n    return sum(values) / len(values)\n\ndef free_fall_g(h, t):\n    return 2 * h / t^2\n\nh = 4.9\ndrop_times = [1.01, 0.99, 1.62, 1.00]\ndrop_times = remove_outlier(drop_times, 2)\nt = mean(drop_times)\nprint(\"g =\", free_fall_g(h, t), \"m/s^2\")", "role": "visible", "tags": ["raises-exception", "remove-output"]}]}</script>
+<link rel="stylesheet" href="../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

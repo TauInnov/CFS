@@ -647,7 +647,7 @@
 <section id="id2">
 <h2><span class="section-number">9.8.1. </span>פריט 1: חיזוי הפלט<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>כדור נזרק ישר למעלה פעמיים, במהירויות שונות. <strong>בלי להריץ</strong>, כתבו מה תדפיס כל אחת משלוש שורות ההדפסה.</p>
-<div class="cell tag_remove-output docutils container">
+<div class="cell tag_remove-output cfs-cell-2 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -685,7 +685,7 @@
 <li><p>השלימו את ‎<code class="docutils literal notranslate"><span class="pre">highest_run</span></code>‎, שמחזירה את האינדקס של הריצה שהגיעה הכי גבוה. השתמשו ב-‎<code class="docutils literal notranslate"><span class="pre">max_height_per_run</span></code>‎.</p></li>
 </ol>
 <p>אם לא השלמתם את ‎<code class="docutils literal notranslate"><span class="pre">max_height_per_run</span></code>‎, הניחו שהיא עובדת לפי התיאור והדוגמה שלה.</p>
-<div class="cell tag_raises-exception tag_remove-output docutils container">
+<div class="cell tag_raises-exception tag_remove-output cfs-cell-5 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">max_height_per_run</span><span class="p">(</span><span class="n">Y</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The highest point (m) of each run: shape (number of runs,)."""</span>
@@ -723,7 +723,7 @@
 <section id="id4">
 <h2><span class="section-number">9.8.3. </span>פריט 3: שאלה מלאה — מדידות חוזרות<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <p>הטווח נמדד בשתי זוויות, ארבע חזרות בכל זווית. <strong>בלי להריץ</strong>, כתבו מה תדפיס כל אחת משורות ההדפסה A עד E. את כל החישובים אפשר לעשות בראש.</p>
-<div class="cell tag_remove-output docutils container">
+<div class="cell tag_remove-output cfs-cell-8 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="linenos"> 2</span>
@@ -781,6 +781,10 @@
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["numpy"], "modules": ["numpy"], "files": [], "cells": [{"i": 2, "code": "import numpy as np\n\nv0_runs = np.array([10.0, 20.0])   # launch speed of each throw (m/s)\nt = np.array([0.0, 1.0, 2.0])      # times (s)\ng = 10.0                           # m/s^2\n\nY = v0_runs[:, None] * t - 0.5 * g * t**2   # height (m): (throw, time)\nprint(Y)\nprint(Y.mean(axis=0))\nprint(Y.max(axis=1))", "role": "visible", "tags": ["remove-output"]}, {"i": 5, "code": "def max_height_per_run(Y):\n    \"\"\"The highest point (m) of each run: shape (number of runs,).\"\"\"\n    pass   # replace with your code\n\ndef highest_run(Y):\n    \"\"\"Index of the run that reached the highest point.\"\"\"\n    pass   # replace with your code\n\nY_test = np.array([[0.0, 2.0, 3.0, 1.0],\n                   [0.0, 1.0, 4.0, 2.0]])\nprint(max_height_per_run(Y_test))   # expected: [3. 4.]\nprint(highest_run(Y_test))          # expected: 1", "role": "visible", "tags": ["raises-exception", "remove-output"]}, {"i": 8, "code": "import numpy as np\n\nR = np.array([[ 9.0,  9.0,  9.0, 13.0],\n              [17.0, 21.0, 21.0, 21.0]])   # range (m): (angle, repetition)\nN = R.shape[1]\nprint(R.shape, N)                 # line A\nmeans = R.mean(axis=1)\nprint(means)                      # line B\ns = R.std(axis=1, ddof=1)\nprint(s)                          # line C\nprint(s / np.sqrt(N))             # line D\nprint(R - means[:, None])         # line E", "role": "visible", "tags": ["remove-output"]}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

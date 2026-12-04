@@ -645,7 +645,7 @@
   <section id="describe">
 <h1><span class="section-number">11.6. </span>describe<a class="headerlink" href="#describe" title="Link to this heading">#</a></h1>
 <p>‎<code class="docutils literal notranslate"><span class="pre">df.describe()</span></code>‎ הוא כלי הבדיקה המהיר ביותר לטבלה שלמה: הוא מחשב, לכל עמודה <strong>מספרית</strong>, שמונה סטטיסטיקות בבת אחת — ‎<code class="docutils literal notranslate"><span class="pre">count</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">mean</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">std</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">min</span></code>‎, שלושה אחוזונים (‎<code class="docutils literal notranslate"><span class="pre">25%</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">50%</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">75%</span></code>‎), ו-‎<code class="docutils literal notranslate"><span class="pre">max</span></code>‎.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-1 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"launch_log.csv"</span><span class="p">)</span>
@@ -655,7 +655,7 @@
 </div>
 <section id="id1">
 <h2><span class="section-number">11.6.1. </span>דוגמה: תמונת מצב מהירה על כל הטבלה<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<div class="cell docutils container">
+<div class="cell cfs-cell-3 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
 </pre></div>
@@ -752,7 +752,7 @@
 <section id="describe-groupby">
 <h2><span class="section-number">11.6.2. </span>דוגמה: describe אחרי groupby<a class="headerlink" href="#describe-groupby" title="Link to this heading">#</a></h2>
 <p>אפשר לשלב את שני הכלים: ‎<code class="docutils literal notranslate"><span class="pre">describe()</span></code>‎ בתוך כל קבוצה בנפרד, כדי לראות בבת אחת את הפיזור בכל זווית.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-6 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"angle_deg"</span><span class="p">)[</span><span class="s2">"range_measured"</span><span class="p">]</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
 </pre></div>
@@ -862,7 +862,7 @@
 <section id="id2">
 <h2><span class="section-number">11.6.3. </span>באג נפוץ: describe “שוכח” עמודת טקסט<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>אם לעמודה יש טיפוס טקסטואלי (‎<code class="docutils literal notranslate"><span class="pre">object</span></code>‎/‎<code class="docutils literal notranslate"><span class="pre">str</span></code>‎, למשל בגלל הבאג שראינו בסעיף 11.3 — טקסט חורג שהחליק לתוך עמודה מספרית), ‎<code class="docutils literal notranslate"><span class="pre">describe()</span></code>‎ <strong>אינו מציג אותה</strong> בפלט הרגיל, בלי אזהרה. קל לפספס עמודה שלמה בלי לשים לב.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-8 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
 <span class="n">bad_csv</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">(</span><span class="s2">"angle_deg,v0_measured</span><span class="se">\n</span><span class="s2">15,20.3</span><span class="se">\n</span><span class="s2">15,19.0?</span><span class="se">\n</span><span class="s2">15,20.8</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
@@ -889,7 +889,7 @@ max         15.0
 <section id="id3">
 <h2><span class="section-number">11.6.4. </span>נסו בעצמכם<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>מצאו, מתוך ‎<code class="docutils literal notranslate"><span class="pre">df.describe()</span></code>‎ על ‎<code class="docutils literal notranslate"><span class="pre">launch_log.csv</span></code>‎, את הטווח (range_measured) המקסימלי שנמדד בכל הניסוי — בלי לחשב ‎<code class="docutils literal notranslate"><span class="pre">max()</span></code>‎ בנפרד, רק לקרוא מהטבלה שכבר חושבה.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-10 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># summary = df.describe()</span>
 <span class="c1"># print(summary.loc["max", "range_measured"])</span>
@@ -908,10 +908,10 @@ max         15.0
 </section>
 <section id="id4">
 <h2><span class="section-number">11.6.5. </span>בדקו את עצמכם<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-13 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="MWCDimPGLTEq" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#MWCDimPGLTEq {
+<div class="output text_html"><div id="uJfpTZSjsubX" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#uJfpTZSjsubX {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1134,7 +1134,7 @@ max         15.0
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsMWCDimPGLTEq=[{"question": "\u05e2\u05de\u05d5\u05d3\u05d4 \u05de\u05d8\u05d9\u05e4\u05d5\u05e1 \u05d8\u05e7\u05e1\u05d8\u05d5\u05d0\u05dc\u05d9 (object/str) \u05dc\u05d0 \u05de\u05d5\u05e4\u05d9\u05e2\u05d4 \u05d1\u05e4\u05dc\u05d8 \u05e9\u05dc df.describe() \u05d4\u05e8\u05d2\u05d9\u05dc. \u05de\u05d3\u05d5\u05e2?", "type": "multiple_choice", "answers": [{"answer": "\u05db\u05d9 \u05d4\u05e2\u05de\u05d5\u05d3\u05d4 \u05db\u05e0\u05e8\u05d0\u05d4 \u05e8\u05d9\u05e7\u05d4 \u05dc\u05d2\u05de\u05e8\u05d9", "correct": false, "feedback": "\u05dc\u05d0 \u05d1\u05d4\u05db\u05e8\u05d7."}, {"answer": "\u05db\u05d9 describe() \u05ea\u05d5\u05de\u05da \u05e8\u05e7 \u05d1\u05e2\u05de\u05d5\u05d3\u05d5\u05ea \u05de\u05e1\u05e4\u05e8\u05d9\u05d5\u05ea \u05db\u05d1\u05e8\u05d9\u05e8\u05ea \u05de\u05d7\u05d3\u05dc", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}, {"answer": "describe() \u05ea\u05de\u05d9\u05d3 \u05de\u05e6\u05d9\u05d2 \u05d0\u05ea \u05db\u05dc \u05d4\u05e2\u05de\u05d5\u05d3\u05d5\u05ea \u05d1\u05dc\u05d9 \u05d9\u05d5\u05e6\u05d0 \u05de\u05df \u05d4\u05db\u05dc\u05dc", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df \u2014 \u05e8\u05d0\u05d9\u05e0\u05d5 \u05d3\u05d5\u05d2\u05de\u05d4 \u05d4\u05e4\u05d5\u05db\u05d4."}, {"answer": "\u05db\u05d9 pandas \u05de\u05d6\u05d4\u05d4 \u05d8\u05e2\u05d5\u05ea \u05d1\u05e9\u05dd \u05d4\u05e2\u05de\u05d5\u05d3\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u05e7\u05e9\u05d5\u05e8 \u05dc\u05e9\u05dd \u05d4\u05e2\u05de\u05d5\u05d3\u05d4 \u2014 \u05d4\u05e7\u05e8\u05d9\u05d8\u05e8\u05d9\u05d5\u05df \u05d4\u05d9\u05d7\u05d9\u05d3 \u05d4\u05d5\u05d0 \u05d4\u05d8\u05d9\u05e4\u05d5\u05e1 (dtype) \u05e9\u05dc \u05d4\u05e2\u05de\u05d5\u05d3\u05d4."}]}];
+</style></div><script type="application/javascript">var questionsuJfpTZSjsubX=[{"question": "\u05e2\u05de\u05d5\u05d3\u05d4 \u05de\u05d8\u05d9\u05e4\u05d5\u05e1 \u05d8\u05e7\u05e1\u05d8\u05d5\u05d0\u05dc\u05d9 (object/str) \u05dc\u05d0 \u05de\u05d5\u05e4\u05d9\u05e2\u05d4 \u05d1\u05e4\u05dc\u05d8 \u05e9\u05dc df.describe() \u05d4\u05e8\u05d2\u05d9\u05dc. \u05de\u05d3\u05d5\u05e2?", "type": "multiple_choice", "answers": [{"answer": "\u05db\u05d9 \u05d4\u05e2\u05de\u05d5\u05d3\u05d4 \u05db\u05e0\u05e8\u05d0\u05d4 \u05e8\u05d9\u05e7\u05d4 \u05dc\u05d2\u05de\u05e8\u05d9", "correct": false, "feedback": "\u05dc\u05d0 \u05d1\u05d4\u05db\u05e8\u05d7."}, {"answer": "\u05db\u05d9 describe() \u05ea\u05d5\u05de\u05da \u05e8\u05e7 \u05d1\u05e2\u05de\u05d5\u05d3\u05d5\u05ea \u05de\u05e1\u05e4\u05e8\u05d9\u05d5\u05ea \u05db\u05d1\u05e8\u05d9\u05e8\u05ea \u05de\u05d7\u05d3\u05dc", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}, {"answer": "describe() \u05ea\u05de\u05d9\u05d3 \u05de\u05e6\u05d9\u05d2 \u05d0\u05ea \u05db\u05dc \u05d4\u05e2\u05de\u05d5\u05d3\u05d5\u05ea \u05d1\u05dc\u05d9 \u05d9\u05d5\u05e6\u05d0 \u05de\u05df \u05d4\u05db\u05dc\u05dc", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df \u2014 \u05e8\u05d0\u05d9\u05e0\u05d5 \u05d3\u05d5\u05d2\u05de\u05d4 \u05d4\u05e4\u05d5\u05db\u05d4."}, {"answer": "\u05db\u05d9 pandas \u05de\u05d6\u05d4\u05d4 \u05d8\u05e2\u05d5\u05ea \u05d1\u05e9\u05dd \u05d4\u05e2\u05de\u05d5\u05d3\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u05e7\u05e9\u05d5\u05e8 \u05dc\u05e9\u05dd \u05d4\u05e2\u05de\u05d5\u05d3\u05d4 \u2014 \u05d4\u05e7\u05e8\u05d9\u05d8\u05e8\u05d9\u05d5\u05df \u05d4\u05d9\u05d7\u05d9\u05d3 \u05d4\u05d5\u05d0 \u05d4\u05d8\u05d9\u05e4\u05d5\u05e1 (dtype) \u05e9\u05dc \u05d4\u05e2\u05de\u05d5\u05d3\u05d4."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2196,8 +2196,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("MWCDimPGLTEq")) {
-    show_questions(questionsMWCDimPGLTEq, MWCDimPGLTEq);
+  if (document.getElementById("uJfpTZSjsubX")) {
+    show_questions(questionsuJfpTZSjsubX, uJfpTZSjsubX);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2213,7 +2213,7 @@ function try_show() {
 <section id="id5">
 <h2><span class="section-number">11.6.6. </span>תרגול עצמי<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
 <p>השתמשו ב-‎<code class="docutils literal notranslate"><span class="pre">df.groupby(&quot;angle_deg&quot;)[&quot;range_measured&quot;].describe()</span></code>‎ כדי למצוא: באיזו זווית סטיית התקן (‎<code class="docutils literal notranslate"><span class="pre">std</span></code>‎) של הטווח הנמדד הייתה <strong>הגדולה ביותר</strong>?</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-15 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># by_angle = df.groupby("angle_deg")["range_measured"].describe()</span>
 <span class="c1"># angle_with_max_std = ...</span>
@@ -2253,6 +2253,10 @@ function try_show() {
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["pandas"], "modules": ["pandas"], "files": ["launch_log.csv"], "cells": [{"i": 1, "code": "import pandas as pd\ndf = pd.read_csv(\"launch_log.csv\")", "role": "visible", "tags": []}, {"i": 3, "code": "df.describe()", "role": "visible", "tags": []}, {"i": 6, "code": "df.groupby(\"angle_deg\")[\"range_measured\"].describe()", "role": "visible", "tags": []}, {"i": 8, "code": "import io\nbad_csv = io.StringIO(\"angle_deg,v0_measured\\n15,20.3\\n15,19.0?\\n15,20.8\\n\")\ndf_bad = pd.read_csv(bad_csv)\nprint(df_bad.describe())   # v0_measured is missing: it is text, not numbers!", "role": "visible", "tags": []}, {"i": 10, "code": "# summary = df.describe()\n# print(summary.loc[\"max\", \"range_measured\"])", "role": "visible", "tags": []}, {"i": 13, "code": "from jupyterquiz import display_quiz\n\nquestions = [\n    {\n        \"question\": \"עמודה מטיפוס טקסטואלי (object/str) לא מופיעה בפלט של df.describe() הרגיל. מדוע?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\"answer\": \"כי העמודה כנראה ריקה לגמרי\", \"correct\": False, \"feedback\": \"לא בהכרח.\"},\n            {\"answer\": \"כי describe() תומך רק בעמודות מספריות כברירת מחדל\", \"correct\": True, \"feedback\": \"נכון.\"},\n            {\"answer\": \"describe() תמיד מציג את כל העמודות בלי יוצא מן הכלל\", \"correct\": False, \"feedback\": \"לא נכון — ראינו דוגמה הפוכה.\"},\n            {\"answer\": \"כי pandas מזהה טעות בשם העמודה\", \"correct\": False, \"feedback\": \"לא קשור לשם העמודה — הקריטריון היחיד הוא הטיפוס (dtype) של העמודה.\"}\n        ]\n    }\n]\ndisplay_quiz(questions)", "role": "skip", "tags": ["remove-input"]}, {"i": 15, "code": "# by_angle = df.groupby(\"angle_deg\")[\"range_measured\"].describe()\n# angle_with_max_std = ...\n# print(angle_with_max_std)   # expected: 30", "role": "visible", "tags": []}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

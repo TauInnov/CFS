@@ -657,7 +657,7 @@
 <li><p><strong>מיון:</strong> ‎<code class="docutils literal notranslate"><span class="pre">df.sort_values(&quot;col&quot;)</span></code>‎ (או ‎<code class="docutils literal notranslate"><span class="pre">ascending=False</span></code>‎ לסדר יורד).</p></li>
 <li><p><strong>ערכים חסרים:</strong> ‎<code class="docutils literal notranslate"><span class="pre">df.isna()</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">df.dropna()</span></code>‎.</p></li>
 </ul>
-<div class="cell docutils container">
+<div class="cell cfs-cell-1 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"launch_log.csv"</span><span class="p">)</span>
@@ -667,7 +667,7 @@
 </div>
 <section id="id1">
 <h2><span class="section-number">11.4.1. </span>דוגמה: זריקות בזווית ‎45°‎ בלבד, ממוינות לפי טווח<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<div class="cell docutils container">
+<div class="cell cfs-cell-3 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mask_45</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"angle_deg"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">45</span>
 <span class="n">runs_45</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">mask_45</span><span class="p">]</span>
@@ -756,7 +756,7 @@
 <h2><span class="section-number">11.4.2. </span>באג נפוץ: תנאים מחוברים בלי סוגריים<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>בפייתון רגיל, ‎<code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">==</span> <span class="pre">45</span> <span class="pre">and</span> <span class="pre">b</span> <span class="pre">&gt;</span> <span class="pre">30</span></code>‎ עובד. ב-pandas, כשמחברים שני תנאים בוליאניים על ‎<code class="docutils literal notranslate"><span class="pre">Series</span></code>‎, <strong>חובה</strong> להשתמש ב-‎<code class="docutils literal notranslate"><span class="pre">&amp;</span></code>‎/‎<code class="docutils literal notranslate"><span class="pre">|</span></code>‎ (לא ‎<code class="docutils literal notranslate"><span class="pre">and</span></code>‎/‎<code class="docutils literal notranslate"><span class="pre">or</span></code>‎), <strong>וחובה</strong> לעטוף כל תנאי בסוגריים — אחרת סדר הפעולות (קדימויות) משתבש, בדיוק כמו במסכות על מערכים בסעיף 7.7.</p>
 <p>בתא הבא השורה השגויה עטופה ב-‎<code class="docutils literal notranslate"><span class="pre">try</span></code>‎/‎<code class="docutils literal notranslate"><span class="pre">except</span></code>‎: כאשר היא נכשלת, ‎<code class="docutils literal notranslate"><span class="pre">except</span></code>‎ תופס את השגיאה ומדפיס את סוגה ואת ההודעה שלה, כך שהמחברת ממשיכה לרוץ.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-7 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
     <span class="n">bad</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"angle_deg"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">45</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"range_measured"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">]</span>   <span class="c1"># missing parentheses!</span>
@@ -772,7 +772,7 @@
 </div>
 </div>
 <p>‎<code class="docutils literal notranslate"><span class="pre">&amp;</span></code>‎ בעל קדימות גבוהה יותר מ-‎<code class="docutils literal notranslate"><span class="pre">==</span></code>‎ בפייתון, אז השורה הזו מנסה לבצע קודם ‎<code class="docutils literal notranslate"><span class="pre">45</span> <span class="pre">&amp;</span> <span class="pre">df[&quot;range_measured&quot;]</span></code>‎ — שגיאה. הגרסה הנכונה:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-9 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">good</span> <span class="o">=</span> <span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">"angle_deg"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">45</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"range_measured"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">)]</span>
 <span class="n">good</span>
@@ -855,7 +855,7 @@
 <section id="id3">
 <h2><span class="section-number">11.4.3. </span>נסו בעצמכם<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>חזו: כמה שורות תחזיר הפריסה הבאה, לפני שתריצו — ‎<code class="docutils literal notranslate"><span class="pre">df[df[&quot;v0_measured&quot;]</span> <span class="pre">&gt;</span> <span class="pre">20]</span></code>‎?</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-11 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># predict, then check:</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"v0_measured"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">20</span><span class="p">]</span>
@@ -876,10 +876,10 @@
 </section>
 <section id="id4">
 <h2><span class="section-number">11.4.4. </span>בדקו את עצמכם<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-14 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="YRnuXHHRQzAe" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#YRnuXHHRQzAe {
+<div class="output text_html"><div id="WcuJDwMjoVaF" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#WcuJDwMjoVaF {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1102,7 +1102,7 @@
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsYRnuXHHRQzAe=[{"question": "\u05de\u05d3\u05d5\u05e2 <code>df[df[\"angle_deg\"] == 45 and df[\"range_measured\"] > 30]</code> \u05e0\u05db\u05e9\u05dc?", "type": "multiple_choice", "answers": [{"answer": "\u05db\u05d9 angle_deg \u05dc\u05d0 \u05e7\u05d9\u05d9\u05dd \u05d1\u05d8\u05d1\u05dc\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05d1\u05e2\u05d9\u05d4 \u05d4\u05d9\u05d0 \u05dc\u05d0 \u05d1\u05e9\u05dd \u05d4\u05e2\u05de\u05d5\u05d3\u05d4."}, {"answer": "\u05db\u05d9 45 \u05d5-30 \u05e6\u05e8\u05d9\u05db\u05d9\u05dd \u05dc\u05d4\u05d9\u05d5\u05ea \u05de\u05d7\u05e8\u05d5\u05d6\u05d5\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df."}, {"answer": "\u05db\u05d9 \u05d0\u05d9 \u05d0\u05e4\u05e9\u05e8 \u05dc\u05d4\u05e9\u05d5\u05d5\u05ea \u05e2\u05de\u05d5\u05d3\u05d4 \u05dc\u05de\u05e1\u05e4\u05e8 \u05e2\u05dd ==", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05e9\u05d5\u05d5\u05d0\u05d4 \u05e2\u05dd == \u05e2\u05dc \u05e2\u05de\u05d5\u05d3\u05d4 \u05e2\u05d5\u05d1\u05d3\u05ea \u05de\u05e6\u05d5\u05d9\u05df \u05d5\u05de\u05d7\u05d6\u05d9\u05e8\u05d4 \u05de\u05e1\u05db\u05d4 \u05d1\u05d5\u05dc\u05d9\u05d0\u05e0\u05d9\u05ea; \u05d4\u05d1\u05e2\u05d9\u05d4 \u05d4\u05d9\u05d0 \u05e8\u05e7 \u05d1-and."}, {"answer": "\u05db\u05d9 and \u05dc\u05d0 \u05e2\u05d5\u05d1\u05d3 \u05e2\u05dc Series \u05e9\u05dc\u05de\u05d9\u05dd \u05d1-pandas; \u05e6\u05e8\u05d9\u05da & \u05e2\u05dd \u05e1\u05d5\u05d2\u05e8\u05d9\u05d9\u05dd \u05e1\u05d1\u05d9\u05d1 \u05db\u05dc \u05ea\u05e0\u05d0\u05d9", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}]}];
+</style></div><script type="application/javascript">var questionsWcuJDwMjoVaF=[{"question": "\u05de\u05d3\u05d5\u05e2 <code>df[df[\"angle_deg\"] == 45 and df[\"range_measured\"] > 30]</code> \u05e0\u05db\u05e9\u05dc?", "type": "multiple_choice", "answers": [{"answer": "\u05db\u05d9 angle_deg \u05dc\u05d0 \u05e7\u05d9\u05d9\u05dd \u05d1\u05d8\u05d1\u05dc\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05d1\u05e2\u05d9\u05d4 \u05d4\u05d9\u05d0 \u05dc\u05d0 \u05d1\u05e9\u05dd \u05d4\u05e2\u05de\u05d5\u05d3\u05d4."}, {"answer": "\u05db\u05d9 45 \u05d5-30 \u05e6\u05e8\u05d9\u05db\u05d9\u05dd \u05dc\u05d4\u05d9\u05d5\u05ea \u05de\u05d7\u05e8\u05d5\u05d6\u05d5\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df."}, {"answer": "\u05db\u05d9 \u05d0\u05d9 \u05d0\u05e4\u05e9\u05e8 \u05dc\u05d4\u05e9\u05d5\u05d5\u05ea \u05e2\u05de\u05d5\u05d3\u05d4 \u05dc\u05de\u05e1\u05e4\u05e8 \u05e2\u05dd ==", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05e9\u05d5\u05d5\u05d0\u05d4 \u05e2\u05dd == \u05e2\u05dc \u05e2\u05de\u05d5\u05d3\u05d4 \u05e2\u05d5\u05d1\u05d3\u05ea \u05de\u05e6\u05d5\u05d9\u05df \u05d5\u05de\u05d7\u05d6\u05d9\u05e8\u05d4 \u05de\u05e1\u05db\u05d4 \u05d1\u05d5\u05dc\u05d9\u05d0\u05e0\u05d9\u05ea; \u05d4\u05d1\u05e2\u05d9\u05d4 \u05d4\u05d9\u05d0 \u05e8\u05e7 \u05d1-and."}, {"answer": "\u05db\u05d9 and \u05dc\u05d0 \u05e2\u05d5\u05d1\u05d3 \u05e2\u05dc Series \u05e9\u05dc\u05de\u05d9\u05dd \u05d1-pandas; \u05e6\u05e8\u05d9\u05da & \u05e2\u05dd \u05e1\u05d5\u05d2\u05e8\u05d9\u05d9\u05dd \u05e1\u05d1\u05d9\u05d1 \u05db\u05dc \u05ea\u05e0\u05d0\u05d9", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2164,8 +2164,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("YRnuXHHRQzAe")) {
-    show_questions(questionsYRnuXHHRQzAe, YRnuXHHRQzAe);
+  if (document.getElementById("WcuJDwMjoVaF")) {
+    show_questions(questionsWcuJDwMjoVaF, WcuJDwMjoVaF);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2181,7 +2181,7 @@ function try_show() {
 <section id="id5">
 <h2><span class="section-number">11.4.5. </span>תרגול עצמי<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
 <p>חלצו את כל השורות שבהן הזווית היא 30 <strong>או</strong> 60 מעלות (‎<code class="docutils literal notranslate"><span class="pre">|</span></code>‎), וספרו כמה שורות התקבלו.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-16 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># mask = (...) | (...)</span>
 <span class="c1"># subset = df[mask]</span>
@@ -2201,7 +2201,7 @@ function try_show() {
 <section id="iloc">
 <h2><span class="section-number">11.4.6. </span>בחירה לפי מיקום: iloc<a class="headerlink" href="#iloc" title="Link to this heading">#</a></h2>
 <p>‎<code class="docutils literal notranslate"><span class="pre">df.iloc[i,</span> <span class="pre">j]</span></code>‎ בוחר לפי <strong>מקום</strong> בטבלה, כמו אינדקס של מערך NumPy: מספר השורה ומספר העמודה, החל מ-0. ‎<code class="docutils literal notranslate"><span class="pre">df.iloc[0]</span></code>‎ היא השורה הראשונה, ו-‎<code class="docutils literal notranslate"><span class="pre">df.iloc[:3,</span> <span class="pre">3]</span></code>‎ הן שלוש השורות הראשונות של העמודה הרביעית, ‎<code class="docutils literal notranslate"><span class="pre">range_measured</span></code>‎. אחרי סינון, ‎<code class="docutils literal notranslate"><span class="pre">iloc[0]</span></code>‎ היא השורה הראשונה שנשארה, גם אם ה-‎<code class="docutils literal notranslate"><span class="pre">index</span></code>‎ שלה אינו 0.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-19 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>        <span class="c1"># first row: one value per column</span>
 <span class="nb">print</span><span class="p">()</span>
@@ -2228,7 +2228,7 @@ Name: range_measured, dtype: float64
 <section id="nan-dropna">
 <h2><span class="section-number">11.4.7. </span>ערכים חסרים: NaN ו-dropna<a class="headerlink" href="#nan-dropna" title="Link to this heading">#</a></h2>
 <p>כשמדידה נכשלת, התא שלה ביומן נשאר ריק. ‎<code class="docutils literal notranslate"><span class="pre">read_csv</span></code>‎ קורא תא ריק כ-‎<code class="docutils literal notranslate"><span class="pre">NaN</span></code>‎ (Not a Number): ערך מיוחד מסוג ‎<code class="docutils literal notranslate"><span class="pre">float</span></code>‎ שפירושו “אין כאן מדידה”. בדוגמה הבאה יומן קצר של ארבע זריקות, שנכתב ישירות בקוד כמו ‎<code class="docutils literal notranslate"><span class="pre">df_bad</span></code>‎ בסעיף 11.3. בזריקה 2 חסר הטווח:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-21 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
 
@@ -2293,7 +2293,7 @@ Name: range_measured, dtype: float64
 <li><p><strong>‎<code class="docutils literal notranslate"><span class="pre">runs.dropna()</span></code>‎</strong> מחזיר טבלה חדשה בלי השורות שיש בהן ‎<code class="docutils literal notranslate"><span class="pre">NaN</span></code>‎. כמו ‎<code class="docutils literal notranslate"><span class="pre">sort_values</span></code>‎, הוא אינו משנה את ‎<code class="docutils literal notranslate"><span class="pre">runs</span></code>‎ עצמו, ולכן שומרים את התוצאה במשתנה.</p></li>
 </ul>
 <p>ערך חסר משפיע גם על הממוצע: pandas מדלג על ‎<code class="docutils literal notranslate"><span class="pre">NaN</span></code>‎ ב-‎<code class="docutils literal notranslate"><span class="pre">mean()</span></code>‎ וב-‎<code class="docutils literal notranslate"><span class="pre">sum()</span></code>‎ בלי אזהרה. לכן הממוצע כאן מחושב על שלוש מדידות בלבד, אף שבטבלה ארבע שורות:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-23 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">runs</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">runs</span><span class="p">[</span><span class="s2">"range_measured"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>   <span class="c1"># NaN is skipped: 3 values</span>
@@ -2319,7 +2319,7 @@ dtype: int64
 <section id="id6">
 <h2><span class="section-number">11.4.8. </span>נסו בעצמכם<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
 <p>חזו מה ידפיס הקוד הבא, ורק אחר כך הריצו אותו. מדוע התוצאה שונה מהממוצע שהתקבל למעלה? תקנו את החישוב בעזרת ‎<code class="docutils literal notranslate"><span class="pre">runs_clean</span></code>‎.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-26 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># predict, then run:</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">runs</span><span class="p">[</span><span class="s2">"range_measured"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">runs</span><span class="p">))</span>
@@ -2361,6 +2361,10 @@ dtype: int64
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["pandas"], "modules": ["pandas"], "files": ["launch_log.csv"], "cells": [{"i": 1, "code": "import pandas as pd\ndf = pd.read_csv(\"launch_log.csv\")", "role": "visible", "tags": []}, {"i": 3, "code": "mask_45 = df[\"angle_deg\"] == 45\nruns_45 = df[mask_45]\nruns_45_sorted = runs_45.sort_values(\"range_measured\", ascending=False)\nruns_45_sorted", "role": "visible", "tags": []}, {"i": 7, "code": "try:\n    bad = df[df[\"angle_deg\"] == 45 & df[\"range_measured\"] > 30]   # missing parentheses!\nexcept Exception as e:\n    print(type(e).__name__, \"-\", e)", "role": "visible", "tags": []}, {"i": 9, "code": "good = df[(df[\"angle_deg\"] == 45) & (df[\"range_measured\"] > 30)]\ngood", "role": "visible", "tags": []}, {"i": 11, "code": "# predict, then check:\nresult = df[df[\"v0_measured\"] > 20]\nprint(len(result))", "role": "visible", "tags": []}, {"i": 14, "code": "from jupyterquiz import display_quiz\n\nquestions = [\n    {\n        \"question\": \"מדוע <code>df[df[\\\"angle_deg\\\"] == 45 and df[\\\"range_measured\\\"] > 30]<\/code> נכשל?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\"answer\": \"כי angle_deg לא קיים בטבלה\", \"correct\": False, \"feedback\": \"לא — הבעיה היא לא בשם העמודה.\"},\n            {\"answer\": \"כי 45 ו-30 צריכים להיות מחרוזות\", \"correct\": False, \"feedback\": \"לא נכון.\"},\n            {\"answer\": \"כי אי אפשר להשוות עמודה למספר עם ==\", \"correct\": False, \"feedback\": \"לא — השוואה עם == על עמודה עובדת מצוין ומחזירה מסכה בוליאנית; הבעיה היא רק ב-and.\"},\n            {\"answer\": \"כי and לא עובד על Series שלמים ב-pandas; צריך & עם סוגריים סביב כל תנאי\", \"correct\": True, \"feedback\": \"נכון.\"}\n        ]\n    }\n]\ndisplay_quiz(questions)", "role": "skip", "tags": ["remove-input"]}, {"i": 16, "code": "# mask = (...) | (...)\n# subset = df[mask]\n# print(len(subset))   # expected: 12", "role": "visible", "tags": []}, {"i": 19, "code": "print(df.iloc[0])        # first row: one value per column\nprint()\nprint(df.iloc[:3, 3])    # rows 0 to 2 of column 3 (range_measured)", "role": "visible", "tags": []}, {"i": 21, "code": "import io\n\n# run 2 failed, so its range field is empty\nlog = io.StringIO(\"run_id,range_measured\\n1,39.5\\n2,\\n3,40.0\\n4,40.5\\n\")\nruns = pd.read_csv(log)\nruns", "role": "visible", "tags": []}, {"i": 23, "code": "print(runs.isna().sum())\nprint(runs[\"range_measured\"].mean())   # NaN is skipped: 3 values\n\nruns_clean = runs.dropna()\nprint(len(runs), len(runs_clean))", "role": "visible", "tags": []}, {"i": 26, "code": "# predict, then run:\nprint(runs[\"range_measured\"].sum() / len(runs))", "role": "visible", "tags": []}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

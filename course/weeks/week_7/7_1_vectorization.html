@@ -651,7 +651,7 @@
 <div class="math notranslate nohighlight">
 \[y(t) = y_0 + v_0 t - \tfrac{1}{2} g t^2\]</div>
 <p>נחשב את הגובה בעשר נקודות זמן בין <span class="math notranslate nohighlight">\(t=0\)</span> ל-<span class="math notranslate nohighlight">\(t=3\)</span> שניות, בשתי דרכים.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-2 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -674,7 +674,7 @@
 </div>
 </div>
 <p>עכשיו אותו חישוב עם מערך NumPy — ללא לולאה מפורשת:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-4 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">t_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">t_list</span><span class="p">)</span>
 
@@ -699,7 +699,7 @@
 <p>‎<code class="docutils literal notranslate"><span class="pre">t_list</span> <span class="pre">+</span> <span class="pre">1</span></code>‎ על רשימה רגילה גורם לשגיאה (אי אפשר לחבר רשימה למספר). ‎<code class="docutils literal notranslate"><span class="pre">t_arr</span> <span class="pre">+</span> <span class="pre">1</span></code>‎ על מערך NumPy מוסיף 1 לכל איבר. זהו ההבדל המהותי בין השניים.</p>
 </div>
 <p>נצייר את מסלול הזריקה כדי לראות שהתוצאה היא אכן פרבולה, כצפוי פיזיקלית. את קוד הציור (Matplotlib) נלמד בשבוע 8; כאן מספיק להסתכל על הגרף:</p>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-7 docutils container">
 <div class="cell_output docutils container">
 <img alt="../../../_images/c7f3f8865c1a206e848b0c62db1ce6a1647a139f940028fe41ccd7b5a5e7b484.png" src="../../../_images/c7f3f8865c1a206e848b0c62db1ce6a1647a139f940028fe41ccd7b5a5e7b484.png" />
 </div>
@@ -708,7 +708,7 @@
 <section id="id3">
 <h2><span class="section-number">7.1.2. </span>נסו בעצמכם<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>המהירות האנכית של הכדור נתונה על ידי <span class="math notranslate nohighlight">\(v(t) = v_0 - g t\)</span>. השלימו את הפונקציה ‎<code class="docutils literal notranslate"><span class="pre">velocity(v0,</span> <span class="pre">g,</span> <span class="pre">t)</span></code>‎: היא מקבלת מהירות התחלתית ‎<code class="docutils literal notranslate"><span class="pre">v0</span></code>‎ (מ’/ש’), תאוצת כובד ‎<code class="docutils literal notranslate"><span class="pre">g</span></code>‎ (מ’/ש²) ומערך זמנים ‎<code class="docutils literal notranslate"><span class="pre">t</span></code>‎ (ש’), ומחזירה מערך של מהירויות, בלי לולאה. השורה האחרונה בתא בודקת אותה מול דוגמה: עם <span class="math notranslate nohighlight">\(g = 10\)</span>, אחרי שנייה אחת המהירות יורדת מ-15 ל-5, ואחרי שתי שניות היא כבר שלילית, כי הכדור בדרך למטה.</p>
-<div class="cell tag_raises-exception tag_remove-output docutils container">
+<div class="cell tag_raises-exception tag_remove-output cfs-cell-9 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">velocity</span><span class="p">(</span><span class="n">v0</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Vertical velocity (m/s) at times t (s); v0 in m/s, g in m/s^2."""</span>
@@ -740,10 +740,10 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>             <span class="c1"># print 2</span>
 </pre></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-12 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="WTjqJlfzdLdt" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#WTjqJlfzdLdt {
+<div class="output text_html"><div id="AEqQShYqmNAZ" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#AEqQShYqmNAZ {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -966,7 +966,7 @@
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsWTjqJlfzdLdt=[{"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4?", "type": "multiple_choice", "answers": [{"answer": "6", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05db\u05e4\u05dc \u05e9\u05dc \u05e8\u05e9\u05d9\u05de\u05d4 \u05d1\u05de\u05e1\u05e4\u05e8 \u05e9\u05dc\u05dd \u05d7\u05d5\u05d6\u05e8 \u05e2\u05dc \u05d4\u05e8\u05e9\u05d9\u05de\u05d4, \u05d5\u05dc\u05db\u05df \u05de\u05ea\u05e7\u05d1\u05dc\u05ea \u05e8\u05e9\u05d9\u05de\u05d4 \u05e9\u05dc \u05e9\u05d9\u05e9\u05d4 \u05d0\u05d9\u05d1\u05e8\u05d9\u05dd. \u05db\u05e4\u05dc \u05e9\u05dc \u05de\u05e2\u05e8\u05da NumPy, \u05dc\u05e2\u05d5\u05de\u05ea \u05d6\u05d0\u05ea, \u05de\u05db\u05e4\u05d9\u05dc \u05db\u05dc \u05d0\u05d9\u05d1\u05e8 \u05d1-2."}, {"answer": "3", "correct": false, "feedback": "\u05dc\u05d0: \u05db\u05e4\u05dc \u05e9\u05dc \u05e8\u05e9\u05d9\u05de\u05d4 \u05d1\u05de\u05e1\u05e4\u05e8 \u05dc\u05d0 \u05de\u05db\u05e4\u05d9\u05dc \u05d0\u05ea \u05d4\u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05d0\u05dc\u05d0 \u05d7\u05d5\u05d6\u05e8 \u05e2\u05dc \u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05db\u05d5\u05dc\u05d4, \u05d5\u05dc\u05db\u05df \u05d4\u05d0\u05d5\u05e8\u05da \u05d2\u05d3\u05dc."}, {"answer": "12", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05dc\u05d0 \u05de\u05d5\u05db\u05e4\u05dc\u05d9\u05dd \u05d5\u05dc\u05d0 \u05de\u05d7\u05d5\u05d1\u05e8\u05d9\u05dd; \u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05d7\u05d5\u05d6\u05e8\u05ea \u05e2\u05dc \u05e2\u05e6\u05de\u05d4 \u05e4\u05e2\u05de\u05d9\u05d9\u05dd."}, {"answer": "\u05e9\u05d2\u05d9\u05d0\u05d4", "correct": false, "feedback": "\u05dc\u05d0: \u05db\u05e4\u05dc \u05e9\u05dc \u05e8\u05e9\u05d9\u05de\u05d4 \u05d1\u05de\u05e1\u05e4\u05e8 \u05e9\u05dc\u05dd \u05d4\u05d5\u05d0 \u05e4\u05e2\u05d5\u05dc\u05d4 \u05d7\u05d5\u05e7\u05d9\u05ea \u05d1\u05e4\u05d9\u05d9\u05ea\u05d5\u05df; \u05d4\u05d5\u05d0 \u05d7\u05d5\u05d6\u05e8 \u05e2\u05dc \u05d4\u05e8\u05e9\u05d9\u05de\u05d4."}]}];
+</style></div><script type="application/javascript">var questionsAEqQShYqmNAZ=[{"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4 \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4?", "type": "multiple_choice", "answers": [{"answer": "6", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05db\u05e4\u05dc \u05e9\u05dc \u05e8\u05e9\u05d9\u05de\u05d4 \u05d1\u05de\u05e1\u05e4\u05e8 \u05e9\u05dc\u05dd \u05d7\u05d5\u05d6\u05e8 \u05e2\u05dc \u05d4\u05e8\u05e9\u05d9\u05de\u05d4, \u05d5\u05dc\u05db\u05df \u05de\u05ea\u05e7\u05d1\u05dc\u05ea \u05e8\u05e9\u05d9\u05de\u05d4 \u05e9\u05dc \u05e9\u05d9\u05e9\u05d4 \u05d0\u05d9\u05d1\u05e8\u05d9\u05dd. \u05db\u05e4\u05dc \u05e9\u05dc \u05de\u05e2\u05e8\u05da NumPy, \u05dc\u05e2\u05d5\u05de\u05ea \u05d6\u05d0\u05ea, \u05de\u05db\u05e4\u05d9\u05dc \u05db\u05dc \u05d0\u05d9\u05d1\u05e8 \u05d1-2."}, {"answer": "3", "correct": false, "feedback": "\u05dc\u05d0: \u05db\u05e4\u05dc \u05e9\u05dc \u05e8\u05e9\u05d9\u05de\u05d4 \u05d1\u05de\u05e1\u05e4\u05e8 \u05dc\u05d0 \u05de\u05db\u05e4\u05d9\u05dc \u05d0\u05ea \u05d4\u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05d0\u05dc\u05d0 \u05d7\u05d5\u05d6\u05e8 \u05e2\u05dc \u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05db\u05d5\u05dc\u05d4, \u05d5\u05dc\u05db\u05df \u05d4\u05d0\u05d5\u05e8\u05da \u05d2\u05d3\u05dc."}, {"answer": "12", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05d0\u05d9\u05d1\u05e8\u05d9\u05dd \u05dc\u05d0 \u05de\u05d5\u05db\u05e4\u05dc\u05d9\u05dd \u05d5\u05dc\u05d0 \u05de\u05d7\u05d5\u05d1\u05e8\u05d9\u05dd; \u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05d7\u05d5\u05d6\u05e8\u05ea \u05e2\u05dc \u05e2\u05e6\u05de\u05d4 \u05e4\u05e2\u05de\u05d9\u05d9\u05dd."}, {"answer": "\u05e9\u05d2\u05d9\u05d0\u05d4", "correct": false, "feedback": "\u05dc\u05d0: \u05db\u05e4\u05dc \u05e9\u05dc \u05e8\u05e9\u05d9\u05de\u05d4 \u05d1\u05de\u05e1\u05e4\u05e8 \u05e9\u05dc\u05dd \u05d4\u05d5\u05d0 \u05e4\u05e2\u05d5\u05dc\u05d4 \u05d7\u05d5\u05e7\u05d9\u05ea \u05d1\u05e4\u05d9\u05d9\u05ea\u05d5\u05df; \u05d4\u05d5\u05d0 \u05d7\u05d5\u05d6\u05e8 \u05e2\u05dc \u05d4\u05e8\u05e9\u05d9\u05de\u05d4."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2028,8 +2028,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("WTjqJlfzdLdt")) {
-    show_questions(questionsWTjqJlfzdLdt, WTjqJlfzdLdt);
+  if (document.getElementById("AEqQShYqmNAZ")) {
+    show_questions(questionsAEqQShYqmNAZ, AEqQShYqmNAZ);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2078,6 +2078,10 @@ function try_show() {
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["matplotlib", "numpy"], "modules": ["numpy", "matplotlib.pyplot"], "files": [], "cells": [{"i": 2, "code": "import numpy as np\n\ng = 9.8\ny0, v0 = 0.0, 15.0\nt_list = [0.0, 0.333, 0.667, 1.0, 1.333, 1.667, 2.0, 2.333, 2.667, 3.0]  # as in week 3\n\n# way 1: a loop (week 4)\ny_loop = []\nfor t in t_list:\n    y_loop.append(y0 + v0 * t - 0.5 * g * t**2)\nprint(y_loop)", "role": "visible", "tags": []}, {"i": 4, "code": "t_arr = np.array(t_list)\n\n# way 2: vectorization\ny_arr = y0 + v0 * t_arr - 0.5 * g * t_arr**2\nprint(y_arr)", "role": "visible", "tags": []}, {"i": 7, "code": "import matplotlib.pyplot as plt\n\nfig, ax = plt.subplots()\nax.plot(t_arr, y_arr, marker=\"o\")\nax.set_xlabel(\"t (s)\")\nax.set_ylabel(\"y (m)\")\nax.set_title(\"Throw height versus time\")\nplt.show()", "role": "hidden", "tags": ["remove-input"]}, {"i": 9, "code": "def velocity(v0, g, t):\n    \"\"\"Vertical velocity (m/s) at times t (s); v0 in m/s, g in m/s^2.\"\"\"\n    # complete here\n    pass\n\n# expected: [15.  5. -5.]\nprint(velocity(15.0, 10.0, np.array([0.0, 1.0, 2.0])))", "role": "visible", "tags": ["raises-exception", "remove-output"]}, {"i": 12, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = \\\n'''\n[\n    {\n        \"question\": \"מה תדפיס שורת ההדפסה הראשונה?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"6\",\n                \"correct\": true,\n                \"feedback\": \"נכון: כפל של רשימה במספר שלם חוזר על הרשימה, ולכן מתקבלת רשימה של שישה איברים. כפל של מערך NumPy, לעומת זאת, מכפיל כל איבר ב-2.\"\n            },\n            {\n                \"answer\": \"3\",\n                \"correct\": false,\n                \"feedback\": \"לא: כפל של רשימה במספר לא מכפיל את האיברים אלא חוזר על הרשימה כולה, ולכן האורך גדל.\"\n            },\n            {\n                \"answer\": \"12\",\n                \"correct\": false,\n                \"feedback\": \"לא: האיברים לא מוכפלים ולא מחוברים; הרשימה חוזרת על עצמה פעמיים.\"\n            },\n            {\n                \"answer\": \"שגיאה\",\n                \"correct\": false,\n                \"feedback\": \"לא: כפל של רשימה במספר שלם הוא פעולה חוקית בפייתון; הוא חוזר על הרשימה.\"\n            }\n        ]\n    }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

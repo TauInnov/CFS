@@ -643,7 +643,7 @@
 אם נחשוב על המספר כ־<code class="docutils literal notranslate"><span class="pre">int</span></code>, זה לא ממש פשוט. לא ניתן לבצע <code class="docutils literal notranslate"><span class="pre">len</span></code> על ערך מסוג <code class="docutils literal notranslate"><span class="pre">int</span></code>. למעשה, כרגע אין בידינו את הכלים לבדוק זאת (אך בהמשך הקורס נלמד אותם).</p>
 <p>מצד שני, אם היינו יכולים לקבל את המספר 10 כמחרוזת “10”, אז יש לנו את הפקודה <code class="docutils literal notranslate"><span class="pre">len</span></code> וזה נהיה פשוט מאוד!</p>
 <p>אפשר לבצע המרה באמצעות שם הטיפוס עצמו, כפונקציה:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-3 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">num</span> <span class="o">=</span> <span class="mi">12345</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">num</span><span class="p">))</span>
@@ -661,7 +661,7 @@
 </div>
 </div>
 <p>וכך נוכל לספור את כמות הספרות:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-5 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">num</span> <span class="o">=</span> <span class="mi">12345</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">num</span><span class="p">)))</span>
@@ -686,7 +686,7 @@
 <p>בהמשך נלמד עוד סוגים - וכמובן שניתן לנסות לבצע המרה גם לטיפוסים הללו.</p>
 <h4 style="color:purple">
 התנסו בעצמכם
-</h4><div class="cell docutils container">
+</h4><div class="cell cfs-cell-9 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">num</span> <span class="o">=</span> <span class="mi">123</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">num</span><span class="p">))</span>
@@ -706,7 +706,7 @@
 </div>
 </div>
 <p>מה יקרה אם ניסיון המרה נכשל? מה יקרה אם ננסה להמיר לטיפוס לא מתאים?</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-11 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Your code here</span>
 </pre></div>
@@ -714,7 +714,7 @@
 </div>
 </div>
 <p>האם ניתן להמיר <code class="docutils literal notranslate"><span class="pre">float</span></code> לא שלם ל<code class="docutils literal notranslate"><span class="pre">int</span></code>? בדקו זאת!</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-13 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Your code here</span>
 </pre></div>
@@ -722,7 +722,7 @@
 </div>
 </div>
 <p>אילו טיפוסים ניתן להמיר לבוליאני? לאילו טיפוסים ניתן להמיר ערך בוליאני?</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-15 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="kc">True</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">bool</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
@@ -760,6 +760,10 @@ False
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": [], "modules": [], "files": [], "cells": [{"i": 3, "code": "num = 12345\nprint(type(num))\n\nnum = str(num)\nprint(type(num))", "role": "visible", "tags": []}, {"i": 5, "code": "num = 12345\nprint(len(str(num)))", "role": "visible", "tags": []}, {"i": 9, "code": "num = 123\nprint(num, type(num))\nnum_str = str(num)\nprint(num_str, type(num_str))\nnum_float = float(num)\nprint(num_float, type(num_float))", "role": "visible", "tags": []}, {"i": 11, "code": "# Your code here", "role": "visible", "tags": []}, {"i": 13, "code": "# Your code here", "role": "visible", "tags": []}, {"i": 15, "code": "print(int(True))\nprint(bool(0))\n\n# Try converting more values and see what happens!", "role": "visible", "tags": []}]}</script>
+<link rel="stylesheet" href="../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

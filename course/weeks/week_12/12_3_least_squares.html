@@ -654,7 +654,7 @@
 <div class="math notranslate nohighlight">
 \[a_1 = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2} \qquad a_0 = \bar{y} - a_1\bar{x}\]</div>
 <p>הנוסחה בנויה מממוצעים ומסטיות מהממוצע, כמו סטיית התקן בסעיף 9.7, אבל הפעם של שני משתנים יחד: במונה מכפלות הסטיות של ‎<code class="docutils literal notranslate"><span class="pre">x</span></code>‎ ושל ‎<code class="docutils literal notranslate"><span class="pre">y</span></code>‎, ובמכנה ריבועי הסטיות של ‎<code class="docutils literal notranslate"><span class="pre">x</span></code>‎.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-3 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -673,7 +673,7 @@
 <section id="id2">
 <h2><span class="section-number">12.3.2. </span>יישום על נתוני הזריקה<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>בונים את ‎<code class="docutils literal notranslate"><span class="pre">x</span></code>‎ (‎<code class="docutils literal notranslate"><span class="pre">sin(2*theta)</span></code>‎) ו-‎<code class="docutils literal notranslate"><span class="pre">y</span></code>‎ (הטווח הממוצע) לכל זווית, מתוך ‎<code class="docutils literal notranslate"><span class="pre">lab_measurements.csv</span></code>‎.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-5 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
@@ -702,7 +702,7 @@ a1 = 41.297   (theory: v0**2/g = 40.816)
 <section id="centering">
 <h2><span class="section-number">12.3.3. </span>באג נפוץ: לשכוח למרכז (centering) את הנתונים<a class="headerlink" href="#centering" title="Link to this heading">#</a></h2>
 <p>טעות שכיחה: לכתוב בתוך ‎<code class="docutils literal notranslate"><span class="pre">linear_fit</span></code>‎ את ‎<code class="docutils literal notranslate"><span class="pre">a1</span> <span class="pre">=</span> <span class="pre">sum(x*y)</span> <span class="pre">/</span> <span class="pre">sum(x*x)</span></code>‎ – זו נוסחת התאמה ליניארית <strong>דרך הראשית</strong> (‎<code class="docutils literal notranslate"><span class="pre">a0</span> <span class="pre">=</span> <span class="pre">0</span></code>‎ בכפייה), לא ההתאמה הכללית. היא לא זורקת שגיאה ונותנת מספר סביר, אבל היא עונה על שאלה אחרת: קו שעובר בכפייה דרך הראשית, מול קו עם חיתוך חופשי. כשהמודל עובר דרך הראשית, כמו בסריקה של סעיף 12.2, זו בחירה סבירה. ‎<code class="docutils literal notranslate"><span class="pre">linear_fit</span></code>‎ נועדה להתאים גם את החיתוך, כדי לבדוק שהוא באמת קרוב ל-0, ולכן בה משתמשים בנוסחה עם המרכוז. השיפוע דרך הראשית שמודפס למטה שונה גם מזה של סעיף 12.2, כי הנוסחה הזו אינה מחלקת ב-‎<code class="docutils literal notranslate"><span class="pre">dy</span></code>‎.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-7 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a1_through_origin</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">y</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="p">)</span>   <span class="c1"># forces a0 = 0</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"slope through the origin: </span><span class="si">{</span><span class="n">a1_through_origin</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -721,7 +721,7 @@ slope with centering:     41.297
 <section id="id3">
 <h2><span class="section-number">12.3.4. </span>נסו בעצמכם<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>הפעילו את ‎<code class="docutils literal notranslate"><span class="pre">linear_fit</span></code>‎ על ‎<code class="docutils literal notranslate"><span class="pre">run_id</span></code>‎ (ציר x) מול ‎<code class="docutils literal notranslate"><span class="pre">v0_measured</span></code>‎ (ציר y) בתוך זווית 45 בלבד. השיפוע ‎<code class="docutils literal notranslate"><span class="pre">a1_45</span></code>‎ אמור לצאת קרוב מאוד ל-0 (אין מגמת שינוי אמיתית לאורך הריצות – v0 היה אמור להיות קבוע).</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-9 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># sub45 = df_clean[df_clean["angle_deg"] == 45]</span>
 <span class="c1"># ...</span>
@@ -746,10 +746,10 @@ slope with centering:     41.297
 <span class="n">a1</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>                                    <span class="c1"># line 2</span>
 </pre></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-12 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="EjEgLjucCFpG" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#EjEgLjucCFpG {
+<div class="output text_html"><div id="VjWXQwCtSUqB" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#VjWXQwCtSUqB {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -972,7 +972,7 @@ slope with centering:     41.297
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsEjEgLjucCFpG=[{"question": "\u05de\u05d4 \u05d4\u05d4\u05d1\u05d3\u05dc \u05d1\u05d9\u05df \u05e9\u05ea\u05d9 \u05d4\u05e9\u05d5\u05e8\u05d5\u05ea?", "type": "multiple_choice", "answers": [{"answer": "\u05d0\u05d9\u05df \u05d4\u05d1\u05d3\u05dc, \u05e9\u05ea\u05d9 \u05d4\u05e9\u05d5\u05e8\u05d5\u05ea \u05e0\u05d5\u05ea\u05e0\u05d5\u05ea \u05ea\u05de\u05d9\u05d3 \u05d0\u05d5\u05ea\u05d5 \u05e9\u05d9\u05e4\u05d5\u05e2", "correct": false, "feedback": "\u05dc\u05d0 - \u05d4\u05df \u05e0\u05d5\u05ea\u05e0\u05d5\u05ea \u05d0\u05d5\u05ea\u05d5 \u05e9\u05d9\u05e4\u05d5\u05e2 \u05e8\u05e7 \u05db\u05d0\u05e9\u05e8 \u05d4\u05de\u05de\u05d5\u05e6\u05e2 \u05e9\u05dc x \u05d4\u05d5\u05d0 0."}, {"answer": "\u05d4\u05e9\u05d5\u05e8\u05d4 \u05d4\u05e9\u05e0\u05d9\u05d9\u05d4 \u05e0\u05db\u05d5\u05e0\u05d4 \u05ea\u05de\u05d9\u05d3, \u05d5\u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4 \u05e9\u05d2\u05d5\u05d9\u05d4", "correct": false, "feedback": "\u05dc\u05d0 - \u05e9\u05ea\u05d9\u05d4\u05df \u05e0\u05db\u05d5\u05e0\u05d5\u05ea, \u05dc\u05e9\u05ea\u05d9 \u05e9\u05d0\u05dc\u05d5\u05ea \u05e9\u05d5\u05e0\u05d5\u05ea."}, {"answer": "\u05e9\u05ea\u05d9 \u05d4\u05e9\u05d5\u05e8\u05d5\u05ea \u05de\u05d7\u05e9\u05d1\u05d5\u05ea \u05d0\u05ea \u05d4\u05d7\u05d9\u05ea\u05d5\u05da a0, \u05d5\u05dc\u05d0 \u05d0\u05ea \u05d4\u05e9\u05d9\u05e4\u05d5\u05e2 a1", "correct": false, "feedback": "\u05dc\u05d0 - \u05e9\u05ea\u05d9\u05d4\u05df \u05de\u05d7\u05e9\u05d1\u05d5\u05ea \u05d0\u05ea \u05d4\u05e9\u05d9\u05e4\u05d5\u05e2 a1; \u05d4\u05d4\u05d1\u05d3\u05dc \u05d1\u05d9\u05e0\u05d9\u05d4\u05df \u05d4\u05d5\u05d0 \u05d1\u05d4\u05e0\u05d7\u05d4 \u05e2\u05dc \u05d4\u05d7\u05d9\u05ea\u05d5\u05da a0."}, {"answer": "\u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4 \u05de\u05ea\u05d0\u05d9\u05de\u05d4 \u05e7\u05d5 \u05db\u05dc\u05dc\u05d9 (a0 \u05d7\u05d5\u05e4\u05e9\u05d9), \u05d5\u05d4\u05e9\u05e0\u05d9\u05d9\u05d4 \u05de\u05db\u05e8\u05d9\u05d7\u05d4 \u05d0\u05ea \u05d4\u05e7\u05d5 \u05dc\u05e2\u05d1\u05d5\u05e8 \u05d3\u05e8\u05da \u05d4\u05e8\u05d0\u05e9\u05d9\u05ea (a0 = 0)", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}]}];
+</style></div><script type="application/javascript">var questionsVjWXQwCtSUqB=[{"question": "\u05de\u05d4 \u05d4\u05d4\u05d1\u05d3\u05dc \u05d1\u05d9\u05df \u05e9\u05ea\u05d9 \u05d4\u05e9\u05d5\u05e8\u05d5\u05ea?", "type": "multiple_choice", "answers": [{"answer": "\u05d0\u05d9\u05df \u05d4\u05d1\u05d3\u05dc, \u05e9\u05ea\u05d9 \u05d4\u05e9\u05d5\u05e8\u05d5\u05ea \u05e0\u05d5\u05ea\u05e0\u05d5\u05ea \u05ea\u05de\u05d9\u05d3 \u05d0\u05d5\u05ea\u05d5 \u05e9\u05d9\u05e4\u05d5\u05e2", "correct": false, "feedback": "\u05dc\u05d0 - \u05d4\u05df \u05e0\u05d5\u05ea\u05e0\u05d5\u05ea \u05d0\u05d5\u05ea\u05d5 \u05e9\u05d9\u05e4\u05d5\u05e2 \u05e8\u05e7 \u05db\u05d0\u05e9\u05e8 \u05d4\u05de\u05de\u05d5\u05e6\u05e2 \u05e9\u05dc x \u05d4\u05d5\u05d0 0."}, {"answer": "\u05d4\u05e9\u05d5\u05e8\u05d4 \u05d4\u05e9\u05e0\u05d9\u05d9\u05d4 \u05e0\u05db\u05d5\u05e0\u05d4 \u05ea\u05de\u05d9\u05d3, \u05d5\u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4 \u05e9\u05d2\u05d5\u05d9\u05d4", "correct": false, "feedback": "\u05dc\u05d0 - \u05e9\u05ea\u05d9\u05d4\u05df \u05e0\u05db\u05d5\u05e0\u05d5\u05ea, \u05dc\u05e9\u05ea\u05d9 \u05e9\u05d0\u05dc\u05d5\u05ea \u05e9\u05d5\u05e0\u05d5\u05ea."}, {"answer": "\u05e9\u05ea\u05d9 \u05d4\u05e9\u05d5\u05e8\u05d5\u05ea \u05de\u05d7\u05e9\u05d1\u05d5\u05ea \u05d0\u05ea \u05d4\u05d7\u05d9\u05ea\u05d5\u05da a0, \u05d5\u05dc\u05d0 \u05d0\u05ea \u05d4\u05e9\u05d9\u05e4\u05d5\u05e2 a1", "correct": false, "feedback": "\u05dc\u05d0 - \u05e9\u05ea\u05d9\u05d4\u05df \u05de\u05d7\u05e9\u05d1\u05d5\u05ea \u05d0\u05ea \u05d4\u05e9\u05d9\u05e4\u05d5\u05e2 a1; \u05d4\u05d4\u05d1\u05d3\u05dc \u05d1\u05d9\u05e0\u05d9\u05d4\u05df \u05d4\u05d5\u05d0 \u05d1\u05d4\u05e0\u05d7\u05d4 \u05e2\u05dc \u05d4\u05d7\u05d9\u05ea\u05d5\u05da a0."}, {"answer": "\u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4 \u05de\u05ea\u05d0\u05d9\u05de\u05d4 \u05e7\u05d5 \u05db\u05dc\u05dc\u05d9 (a0 \u05d7\u05d5\u05e4\u05e9\u05d9), \u05d5\u05d4\u05e9\u05e0\u05d9\u05d9\u05d4 \u05de\u05db\u05e8\u05d9\u05d7\u05d4 \u05d0\u05ea \u05d4\u05e7\u05d5 \u05dc\u05e2\u05d1\u05d5\u05e8 \u05d3\u05e8\u05da \u05d4\u05e8\u05d0\u05e9\u05d9\u05ea (a0 = 0)", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2034,8 +2034,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("EjEgLjucCFpG")) {
-    show_questions(questionsEjEgLjucCFpG, EjEgLjucCFpG);
+  if (document.getElementById("VjWXQwCtSUqB")) {
+    show_questions(questionsVjWXQwCtSUqB, VjWXQwCtSUqB);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2069,6 +2069,10 @@ function try_show() {
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["numpy", "pandas"], "modules": ["numpy", "pandas"], "files": ["lab_measurements.csv"], "cells": [{"i": 3, "code": "import numpy as np\n\ndef linear_fit(x, y):\n    \"\"\"Least-squares line y = a0 + a1*x. Returns a0, a1.\"\"\"\n    x_bar = x.mean()\n    y_bar = y.mean()\n    a1 = ((x - x_bar) * (y - y_bar)).sum() / ((x - x_bar)**2).sum()\n    a0 = y_bar - a1 * x_bar\n    return a0, a1", "role": "visible", "tags": []}, {"i": 5, "code": "import pandas as pd\n\ng = 9.8\ndf = pd.read_csv(\"lab_measurements.csv\")\ndf_clean = df.dropna()\n\nangles = sorted(df_clean[\"angle_deg\"].unique())\nx = np.array([np.sin(2*np.radians(a)) for a in angles])\ny = np.array([df_clean[df_clean[\"angle_deg\"] == a][\"range_measured\"].mean() for a in angles])\n\na0, a1 = linear_fit(x, y)\nprint(f\"a0 = {a0:.3f}   (theory: 0)\")\nprint(f\"a1 = {a1:.3f}   (theory: v0**2/g = {20.0**2/g:.3f})\")", "role": "visible", "tags": []}, {"i": 7, "code": "a1_through_origin = np.sum(x*y) / np.sum(x*x)   # forces a0 = 0\nprint(f\"slope through the origin: {a1_through_origin:.3f}\")\nprint(f\"slope with centering:     {a1:.3f}\")", "role": "visible", "tags": []}, {"i": 9, "code": "# sub45 = df_clean[df_clean[\"angle_deg\"] == 45]\n# ...", "role": "visible", "tags": []}, {"i": 12, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = \\\n'''\n[\n    {\n        \"question\": \"מה ההבדל בין שתי השורות?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"אין הבדל, שתי השורות נותנות תמיד אותו שיפוע\",\n                \"correct\": false,\n                \"feedback\": \"לא - הן נותנות אותו שיפוע רק כאשר הממוצע של x הוא 0.\"\n            },\n            {\n                \"answer\": \"השורה השנייה נכונה תמיד, והראשונה שגויה\",\n                \"correct\": false,\n                \"feedback\": \"לא - שתיהן נכונות, לשתי שאלות שונות.\"\n            },\n            {\n                \"answer\": \"שתי השורות מחשבות את החיתוך a0, ולא את השיפוע a1\",\n                \"correct\": false,\n                \"feedback\": \"לא - שתיהן מחשבות את השיפוע a1; ההבדל ביניהן הוא בהנחה על החיתוך a0.\"\n            },\n            {\n                \"answer\": \"הראשונה מתאימה קו כללי (a0 חופשי), והשנייה מכריחה את הקו לעבור דרך הראשית (a0 = 0)\",\n                \"correct\": true,\n                \"feedback\": \"נכון.\"\n            }\n        ]\n    }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

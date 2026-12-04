@@ -642,7 +642,7 @@
   <section id="id1">
 <h1><span class="section-number">11.9. </span>תרגול<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
 <p>בלי להריץ, תארו במילים מה מחשב הקוד הבא, וכמה שורות לכל היותר יהיו בתוצאה ‎<code class="docutils literal notranslate"><span class="pre">result</span></code>‎:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-2 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"launch_log.csv"</span><span class="p">)</span>
@@ -660,7 +660,7 @@
 </div>
 <hr class="docutils" />
 <p>הקוד הבא נועד להוסיף לטבלה עמודה חדשה <code class="docutils literal notranslate"><span class="pre">above_mean</span></code>, שמסמנת אילו ריצות היה בהן טווח מעל הממוצע. יש בו באג — אתרו ותקנו:</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-5 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"launch_log.csv"</span><span class="p">)</span>
 
@@ -693,7 +693,7 @@
 </div>
 <hr class="docutils" />
 <p>כתבו פונקציה <code class="docutils literal notranslate"><span class="pre">best_angle_by_mean_range(df)</span></code> שמקבלת DataFrame בפורמט של <code class="docutils literal notranslate"><span class="pre">launch_log.csv</span></code>, ומחזירה <strong>tuple</strong> של (הזווית עם הטווח הממוצע הגבוה ביותר, ערך הטווח הממוצע הזה).</p>
-<div class="cell tag_raises-exception tag_remove-output docutils container">
+<div class="cell tag_raises-exception tag_remove-output cfs-cell-8 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">best_angle_by_mean_range</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
     <span class="c1"># write your code here</span>
@@ -724,7 +724,7 @@
 <section id="id2">
 <h2><span class="section-number">11.9.1. </span>שאלה מלאה: ערכים חסרים וקיבוץ<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>ביומן קצר שש זריקות בשתי זוויות, ובזריקה אחת חסר הטווח (‎<code class="docutils literal notranslate"><span class="pre">np.nan</span></code>‎). <strong>בלי להריץ</strong>, כתבו מה תדפיס כל אחת משורות ההדפסה A עד E. את כל החישובים אפשר לעשות בראש.</p>
-<div class="cell tag_remove-output docutils container">
+<div class="cell tag_remove-output cfs-cell-11 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="linenos"> 2</span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -789,6 +789,10 @@ Name: range_measured, dtype: int64
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["numpy", "pandas"], "modules": ["pandas", "numpy"], "files": ["launch_log.csv"], "cells": [{"i": 2, "code": "import pandas as pd\ndf = pd.read_csv(\"launch_log.csv\")\n\nfast_runs = df[df[\"v0_measured\"] > df[\"v0_measured\"].mean()]\nresult = fast_runs.groupby(\"angle_deg\")[\"range_measured\"].agg([\"mean\", \"count\"])", "role": "visible", "tags": []}, {"i": 5, "code": "df2 = pd.read_csv(\"launch_log.csv\")\n\nfor i in range(len(df2)):\n    if df2[\"range_measured\"][i] > df2[\"range_measured\"].mean():\n        is_above = True\n    else:\n        is_above = False\n\ndf2[\"above_mean\"] = is_above\nprint(df2[\"above_mean\"].unique())", "role": "visible", "tags": []}, {"i": 8, "code": "def best_angle_by_mean_range(df):\n    # write your code here\n    pass\n\nangle, value = best_angle_by_mean_range(pd.read_csv(\"launch_log.csv\"))\nprint(angle)              # expected: 45\nprint(f\"{value:.1f}\")     # expected: 41.6", "role": "visible", "tags": ["raises-exception", "remove-output"]}, {"i": 11, "code": "import numpy as np\nimport pandas as pd\n\nruns = pd.DataFrame({\n    \"angle_deg\": [30, 30, 30, 60, 60, 60],\n    \"v0_measured\": [10.0, 20.0, 30.0, 10.0, 20.0, 30.0],\n    \"range_measured\": [8.0, 12.0, np.nan, 9.0, 15.0, 21.0],\n})\nprint(runs.shape)                                           # line A\nfast = runs[runs[\"v0_measured\"] > 15]\nprint(fast[\"range_measured\"].mean())                        # line B\nprint(runs.dropna().shape)                                  # line C\nprint(runs.groupby(\"angle_deg\")[\"range_measured\"].mean())   # line D\nprint(runs.groupby(\"angle_deg\")[\"range_measured\"].count())  # line E", "role": "visible", "tags": ["remove-output"]}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

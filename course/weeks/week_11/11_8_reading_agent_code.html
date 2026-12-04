@@ -647,7 +647,7 @@
 <section id="id1">
 <h2><span class="section-number">11.8.1. </span>דוגמה: סקירת קוד<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <p>נניח שביקשנו מסוכן AI: <em>“טען את launch_log.csv, ומצא את הזווית עם הטווח הממוצע הגבוה ביותר, עבור מדידות בהן v0 היה גדול מ-19.”</em> הוא החזיר את הקוד הבא. לפני שמריצים אותו — קראו אותו שורה-שורה, ונסו למצוא בעיות.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-3 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
@@ -677,7 +677,7 @@ Name: range_measured, dtype: float64
 <section id="id2">
 <h2><span class="section-number">11.8.2. </span>נסו בעצמכם<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>לפני שתמשיכו לפתרון — מה, לדעתכם, ‎<code class="docutils literal notranslate"><span class="pre">best_angle</span></code>‎ בפועל מכיל? האם זו זווית בודדת (מספר), או משהו אחר?</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-5 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># prediction in words (no code to run here)</span>
 </pre></div>
@@ -692,7 +692,7 @@ Name: range_measured, dtype: float64
 <section id="id3">
 <h2><span class="section-number">11.8.3. </span>הבאגים המלאים ותיקונם<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>נעבור באופן שיטתי: מה הקוד <em>התכוון</em> לעשות, ומה הוא <em>עושה בפועל</em>.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-8 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># the original code, for comparison:</span>
 <span class="n">fast</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"v0_measured"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">19</span><span class="p">]</span>
@@ -732,10 +732,10 @@ Name: range_measured, dtype: float64
 </section>
 <section id="id4">
 <h2><span class="section-number">11.8.4. </span>בדקו את עצמכם<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-11 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="MoOkARIpvtjc" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#MoOkARIpvtjc {
+<div class="output text_html"><div id="WAbzhtanmnUn" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#WAbzhtanmnUn {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -958,7 +958,7 @@ Name: range_measured, dtype: float64
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsMoOkARIpvtjc=[{"question": "\u05e7\u05d5\u05d3 \u05e9\u05db\u05ea\u05d1 \u05e1\u05d5\u05db\u05df AI \u05e7\u05d5\u05e8\u05d0 \u05dc-<code>()df.groupby(\"angle_deg\")[\"range_measured\"].max</code> \u05db\u05e9\u05d4\u05de\u05e9\u05d9\u05de\u05d4 \u05d4\u05d9\u05d9\u05ea\u05d4 \u05dc\u05de\u05e6\u05d5\u05d0 \u05d0\u05ea \u05d4\u05de\u05de\u05d5\u05e6\u05e2 \u05d4\u05d2\u05d1\u05d5\u05d4 \u05d1\u05d9\u05d5\u05ea\u05e8. \u05de\u05d4 \u05d4\u05d1\u05e2\u05d9\u05d4?", "type": "multiple_choice", "answers": [{"answer": "\u05d0\u05d9\u05df \u05d1\u05e2\u05d9\u05d4, max \u05d5-mean \u05e9\u05e7\u05d5\u05dc\u05d9\u05dd \u05db\u05d0\u05df", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05df \u05e1\u05d8\u05d8\u05d9\u05e1\u05d8\u05d9\u05e7\u05d5\u05ea \u05e9\u05d5\u05e0\u05d5\u05ea \u05dc\u05d2\u05de\u05e8\u05d9."}, {"answer": "groupby \u05dc\u05d0 \u05ea\u05d5\u05de\u05da \u05d1\u05e7\u05e8\u05d9\u05d0\u05d4 \u05dc-max()", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df \u2014 \u05d6\u05d5 \u05e7\u05e8\u05d9\u05d0\u05d4 \u05ea\u05e7\u05d9\u05e0\u05d4."}, {"answer": "\u05d4\u05d1\u05e2\u05d9\u05d4 \u05d4\u05d9\u05d0 \u05e9\u05d4\u05ea\u05d5\u05e6\u05d0\u05d4 \u05de\u05d5\u05e6\u05d2\u05ea \u05db\u05d8\u05e7\u05e1\u05d8 \u05d1\u05de\u05e7\u05d5\u05dd \u05db\u05de\u05e1\u05e4\u05e8", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05ea\u05d5\u05e6\u05d0\u05d4 \u05d4\u05d9\u05d0 \u05de\u05e1\u05e4\u05e8 \u05ea\u05e7\u05d9\u05df; \u05d4\u05d1\u05e2\u05d9\u05d4 \u05d4\u05d9\u05d0 \u05e9\u05d6\u05d5 \u05d4\u05e1\u05d8\u05d8\u05d9\u05e1\u05d8\u05d9\u05e7\u05d4 \u05d4\u05dc\u05d0-\u05e0\u05db\u05d5\u05e0\u05d4 (\u05de\u05e7\u05e1\u05d9\u05de\u05d5\u05dd \u05d1\u05de\u05e7\u05d5\u05dd \u05de\u05de\u05d5\u05e6\u05e2), \u05dc\u05d0 \u05d1\u05e2\u05d9\u05d9\u05ea \u05ea\u05e6\u05d5\u05d2\u05d4."}, {"answer": "max() \u05de\u05d7\u05d6\u05d9\u05e8 \u05d0\u05ea \u05d4\u05e2\u05e8\u05da \u05d4\u05d1\u05d5\u05d3\u05d3 \u05d4\u05d2\u05d1\u05d5\u05d4 \u05d1\u05d9\u05d5\u05ea\u05e8 \u05e9\u05e0\u05de\u05d3\u05d3 \u05d1\u05db\u05dc \u05e7\u05d1\u05d5\u05e6\u05d4, \u05dc\u05d0 \u05d0\u05ea \u05d4\u05de\u05de\u05d5\u05e6\u05e2 \u05e9\u05dc \u05d4\u05e7\u05d1\u05d5\u05e6\u05d4", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}]}, {"question": "\u05d9\u05e9 \u05dc\u05db\u05dd Series \u05e2\u05dd \u05de\u05de\u05d5\u05e6\u05e2 \u05d4\u05d8\u05d5\u05d5\u05d7 \u05dc\u05db\u05dc \u05d6\u05d5\u05d5\u05d9\u05ea. \u05db\u05d9\u05e6\u05d3 \u05de\u05d5\u05e6\u05d0\u05d9\u05dd \u05d0\u05ea \u05ea\u05d5\u05d5\u05d9\u05ea \u05d4\u05d6\u05d5\u05d5\u05d9\u05ea \u05d1\u05e2\u05dc\u05ea \u05d4\u05de\u05de\u05d5\u05e6\u05e2 \u05d4\u05d2\u05d1\u05d5\u05d4 \u05d1\u05d9\u05d5\u05ea\u05e8 (\u05dc\u05d0 \u05e8\u05e7 \u05d0\u05ea \u05d4\u05e2\u05e8\u05da)?", "type": "multiple_choice", "answers": [{"answer": "\u05e2\u05dd .idxmax()", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}, {"answer": "\u05e2\u05dd .max()", "correct": false, "feedback": "\u05d6\u05d4 \u05e0\u05d5\u05ea\u05df \u05e8\u05e7 \u05d0\u05ea \u05d4\u05e2\u05e8\u05da \u05d4\u05de\u05e7\u05e1\u05d9\u05de\u05dc\u05d9, \u05dc\u05d0 \u05d0\u05ea \u05d4\u05ea\u05d5\u05d5\u05d9\u05ea."}, {"answer": "\u05e2\u05dd .sort_values() \u05d1\u05dc\u05d1\u05d3", "correct": false, "feedback": "\u05de\u05d9\u05d5\u05df \u05dc\u05d0 \u05e0\u05d5\u05ea\u05df \u05d9\u05e9\u05d9\u05e8\u05d5\u05ea \u05d0\u05ea \u05d4\u05ea\u05d5\u05d5\u05d9\u05ea \u05d4\u05de\u05e7\u05e1\u05d9\u05de\u05dc\u05d9\u05ea \u05d1\u05dc\u05d9 \u05e9\u05dc\u05d1 \u05e0\u05d5\u05e1\u05e3."}, {"answer": "\u05e2\u05dd .argmax()", "correct": false, "feedback": "\u05dc\u05d0 \u2014 argmax \u05de\u05d7\u05d6\u05d9\u05e8 \u05de\u05d9\u05e7\u05d5\u05dd \u05de\u05e1\u05e4\u05e8\u05d9 (positional), \u05dc\u05d0 \u05d1\u05d4\u05db\u05e8\u05d7 \u05d0\u05ea \u05ea\u05d5\u05d5\u05d9\u05ea \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05e2\u05e6\u05de\u05d4; \u05e2\u05d1\u05d5\u05e8 \u05ea\u05d5\u05d5\u05d9\u05d5\u05ea \u05de\u05e9\u05ea\u05de\u05e9\u05d9\u05dd \u05d1-idxmax."}]}];
+</style></div><script type="application/javascript">var questionsWAbzhtanmnUn=[{"question": "\u05e7\u05d5\u05d3 \u05e9\u05db\u05ea\u05d1 \u05e1\u05d5\u05db\u05df AI \u05e7\u05d5\u05e8\u05d0 \u05dc-<code>()df.groupby(\"angle_deg\")[\"range_measured\"].max</code> \u05db\u05e9\u05d4\u05de\u05e9\u05d9\u05de\u05d4 \u05d4\u05d9\u05d9\u05ea\u05d4 \u05dc\u05de\u05e6\u05d5\u05d0 \u05d0\u05ea \u05d4\u05de\u05de\u05d5\u05e6\u05e2 \u05d4\u05d2\u05d1\u05d5\u05d4 \u05d1\u05d9\u05d5\u05ea\u05e8. \u05de\u05d4 \u05d4\u05d1\u05e2\u05d9\u05d4?", "type": "multiple_choice", "answers": [{"answer": "\u05d0\u05d9\u05df \u05d1\u05e2\u05d9\u05d4, max \u05d5-mean \u05e9\u05e7\u05d5\u05dc\u05d9\u05dd \u05db\u05d0\u05df", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05df \u05e1\u05d8\u05d8\u05d9\u05e1\u05d8\u05d9\u05e7\u05d5\u05ea \u05e9\u05d5\u05e0\u05d5\u05ea \u05dc\u05d2\u05de\u05e8\u05d9."}, {"answer": "groupby \u05dc\u05d0 \u05ea\u05d5\u05de\u05da \u05d1\u05e7\u05e8\u05d9\u05d0\u05d4 \u05dc-max()", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df \u2014 \u05d6\u05d5 \u05e7\u05e8\u05d9\u05d0\u05d4 \u05ea\u05e7\u05d9\u05e0\u05d4."}, {"answer": "\u05d4\u05d1\u05e2\u05d9\u05d4 \u05d4\u05d9\u05d0 \u05e9\u05d4\u05ea\u05d5\u05e6\u05d0\u05d4 \u05de\u05d5\u05e6\u05d2\u05ea \u05db\u05d8\u05e7\u05e1\u05d8 \u05d1\u05de\u05e7\u05d5\u05dd \u05db\u05de\u05e1\u05e4\u05e8", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05ea\u05d5\u05e6\u05d0\u05d4 \u05d4\u05d9\u05d0 \u05de\u05e1\u05e4\u05e8 \u05ea\u05e7\u05d9\u05df; \u05d4\u05d1\u05e2\u05d9\u05d4 \u05d4\u05d9\u05d0 \u05e9\u05d6\u05d5 \u05d4\u05e1\u05d8\u05d8\u05d9\u05e1\u05d8\u05d9\u05e7\u05d4 \u05d4\u05dc\u05d0-\u05e0\u05db\u05d5\u05e0\u05d4 (\u05de\u05e7\u05e1\u05d9\u05de\u05d5\u05dd \u05d1\u05de\u05e7\u05d5\u05dd \u05de\u05de\u05d5\u05e6\u05e2), \u05dc\u05d0 \u05d1\u05e2\u05d9\u05d9\u05ea \u05ea\u05e6\u05d5\u05d2\u05d4."}, {"answer": "max() \u05de\u05d7\u05d6\u05d9\u05e8 \u05d0\u05ea \u05d4\u05e2\u05e8\u05da \u05d4\u05d1\u05d5\u05d3\u05d3 \u05d4\u05d2\u05d1\u05d5\u05d4 \u05d1\u05d9\u05d5\u05ea\u05e8 \u05e9\u05e0\u05de\u05d3\u05d3 \u05d1\u05db\u05dc \u05e7\u05d1\u05d5\u05e6\u05d4, \u05dc\u05d0 \u05d0\u05ea \u05d4\u05de\u05de\u05d5\u05e6\u05e2 \u05e9\u05dc \u05d4\u05e7\u05d1\u05d5\u05e6\u05d4", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}]}, {"question": "\u05d9\u05e9 \u05dc\u05db\u05dd Series \u05e2\u05dd \u05de\u05de\u05d5\u05e6\u05e2 \u05d4\u05d8\u05d5\u05d5\u05d7 \u05dc\u05db\u05dc \u05d6\u05d5\u05d5\u05d9\u05ea. \u05db\u05d9\u05e6\u05d3 \u05de\u05d5\u05e6\u05d0\u05d9\u05dd \u05d0\u05ea \u05ea\u05d5\u05d5\u05d9\u05ea \u05d4\u05d6\u05d5\u05d5\u05d9\u05ea \u05d1\u05e2\u05dc\u05ea \u05d4\u05de\u05de\u05d5\u05e6\u05e2 \u05d4\u05d2\u05d1\u05d5\u05d4 \u05d1\u05d9\u05d5\u05ea\u05e8 (\u05dc\u05d0 \u05e8\u05e7 \u05d0\u05ea \u05d4\u05e2\u05e8\u05da)?", "type": "multiple_choice", "answers": [{"answer": "\u05e2\u05dd .idxmax()", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}, {"answer": "\u05e2\u05dd .max()", "correct": false, "feedback": "\u05d6\u05d4 \u05e0\u05d5\u05ea\u05df \u05e8\u05e7 \u05d0\u05ea \u05d4\u05e2\u05e8\u05da \u05d4\u05de\u05e7\u05e1\u05d9\u05de\u05dc\u05d9, \u05dc\u05d0 \u05d0\u05ea \u05d4\u05ea\u05d5\u05d5\u05d9\u05ea."}, {"answer": "\u05e2\u05dd .sort_values() \u05d1\u05dc\u05d1\u05d3", "correct": false, "feedback": "\u05de\u05d9\u05d5\u05df \u05dc\u05d0 \u05e0\u05d5\u05ea\u05df \u05d9\u05e9\u05d9\u05e8\u05d5\u05ea \u05d0\u05ea \u05d4\u05ea\u05d5\u05d5\u05d9\u05ea \u05d4\u05de\u05e7\u05e1\u05d9\u05de\u05dc\u05d9\u05ea \u05d1\u05dc\u05d9 \u05e9\u05dc\u05d1 \u05e0\u05d5\u05e1\u05e3."}, {"answer": "\u05e2\u05dd .argmax()", "correct": false, "feedback": "\u05dc\u05d0 \u2014 argmax \u05de\u05d7\u05d6\u05d9\u05e8 \u05de\u05d9\u05e7\u05d5\u05dd \u05de\u05e1\u05e4\u05e8\u05d9 (positional), \u05dc\u05d0 \u05d1\u05d4\u05db\u05e8\u05d7 \u05d0\u05ea \u05ea\u05d5\u05d5\u05d9\u05ea \u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05e2\u05e6\u05de\u05d4; \u05e2\u05d1\u05d5\u05e8 \u05ea\u05d5\u05d5\u05d9\u05d5\u05ea \u05de\u05e9\u05ea\u05de\u05e9\u05d9\u05dd \u05d1-idxmax."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2020,8 +2020,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("MoOkARIpvtjc")) {
-    show_questions(questionsMoOkARIpvtjc, MoOkARIpvtjc);
+  if (document.getElementById("WAbzhtanmnUn")) {
+    show_questions(questionsWAbzhtanmnUn, WAbzhtanmnUn);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2037,7 +2037,7 @@ function try_show() {
 <section id="id5">
 <h2><span class="section-number">11.8.5. </span>תרגול עצמי<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
 <p>הקוד הבא (שוב, קוד שכתב סוכן AI) נועד “לנקות” ערכי טווח שליליים (בלתי אפשריים פיזיקלית) — להחליף אותם ב-‎<code class="docutils literal notranslate"><span class="pre">NaN</span></code>‎ בטבלה ‎<code class="docutils literal notranslate"><span class="pre">df_check</span></code>‎ עצמה. יש בו באג — מצאו ותקנו. (רמז: הריצו את הקוד ואז בדקו אם ‎<code class="docutils literal notranslate"><span class="pre">df_check</span></code>‎ באמת השתנה.)</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-13 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="n">df_check</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -2052,7 +2052,7 @@ function try_show() {
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1 ערכים שליליים נשארו
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/tmp/ipykernel_5559/2815208471.py:5: SettingWithCopyWarning: 
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/tmp/ipykernel_1235/2815208471.py:5: SettingWithCopyWarning: 
 A value is trying to be set on a copy of a slice from a DataFrame.
 Try using .loc[row_indexer,col_indexer] = value instead
 
@@ -2093,6 +2093,10 @@ See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stab
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["numpy", "pandas"], "modules": ["pandas", "numpy"], "files": ["launch_log.csv"], "cells": [{"i": 3, "code": "import pandas as pd\n\ndf = pd.read_csv(\"launch_log.csv\")\n\nfast = df[df[\"v0_measured\"] > 19]\ngrouped = fast.groupby(\"angle_deg\")[\"range_measured\"]\nbest_angle = grouped.max()\n\nprint(\"הזווית הכי טובה:\", best_angle)", "role": "visible", "tags": []}, {"i": 5, "code": "# prediction in words (no code to run here)", "role": "visible", "tags": []}, {"i": 8, "code": "# the original code, for comparison:\nfast = df[df[\"v0_measured\"] > 19]\ngrouped = fast.groupby(\"angle_deg\")[\"range_measured\"]\nbest_angle_wrong = grouped.max()\nprint(type(best_angle_wrong))\nprint(best_angle_wrong)", "role": "visible", "tags": []}, {"i": 11, "code": "from jupyterquiz import display_quiz\n\nquestions = [\n    {\n        \"question\": \"קוד שכתב סוכן AI קורא ל-<code>()df.groupby(\\\"angle_deg\\\")[\\\"range_measured\\\"].max<\/code> כשהמשימה הייתה למצוא את הממוצע הגבוה ביותר. מה הבעיה?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\"answer\": \"אין בעיה, max ו-mean שקולים כאן\", \"correct\": False, \"feedback\": \"לא — הן סטטיסטיקות שונות לגמרי.\"},\n            {\"answer\": \"groupby לא תומך בקריאה ל-max()\", \"correct\": False, \"feedback\": \"לא נכון — זו קריאה תקינה.\"},\n            {\"answer\": \"הבעיה היא שהתוצאה מוצגת כטקסט במקום כמספר\", \"correct\": False, \"feedback\": \"לא — התוצאה היא מספר תקין; הבעיה היא שזו הסטטיסטיקה הלא-נכונה (מקסימום במקום ממוצע), לא בעיית תצוגה.\"},\n            {\"answer\": \"max() מחזיר את הערך הבודד הגבוה ביותר שנמדד בכל קבוצה, לא את הממוצע של הקבוצה\", \"correct\": True, \"feedback\": \"נכון.\"}\n        ]\n    },\n    {\n        \"question\": \"יש לכם Series עם ממוצע הטווח לכל זווית. כיצד מוצאים את תווית הזווית בעלת הממוצע הגבוה ביותר (לא רק את הערך)?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\"answer\": \"עם .idxmax()\", \"correct\": True, \"feedback\": \"נכון.\"},\n            {\"answer\": \"עם .max()\", \"correct\": False, \"feedback\": \"זה נותן רק את הערך המקסימלי, לא את התווית.\"},\n            {\"answer\": \"עם .sort_values() בלבד\", \"correct\": False, \"feedback\": \"מיון לא נותן ישירות את התווית המקסימלית בלי שלב נוסף.\"},\n            {\"answer\": \"עם .argmax()\", \"correct\": False, \"feedback\": \"לא — argmax מחזיר מיקום מספרי (positional), לא בהכרח את תווית האינדקס עצמה; עבור תוויות משתמשים ב-idxmax.\"}\n        ]\n    }\n]\ndisplay_quiz(questions)", "role": "skip", "tags": ["remove-input"]}, {"i": 13, "code": "import numpy as np\ndf_check = df.copy()\ndf_check.loc[0, \"range_measured\"] = -5.0   # fake a bad reading\n\ndf_check[df_check[\"range_measured\"] < 0][\"range_measured\"] = np.nan   # <- look here\nprint((df_check[\"range_measured\"] < 0).sum(), \"ערכים שליליים נשארו\")", "role": "visible", "tags": []}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               

@@ -655,7 +655,7 @@
 <section id="id1">
 <h2><span class="section-number">8.4.1. </span>דוגמה: סימון נקודת השיא במסלול<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <p>הגובה המרבי של הזריקה מתקבל ב-<span class="math notranslate nohighlight">\(t_{peak} = v_0\sin\theta / g\)</span>, ושווה <span class="math notranslate nohighlight">\(y_{max} = (v_0\sin\theta)^2 / (2g)\)</span>. נסמן את הנקודה הזו על הגרף עם חץ וטקסט. ב-‎<code class="docutils literal notranslate"><span class="pre">ax.annotate</span></code>‎, הארגומנט ‎<code class="docutils literal notranslate"><span class="pre">xy</span></code>‎ הוא הנקודה שהחץ מצביע עליה, ו-‎<code class="docutils literal notranslate"><span class="pre">xytext</span></code>‎ הוא המקום שבו נכתב הטקסט (ממנו יוצא החץ). ‎<code class="docutils literal notranslate"><span class="pre">arrowprops</span></code>‎ הוא מילון שקובע כיצד החץ נראה.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-2 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
@@ -691,7 +691,7 @@
 <section id="id2">
 <h2><span class="section-number">8.4.2. </span>דוגמה נוספת: גבולות, סימוני ציר וטקסט<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>בגרף הקירור מסעיף 8.1 נוסיף קו מקווקו של טמפרטורת החדר, נקבע את תחום הצירים ואת הסימונים על ציר הזמן, ונכתוב משפט על הגרף עם ‎<code class="docutils literal notranslate"><span class="pre">ax.text</span></code>‎.</p>
-<div class="cell docutils container">
+<div class="cell cfs-cell-4 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">T0</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="mf">80.0</span><span class="p">,</span> <span class="mf">0.1</span>                <span class="c1"># initial temperature (°C), cooling constant</span>
 <span class="n">minutes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span>       <span class="c1"># 0, 1, ..., 30 min</span>
@@ -720,7 +720,7 @@
 <section id="id3">
 <h2><span class="section-number">8.4.3. </span>נסו בעצמכם<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>בקוד הבא <span class="math notranslate nohighlight">\(v_0 = 20\)</span> מ’/ש’, הזווית ‎45°‎ ו-<span class="math notranslate nohighlight">\(g = 10\)</span> מ’/ש², מספרים עגולים שאפשר לחשב איתם בראש. שורה 9 חסרה: השלימו אותה כך שחץ יצביע על <strong>נקודת הנחיתה</strong>, והמילה “Landing” תיכתב בנקודה ‎<code class="docutils literal notranslate"><span class="pre">(32,</span> <span class="pre">3)</span></code>‎. חשבו קודם את הטווח <span class="math notranslate nohighlight">\(R = v_0^2\sin(2\theta)/g\)</span>: באיזו נקודה החץ צריך לגעת בקרקע?</p>
-<div class="cell tag_remove-output docutils container">
+<div class="cell tag_remove-output cfs-cell-6 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">g</span><span class="p">,</span> <span class="n">v0</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">20.0</span>
 <span class="linenos"> 2</span><span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">45</span><span class="p">)</span>
@@ -756,10 +756,10 @@
             <span class="n">arrowprops</span><span class="o">=</span><span class="p">{</span><span class="s2">"arrowstyle"</span><span class="p">:</span> <span class="s2">"-&gt;"</span><span class="p">})</span>
 </pre></div>
 </div>
-<div class="cell tag_remove-input docutils container">
+<div class="cell tag_remove-input cfs-cell-9 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="zxeybwlZRmot" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#zxeybwlZRmot {
+<div class="output text_html"><div id="wdpPesYpBISl" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#wdpPesYpBISl {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -982,7 +982,7 @@
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionszxeybwlZRmot=[{"question": "\u05d1\u05d2\u05e8\u05e3 \u05e9\u05d4\u05e7\u05d5\u05d3 \u05de\u05e6\u05d9\u05d9\u05e8, \u05de\u05d4\u05d5 \u05e9\u05d9\u05e2\u05d5\u05e8 \u05d4-x \u05e9\u05dc \u05e7\u05e6\u05d4 \u05d4\u05d7\u05e5, \u05d4\u05e0\u05e7\u05d5\u05d3\u05d4 \u05e9\u05d4\u05d7\u05e5 \u05de\u05e6\u05d1\u05d9\u05e2 \u05e2\u05dc\u05d9\u05d4?", "type": "multiple_choice", "answers": [{"answer": "20", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: xy \u05d4\u05d5\u05d0 \u05d4\u05e0\u05e7\u05d5\u05d3\u05d4 \u05e9\u05d4\u05d7\u05e5 \u05de\u05e6\u05d1\u05d9\u05e2 \u05e2\u05dc\u05d9\u05d4, \u05d5\u05e9\u05d9\u05e2\u05d5\u05e8 \u05d4-x \u05e9\u05dc\u05d4 \u05d4\u05d5\u05d0 20."}, {"answer": "26", "correct": false, "feedback": "\u05dc\u05d0: 26 \u05d4\u05d5\u05d0 \u05e9\u05d9\u05e2\u05d5\u05e8 \u05d4-x \u05e9\u05dc \u05d4\u05d8\u05e7\u05e1\u05d8 (xytext), \u05d4\u05de\u05e7\u05d5\u05dd \u05e9\u05de\u05de\u05e0\u05d5 \u05d4\u05d7\u05e5 \u05d9\u05d5\u05e6\u05d0."}, {"answer": "10", "correct": false, "feedback": "\u05dc\u05d0: 10 \u05d4\u05d5\u05d0 \u05e9\u05d9\u05e2\u05d5\u05e8 \u05d4-y \u05e9\u05dc \u05d4\u05e0\u05e7\u05d5\u05d3\u05d4, \u05d4\u05d2\u05d5\u05d1\u05d4 \u05e9\u05dc\u05d4."}, {"answer": "8", "correct": false, "feedback": "\u05dc\u05d0: 8 \u05d4\u05d5\u05d0 \u05e9\u05d9\u05e2\u05d5\u05e8 \u05d4-y \u05e9\u05dc \u05d4\u05d8\u05e7\u05e1\u05d8."}]}];
+</style></div><script type="application/javascript">var questionswdpPesYpBISl=[{"question": "\u05d1\u05d2\u05e8\u05e3 \u05e9\u05d4\u05e7\u05d5\u05d3 \u05de\u05e6\u05d9\u05d9\u05e8, \u05de\u05d4\u05d5 \u05e9\u05d9\u05e2\u05d5\u05e8 \u05d4-x \u05e9\u05dc \u05e7\u05e6\u05d4 \u05d4\u05d7\u05e5, \u05d4\u05e0\u05e7\u05d5\u05d3\u05d4 \u05e9\u05d4\u05d7\u05e5 \u05de\u05e6\u05d1\u05d9\u05e2 \u05e2\u05dc\u05d9\u05d4?", "type": "multiple_choice", "answers": [{"answer": "20", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: xy \u05d4\u05d5\u05d0 \u05d4\u05e0\u05e7\u05d5\u05d3\u05d4 \u05e9\u05d4\u05d7\u05e5 \u05de\u05e6\u05d1\u05d9\u05e2 \u05e2\u05dc\u05d9\u05d4, \u05d5\u05e9\u05d9\u05e2\u05d5\u05e8 \u05d4-x \u05e9\u05dc\u05d4 \u05d4\u05d5\u05d0 20."}, {"answer": "26", "correct": false, "feedback": "\u05dc\u05d0: 26 \u05d4\u05d5\u05d0 \u05e9\u05d9\u05e2\u05d5\u05e8 \u05d4-x \u05e9\u05dc \u05d4\u05d8\u05e7\u05e1\u05d8 (xytext), \u05d4\u05de\u05e7\u05d5\u05dd \u05e9\u05de\u05de\u05e0\u05d5 \u05d4\u05d7\u05e5 \u05d9\u05d5\u05e6\u05d0."}, {"answer": "10", "correct": false, "feedback": "\u05dc\u05d0: 10 \u05d4\u05d5\u05d0 \u05e9\u05d9\u05e2\u05d5\u05e8 \u05d4-y \u05e9\u05dc \u05d4\u05e0\u05e7\u05d5\u05d3\u05d4, \u05d4\u05d2\u05d5\u05d1\u05d4 \u05e9\u05dc\u05d4."}, {"answer": "8", "correct": false, "feedback": "\u05dc\u05d0: 8 \u05d4\u05d5\u05d0 \u05e9\u05d9\u05e2\u05d5\u05e8 \u05d4-y \u05e9\u05dc \u05d4\u05d8\u05e7\u05e1\u05d8."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2044,8 +2044,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("zxeybwlZRmot")) {
-    show_questions(questionszxeybwlZRmot, zxeybwlZRmot);
+  if (document.getElementById("wdpPesYpBISl")) {
+    show_questions(questionswdpPesYpBISl, wdpPesYpBISl);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2101,6 +2101,10 @@ function try_show() {
     }
     </script>
     <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["matplotlib", "numpy"], "modules": ["numpy", "matplotlib.pyplot"], "files": [], "cells": [{"i": 2, "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\ng, v0 = 9.8, 20.0          # m/s^2, m/s\ntheta = np.radians(45)\nt_flight = 2 * v0 * np.sin(theta) / g\nt = np.linspace(0, t_flight, 200)\nx = v0 * np.cos(theta) * t\ny = v0 * np.sin(theta) * t - 0.5 * g * t**2\n\nt_peak = v0 * np.sin(theta) / g\nx_peak = v0 * np.cos(theta) * t_peak\ny_peak = (v0 * np.sin(theta))**2 / (2 * g)\n\nfig, ax = plt.subplots()\nax.plot(x, y, label=r\"$\\theta=45^\\circ$\")\nax.annotate(\"Maximum height\",\n            xy=(x_peak, y_peak), xytext=(x_peak + 3, y_peak - 2),\n            arrowprops={\"arrowstyle\": \"->\", \"color\": \"gray\"})\nax.set_xlabel(\"x (m)\")\nax.set_ylabel(\"y (m)\")\nax.legend(loc=\"upper right\")\nplt.show()", "role": "visible", "tags": []}, {"i": 4, "code": "T0, k = 80.0, 0.1                # initial temperature (°C), cooling constant\nminutes = np.arange(0, 31)       # 0, 1, ..., 30 min\nT = 20 + (T0 - 20) * (1 - k)**minutes   # temperature (°C) after each minute\n\nfig, ax = plt.subplots()\nax.plot(minutes, T, label=\"Body\")\nax.plot(minutes, 20 * np.ones(minutes.shape), linestyle=\"--\",\n        color=\"gray\", label=\"Room\")\nax.text(2, 8, \"The gap to the room shrinks by 10% every minute\")\nax.set_xlim(0, 30)\nax.set_ylim(0, 90)\nax.set_xticks([0, 10, 20, 30])\nax.set_xlabel(\"t (min)\")\nax.set_ylabel(\"T (°C)\")\nax.legend(loc=\"upper right\")\nplt.show()", "role": "visible", "tags": []}, {"i": 6, "code": "g, v0 = 10.0, 20.0\ntheta = np.radians(45)\nt = np.linspace(0, 2 * v0 * np.sin(theta) / g, 100)\nx = v0 * np.cos(theta) * t\ny = v0 * np.sin(theta) * t - 0.5 * g * t**2\n\nfig, ax = plt.subplots()\nax.plot(x, y)\n# line 9: ax.annotate(...)\nax.set_xlabel(\"x (m)\")\nax.set_ylabel(\"y (m)\")\nplt.show()", "role": "visible", "tags": ["remove-output"]}, {"i": 9, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = \\\n'''\n[\n    {\n        \"question\": \"בגרף שהקוד מצייר, מהו שיעור ה-x של קצה החץ, הנקודה שהחץ מצביע עליה?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"20\",\n                \"correct\": true,\n                \"feedback\": \"נכון: xy הוא הנקודה שהחץ מצביע עליה, ושיעור ה-x שלה הוא 20.\"\n            },\n            {\n                \"answer\": \"26\",\n                \"correct\": false,\n                \"feedback\": \"לא: 26 הוא שיעור ה-x של הטקסט (xytext), המקום שממנו החץ יוצא.\"\n            },\n            {\n                \"answer\": \"10\",\n                \"correct\": false,\n                \"feedback\": \"לא: 10 הוא שיעור ה-y של הנקודה, הגובה שלה.\"\n            },\n            {\n                \"answer\": \"8\",\n                \"correct\": false,\n                \"feedback\": \"לא: 8 הוא שיעור ה-y של הטקסט.\"\n            }\n        ]\n    }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
+<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+
 
                 </article>
               
