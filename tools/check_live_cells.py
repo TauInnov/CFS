@@ -1,6 +1,6 @@
 """Check the live code cells (_ext/cfs_live.py) in headless Chrome.
 
-    python tools/check_live_cells.py SITE_DIR BASE_URL PROFILE_DIR SHOTS_DIR [steps]
+    python tools/check_live_cells.py SITE_DIR BASE_URL PROFILE_DIR SHOTS_DIR [steps] [pages]
 
 SITE_DIR is the built site (_build/html) and BASE_URL the address it is
 served at, for example with tools/serve_site.py:
@@ -18,10 +18,14 @@ PROFILE_DIR is a Chrome profile directory: a new one gives a cold start
             earlier cell, stopping an endless loop, a new figure (on 10.1)
   shots     screenshots in light and dark mode and at phone width (10.1)
 
+pages limits compare to the pages whose path matches it (fnmatch), for
+example 'vendor/*' for weeks 1-6 or 'course/weeks/week_1[0-3]/*'.
+
 Needs Chrome and websocket-client (pip install websocket-client).
 """
 
 import base64
+import fnmatch
 import json
 import re
 import subprocess
@@ -192,10 +196,11 @@ def step_timing(p, base, shots):
             "worker_timings_s": worker_timings, "versions": versions}
 
 
-def live_pages(site):
+def live_pages(site, pattern="*"):
     site = Path(site)
-    return sorted(str(f.relative_to(site)).replace("\\", "/") for f in site.rglob("*.html")
-                  if 'id="cfs-live-data"' in f.read_text(encoding="utf-8", errors="ignore"))
+    pages = (str(f.relative_to(site)).replace("\\", "/") for f in site.rglob("*.html"))
+    return sorted(page for page in pages if fnmatch.fnmatch(page, pattern)
+                  and 'id="cfs-live-data"' in (site / page).read_text(encoding="utf-8", errors="ignore"))
 
 
 def same_figures(a, b):
@@ -203,9 +208,9 @@ def same_figures(a, b):
                                     for x, y in zip(a, b))
 
 
-def step_compare(p, base, site):
+def step_compare(p, base, site, pattern="*"):
     report, problems = [], 0
-    for page in live_pages(site):
+    for page in live_pages(site, pattern):
         p.goto(base + page)
         static = p.js(OUTPUTS_JS + "(false)")
         t0 = time.time()
@@ -382,6 +387,7 @@ def main():
         sys.exit(__doc__)
     site, base, profile, shots = sys.argv[1:5]
     steps = sys.argv[5].split(",") if len(sys.argv) > 5 else ["compare", "timing", "interact", "shots"]
+    pattern = sys.argv[6] if len(sys.argv) > 6 else "*"
     Path(shots).mkdir(parents=True, exist_ok=True)
     chrome = subprocess.Popen([CHROME, "--headless=new", f"--remote-debugging-port={PORT}",
                                f"--user-data-dir={profile}", "--window-size=1300,1000",
@@ -400,7 +406,7 @@ def main():
         if "timing" in steps:
             print(json.dumps({"timing": step_timing(p, base, shots)}, ensure_ascii=False), flush=True)
         if "compare" in steps:
-            problems, report = step_compare(p, base, site)
+            problems, report = step_compare(p, base, site, pattern)
             Path(shots, "compare.json").write_text(json.dumps(report, ensure_ascii=False, indent=1),
                                                    encoding="utf-8")
             print(json.dumps({"compare_problems": problems,

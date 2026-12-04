@@ -1,4 +1,4 @@
-/* Live code cells inside the page (weeks 7-13 of the CFS site).
+/* Live code cells inside the page (weeks 1-13 of the CFS site).
  *
  * Every visible code cell becomes editable in place, with a Run button under
  * it. Python (Pyodide) runs in a Web Worker in the student's browser: no

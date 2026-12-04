@@ -1,4 +1,4 @@
-"""Sphinx extension: live code cells inside the page (weeks 7-13).
+"""Sphinx extension: live code cells inside the page (weeks 1-13).
 
 Every visible code cell of a page becomes editable in place, with a Run button
 under it. Python runs in the student's browser (Pyodide, in a Web Worker):
