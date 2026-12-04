@@ -791,8 +791,8 @@
     </script>
     <script>kernelName = 'python3'</script>
 <script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["numpy", "pandas"], "modules": ["numpy", "pandas"], "files": ["lab_measurements.csv"], "cells": [{"i": 1, "code": "import numpy as np\nimport pandas as pd\n\ng = 9.8\ndf = pd.read_csv(\"lab_measurements.csv\")\ndf_clean = df.dropna()", "role": "visible", "tags": []}, {"i": 3, "code": "# question 1: your code here\n", "role": "visible", "tags": []}, {"i": 6, "code": "def model(T0, k, minutes):\n    \"\"\"Temperature (deg C) after minutes; minutes can be an array.\"\"\"\n    pass   # part a: replace with your code\n\n\ndef chi2_of(k, T0, minutes, T_meas, dT):\n    \"\"\"chi2 of the model with T0 and k against T_meas with errors dT.\"\"\"\n    pass   # part b\n\n\ndef best_k(k_values, T0, minutes, T_meas, dT):\n    \"\"\"The value in k_values with the smallest chi2.\"\"\"\n    pass   # part c\n\n\nminutes_test = np.array([0, 1, 2])\nT_test = np.array([60.0, 41.0, 29.0])\n# expected: [60. 40. 30.]\nprint(model(60.0, 0.5, minutes_test))\n# expected: 2.0\nprint(chi2_of(0.5, 60.0, minutes_test, T_test, 1.0))\n# expected: 0.5\nprint(best_k([0.4, 0.5, 0.6], 60.0, minutes_test, T_test, 1.0))", "role": "visible", "tags": ["raises-exception", "remove-output"]}]}</script>
-<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
-<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=68e8d41925">
+<script src="../../../_static/cfs-live/cfs-live.js?v=68e8d41925"></script>
 
 
                 </article>

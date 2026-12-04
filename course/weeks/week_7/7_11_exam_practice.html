@@ -796,8 +796,8 @@
     </script>
     <script>kernelName = 'python3'</script>
 <script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["numpy"], "modules": ["numpy"], "files": [], "cells": [{"i": 2, "code": "import numpy as np\n\n\ndef ranges(v0, angles_deg, g):\n    \"\"\"Range (m) at each angle in angles_deg (degrees); v0 in m/s.\"\"\"\n    # part a: one line\n    pass\n\n\ndef heights(v0, angles_deg, g):\n    \"\"\"Maximum height (m) at each angle in angles_deg (degrees); v0 in m/s.\"\"\"\n    # part b: one line\n    pass\n\n\ndef good_angles(v0, angles_deg, g, min_range, max_height):\n    \"\"\"Angles with range >= min_range and height <= max_height (m).\"\"\"\n    # part c\n    pass\n\n\nangles = np.array([15.0, 30.0, 45.0, 60.0, 75.0])\n# expected: [ 5. 10.  5.]\nprint(ranges(10.0, np.array([15.0, 45.0, 75.0]), 10.0))\n# expected: [1.25 5.  ]\nprint(heights(10.0, np.array([30.0, 90.0]), 10.0))\n# expected: [30. 45.]\nprint(good_angles(10.0, angles, 10.0, 8.0, 3.0))", "role": "visible", "tags": ["raises-exception", "remove-output"]}, {"i": 4, "code": "r = ranges(10.0, angles, 10.0)\nfar = r > 9\nprint(angles[far])\nprint((r > 8).sum())", "role": "visible", "tags": ["raises-exception", "remove-output"]}, {"i": 7, "code": "t = np.array([0.0, 0.5, 1.0, 1.5, 2.0])   # time (s)\ny = 10.0 * t - 5.0 * t**2                  # height (m), with g = 10\nprint(y)\nprint(t[y >= 3])\nprint((y > 0).sum())", "role": "visible", "tags": ["remove-output"]}, {"i": 10, "code": "def heights_v2(v0, angles_deg, g):\n    \"\"\"Maximum height (m) at each angle (degrees); v0 in m/s.\"\"\"\n    return (v0 * np.sin(angles_deg))**2 / 2 * g\n\nprint(heights_v2(10.0, np.array([90.0]), 10.0))", "role": "visible", "tags": ["remove-output"]}]}</script>
-<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=7755a07def">
-<script src="../../../_static/cfs-live/cfs-live.js?v=7755a07def"></script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=68e8d41925">
+<script src="../../../_static/cfs-live/cfs-live.js?v=68e8d41925"></script>
 
 
                 </article>

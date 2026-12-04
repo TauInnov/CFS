@@ -82,8 +82,10 @@ html[data-theme] div.cfs-editor.highlight {
 .cfs-output img { max-width: 100%; height: auto; }
 .cfs-output .output.stderr pre { color: var(--pst-color-danger); }
 .cfs-output .cfs-ename { color: var(--pst-color-danger); font-weight: 700; }
-.cell_output.cfs-hidden { display: none; }
-.cell_output.cfs-static-stale { opacity: .5; }
+.cfs-live-cell > .cfs-hidden { display: none; }
+.cfs-live-cell > .cfs-static-stale { opacity: .5; }
+/* The build's output waits for the cell's Run button on screen; a printed page keeps it. */
+@media screen { .cfs-live-cell > .cfs-await { display: none; } }
 .cfs-note {
   direction: rtl; text-align: right; margin: .25rem 0 .4rem;
   font-size: .82rem; color: var(--pst-color-text-muted);
