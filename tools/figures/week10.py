@@ -85,7 +85,7 @@ def rrect(ax, x, y, w, h, fc, ec=None, lw=0.0, r_in=0.04, z=2):
 def fig_10_1_diff_intervals():
     """n points on the time axis give n - 1 intervals; diff sits in each."""
     t = np.array([0.0, 0.5, 1.0, 1.5])      # time (s)
-    x = np.array([0.0, 0.25, 1.0, 2.25])    # position (m)
+    x = np.array([0.0, 0.5, 2.0, 4.5])      # position (m): x = 2 t^2
     v = np.diff(x) / np.diff(t)
     t_mid = (t[:-1] + t[1:]) / 2
     n = len(t)
@@ -178,40 +178,26 @@ def impulse_data():
     return t_hit, F
 
 
-def fig_10_2_trapezoid():
-    """Four force readings: three trapezoids, against four slices."""
+def fig_10_2_extra_slice():
+    """The bug: every one of four readings times dt gives four slices, and
+    the last one runs past the last reading. (The trapezoids themselves are
+    the page's `accumulate` widget.)"""
     t_hit, F = impulse_data()
     i0, m = 11, 4                           # readings 11..14: 55 to 70 ms
     tt = t_hit[i0:i0 + m] * 1000            # ms, as in the page's plot
     FF = F[i0:i0 + m]
-    F_mid = (FF[:-1] + FF[1:]) / 2
     dt = (t_hit[1] - t_hit[0]) * 1000
 
-    fig, (top, bot) = plt.subplots(2, 1, figsize=(6.4, 5.0), sharex=True,
-                                   gridspec_kw={'hspace': 0.42})
+    fig, bot = plt.subplots(figsize=(6.4, 2.9))
     bot.set_xlim(tt[0] - 4, tt[-1] + dt + 2)
-    for a in (top, bot):
-        a.plot(tt, FF, 'o', color=TEXT, ms=6, zorder=5)
-        for x_, f_ in zip(tt, FF):
-            a.text(x_ - 0.5, f_ + 0.15, num(f_, 2), ha='right', va='bottom',
-                   fontsize=10, family=MONO, color=TEXT, zorder=6)
-        a.axvline(tt[-1], color=GREY, lw=1, ls=':', zorder=1)
-        a.set_ylim(0, 8.4)
-        a.set_ylabel('F (N)', fontsize=10)
-        a.tick_params(labelsize=10)
-
-    for j in range(m - 1):
-        top.add_patch(Polygon([(tt[j], 0), (tt[j], FF[j]),
-                               (tt[j + 1], FF[j + 1]), (tt[j + 1], 0)],
-                              closed=True, fc=RES_FILL, ec=RES, lw=1.4,
-                              joinstyle='round', zorder=2))
-        top.plot([tt[j], tt[j + 1]], [F_mid[j]] * 2, color=RES, lw=1.2,
-                 ls='--', zorder=3)
-    top.text(tt[0] + dt / 2, F_mid[0] - 0.35, 'F_mid', ha='center',
-             va='top', fontsize=10, family=MONO, color=RES, zorder=4)
-    top.set_title(f'{m} readings bound {m - 1} intervals: '
-                  'one trapezoid each', loc='left', fontsize=10, color=RES)
-
+    bot.plot(tt, FF, 'o', color=TEXT, ms=6, zorder=5)
+    for x_, f_ in zip(tt, FF):
+        bot.text(x_ - 0.5, f_ + 0.15, num(f_, 2), ha='right', va='bottom',
+                 fontsize=10, family=MONO, color=TEXT, zorder=6)
+    bot.axvline(tt[-1], color=GREY, lw=1, ls=':', zorder=1)
+    bot.set_ylim(0, 8.4)
+    bot.set_ylabel('F (N)', fontsize=10)
+    bot.tick_params(labelsize=10)
     for j in range(m):              # from below 0: the axis clips the lower
         last = j == m - 1           # corners, only the top ones are round
         rrect(bot, tt[j] + 0.1, -0.4, dt - 0.2, FF[j] + 0.4,
@@ -223,7 +209,7 @@ def fig_10_2_trapezoid():
                   'one step too many', loc='left', fontsize=10, color=BAD)
     bot.set_xticks(np.append(tt, tt[-1] + dt))
     bot.set_xlabel('t (ms)', fontsize=10)
-    return save(fig, '10_2_trapezoid_slices')
+    return save(fig, '10_2_extra_slice')
 
 
 # ---------------------------------------------------------------- 10.3
@@ -344,5 +330,5 @@ def fig_10_3_dependency_chain():
     return save(fig, '10_3_dependency_chain')
 
 
-FIGURES = [fig_10_1_diff_intervals, fig_10_2_cumsum_steps, fig_10_2_trapezoid,
+FIGURES = [fig_10_1_diff_intervals, fig_10_2_cumsum_steps, fig_10_2_extra_slice,
            fig_10_3_k_step_grid, fig_10_3_dependency_chain]
