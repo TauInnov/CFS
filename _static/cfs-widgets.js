@@ -2175,6 +2175,226 @@
     });
   });
 
+  /* 10.1, 10.2 -- what axis means in a reduction, in np.diff and in
+     np.cumsum: the axis the operation runs along. A reduction removes it,
+     np.diff shortens it by one, np.cumsum keeps it. data.values: a small
+     2-D array of ints (run, time); data.ops: keys of OPS_AX below. */
+  var OPS_AX = {
+    max: { kind: 'reduce', expr: function (n, a) { return n + '.max(axis=' + a + ')'; } },
+    argmax: { kind: 'reduce', expr: function (n, a) { return n + '.argmax(axis=' + a + ')'; } },
+    sum: { kind: 'reduce', expr: function (n, a) { return n + '.sum(axis=' + a + ')'; } },
+    diff: { kind: 'diff', expr: function (n, a) { return 'np.diff(' + n + ', axis=' + a + ')'; } },
+    cumsum: { kind: 'cumsum', expr: function (n, a) { return 'np.cumsum(' + n + ', axis=' + a + ')'; } }
+  };
+  register('axisops', function (root, d) {
+    var body = frame(root, d);
+    var V = d.values;
+    var R = V.length;
+    var C = V[0].length;
+    var nm = d.name;
+    var op = d.start || d.ops[0];
+    var axis = d.axis === undefined ? 1 : d.axis;
+    var pick = [0, 0];
+    var opG = toggleGroup(d.ops.map(function (o) {
+      return { label: OPS_AX[o].expr(nm, '…'), value: o, code: true };
+    }), 'פעולה', function (v) { op = v; pick = [0, 0]; update(); });
+    var axG = toggleGroup([{ label: 'axis=0', value: 0, code: true },
+                           { label: 'axis=1', value: 1, code: true }],
+                          'ציר', function (v) { axis = v; pick = [0, 0]; update(); });
+    body.appendChild(h('div', { class: 'cw-expr cw-wrap', dir: 'ltr' }, opG));
+    body.appendChild(h('div', { class: 'cw-expr cw-wrap', dir: 'ltr' }, axG));
+    var chip = h('div', { class: 'cw-line-out' });
+    body.appendChild(chip);
+    var shapeBox = h('div', { class: 'cw-shp-box', dir: 'ltr' });
+    body.appendChild(shapeBox);
+    var stage = h('div', { class: 'cw-scroll' });
+    body.appendChild(stage);
+    var rule = h('div', { class: 'cw-note', dir: 'rtl', 'aria-live': 'polite' });
+    body.appendChild(rule);
+    var formula = h('pre', { class: 'cw-formula', dir: 'ltr', 'aria-live': 'polite' });
+    body.appendChild(formula);
+
+    function compute() {
+      var k = OPS_AX[op].kind;
+      var i, j, out = [];
+      if (k === 'reduce') {
+        var lines = axis === 1 ? V.map(function (r) { return r.slice(); })
+                               : V[0].map(function (x, c) { return V.map(function (r) { return r[c]; }); });
+        out = lines.map(function (L) {
+          if (op === 'sum') { return L.reduce(function (s, x) { return s + x; }, 0); }
+          var m = Math.max.apply(null, L);
+          return op === 'max' ? m : L.indexOf(m);
+        });
+        return { kind: k, values: out, shape: [axis === 1 ? R : C] };
+      }
+      if (k === 'diff') {
+        if (axis === 1) {
+          for (i = 0; i < R; i++) {
+            out.push([]);
+            for (j = 0; j < C - 1; j++) { out[i].push(V[i][j + 1] - V[i][j]); }
+          }
+          return { kind: k, values: out, shape: [R, C - 1] };
+        }
+        for (i = 0; i < R - 1; i++) {
+          out.push([]);
+          for (j = 0; j < C; j++) { out[i].push(V[i + 1][j] - V[i][j]); }
+        }
+        return { kind: k, values: out, shape: [R - 1, C] };
+      }
+      for (i = 0; i < R; i++) {
+        out.push([]);
+        for (j = 0; j < C; j++) {
+          var prev = axis === 1 ? (j > 0 ? out[i][j - 1] : 0) : (i > 0 ? out[i - 1][j] : 0);
+          out[i].push(prev + V[i][j]);
+        }
+      }
+      return { kind: k, values: out, shape: [R, C] };
+    }
+
+    /* the input cells one result cell comes from */
+    function sources(res, p) {
+      var src = [];
+      var i, j;
+      if (res.kind === 'reduce') {
+        for (i = 0; i < (axis === 1 ? C : R); i++) {
+          src.push(axis === 1 ? [p[0], i] : [i, p[0]]);
+        }
+      } else if (res.kind === 'diff') {
+        src = axis === 1 ? [[p[0], p[1]], [p[0], p[1] + 1]] : [[p[0], p[1]], [p[0] + 1, p[1]]];
+      } else {
+        for (i = 0; i <= (axis === 1 ? p[1] : p[0]); i++) {
+          src.push(axis === 1 ? [p[0], i] : [i, p[1]]);
+        }
+      }
+      return src;
+    }
+
+    function formulaFor(res, p) {
+      var src = sources(res, p);
+      var vals = src.map(function (s) { return V[s[0]][s[1]]; });
+      var names = src.map(function (s) { return nm + '[' + s[0] + ', ' + s[1] + ']'; });
+      if (res.kind === 'reduce') {
+        var r = res.values[p[0]];
+        if (op === 'sum') { return vals.join(' + ') + ' = ' + r; }
+        if (op === 'max') { return 'max(' + vals.join(', ') + ') = ' + r; }
+        return 'max(' + vals.join(', ') + ') = ' + vals[r] + ', at index ' + r;
+      }
+      if (res.kind === 'diff') {
+        return names[1] + ' - ' + names[0] + ' = ' + vals[1] + ' - ' + vals[0] + ' = ' +
+               res.values[p[0]][p[1]];
+      }
+      return vals.join(' + ') + ' = ' + res.values[p[0]][p[1]];
+    }
+
+    function update() {
+      var res = compute();
+      opG.pick(op);
+      axG.pick(axis);
+      clear(chip);
+      chip.appendChild(h('code', { class: 'cw-chip cw-chip-wrap' }, OPS_AX[op].expr(nm, axis)));
+      /* the mnemonic: axis=k is place k in the shape (and in y[i, j]) */
+      var names = d.axisNames || ['axis 0', 'axis 1'];
+      function slot(size, k, on, gone, withAxis) {
+        return h('span', { class: 'cw-shp-slot cw-shp-ax' + k + (on ? ' cw-shp-on' : '') +
+                                  (gone ? ' cw-shp-gone' : '') },
+                 h('b', {}, String(size)),
+                 withAxis ? h('span', { class: 'cw-shp-lab' }, 'axis ' + k) : null,
+                 h('span', { class: 'cw-shp-lab' }, names[k]));
+      }
+      function shapeOf(slots, single) {
+        var parts = ['('];
+        slots.forEach(function (sl, q) { if (q) { parts.push(','); } parts.push(sl); });
+        if (single) { parts.push(','); }
+        parts.push(')');
+        return h('span', { class: 'cw-shp' }, parts);
+      }
+      var sizes = [R, C];
+      var inShape = shapeOf([slot(R, 0, axis === 0, false, true), slot(C, 1, axis === 1, false, true)]);
+      var outShape;
+      if (res.kind === 'reduce') {
+        var keep = 1 - axis;
+        outShape = shapeOf([slot(sizes[keep], keep, false, false, false)], true);
+      } else {
+        outShape = shapeOf([0, 1].map(function (k) {
+          return slot(res.shape[k], k, k === axis, false, false);
+        }));
+      }
+      clear(shapeBox);
+      shapeBox.appendChild(h('span', { class: 'cw-shp-name' }, nm + '.shape'));
+      shapeBox.appendChild(inShape);
+      shapeBox.appendChild(h('span', { class: 'cw-shp-arrow' }, '→'));
+      shapeBox.appendChild(outShape);
+      shapeBox.appendChild(h('span', { class: 'cw-shp-what', dir: 'rtl' },
+        res.kind === 'reduce' ? 'הציר ' + axis + ' נעלם' :
+        res.kind === 'diff' ? 'הציר ' + axis + ' מתקצר באחד' : 'הצורה לא משתנה'));
+      var src = sources(res, pick);
+      function isSrc(i, j) { return src.some(function (s) { return s[0] === i && s[1] === j; }); }
+
+      clear(stage);
+      /* the input, with the direction of the operation */
+      var g = h('div', { class: 'cw-grid cw-axis-grid' });
+      var reduce1 = res.kind === 'reduce' && axis === 1;
+      g.style.gridTemplateColumns = 'auto repeat(' + C + ', auto)' + (reduce1 ? ' auto' : '');
+      g.appendChild(h('span', { class: 'cw-row-label cw-muted' }, nm));
+      d.colLabels.forEach(function (l) { g.appendChild(h('span', { class: 'cw-head-cell cw-ax1-text' }, l)); });
+      if (reduce1) { g.appendChild(h('span', { class: 'cw-head-cell cw-res-text' }, op)); }
+      V.forEach(function (row, i) {
+        g.appendChild(h('span', { class: 'cw-row-label cw-ax0-text' }, d.rowLabels[i]));
+        row.forEach(function (v, j) {
+          var cls = axis === 0 ? 'cw-ax0-fill' : 'cw-ax1-fill';
+          g.appendChild(cell(String(v), cls + (isSrc(i, j) ? ' cw-pick' : '')));
+        });
+        if (reduce1) {
+          var c = cell(String(res.values[i]), 'cw-res' + (pick[0] === i ? ' cw-pick' : ''));
+          pickable(c, function () { pick = [i, 0]; update(); });
+          g.appendChild(c);
+        }
+      });
+      if (res.kind === 'reduce' && axis === 0) {
+        g.appendChild(h('span', { class: 'cw-row-label cw-res-text' }, op));
+        res.values.forEach(function (v, j) {
+          var c = cell(String(v), 'cw-res' + (pick[0] === j ? ' cw-pick' : ''));
+          pickable(c, function () { pick = [j, 0]; update(); });
+          g.appendChild(c);
+        });
+      }
+      stage.appendChild(h('div', { class: 'cw-axis-top' },
+        h('span', { class: 'cw-ax0-text' + (axis === 0 ? ' cw-shp-bold' : '') },
+          (d.rowAxis || 'axis 0') + ' ↓'),
+        '    ',
+        h('span', { class: 'cw-ax1-text' + (axis === 1 ? ' cw-shp-bold' : '') },
+          (d.colAxis || 'axis 1') + ' →')));
+      stage.appendChild(h('div', {}, g));
+      if (res.kind !== 'reduce') {
+        var rr = res.shape[0];
+        var cc = res.shape[1];
+        var g2 = h('div', { class: 'cw-grid cw-axis-grid cw-ax-res' });
+        g2.style.gridTemplateColumns = 'auto repeat(' + cc + ', auto)';
+        g2.appendChild(h('span', { class: 'cw-row-label cw-res-text' }, 'result'));
+        for (var j2 = 0; j2 < cc; j2++) {
+          var lab = res.kind === 'diff' && axis === 1 ? (j2 + 1) + '−' + j2 : d.colLabels[j2];
+          g2.appendChild(h('span', { class: 'cw-head-cell cw-res-text' }, lab));
+        }
+        res.values.forEach(function (row, i) {
+          var rl = res.kind === 'diff' && axis === 0 ? 'row ' + (i + 1) + '−' + i : d.rowLabels[i];
+          g2.appendChild(h('span', { class: 'cw-row-label cw-res-text' }, rl));
+          row.forEach(function (v, j) {
+            var c = cell(String(v), 'cw-res' + (pick[0] === i && pick[1] === j ? ' cw-pick' : ''));
+            pickable(c, function () { pick = [i, j]; update(); });
+            g2.appendChild(c);
+          });
+        });
+        stage.appendChild(h('div', {}, g2));
+      }
+      clear(rule);
+      var note = (d.notes && d.notes[op] && d.notes[op][axis]) || '';
+      append(rule, rich(note));
+      clear(formula);
+      append(formula, formulaFor(res, pick));
+    }
+    update();
+  });
+
   global.CFSWidgets = { register: register, mount: mount, mountAll: mountAll,
                         api: api, core: core };
   if (document.readyState === 'loading') {
