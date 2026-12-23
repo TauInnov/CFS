@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/rtl.css?v=b04159b3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/cfs-widgets.css?v=80222981" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/cfs-widgets.css?v=17979eb6" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -64,7 +64,7 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'course/weeks/week_11/11_4_selection_filtering';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../../../_static/cfs-widgets.js?v=3952af7e"></script>
+    <script src="../../../_static/cfs-widgets.js?v=1032d84c"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="11.5. groupby: צמצום לפי קבוצה" href="11_5_groupby.html" />
@@ -755,18 +755,93 @@
 <section id="id2">
 <h2><span class="section-number">11.4.2. </span>באג נפוץ: תנאים מחוברים בלי סוגריים<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>בפייתון רגיל, ‎<code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">==</span> <span class="pre">45</span> <span class="pre">and</span> <span class="pre">b</span> <span class="pre">&gt;</span> <span class="pre">30</span></code>‎ עובד. ב-pandas, כשמחברים שני תנאים בוליאניים על ‎<code class="docutils literal notranslate"><span class="pre">Series</span></code>‎, <strong>חובה</strong> להשתמש ב-‎<code class="docutils literal notranslate"><span class="pre">&amp;</span></code>‎/‎<code class="docutils literal notranslate"><span class="pre">|</span></code>‎ (לא ‎<code class="docutils literal notranslate"><span class="pre">and</span></code>‎/‎<code class="docutils literal notranslate"><span class="pre">or</span></code>‎), <strong>וחובה</strong> לעטוף כל תנאי בסוגריים — אחרת סדר הפעולות (קדימויות) משתבש, בדיוק כמו במסכות על מערכים בסעיף 7.7.</p>
-<p>בתא הבא השורה השגויה עטופה ב-‎<code class="docutils literal notranslate"><span class="pre">try</span></code>‎/‎<code class="docutils literal notranslate"><span class="pre">except</span></code>‎: כאשר היא נכשלת, ‎<code class="docutils literal notranslate"><span class="pre">except</span></code>‎ תופס את השגיאה ומדפיס את סוגה ואת ההודעה שלה, כך שהמחברת ממשיכה לרוץ.</p>
-<div class="cell cfs-cell-7 docutils container">
+<p>בתא הבא השורה השגויה, והיא נעצרת בשגיאה:</p>
+<div class="cell tag_raises-exception cfs-cell-7 docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
-    <span class="n">bad</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"angle_deg"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">45</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"range_measured"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">]</span>   <span class="c1"># missing parentheses!</span>
-<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">bad</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"angle_deg"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">45</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"range_measured"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">]</span>   <span class="c1"># missing parentheses!</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>TypeError - Cannot perform 'rand_' with a dtyped [float64] array and scalar of type [bool]
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">TypeError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
+<span class="nn">File /home/claude/cfs-venv/lib/python3.13/site-packages/pandas/core/ops/array_ops.py:362,</span> in <span class="ni">na_logical_op</span><span class="nt">(x, y, op)</span>
+<span class="g g-Whitespace">    </span><span class="mi">353</span> <span class="k">try</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">354</span>     <span class="c1"># For exposition, write:</span>
+<span class="g g-Whitespace">    </span><span class="mi">355</span>     <span class="c1">#  yarr = isinstance(y, np.ndarray)</span>
+   <span class="p">(</span><span class="o">...</span><span class="p">)</span>    <span class="mi">360</span>     <span class="c1"># Then Cases where this goes through without raising include:</span>
+<span class="g g-Whitespace">    </span><span class="mi">361</span>     <span class="c1">#  (xint or xbool) and (yint or bool)</span>
+<span class="ne">--&gt; </span><span class="mi">362</span>     <span class="n">result</span> <span class="o">=</span> <span class="n">op</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">363</span> <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
+
+<span class="nn">File /home/claude/cfs-venv/lib/python3.13/site-packages/pandas/core/roperator.py:54,</span> in <span class="ni">rand_</span><span class="nt">(left, right)</span>
+<span class="g g-Whitespace">     </span><span class="mi">53</span> <span class="k">def</span><span class="w"> </span><span class="nf">rand_</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">):</span>
+<span class="ne">---&gt; </span><span class="mi">54</span>     <span class="k">return</span> <span class="n">operator</span><span class="o">.</span><span class="n">and_</span><span class="p">(</span><span class="n">right</span><span class="p">,</span> <span class="n">left</span><span class="p">)</span>
+
+<span class="ne">TypeError</span>: ufunc 'bitwise_and' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+
+<span class="n">During</span> <span class="n">handling</span> <span class="n">of</span> <span class="n">the</span> <span class="n">above</span> <span class="n">exception</span><span class="p">,</span> <span class="n">another</span> <span class="n">exception</span> <span class="n">occurred</span><span class="p">:</span>
+
+<span class="ne">ValueError</span><span class="g g-Whitespace">                                </span>Traceback (most recent call last)
+<span class="nn">File /home/claude/cfs-venv/lib/python3.13/site-packages/pandas/core/ops/array_ops.py:376,</span> in <span class="ni">na_logical_op</span><span class="nt">(x, y, op)</span>
+<span class="g g-Whitespace">    </span><span class="mi">375</span> <span class="k">try</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">376</span>     <span class="n">result</span> <span class="o">=</span> <span class="n">libops</span><span class="o">.</span><span class="n">scalar_binop</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">op</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">377</span> <span class="k">except</span> <span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">378</span>     <span class="ne">TypeError</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">379</span>     <span class="ne">ValueError</span><span class="p">,</span>
+   <span class="p">(</span><span class="o">...</span><span class="p">)</span>    <span class="mi">382</span>     <span class="ne">NotImplementedError</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">383</span> <span class="p">)</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+
+<span class="nn">File pandas/_libs/ops.pyx:180,</span> in <span class="ni">pandas._libs.ops.scalar_binop</span><span class="nt">()</span>
+<span class="ne">--&gt; </span><span class="mi">180</span> <span class="s1">'Could not get source, probably due dynamically evaluated source code.'</span>
+
+<span class="ne">ValueError</span>: Buffer dtype mismatch, expected 'Python object' but got 'double'
+
+<span class="n">The</span> <span class="n">above</span> <span class="n">exception</span> <span class="n">was</span> <span class="n">the</span> <span class="n">direct</span> <span class="n">cause</span> <span class="n">of</span> <span class="n">the</span> <span class="n">following</span> <span class="n">exception</span><span class="p">:</span>
+
+<span class="ne">TypeError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">bad</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"angle_deg"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">45</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"range_measured"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">]</span>   <span class="c1"># missing parentheses!</span>
+
+<span class="nn">File /home/claude/cfs-venv/lib/python3.13/site-packages/pandas/core/ops/common.py:76,</span> in <span class="ni">_unpack_zerodim_and_defer.&lt;locals&gt;.new_method</span><span class="nt">(self, other)</span>
+<span class="g g-Whitespace">     </span><span class="mi">72</span>             <span class="k">return</span> <span class="bp">NotImplemented</span>
+<span class="g g-Whitespace">     </span><span class="mi">74</span> <span class="n">other</span> <span class="o">=</span> <span class="n">item_from_zerodim</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+<span class="ne">---&gt; </span><span class="mi">76</span> <span class="k">return</span> <span class="n">method</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">)</span>
+
+<span class="nn">File /home/claude/cfs-venv/lib/python3.13/site-packages/pandas/core/arraylike.py:74,</span> in <span class="ni">OpsMixin.__rand__</span><span class="nt">(self, other)</span>
+<span class="g g-Whitespace">     </span><span class="mi">72</span> <span class="nd">@unpack_zerodim_and_defer</span><span class="p">(</span><span class="s2">"__rand__"</span><span class="p">)</span>
+<span class="g g-Whitespace">     </span><span class="mi">73</span> <span class="k">def</span><span class="w"> </span><span class="fm">__rand__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+<span class="ne">---&gt; </span><span class="mi">74</span>     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_logical_method</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">roperator</span><span class="o">.</span><span class="n">rand_</span><span class="p">)</span>
+
+<span class="nn">File /home/claude/cfs-venv/lib/python3.13/site-packages/pandas/core/series.py:6149,</span> in <span class="ni">Series._logical_method</span><span class="nt">(self, other, op)</span>
+<span class="g g-Whitespace">   </span><span class="mi">6146</span> <span class="n">lvalues</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_values</span>
+<span class="g g-Whitespace">   </span><span class="mi">6147</span> <span class="n">rvalues</span> <span class="o">=</span> <span class="n">extract_array</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">extract_numpy</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">extract_range</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="ne">-&gt; </span><span class="mi">6149</span> <span class="n">res_values</span> <span class="o">=</span> <span class="n">ops</span><span class="o">.</span><span class="n">logical_op</span><span class="p">(</span><span class="n">lvalues</span><span class="p">,</span> <span class="n">rvalues</span><span class="p">,</span> <span class="n">op</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">6150</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_construct_result</span><span class="p">(</span><span class="n">res_values</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">res_name</span><span class="p">)</span>
+
+<span class="nn">File /home/claude/cfs-venv/lib/python3.13/site-packages/pandas/core/ops/array_ops.py:454,</span> in <span class="ni">logical_op</span><span class="nt">(left, right, op)</span>
+<span class="g g-Whitespace">    </span><span class="mi">450</span> <span class="k">else</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">451</span>     <span class="c1"># i.e. scalar</span>
+<span class="g g-Whitespace">    </span><span class="mi">452</span>     <span class="n">is_other_int_dtype</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">is_integer</span><span class="p">(</span><span class="n">rvalues</span><span class="p">)</span>
+<span class="ne">--&gt; </span><span class="mi">454</span> <span class="n">res_values</span> <span class="o">=</span> <span class="n">na_logical_op</span><span class="p">(</span><span class="n">lvalues</span><span class="p">,</span> <span class="n">rvalues</span><span class="p">,</span> <span class="n">op</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">456</span> <span class="c1"># For int vs int `^`, `|`, `&amp;` are bitwise operators and return</span>
+<span class="g g-Whitespace">    </span><span class="mi">457</span> <span class="c1">#   integer dtypes.  Otherwise these are boolean ops</span>
+<span class="g g-Whitespace">    </span><span class="mi">458</span> <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">left</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="s2">"iu"</span> <span class="ow">and</span> <span class="n">is_other_int_dtype</span><span class="p">):</span>
+
+<span class="nn">File /home/claude/cfs-venv/lib/python3.13/site-packages/pandas/core/ops/array_ops.py:385,</span> in <span class="ni">na_logical_op</span><span class="nt">(x, y, op)</span>
+<span class="g g-Whitespace">    </span><span class="mi">377</span>         <span class="k">except</span> <span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">378</span>             <span class="ne">TypeError</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">379</span>             <span class="ne">ValueError</span><span class="p">,</span>
+   <span class="p">(</span><span class="o">...</span><span class="p">)</span>    <span class="mi">382</span>             <span class="ne">NotImplementedError</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">383</span>         <span class="p">)</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">384</span>             <span class="n">typ</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
+<span class="ne">--&gt; </span><span class="mi">385</span>             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">386</span>                 <span class="sa">f</span><span class="s2">"Cannot perform '</span><span class="si">{</span><span class="n">op</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">' with a dtyped [</span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">dtype</span><span class="si">}</span><span class="s2">] array "</span>
+<span class="g g-Whitespace">    </span><span class="mi">387</span>                 <span class="sa">f</span><span class="s2">"and scalar of type [</span><span class="si">{</span><span class="n">typ</span><span class="si">}</span><span class="s2">]"</span>
+<span class="g g-Whitespace">    </span><span class="mi">388</span>             <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">err</span>
+<span class="g g-Whitespace">    </span><span class="mi">390</span> <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+<span class="ne">TypeError</span>: Cannot perform 'rand_' with a dtyped [float64] array and scalar of type [bool]
 </pre></div>
 </div>
 </div>
@@ -851,11 +926,13 @@
 </table>
 </div></div></div>
 </div>
-</section>
+<div class="cfs-widget" data-widget="dfmask" dir="ltr" data-cfs='{"title":"נסו בעצמכם: סינון שורות","hint":"בחרו השוואה והזיזו את הערך. אפשר להוסיף תנאי שני: `\u0026` משאיר שורות ששני התנאים מתקיימים בהן, `|` משאיר שורות שלפחות אחד מהם מתקיים. בטבלה תשע שורות מ-`df`, עם ה-`index` המקורי שלהן, ורק שתי העמודות שבתנאים.","name":"df","columns":["angle_deg","range_measured"],"index":[6,7,8,12,13,14,18,19,20],"rows":[[30.0,35.845],[30.0,39.43],[30.0,36.964],[45.0,39.729],[45.0,39.27],[45.0,42.864],[60.0,34.747],[60.0,32.51],[60.0,32.529]],"shown":[["30","35.845"],["30","39.43"],["30","36.964"],["45","39.729"],["45","39.27"],["45","42.864"],["60","34.747"],["60","32.51"],["60","32.529"]],"conds":[{"col":0,"name":"angle_deg","ops":["==","!="],"min":30,"max":60,"step":15,"value":45},{"col":1,"name":"range_measured","ops":["\u003e","\u003c"],"min":32,"max":43,"step":1,"value":40}],"keptNote":"השורות שנשארו שומרות על ה-`index` המקורי שלהן. לכן `iloc[0]` של התוצאה היא השורה עם התווית {first}, ולא השורה עם התווית 0.","emptyNote":"אף שורה לא עומדת בתנאי: התוצאה היא טבלה ריקה, בלי שגיאה."}'>
+<p dir="rtl"><strong>נסו בעצמכם: סינון שורות.</strong> באתר הקורס מופיע כאן רכיב אינטראקטיבי: בוחרים תנאי על ‎<code dir="ltr">angle_deg</code>‎, ואפשר להוסיף תנאי על ‎<code dir="ltr">range_measured</code>‎ עם ‎<code dir="ltr">&amp;</code>‎ או ‎<code dir="ltr">|</code>‎, ורואים את המסכה ואת השורות שנשארות. במחברת אפשר לשנות את התנאים בתא שלמעלה.</p>
+</div></section>
 <section id="id3">
 <h2><span class="section-number">11.4.3. </span>נסו בעצמכם<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>חזו: כמה שורות תחזיר הפריסה הבאה, לפני שתריצו — ‎<code class="docutils literal notranslate"><span class="pre">df[df[&quot;v0_measured&quot;]</span> <span class="pre">&gt;</span> <span class="pre">20]</span></code>‎?</p>
-<div class="cell cfs-cell-11 docutils container">
+<div class="cell cfs-cell-12 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># predict, then check:</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"v0_measured"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">20</span><span class="p">]</span>
@@ -871,15 +948,15 @@
 </div>
 <div class="dropdown tip admonition">
 <p class="admonition-title">פתרון</p>
-<p>התשובה תלויה בנתונים בפועל — הרעיון החשוב הוא להרגיל את עצמכם לחשוב “כמה מתוך 30 השורות עומדות בתנאי הזה?” <em>לפני</em> ההרצה, לא רק לאחריה. ‎<code class="docutils literal notranslate"><span class="pre">len(result)</span></code>‎ (או ‎<code class="docutils literal notranslate"><span class="pre">result.shape[0]</span></code>‎) נותן את התשובה המדויקת.</p>
+<p>הקוד מדפיס ‎<code class="docutils literal notranslate"><span class="pre">18</span></code>‎: 18 מתוך 30 השורות עומדות בתנאי. הרגל טוב: לחשוב “כמה מתוך 30 השורות?” לפני ההרצה, ולא רק אחריה.</p>
 </div>
 </section>
 <section id="id4">
 <h2><span class="section-number">11.4.4. </span>בדקו את עצמכם<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
-<div class="cell tag_remove-input cfs-cell-14 docutils container">
+<div class="cell tag_remove-input cfs-cell-15 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="NELwWmnILkgJ" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#NELwWmnILkgJ {
+<div class="output text_html"><div id="AeHVLWrGnImU" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#AeHVLWrGnImU {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1102,7 +1179,7 @@
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsNELwWmnILkgJ=[{"question": "\u05de\u05d3\u05d5\u05e2 <code>df[df[\"angle_deg\"] == 45 and df[\"range_measured\"] > 30]</code> \u05e0\u05db\u05e9\u05dc?", "type": "multiple_choice", "answers": [{"answer": "\u05db\u05d9 angle_deg \u05dc\u05d0 \u05e7\u05d9\u05d9\u05dd \u05d1\u05d8\u05d1\u05dc\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05d1\u05e2\u05d9\u05d4 \u05d4\u05d9\u05d0 \u05dc\u05d0 \u05d1\u05e9\u05dd \u05d4\u05e2\u05de\u05d5\u05d3\u05d4."}, {"answer": "\u05db\u05d9 45 \u05d5-30 \u05e6\u05e8\u05d9\u05db\u05d9\u05dd \u05dc\u05d4\u05d9\u05d5\u05ea \u05de\u05d7\u05e8\u05d5\u05d6\u05d5\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df."}, {"answer": "\u05db\u05d9 \u05d0\u05d9 \u05d0\u05e4\u05e9\u05e8 \u05dc\u05d4\u05e9\u05d5\u05d5\u05ea \u05e2\u05de\u05d5\u05d3\u05d4 \u05dc\u05de\u05e1\u05e4\u05e8 \u05e2\u05dd ==", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05e9\u05d5\u05d5\u05d0\u05d4 \u05e2\u05dd == \u05e2\u05dc \u05e2\u05de\u05d5\u05d3\u05d4 \u05e2\u05d5\u05d1\u05d3\u05ea \u05de\u05e6\u05d5\u05d9\u05df \u05d5\u05de\u05d7\u05d6\u05d9\u05e8\u05d4 \u05de\u05e1\u05db\u05d4 \u05d1\u05d5\u05dc\u05d9\u05d0\u05e0\u05d9\u05ea; \u05d4\u05d1\u05e2\u05d9\u05d4 \u05d4\u05d9\u05d0 \u05e8\u05e7 \u05d1-and."}, {"answer": "\u05db\u05d9 and \u05dc\u05d0 \u05e2\u05d5\u05d1\u05d3 \u05e2\u05dc Series \u05e9\u05dc\u05de\u05d9\u05dd \u05d1-pandas; \u05e6\u05e8\u05d9\u05da & \u05e2\u05dd \u05e1\u05d5\u05d2\u05e8\u05d9\u05d9\u05dd \u05e1\u05d1\u05d9\u05d1 \u05db\u05dc \u05ea\u05e0\u05d0\u05d9", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}]}];
+</style></div><script type="application/javascript">var questionsAeHVLWrGnImU=[{"question": "\u05de\u05d3\u05d5\u05e2 <code>df[df[\"angle_deg\"] == 45 and df[\"range_measured\"] > 30]</code> \u05e0\u05db\u05e9\u05dc?", "type": "multiple_choice", "answers": [{"answer": "\u05db\u05d9 angle_deg \u05dc\u05d0 \u05e7\u05d9\u05d9\u05dd \u05d1\u05d8\u05d1\u05dc\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05d1\u05e2\u05d9\u05d4 \u05d4\u05d9\u05d0 \u05dc\u05d0 \u05d1\u05e9\u05dd \u05d4\u05e2\u05de\u05d5\u05d3\u05d4."}, {"answer": "\u05db\u05d9 45 \u05d5-30 \u05e6\u05e8\u05d9\u05db\u05d9\u05dd \u05dc\u05d4\u05d9\u05d5\u05ea \u05de\u05d7\u05e8\u05d5\u05d6\u05d5\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df."}, {"answer": "\u05db\u05d9 \u05d0\u05d9 \u05d0\u05e4\u05e9\u05e8 \u05dc\u05d4\u05e9\u05d5\u05d5\u05ea \u05e2\u05de\u05d5\u05d3\u05d4 \u05dc\u05de\u05e1\u05e4\u05e8 \u05e2\u05dd ==", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05e9\u05d5\u05d5\u05d0\u05d4 \u05e2\u05dd == \u05e2\u05dc \u05e2\u05de\u05d5\u05d3\u05d4 \u05e2\u05d5\u05d1\u05d3\u05ea \u05de\u05e6\u05d5\u05d9\u05df \u05d5\u05de\u05d7\u05d6\u05d9\u05e8\u05d4 \u05de\u05e1\u05db\u05d4 \u05d1\u05d5\u05dc\u05d9\u05d0\u05e0\u05d9\u05ea; \u05d4\u05d1\u05e2\u05d9\u05d4 \u05d4\u05d9\u05d0 \u05e8\u05e7 \u05d1-and."}, {"answer": "\u05db\u05d9 and \u05dc\u05d0 \u05e2\u05d5\u05d1\u05d3 \u05e2\u05dc Series \u05e9\u05dc\u05de\u05d9\u05dd \u05d1-pandas; \u05e6\u05e8\u05d9\u05da & \u05e2\u05dd \u05e1\u05d5\u05d2\u05e8\u05d9\u05d9\u05dd \u05e1\u05d1\u05d9\u05d1 \u05db\u05dc \u05ea\u05e0\u05d0\u05d9", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2164,8 +2241,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("NELwWmnILkgJ")) {
-    show_questions(questionsNELwWmnILkgJ, NELwWmnILkgJ);
+  if (document.getElementById("AeHVLWrGnImU")) {
+    show_questions(questionsAeHVLWrGnImU, AeHVLWrGnImU);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2181,7 +2258,7 @@ function try_show() {
 <section id="id5">
 <h2><span class="section-number">11.4.5. </span>תרגול עצמי<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
 <p>חלצו את כל השורות שבהן הזווית היא 30 <strong>או</strong> 60 מעלות (‎<code class="docutils literal notranslate"><span class="pre">|</span></code>‎), וספרו כמה שורות התקבלו.</p>
-<div class="cell cfs-cell-16 docutils container">
+<div class="cell cfs-cell-17 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># mask = (...) | (...)</span>
 <span class="c1"># subset = df[mask]</span>
@@ -2201,7 +2278,7 @@ function try_show() {
 <section id="iloc">
 <h2><span class="section-number">11.4.6. </span>בחירה לפי מיקום: iloc<a class="headerlink" href="#iloc" title="Link to this heading">#</a></h2>
 <p>‎<code class="docutils literal notranslate"><span class="pre">df.iloc[i,</span> <span class="pre">j]</span></code>‎ בוחר לפי <strong>מקום</strong> בטבלה, כמו אינדקס של מערך NumPy: מספר השורה ומספר העמודה, החל מ-0. ‎<code class="docutils literal notranslate"><span class="pre">df.iloc[0]</span></code>‎ היא השורה הראשונה, ו-‎<code class="docutils literal notranslate"><span class="pre">df.iloc[:3,</span> <span class="pre">3]</span></code>‎ הן שלוש השורות הראשונות של העמודה הרביעית, ‎<code class="docutils literal notranslate"><span class="pre">range_measured</span></code>‎. אחרי סינון, ‎<code class="docutils literal notranslate"><span class="pre">iloc[0]</span></code>‎ היא השורה הראשונה שנשארה, גם אם ה-‎<code class="docutils literal notranslate"><span class="pre">index</span></code>‎ שלה אינו 0.</p>
-<div class="cell cfs-cell-19 docutils container">
+<div class="cell cfs-cell-20 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>        <span class="c1"># first row: one value per column</span>
 <span class="nb">print</span><span class="p">()</span>
@@ -2224,11 +2301,13 @@ Name: range_measured, dtype: float64
 </div>
 </div>
 </div>
-</section>
+<div class="cfs-widget" data-widget="dfselect" dir="ltr" data-cfs='{"title":"נסו בעצמכם: `iloc` ו-`loc`","hint":"בחרו ביטוי. התאים שהוא בוחר מסומנים, ומתחת לטבלה הטיפוס, ה-`shape` ומה ש-`print` מדפיס.","tableNote":"שש השורות הראשונות של `df`.","columns":["run_id","angle_deg","v0_measured","range_measured"],"index":["0","1","2","3","4","5"],"rows":[["1","15","20.305","21.073"],["2","15","18.96","18.246"],["3","15","20.75","21.963"],["4","15","20.941","22.117"],["5","15","18.049","16.884"],["6","15","18.698","18.071"]],"exprs":[{"code":"df.iloc[0]","rows":[0],"cols":[0,1,2,3],"type":"Series","shape":"(4,)","out":["run_id             1.000","angle_deg         15.000","v0_measured       20.305","range_measured    21.073","Name: 0, dtype: float64"],"note":"שורה אחת היא `Series`, וה-`index` שלה הוא שמות העמודות. כל הערכים הפכו ל-`float`, כי לכל `Series` יש טיפוס אחד."},{"code":"df.iloc[:3, 3]","rows":[0,1,2],"cols":[3],"type":"Series","shape":"(3,)","out":["0    21.073","1    18.246","2    21.963","Name: range_measured, dtype: float64"],"note":"שלוש השורות הראשונות של העמודה במקום 3, `range_measured`: `Series` של שלושה ערכים."},{"code":"df.loc[3, \"angle_deg\"]","rows":[3],"cols":[1],"type":"numpy.int64","shape":"()","out":["15"],"note":"תווית של שורה ושם של עמודה: ערך בודד, מספר של NumPy."}]}'>
+<p dir="rtl"><strong>נסו בעצמכם: iloc ו-loc.</strong> באתר הקורס מופיע כאן רכיב אינטראקטיבי: בוחרים בין ‎<code dir="ltr">df.iloc[0]</code>‎, ‎<code dir="ltr">df.iloc[:3, 3]</code>‎ ו-‎<code dir="ltr">df.loc[3, "angle_deg"]</code>‎, ורואים את התאים שנבחרו, את הטיפוס ואת ההדפסה. במחברת אפשר להריץ אותם בתא קוד.</p>
+</div></section>
 <section id="nan-dropna">
 <h2><span class="section-number">11.4.7. </span>ערכים חסרים: NaN ו-dropna<a class="headerlink" href="#nan-dropna" title="Link to this heading">#</a></h2>
 <p>כשמדידה נכשלת, התא שלה ביומן נשאר ריק. ‎<code class="docutils literal notranslate"><span class="pre">read_csv</span></code>‎ קורא תא ריק כ-‎<code class="docutils literal notranslate"><span class="pre">NaN</span></code>‎ (Not a Number): ערך מיוחד מסוג ‎<code class="docutils literal notranslate"><span class="pre">float</span></code>‎ שפירושו “אין כאן מדידה”. בדוגמה הבאה יומן קצר של ארבע זריקות, שנכתב ישירות בקוד כמו ‎<code class="docutils literal notranslate"><span class="pre">df_bad</span></code>‎ בסעיף 11.3. בזריקה 2 חסר הטווח:</p>
-<div class="cell cfs-cell-21 docutils container">
+<div class="cell cfs-cell-23 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
 
@@ -2293,7 +2372,7 @@ Name: range_measured, dtype: float64
 <li><p><strong>‎<code class="docutils literal notranslate"><span class="pre">runs.dropna()</span></code>‎</strong> מחזיר טבלה חדשה בלי השורות שיש בהן ‎<code class="docutils literal notranslate"><span class="pre">NaN</span></code>‎. כמו ‎<code class="docutils literal notranslate"><span class="pre">sort_values</span></code>‎, הוא אינו משנה את ‎<code class="docutils literal notranslate"><span class="pre">runs</span></code>‎ עצמו, ולכן שומרים את התוצאה במשתנה.</p></li>
 </ul>
 <p>ערך חסר משפיע גם על הממוצע: pandas מדלג על ‎<code class="docutils literal notranslate"><span class="pre">NaN</span></code>‎ ב-‎<code class="docutils literal notranslate"><span class="pre">mean()</span></code>‎ וב-‎<code class="docutils literal notranslate"><span class="pre">sum()</span></code>‎ בלי אזהרה. לכן הממוצע כאן מחושב על שלוש מדידות בלבד, אף שבטבלה ארבע שורות:</p>
-<div class="cell cfs-cell-23 docutils container">
+<div class="cell cfs-cell-25 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">runs</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">runs</span><span class="p">[</span><span class="s2">"range_measured"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>   <span class="c1"># NaN is skipped: 3 values</span>
@@ -2319,7 +2398,7 @@ dtype: int64
 <section id="id6">
 <h2><span class="section-number">11.4.8. </span>נסו בעצמכם<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
 <p>חזו מה ידפיס הקוד הבא, ורק אחר כך הריצו אותו. מדוע התוצאה שונה מהממוצע שהתקבל למעלה? תקנו את החישוב בעזרת ‎<code class="docutils literal notranslate"><span class="pre">runs_clean</span></code>‎.</p>
-<div class="cell cfs-cell-26 docutils container">
+<div class="cell cfs-cell-28 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># predict, then run:</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">runs</span><span class="p">[</span><span class="s2">"range_measured"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">runs</span><span class="p">))</span>
@@ -2361,7 +2440,7 @@ dtype: int64
     }
     </script>
     <script>kernelName = 'python3'</script>
-<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["pandas"], "modules": ["pandas"], "files": ["launch_log.csv"], "cells": [{"i": 1, "code": "import pandas as pd\ndf = pd.read_csv(\"launch_log.csv\")", "role": "visible", "tags": []}, {"i": 3, "code": "mask_45 = df[\"angle_deg\"] == 45\nruns_45 = df[mask_45]\nruns_45_sorted = runs_45.sort_values(\"range_measured\", ascending=False)\nruns_45_sorted", "role": "visible", "tags": []}, {"i": 7, "code": "try:\n    bad = df[df[\"angle_deg\"] == 45 & df[\"range_measured\"] > 30]   # missing parentheses!\nexcept Exception as e:\n    print(type(e).__name__, \"-\", e)", "role": "visible", "tags": []}, {"i": 9, "code": "good = df[(df[\"angle_deg\"] == 45) & (df[\"range_measured\"] > 30)]\ngood", "role": "visible", "tags": []}, {"i": 11, "code": "# predict, then check:\nresult = df[df[\"v0_measured\"] > 20]\nprint(len(result))", "role": "visible", "tags": []}, {"i": 14, "code": "from jupyterquiz import display_quiz\n\nquestions = [\n    {\n        \"question\": \"מדוע <code>df[df[\\\"angle_deg\\\"] == 45 and df[\\\"range_measured\\\"] > 30]<\/code> נכשל?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\"answer\": \"כי angle_deg לא קיים בטבלה\", \"correct\": False, \"feedback\": \"לא — הבעיה היא לא בשם העמודה.\"},\n            {\"answer\": \"כי 45 ו-30 צריכים להיות מחרוזות\", \"correct\": False, \"feedback\": \"לא נכון.\"},\n            {\"answer\": \"כי אי אפשר להשוות עמודה למספר עם ==\", \"correct\": False, \"feedback\": \"לא — השוואה עם == על עמודה עובדת מצוין ומחזירה מסכה בוליאנית; הבעיה היא רק ב-and.\"},\n            {\"answer\": \"כי and לא עובד על Series שלמים ב-pandas; צריך & עם סוגריים סביב כל תנאי\", \"correct\": True, \"feedback\": \"נכון.\"}\n        ]\n    }\n]\ndisplay_quiz(questions)", "role": "skip", "tags": ["remove-input"]}, {"i": 16, "code": "# mask = (...) | (...)\n# subset = df[mask]\n# print(len(subset))   # expected: 12", "role": "visible", "tags": []}, {"i": 19, "code": "print(df.iloc[0])        # first row: one value per column\nprint()\nprint(df.iloc[:3, 3])    # rows 0 to 2 of column 3 (range_measured)", "role": "visible", "tags": []}, {"i": 21, "code": "import io\n\n# run 2 failed, so its range field is empty\nlog = io.StringIO(\"run_id,range_measured\\n1,39.5\\n2,\\n3,40.0\\n4,40.5\\n\")\nruns = pd.read_csv(log)\nruns", "role": "visible", "tags": []}, {"i": 23, "code": "print(runs.isna().sum())\nprint(runs[\"range_measured\"].mean())   # NaN is skipped: 3 values\n\nruns_clean = runs.dropna()\nprint(len(runs), len(runs_clean))", "role": "visible", "tags": []}, {"i": 26, "code": "# predict, then run:\nprint(runs[\"range_measured\"].sum() / len(runs))", "role": "visible", "tags": []}]}</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["pandas"], "modules": ["pandas"], "files": ["launch_log.csv"], "cells": [{"i": 1, "code": "import pandas as pd\ndf = pd.read_csv(\"launch_log.csv\")", "role": "visible", "tags": []}, {"i": 3, "code": "mask_45 = df[\"angle_deg\"] == 45\nruns_45 = df[mask_45]\nruns_45_sorted = runs_45.sort_values(\"range_measured\", ascending=False)\nruns_45_sorted", "role": "visible", "tags": []}, {"i": 7, "code": "bad = df[df[\"angle_deg\"] == 45 & df[\"range_measured\"] > 30]   # missing parentheses!", "role": "visible", "tags": ["raises-exception"]}, {"i": 9, "code": "good = df[(df[\"angle_deg\"] == 45) & (df[\"range_measured\"] > 30)]\ngood", "role": "visible", "tags": []}, {"i": 12, "code": "# predict, then check:\nresult = df[df[\"v0_measured\"] > 20]\nprint(len(result))", "role": "visible", "tags": []}, {"i": 15, "code": "from jupyterquiz import display_quiz\n\nquestions = [\n    {\n        \"question\": \"מדוע <code>df[df[\\\"angle_deg\\\"] == 45 and df[\\\"range_measured\\\"] > 30]<\/code> נכשל?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\"answer\": \"כי angle_deg לא קיים בטבלה\", \"correct\": False, \"feedback\": \"לא — הבעיה היא לא בשם העמודה.\"},\n            {\"answer\": \"כי 45 ו-30 צריכים להיות מחרוזות\", \"correct\": False, \"feedback\": \"לא נכון.\"},\n            {\"answer\": \"כי אי אפשר להשוות עמודה למספר עם ==\", \"correct\": False, \"feedback\": \"לא — השוואה עם == על עמודה עובדת מצוין ומחזירה מסכה בוליאנית; הבעיה היא רק ב-and.\"},\n            {\"answer\": \"כי and לא עובד על Series שלמים ב-pandas; צריך & עם סוגריים סביב כל תנאי\", \"correct\": True, \"feedback\": \"נכון.\"}\n        ]\n    }\n]\ndisplay_quiz(questions)", "role": "skip", "tags": ["remove-input"]}, {"i": 17, "code": "# mask = (...) | (...)\n# subset = df[mask]\n# print(len(subset))   # expected: 12", "role": "visible", "tags": []}, {"i": 20, "code": "print(df.iloc[0])        # first row: one value per column\nprint()\nprint(df.iloc[:3, 3])    # rows 0 to 2 of column 3 (range_measured)", "role": "visible", "tags": []}, {"i": 23, "code": "import io\n\n# run 2 failed, so its range field is empty\nlog = io.StringIO(\"run_id,range_measured\\n1,39.5\\n2,\\n3,40.0\\n4,40.5\\n\")\nruns = pd.read_csv(log)\nruns", "role": "visible", "tags": []}, {"i": 25, "code": "print(runs.isna().sum())\nprint(runs[\"range_measured\"].mean())   # NaN is skipped: 3 values\n\nruns_clean = runs.dropna()\nprint(len(runs), len(runs_clean))", "role": "visible", "tags": []}, {"i": 28, "code": "# predict, then run:\nprint(runs[\"range_measured\"].sum() / len(runs))", "role": "visible", "tags": []}]}</script>
 <link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=68e8d41925">
 <script src="../../../_static/cfs-live/cfs-live.js?v=68e8d41925"></script>
 

@@ -1654,6 +1654,527 @@
     });
   });
 
+  /* ------------------------------------------------------------------ */
+  /* Weeks 10-11                                                         */
+  /* ------------------------------------------------------------------ */
+
+  /* A clickable cell: a click (or Enter / space) calls onpick. */
+  function pickable(el, onpick) {
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.classList.add('cw-clickable');
+    el.addEventListener('click', onpick);
+    el.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { onpick(); ev.preventDefault(); }
+    });
+    return el;
+  }
+
+  /* A number with dec decimals, trailing zeros dropped (0.50 -> 0.5,
+     2.550 -> 2.55, 1.00 -> 1.0), close to how NumPy prints it. */
+  function trimFmt(v, dec) {
+    var t = fmt(v, dec);
+    if (t.indexOf('.') < 0) { return t; }
+    t = t.replace(/0+$/, '');
+    return t.charAt(t.length - 1) === '.' ? t + '0' : t;
+  }
+
+  /* 10.1, 10.2 -- neighbouring pairs: x[:-1], x[1:], x[1:] - x[:-1] and
+     (x[:-1] + x[1:]) / 2. data.arrays[i]: name, values, dec, resDec, names
+     (optional result names per op, for example {"mid": "t_mid"}). */
+  register('pairs', function (root, d) {
+    var body = frame(root, d);
+    var ai = 0;
+    var op = d.start || d.ops[0];
+    var k = d.pick === undefined ? 1 : d.pick;
+
+    function opLabel(o, n) {
+      if (o === 'lo') { return n + '[:-1]'; }
+      if (o === 'hi') { return n + '[1:]'; }
+      if (o === 'diff') { return n + '[1:] - ' + n + '[:-1]'; }
+      return '(' + n + '[:-1] + ' + n + '[1:]) / 2';
+    }
+
+    var controls = h('div', { class: 'cw-expr cw-wrap', dir: 'ltr' });
+    var arrGroup = null;
+    if (d.arrays.length > 1) {
+      arrGroup = toggleGroup(d.arrays.map(function (a, i) {
+        return { label: a.name, value: i, code: true };
+      }), 'מערך', function (v) { ai = v; update(); });
+      controls.appendChild(arrGroup);
+    }
+    var opGroup = h('div', { class: 'cw-toggle', role: 'group', 'aria-label': 'ביטוי' });
+    var opBtns = d.ops.map(function (o) {
+      var b = button('', function () { op = o; update(); },
+                     { class: 'cw-btn cw-btn-code', dir: 'ltr', 'aria-pressed': 'false' });
+      opGroup.appendChild(b);
+      return b;
+    });
+    controls.appendChild(opGroup);
+    body.appendChild(controls);
+    var chip = h('div', { class: 'cw-line-out' });
+    body.appendChild(chip);
+    var stage = h('div', { class: 'cw-scroll' });
+    body.appendChild(stage);
+    var formula = h('pre', { class: 'cw-formula', dir: 'ltr', 'aria-live': 'polite' });
+    body.appendChild(formula);
+    var facts = h('div', { class: 'cw-facts cw-mono' });
+    body.appendChild(facts);
+
+    function update() {
+      var a = d.arrays[ai];
+      var n = a.values.length;
+      var x = a.values;
+      var dec = a.dec === undefined ? 2 : a.dec;
+      var rdec = a.resDec === undefined ? dec : a.resDec;
+      var names = a.names || {};
+      if (arrGroup) { arrGroup.pick(ai); }
+      opBtns.forEach(function (b, i) {
+        b.textContent = opLabel(d.ops[i], a.name);
+        b.setAttribute('aria-pressed', String(d.ops[i] === op));
+      });
+      if (k > n - 2) { k = n - 2; }
+      var lo = x.slice(0, n - 1);
+      var hi = x.slice(1);
+      var res = null;
+      if (op === 'diff') { res = lo.map(function (v, i) { return hi[i] - v; }); }
+      if (op === 'mid') { res = lo.map(function (v, i) { return (v + hi[i]) / 2; }); }
+      var showLo = op !== 'hi';
+      var showHi = op !== 'lo';
+      var resName = names[op] || opLabel(op, a.name);
+
+      clear(chip);
+      chip.appendChild(h('code', { class: 'cw-chip cw-chip-wrap' },
+        names[op] ? names[op] + ' = ' + opLabel(op, a.name) : opLabel(op, a.name)));
+
+      clear(stage);
+      var grid = h('div', { class: 'cw-grid cw-pr-grid' });
+      grid.style.gridTemplateColumns = 'auto repeat(' + n + ', auto)';
+      grid.appendChild(h('span', { class: 'cw-row-label cw-muted' }, 'index'));
+      for (var j = 0; j < n; j++) {
+        grid.appendChild(h('span', { class: 'cw-head-cell cw-muted' }, String(j)));
+      }
+      /* the array itself */
+      grid.appendChild(h('span', { class: 'cw-row-label' }, a.name));
+      x.forEach(function (v, j) {
+        var cls = '';
+        if (op === 'lo' && j === n - 1) { cls = 'cw-drop'; }
+        if (op === 'hi' && j === 0) { cls = 'cw-drop'; }
+        if (showLo && j === k) { cls += ' cw-ax0-fill cw-pick'; }
+        if (showHi && j === k + 1) { cls += ' cw-ax1-fill cw-pick'; }
+        grid.appendChild(cell(fmt(v, dec), cls));
+      });
+      function sliceRow(label, vals, cls, vdec) {
+        grid.appendChild(h('span', { class: 'cw-row-label' }, label));
+        vals.forEach(function (v, j) {
+          var c = cell(vdec === null ? fmt(v, dec) : trimFmt(v, vdec), cls + (j === k ? ' cw-pick' : ''));
+          pickable(c, function () { k = j; update(); });
+          grid.appendChild(c);
+        });
+        grid.appendChild(h('span', {}));
+      }
+      if (showLo) { sliceRow(a.name + '[:-1]', lo, 'cw-ax0-fill', null); }
+      if (showHi) { sliceRow(a.name + '[1:]', hi, 'cw-ax1-fill', null); }
+      if (res) { sliceRow(resName, res, 'cw-res', rdec); }
+      stage.appendChild(grid);
+
+      clear(formula);
+      var nm = a.name;
+      var lines;
+      if (op === 'lo') {
+        lines = [nm + '[:-1][' + k + '] = ' + nm + '[' + k + '] = ' + fmt(x[k], dec)];
+      } else if (op === 'hi') {
+        lines = [nm + '[1:][' + k + '] = ' + nm + '[' + (k + 1) + '] = ' + fmt(x[k + 1], dec)];
+      } else {
+        var left = (names[op] || '(' + opLabel(op, nm) + ')') + '[' + k + '] = ';
+        var pad = new Array(left.length - 1).join(' ') + '= ';
+        if (op === 'diff') {
+          lines = [left + nm + '[' + (k + 1) + '] - ' + nm + '[' + k + ']',
+                   pad + fmt(x[k + 1], dec) + ' - ' + fmt(x[k], dec),
+                   pad + trimFmt(res[k], rdec)];
+        } else {
+          lines = [left + '(' + nm + '[' + k + '] + ' + nm + '[' + (k + 1) + ']) / 2',
+                   pad + '(' + fmt(x[k], dec) + ' + ' + fmt(x[k + 1], dec) + ') / 2',
+                   pad + trimFmt(res[k], rdec)];
+        }
+      }
+      append(formula, lines.join('\n'));
+
+      clear(facts);
+      facts.appendChild(h('span', {}, 'len(' + nm + ') → ', h('b', {}, String(n))));
+      facts.appendChild(h('span', {}, 'len(' + (names[op] || opLabel(op, nm)) + ') → ',
+                          h('b', {}, String(n - 1))));
+    }
+    update();
+  });
+
+  /* 10.2 -- accumulation: the trapezoids of F_mid * dt and their running
+     sum, or (the bug) one slice of F * dt per reading. All numbers come in
+     data, computed in Python; this only draws them. */
+  var ACC = { W: 440, H: 225, L: 46, R: 14, T: 14, B: 40 };
+  register('accumulate', function (root, d) {
+    scenarioStepper(root, d, function (sc) {
+      var svg = null;
+      var rowCells = [];
+      var formula = null;
+      var total = null;
+      var X = function (v) {
+        return ACC.L + (v - d.xMin) / (d.xMax - d.xMin) * (ACC.W - ACC.L - ACC.R);
+      };
+      var Y = function (v) { return ACC.H - ACC.B - v / d.yMax * (ACC.H - ACC.T - ACC.B); };
+      function build(stage) {
+        svg = s('svg', { viewBox: '0 0 ' + ACC.W + ' ' + ACC.H, class: 'cw-svg cw-acc-svg',
+                         role: 'img', 'aria-label': d.yLabel + ' / ' + d.xLabel });
+        stage.appendChild(svg);
+        var row = h('div', { class: 'cw-scroll' });
+        var grid = h('div', { class: 'cw-grid' });
+        grid.style.gridTemplateColumns = 'auto repeat(' + sc.row.length + ', auto)';
+        grid.appendChild(h('span', { class: 'cw-row-label' }, sc.rowName));
+        sc.row.forEach(function (v) {
+          var c = cell(v);
+          rowCells.push(c);
+          grid.appendChild(c);
+        });
+        row.appendChild(grid);
+        stage.appendChild(row);
+        formula = h('pre', { class: 'cw-formula', dir: 'ltr', 'aria-live': 'polite' });
+        stage.appendChild(formula);
+        total = h('div', { class: 'cw-facts cw-mono' });
+        stage.appendChild(total);
+      }
+      function draw(st) {
+        while (svg.firstChild) { svg.removeChild(svg.firstChild); }
+        var x0 = ACC.L;
+        var y0 = ACC.H - ACC.B;
+        svg.appendChild(s('line', { x1: x0, y1: y0, x2: ACC.W - ACC.R, y2: y0, class: 'cw-axisline' }));
+        svg.appendChild(s('line', { x1: x0, y1: y0, x2: x0, y2: ACC.T, class: 'cw-axisline' }));
+        d.yTicks.forEach(function (v) {
+          svg.appendChild(s('line', { x1: x0 - 4, y1: Y(v), x2: x0, y2: Y(v), class: 'cw-tick' }));
+          svg.appendChild(s('text', { x: x0 - 7, y: Y(v) + 4, 'text-anchor': 'end',
+                                      class: 'cw-t-muted cw-t-small' }, String(v)));
+        });
+        d.xTicks.forEach(function (v) {
+          svg.appendChild(s('line', { x1: X(v), y1: y0, x2: X(v), y2: y0 + 4, class: 'cw-tick' }));
+          svg.appendChild(s('text', { x: X(v), y: y0 + 16, 'text-anchor': 'middle',
+                                      class: 'cw-t-muted cw-t-small' }, String(v)));
+        });
+        svg.appendChild(s('text', { x: (ACC.L + ACC.W - ACC.R) / 2, y: ACC.H - 6, 'text-anchor': 'middle',
+                                    class: 'cw-t-muted' }, d.xLabel));
+        svg.appendChild(s('text', { x: 12, y: (ACC.T + y0) / 2, 'text-anchor': 'middle',
+                                    transform: 'rotate(-90 12 ' + (ACC.T + y0) / 2 + ')',
+                                    class: 'cw-t-muted' }, d.yLabel));
+        var t = d.t;
+        var F = d.values;
+        var n = t.length;
+        var i;
+        if (sc.mode === 'trap') {
+          for (i = 0; i <= st.k && i < n - 1; i++) {
+            var pts = [X(t[i]) + ',' + y0, X(t[i]) + ',' + Y(F[i]),
+                       X(t[i + 1]) + ',' + Y(F[i + 1]), X(t[i + 1]) + ',' + y0].join(' ');
+            svg.appendChild(s('polygon', { points: pts,
+              class: 'cw-acc-trap' + (i === st.k && !st.final ? '' : ' cw-acc-old') }));
+          }
+          if (st.k >= 0 && !st.final) {
+            var m = (F[st.k] + F[st.k + 1]) / 2;
+            svg.appendChild(s('line', { x1: X(t[st.k]), y1: Y(m), x2: X(t[st.k + 1]), y2: Y(m),
+                                        class: 'cw-acc-mid' }));
+            svg.appendChild(s('text', { x: (X(t[st.k]) + X(t[st.k + 1])) / 2, y: Y(m) - 5,
+                                        'text-anchor': 'middle', class: 'cw-t-res cw-t-small' },
+                              sc.midLabel || 'F_mid'));
+          }
+        } else {
+          var w = d.dtPlot;
+          for (i = 0; i <= st.k && i < n; i++) {
+            svg.appendChild(s('rect', { x: X(t[i]), y: Y(F[i]), width: X(t[i] + w) - X(t[i]),
+                                        height: y0 - Y(F[i]),
+                                        class: i === n - 1 ? 'cw-acc-bad' : 'cw-acc-rect' }));
+          }
+          svg.appendChild(s('line', { x1: X(t[n - 1]), y1: ACC.T, x2: X(t[n - 1]), y2: y0,
+                                      class: 'cw-acc-last' }));
+          if (st.k === n - 1 && sc.badLabel) {
+            var lab = s('text', { x: X(t[n - 1] + w / 2), y: Y(F[n - 1] / 2) - 4,
+                                  'text-anchor': 'middle', class: 'cw-t-bad cw-t-heb' });
+            sc.badLabel.split('\n').forEach(function (part, q) {
+              lab.appendChild(s('tspan', { x: X(t[n - 1] + w / 2), dy: q ? '1.25em' : '0' }, part));
+            });
+            svg.appendChild(lab);
+          }
+        }
+        var line = t.map(function (v, j) { return X(v) + ',' + Y(F[j]); }).join(' ');
+        svg.appendChild(s('polyline', { points: line, class: 'cw-acc-line' }));
+        t.forEach(function (v, j) {
+          svg.appendChild(s('circle', { cx: X(v), cy: Y(F[j]), r: 4, class: 'cw-acc-pt' }));
+          svg.appendChild(s('text', { x: X(v) - 6, y: Y(F[j]) - 8, 'text-anchor': 'end',
+                                      class: 'cw-t-obj cw-t-small' }, d.valueLabels[j]));
+        });
+      }
+      return function (stage, st) {
+        if (!svg) { build(stage); }
+        draw(st);
+        rowCells.forEach(function (c, j) {
+          var on = j <= st.k;
+          c.textContent = on ? sc.row[j] : '';
+          c.classList.toggle('cw-res', on && sc.mode === 'trap');
+          c.classList.toggle('cw-bad-cell', on && sc.mode !== 'trap' && j === sc.row.length - 1);
+          c.classList.toggle('cw-pick', j === st.k && !st.final);
+        });
+        clear(formula);
+        append(formula, (st.formula || []).join('\n') || ' ');
+        clear(total);
+        if (st.total) {
+          total.appendChild(h('span', {}, st.total[0] + ' → ', h('b', {}, st.total[1])));
+        }
+      };
+    });
+  });
+
+  /* A small DataFrame as a grid: index labels on the left, column names on
+     top. Returns the grid and its cells (cells[row][col]), index labels and
+     column heads, for the widget to colour. */
+  function dfGrid(columns, index, rows, extraHeads) {
+    var grid = h('div', { class: 'cw-grid cw-df' });
+    var ncol = columns.length + (extraHeads ? extraHeads.length : 0);
+    grid.style.gridTemplateColumns = 'auto repeat(' + ncol + ', auto)';
+    grid.appendChild(h('span', {}));
+    var heads = columns.concat(extraHeads || []).map(function (c) {
+      var el = h('span', { class: 'cw-head-cell cw-df-head' }, c);
+      grid.appendChild(el);
+      return el;
+    });
+    var idx = [];
+    var cells = rows.map(function (r, i) {
+      var il = h('span', { class: 'cw-row-label cw-df-idx' }, String(index[i]));
+      idx.push(il);
+      grid.appendChild(il);
+      return r.map(function (v) {
+        var c = cell(String(v));
+        grid.appendChild(c);
+        return c;
+      });
+    });
+    return { grid: grid, cells: cells, idx: idx, heads: heads };
+  }
+
+  /* 11.2, 11.4 -- what df[...], df.iloc[...] and df.loc[...] select:
+     data.exprs[k]: code, rows, cols (positions), type, shape, out (print). */
+  register('dfselect', function (root, d) {
+    var body = frame(root, d);
+    var pick = d.start || 0;
+    var chips = h('div', { class: 'cw-chips', role: 'group', 'aria-label': 'ביטויים' });
+    var btns = d.exprs.map(function (e, k) {
+      var b = codeButton(e.code, function () { pick = k; update(); });
+      b.setAttribute('aria-pressed', 'false');
+      chips.appendChild(b);
+      return b;
+    });
+    body.appendChild(chips);
+    if (d.tableNote) { body.appendChild(h('div', { class: 'cw-muted cw-small', dir: 'rtl' }, rich(d.tableNote))); }
+    var g = dfGrid(d.columns, d.index, d.rows);
+    body.appendChild(h('div', { class: 'cw-scroll' }, g.grid));
+    var out = h('div', { class: 'cw-out', 'aria-live': 'polite' });
+    body.appendChild(out);
+    function update() {
+      var e = d.exprs[pick];
+      btns.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === pick)); });
+      g.cells.forEach(function (row, i) {
+        row.forEach(function (c, j) {
+          var on = e.rows.indexOf(i) >= 0 && e.cols.indexOf(j) >= 0;
+          c.classList.toggle('cw-sel', on);
+          c.classList.toggle('cw-faded', !on);
+        });
+        g.idx[i].classList.toggle('cw-sel-text', e.rows.indexOf(i) >= 0);
+      });
+      g.heads.forEach(function (hd, j) { hd.classList.toggle('cw-sel-text', e.cols.indexOf(j) >= 0); });
+      clear(out);
+      out.appendChild(h('div', { class: 'cw-facts cw-mono' },
+        h('span', {}, 'type → ', h('b', {}, e.type)),
+        h('span', {}, '.shape → ', h('b', {}, e.shape))));
+      if (e.note) { out.appendChild(h('div', { class: 'cw-note', dir: 'rtl' }, rich(e.note))); }
+      out.appendChild(h('div', { class: 'cw-muted cw-mono cw-small', dir: 'ltr' }, 'print(' + e.code + ')'));
+      out.appendChild(h('pre', { class: 'cw-listing', dir: 'ltr' }, e.out.join('\n')));
+    }
+    update();
+  });
+
+  /* 11.4 -- filtering rows with one or two conditions: df[mask].
+     data.conds[0..1]: col (position), name, ops, min, max, step, value, dec */
+  register('dfmask', function (root, d) {
+    var body = frame(root, d);
+    var c1 = { op: d.conds[0].ops[0], v: d.conds[0].value };
+    var c2 = { op: d.conds[1].ops[0], v: d.conds[1].value };
+    var join = d.join || '';
+    function condControls(spec, state) {
+      var opG = toggleGroup(spec.ops.map(function (o) { return { label: o, value: o, code: true }; }),
+                            'השוואה', function (v) { state.op = v; update(); });
+      var val = h('span', { class: 'cw-code' });
+      var range = h('input', { type: 'range', class: 'cw-range', min: spec.min, max: spec.max,
+                               step: spec.step, value: state.v, 'aria-label': spec.name,
+                               oninput: function () { state.v = Number(range.value); update(); } });
+      opG.pick(state.op);
+      return { el: h('div', { class: 'cw-expr cw-wrap', dir: 'ltr' },
+                     h('span', { class: 'cw-code' }, d.name + '["' + spec.name + '"]'), opG,
+                     h('label', { class: 'cw-slider' }, val, range)),
+               val: val, range: range, opG: opG };
+    }
+    var k1 = condControls(d.conds[0], c1);
+    var joinG = toggleGroup([{ label: 'תנאי אחד', value: '' },
+                             { label: '&', value: '&', code: true },
+                             { label: '|', value: '|', code: true }],
+                            'חיבור', function (v) { join = v; update(); });
+    var k2 = condControls(d.conds[1], c2);
+    body.appendChild(k1.el);
+    body.appendChild(h('div', { class: 'cw-expr cw-wrap' }, joinG));
+    body.appendChild(k2.el);
+    var chip = h('div', { class: 'cw-line-out' });
+    body.appendChild(chip);
+    var tableBox = h('div', { class: 'cw-scroll' });
+    body.appendChild(tableBox);
+    var out = h('div', { class: 'cw-out', 'aria-live': 'polite' });
+    body.appendChild(out);
+
+    function test(spec, state, row) {
+      var x = row[spec.col];
+      var v = state.v;
+      switch (state.op) {
+        case '==': return x === v;
+        case '!=': return x !== v;
+        case '>': return x > v;
+        case '>=': return x >= v;
+        case '<': return x < v;
+        default: return x <= v;
+      }
+    }
+    function fmtv(spec, v) { return fmt(v, spec.dec || 0); }
+    function condText(spec, state) {
+      return d.name + '["' + spec.name + '"] ' + state.op + ' ' + fmtv(spec, state.v);
+    }
+    function update() {
+      k1.val.textContent = fmtv(d.conds[0], c1.v);
+      k2.val.textContent = fmtv(d.conds[1], c2.v);
+      joinG.pick(join);
+      k2.el.classList.toggle('cw-off', !join);
+      k2.range.disabled = !join;
+      var code = join ? d.name + '[(' + condText(d.conds[0], c1) + ') ' + join + ' (' +
+                        condText(d.conds[1], c2) + ')]'
+                      : d.name + '[' + condText(d.conds[0], c1) + ']';
+      clear(chip);
+      chip.appendChild(h('code', { class: 'cw-chip cw-chip-wrap' }, code));
+      /* short heads (the column names are in the controls above), so the
+         mask column fits on a phone */
+      var extra = [c1.op + ' ' + fmtv(d.conds[0], c1.v)];
+      if (join) { extra.push(c2.op + ' ' + fmtv(d.conds[1], c2.v), 'mask'); }
+      var shown = d.rows.map(function (r, i) { return d.shown[i]; });
+      var g = dfGrid(d.columns, d.index, shown, extra);
+      var kept = [];
+      d.rows.forEach(function (r, i) {
+        var a = test(d.conds[0], c1, r);
+        var b = test(d.conds[1], c2, r);
+        var m = !join ? a : join === '&' ? a && b : a || b;
+        var flags = join ? [a, b, m] : [a];
+        flags.forEach(function (f, q) {
+          var c = cell(f ? 'True' : 'False', 'cw-flagcell' + (f ? ' cw-true-cell' : ''));
+          if (q === flags.length - 1) { c.classList.add('cw-maskcell'); }
+          g.grid.insertBefore(c, g.idx[i + 1] || null);
+        });
+        g.cells[i].forEach(function (c) {
+          c.classList.toggle('cw-sel', m);
+          c.classList.toggle('cw-faded', !m);
+        });
+        g.idx[i].classList.toggle('cw-sel-text', m);
+        if (m) { kept.push(i); }
+      });
+      clear(tableBox);
+      tableBox.appendChild(g.grid);
+      clear(out);
+      out.appendChild(h('div', { class: 'cw-facts cw-mono' },
+        h('span', {}, 'len(' + code + ') → ', h('b', {}, String(kept.length)))));
+      if (!kept.length) {
+        out.appendChild(h('div', { class: 'cw-note', dir: 'rtl' }, rich(d.emptyNote || '')));
+        return;
+      }
+      var res = dfGrid(d.columns, kept.map(function (i) { return d.index[i]; }),
+                       kept.map(function (i) { return d.shown[i]; }));
+      res.cells.forEach(function (row) { row.forEach(function (c) { c.classList.add('cw-res'); }); });
+      out.appendChild(h('div', { class: 'cw-scroll' }, res.grid));
+      out.appendChild(h('div', { class: 'cw-note', dir: 'rtl' },
+        rich((d.keptNote || '').replace('{first}', String(d.index[kept[0]])))));
+    }
+    update();
+  });
+
+  /* 11.5 -- groupby step by step: mark the groups, split, apply, combine.
+     data.ops[k]: name, formulas (one per group), results, printed. */
+  register('groupby', function (root, d) {
+    var opi = 0;
+    var lastStage = null;
+    var lastStep = null;
+    var body = frame(root, d, d.hint);
+    var opG = toggleGroup(d.ops.map(function (o, k) { return { label: '.' + o.name + '()', value: k, code: true }; }),
+                          'פעולה', function (v) { opi = v; if (lastStage) { render(lastStage, lastStep); } });
+    body.appendChild(h('div', { class: 'cw-expr cw-wrap', dir: 'ltr' },
+      h('span', { class: 'cw-muted cw-small', dir: 'rtl' }, d.opLabel || 'הפעולה:'), opG));
+    opG.pick(0);
+    var holder = h('div', {});
+    body.appendChild(holder);
+    function groupClass(gi) { return gi === 0 ? 'cw-ax0-fill' : 'cw-ax1-fill'; }
+    var listingLines = null;
+    function render(stage, st) {
+      lastStage = stage;
+      lastStep = st;
+      clear(stage);
+      var op = d.ops[opi];
+      if (listingLines) {
+        listingLines.forEach(function (el, k) { el.textContent = d.code[k].replace('{op}', op.name); });
+      }
+      if (st.phase === 'mark') {
+        var g = dfGrid([d.key, d.val], d.index, d.keys.map(function (kv, i) { return [kv, d.vals[i]]; }));
+        g.cells.forEach(function (row, i) {
+          var gi = d.groupOf[i];
+          row.forEach(function (c) { c.classList.add(groupClass(gi)); });
+        });
+        stage.appendChild(h('div', { class: 'cw-scroll' }, g.grid));
+        return;
+      }
+      var blocks = h('div', { class: 'cw-blocks' });
+      d.groups.forEach(function (grp, gi) {
+        var b = h('div', { class: 'cw-block' });
+        b.appendChild(h('div', { class: 'cw-block-title' }, d.key + ' = ' + grp.key));
+        var g2 = dfGrid([d.key, d.val], grp.rows.map(function (i) { return d.index[i]; }),
+                        grp.rows.map(function (i) { return [d.keys[i], d.vals[i]]; }));
+        g2.cells.forEach(function (row) { row.forEach(function (c) { c.classList.add(groupClass(gi)); }); });
+        b.appendChild(g2.grid);
+        if (st.phase === 'apply' || st.phase === 'combine') {
+          b.appendChild(h('pre', { class: 'cw-formula', dir: 'ltr' }, op.formulas[gi]));
+        }
+        blocks.appendChild(b);
+      });
+      if (st.phase === 'combine') {
+        var r = h('div', { class: 'cw-block' });
+        r.appendChild(h('div', { class: 'cw-block-title' }, 'Series'));
+        var rg = dfGrid([d.val], d.groups.map(function (grp) { return grp.key; }),
+                        op.results.map(function (v) { return [v]; }));
+        rg.cells.forEach(function (row) { row.forEach(function (c) { c.classList.add('cw-res'); }); });
+        r.appendChild(rg.grid);
+        blocks.appendChild(r);
+      }
+      stage.appendChild(blocks);
+      if (st.phase === 'combine') {
+        stage.appendChild(h('div', { class: 'cw-muted cw-mono cw-small', dir: 'ltr' }, d.printLabel || 'print(result)'));
+        stage.appendChild(h('pre', { class: 'cw-listing', dir: 'ltr' }, op.printed.join('\n')));
+      }
+    }
+    var shown = { code: d.code.map(function (l) { return l.replace('{op}', d.ops[0].name); }),
+                  steps: d.steps };
+    var started = false;
+    stepperIn(holder, shown, function (stage, st) {
+      if (!started) {
+        started = true;
+        listingLines = Array.prototype.slice.call(holder.querySelectorAll('.cw-listing .cw-line'));
+      }
+      render(stage, st);
+    });
+  });
+
   global.CFSWidgets = { register: register, mount: mount, mountAll: mountAll,
                         api: api, core: core };
   if (document.readyState === 'loading') {

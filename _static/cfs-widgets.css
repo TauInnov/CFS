@@ -499,6 +499,37 @@ html[data-theme="dark"] .cfs-widget {
 .cfs-widget .cw-ref-arrow { fill: none; stroke: var(--cw-muted); stroke-width: 1.6; }
 .cfs-widget .cw-ref-moved { stroke: var(--cw-sel); stroke-width: 2.2; }
 
+/* ---- weeks 10-11: pairs, accumulate, dfselect, dfmask, groupby ---- */
+.cfs-widget .cw-clickable { cursor: pointer; }
+.cfs-widget .cw-clickable:focus-visible { outline: 2px solid var(--cw-sel); outline-offset: 1px; }
+.cfs-widget .cw-cell.cw-pick { border-color: var(--cw-sel); font-weight: 700; }
+.cfs-widget .cw-cell.cw-drop { color: var(--cw-faded); text-decoration: line-through; }
+.cfs-widget .cw-pr-grid .cw-cell { min-width: 3.6em; }
+.cfs-widget .cw-pr-grid .cw-row-label { text-align: left; padding-right: 0.6rem; }
+
+.cfs-widget .cw-acc-svg { max-width: 30rem; }
+.cfs-widget .cw-acc-trap { fill: var(--cw-res-fill); stroke: var(--cw-res); stroke-width: 1.5; }
+.cfs-widget .cw-acc-trap.cw-acc-old { opacity: 0.6; }
+.cfs-widget .cw-acc-rect { fill: var(--cw-grey-fill); stroke: var(--cw-faded); stroke-width: 1.2; }
+.cfs-widget .cw-acc-bad { fill: var(--cw-bad-fill); stroke: var(--cw-bad); stroke-width: 1.8; }
+.cfs-widget .cw-acc-line { fill: none; stroke: var(--cw-muted); stroke-width: 1.5; }
+.cfs-widget .cw-acc-pt { fill: var(--cw-text); }
+.cfs-widget .cw-acc-mid { stroke: var(--cw-res); stroke-width: 1.8; stroke-dasharray: 5 3; }
+.cfs-widget .cw-acc-last { stroke: var(--cw-faded); stroke-width: 1.2; stroke-dasharray: 2 3; }
+.cfs-widget .cw-t-res { fill: var(--cw-res); font-weight: 700; }
+.cfs-widget code.cw-chip.cw-chip-wrap { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+.cfs-widget .cw-svg text.cw-t-heb { font-family: var(--cw-sans); font-size: 12px; }
+.cfs-widget .cw-cell.cw-bad-cell { background: var(--cw-bad-fill); color: var(--cw-bad); }
+
+.cfs-widget .cw-df .cw-cell { min-width: 4em; }
+.cfs-widget .cw-df-head { color: var(--cw-muted); padding: 0 0.2rem; white-space: nowrap; }
+.cfs-widget .cw-df-idx { color: var(--cw-muted); }
+.cfs-widget .cw-sel-text { color: var(--cw-sel); font-weight: 700; }
+.cfs-widget .cw-off { opacity: 0.45; }
+.cfs-widget .cw-cell.cw-flagcell { color: var(--cw-faded); background: transparent; border: 1.5px dashed var(--cw-edge); }
+.cfs-widget .cw-cell.cw-flagcell.cw-true-cell { color: var(--cw-sel); font-weight: 700; }
+.cfs-widget .cw-cell.cw-maskcell { border-style: solid; }
+
 @media (max-width: 480px) {
   .cfs-widget { padding: 0.75rem 0.6rem 0.8rem; }
   .cfs-widget .cw-cell { min-width: 2.3em; font-size: 0.7rem; padding: 0 0.15em; }
