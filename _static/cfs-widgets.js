@@ -2205,6 +2205,8 @@
     body.appendChild(h('div', { class: 'cw-expr cw-wrap', dir: 'ltr' }, axG));
     var chip = h('div', { class: 'cw-line-out' });
     body.appendChild(chip);
+    var shapeBox = h('div', { class: 'cw-shp-box', dir: 'ltr' });
+    body.appendChild(shapeBox);
     var stage = h('div', { class: 'cw-scroll' });
     body.appendChild(stage);
     var rule = h('div', { class: 'cw-note', dir: 'rtl', 'aria-live': 'polite' });
@@ -2290,8 +2292,41 @@
       axG.pick(axis);
       clear(chip);
       chip.appendChild(h('code', { class: 'cw-chip cw-chip-wrap' }, OPS_AX[op].expr(nm, axis)));
-      chip.appendChild(h('span', { class: 'cw-muted cw-mono' },
-        '  shape ' + pyShape([R, C]) + ' → ' + pyShape(res.shape)));
+      /* the mnemonic: axis=k is place k in the shape (and in y[i, j]) */
+      var names = d.axisNames || ['axis 0', 'axis 1'];
+      function slot(size, k, on, gone, withAxis) {
+        return h('span', { class: 'cw-shp-slot cw-shp-ax' + k + (on ? ' cw-shp-on' : '') +
+                                  (gone ? ' cw-shp-gone' : '') },
+                 h('b', {}, String(size)),
+                 withAxis ? h('span', { class: 'cw-shp-lab' }, 'axis ' + k) : null,
+                 h('span', { class: 'cw-shp-lab' }, names[k]));
+      }
+      function shapeOf(slots, single) {
+        var parts = ['('];
+        slots.forEach(function (sl, q) { if (q) { parts.push(','); } parts.push(sl); });
+        if (single) { parts.push(','); }
+        parts.push(')');
+        return h('span', { class: 'cw-shp' }, parts);
+      }
+      var sizes = [R, C];
+      var inShape = shapeOf([slot(R, 0, axis === 0, false, true), slot(C, 1, axis === 1, false, true)]);
+      var outShape;
+      if (res.kind === 'reduce') {
+        var keep = 1 - axis;
+        outShape = shapeOf([slot(sizes[keep], keep, false, false, false)], true);
+      } else {
+        outShape = shapeOf([0, 1].map(function (k) {
+          return slot(res.shape[k], k, k === axis, false, false);
+        }));
+      }
+      clear(shapeBox);
+      shapeBox.appendChild(h('span', { class: 'cw-shp-name' }, nm + '.shape'));
+      shapeBox.appendChild(inShape);
+      shapeBox.appendChild(h('span', { class: 'cw-shp-arrow' }, '→'));
+      shapeBox.appendChild(outShape);
+      shapeBox.appendChild(h('span', { class: 'cw-shp-what', dir: 'rtl' },
+        res.kind === 'reduce' ? 'הציר ' + axis + ' נעלם' :
+        res.kind === 'diff' ? 'הציר ' + axis + ' מתקצר באחד' : 'הצורה לא משתנה'));
       var src = sources(res, pick);
       function isSrc(i, j) { return src.some(function (s) { return s[0] === i && s[1] === j; }); }
 
@@ -2323,8 +2358,12 @@
           g.appendChild(c);
         });
       }
-      stage.appendChild(h('div', { class: 'cw-axis-top cw-ax1-text' },
-                          axis === 1 ? (d.colAxis || 'axis 1') + ' →' : d.colAxis || 'axis 1'));
+      stage.appendChild(h('div', { class: 'cw-axis-top' },
+        h('span', { class: 'cw-ax0-text' + (axis === 0 ? ' cw-shp-bold' : '') },
+          (d.rowAxis || 'axis 0') + ' ↓'),
+        '    ',
+        h('span', { class: 'cw-ax1-text' + (axis === 1 ? ' cw-shp-bold' : '') },
+          (d.colAxis || 'axis 1') + ' →')));
       stage.appendChild(h('div', {}, g));
       if (res.kind !== 'reduce') {
         var rr = res.shape[0];
