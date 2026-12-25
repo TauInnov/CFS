@@ -1,0 +1,2374 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>12.3. מודל שאינו קו ישר: לינאריזציה ובדיקת התחזית &#8212; Computers For physics</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/rtl.css?v=b04159b3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/cfs-widgets.css?v=52eab3f2" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'לחצו להצגה';</script>
+    <script>let toggleHintHide = 'לחצו להסתרה';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'course/weeks/week_12/12_3_nonlinear_models';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/cfs-widgets.js?v=a4efa170"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="12.4. תרגול מסכם" href="12_4_practice.html" />
+    <link rel="prev" title="12.2. מדדים לטיב ההתאמה: שארים ו-χ²" href="12_2_fit_quality.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/tau.png" class="logo__image only-light" alt="Computers For physics - Home"/>
+    <img src="../../../_static/tau.png" class="logo__image only-dark pst-js-only" alt="Computers For physics - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../intro.html">
+                    ברוכים הבאים לקורס מחשבים לפיסיקאים
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">מידע כללי</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../0_intro.html">מנהלות</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../python_install.html">הרצת פייתון</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">שבועות הלמידה</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_1.html">1. שבוע 1 — טיפוסים</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/0_0_objectives.html">1.1. מבוא</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/0_1_hardware-to-software.html">1.2. חומרה, תוכנה והשיטה הבינארית</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/0_2_python.html">1.3. שפת התכנות פייתון</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/0_3_variables-and-assignments.html">1.4. משתנים והשמות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/1_0_intro_types.html">1.5. מבוא לטיפוסים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/1_1_numerical_types.html">1.6. טיפוסים נומריים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/1_2_booleans.html">1.7. משתנים בוליאניים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/1_3_strings.html">1.8. מחרוזות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/1_4_conversion.html">1.9. המרות בין טיפוסים</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_2.html">2. שבוע 2 — תנאים ופונקציות</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/2_0_intro-conditions.html">2.1. מבוא לתנאים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/2_1_if-else-statements.html">2.2. פקודות if ו־else</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/2_2_nested-ifs.html">2.3. תנאים מקוננים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/2_3_elif.html">2.4. elif ותנאים מרובים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/2_4_logical-operators-in-ifs.html">2.5. אופרטורים לוגיים בתנאים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_0_intro-functions.html">2.6. מבוא לפונקציות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_1_builtin-functions.html">2.7. פונקציות מובנות בפייתון</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_2_building-functions.html">2.8. בניית פונקציות משלכם</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_3_formal-and-actual-variables.html">2.9. פרמטרים וארגומנטים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_4_advanced-examples.html">2.10. דוגמאות מתקדמות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_5_caller-callee.html">2.11. קריאה הדדית בין פונקציות</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_3.html">3. שבוע 3 — רשימות</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_0_intro-list.html">3.1. מבוא לרשימות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_1_list-operators-indices.html">3.2. אופרטורים ואינדקסים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_2_built-in-functions-in-list.html">3.3. פונקציות מובנות לרשימות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_3_list-methods.html">3.4. מתודות של רשימות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_4_nested_lists.html">3.5. רשימות מקוננות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_5_list-examples.html">3.6. תרגול מסכם: רשימות</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_4.html">4. שבוע 4 — לולאות וזרימת בקרה</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/5_0_intro-loops.html">4.1. מבוא ללולאות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/6_0_for_loops.html">4.2. לולאות for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/6_1_ranges-and-for.html">4.3. range ולולאות for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/6_2_for-examples.html">4.4. תרגול מסכם: לולאות for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/6_3_for-summary.html">4.5. סיכום לולאות for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/7_0_while_loops.html">4.6. לולאות while</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/7_1_while-examples.html">4.7. תרגול מסכם: לולאות while</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/8_0_while_vs_for.html">4.8. while לעומת for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/8_1_break_and_continue.html">4.9. break ו־continue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/8_2_nested_loops.html">4.10. לולאות מקוננות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/8_3_list-comprehensions.html">4.11. List Comprehensions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_5.html">5. שבוע 5 — זיכרון ופונקציות מתקדמות</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/10_0_mutable-vs-immutable.html">5.1. Mutable vs Immutable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/10_1_memory-in-functions.html">5.2. זיכרון והתנהגות בפונקציות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/11_0_advanced_function_usage.html">5.3. שימושים מתקדמים בפונקציות</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_6.html">6. שבוע 6 — מבני נתונים וקריאה וכתיבה של מידע</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/12_0_data_structures.html">6.1. מבני נתונים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/12_1_tuples.html">6.2. טאפלים (tuple)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/12_2_dicts.html">6.3. מילונים (dict)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/13_0_string-formats.html">6.4. עיצוב מחרוזות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/13_1_files.html">6.5. קריאה וכתיבה לקבצים</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_7.html">7. שבוע 7 — NumPy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_1_vectorization.html">7.1. מרשימה למערך: וקטוריזציה</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_2_creating_arrays.html">7.2. יצירת מערכים: array, zeros, ones, arange, linspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_3_array_properties.html">7.3. תכונות מערך: shape, ndim, size, dtype וטיפוסים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_4_indexing_slicing.html">7.4. אינדוקס ופריסה בציר אחד</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_5_views_vs_copies.html">7.5. views מול copies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_7_arithmetic_ufuncs.html">7.6. פעולות חשבון על מערכים: איבר-איבר, פונקציות מתמטיות וסקלר מול מערך</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_8_boolean_masks.html">7.7. השוואות ומסכות בוליאניות, where, any, all</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_9_scipy_constants.html">7.8. קבועים פיזיקליים ויחידות (scipy.constants)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_10_common_bugs.html">7.9. מנוסחה לקוד: תהליך התרגום ושגיאות נפוצות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_11_exam_practice.html">7.10. תרגול מסכם</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_8.html">8. שבוע 8 — Matplotlib</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_1_figure_axes.html">8.1. figure ו-axes — המודל המנטלי</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_2_plot_scatter.html">8.2. plot ו-scatter: קווים, נקודות וסגנון</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_3_axes_labels_units.html">8.3. צירים, תוויות ויחידות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_4_legend_ticks_text.html">8.4. תיוג הגרף: legend, גבולות וסימוני ציר, טקסט וחצים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_5_multiple_curves.html">8.5. עקומות מרובות באותו גרף</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_6_subplots.html">8.6. subplots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_8_histogram.html">8.7. היסטוגרמה: bins, density</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_9_errorbar.html">8.8. errorbar — נקודות עם שגיאות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_10_savefig.html">8.9. שמירה לדוח: savefig, dpi, פורמט</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_11_practice.html">8.10. תרגול מסכם</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_9.html">9. שבוע 9 — צירים: מערכים רב-ממדיים</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_1_multidim_arrays.html">9.1. מבנה נתונים רב-ממדי: דו-ממד ותלת-ממד</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_2_axis_indexing.html">9.2. פריסה לפי צירים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_3_reshape_transpose.html">9.3. reshape ו-transpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_4_concatenate.html">9.4. concatenate — לאחד ריצות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_5_broadcasting_none.html">9.5. התאמת צירים: broadcasting והוספת ציר עם None</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_6_axis_reductions.html">9.6. צמצום לפי ציר</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_7_repeated_measurements.html">9.7. מדידות חוזרות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_8_practice.html">9.8. תרגול מסכם</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_10.html">10. שבוע 10 — סדרות עיתיות: מדידה, קצב שינוי ותחזית</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_10/10_1_measured_series.html">10.1. סדרה מדודה: קצב שינוי ואירועים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_10/10_2_accumulation.html">10.2. צבירה בזמן: cumsum ו-trapezoid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_10/10_3_update_loop.html">10.3. סדרה מחושבת: משוואת התנועה כלולאת עדכון</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_10/10_4_practice.html">10.4. תרגול מסכם</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_11.html">11. שבוע 11 — pandas</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_1_why_pandas.html">11.1. הצורך ב-pandas: טבלה מול מערך</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_2_dataframe_series.html">11.2. DataFrame ו-Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_3_read_csv.html">11.3. read_csv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_4_selection_filtering.html">11.4. בחירה, סינון, מיון וערכים חסרים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_5_groupby.html">11.5. groupby: צמצום לפי קבוצה</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_6_describe.html">11.6. describe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_7_to_numpy.html">11.7. מעבר ל-NumPy: to_numpy()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_8_reading_agent_code.html">11.8. קריאת קוד pandas שכתב סוכן AI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_9_practice.html">11.9. תרגול</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../week_12.html">12. שבוע 12 — התאמה של מודל למדידות</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="12_1_line_fit.html">12.1. התאמה של קו ישר</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12_2_fit_quality.html">12.2. מדדים לטיב ההתאמה: שארים ו-χ²</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">12.3. מודל שאינו קו ישר: לינאריזציה ובדיקת התחזית</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12_4_practice.html">12.4. תרגול מסכם</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_13.html">13. שבוע 13 — בקרת גרסאות עם Git</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_13/13_1_init_add_commit.html">13.1. בקרת גרסאות: git init, add, commit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_13/13_2_log_diff_status.html">13.2. לקרוא את ההיסטוריה: git log, diff, status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_13/13_3_github_remote.html">13.3. GitHub: remote, clone, push, pull</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_13/13_4_branch_merge.html">13.4. branch ו-merge conflict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_13/13_5_practice.html">13.5. תרגול מסכם</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/TauInnov/CFS/main?urlpath=lab/tree/course/weeks/week_12/12_3_nonlinear_models.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Binder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Binder logo" src="../../../_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/TauInnov/CFS/blob/main/course/weeks/week_12/12_3_nonlinear_models.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="initThebeSBT()"
+  class="btn btn-sm btn-launch-thebe dropdown-item"
+  title="Launch Thebe"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-play"></i>
+  </span>
+<span class="btn__text-container">Live Code</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/TauInnov/CFS" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/TauInnov/CFS/issues/new?title=Issue%20on%20page%20%2Fcourse/weeks/week_12/12_3_nonlinear_models.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/course/weeks/week_12/12_3_nonlinear_models.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>מודל שאינו קו ישר: לינאריזציה ובדיקת התחזית</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">12.3.1. קו ישר דרך מדידות הקירור</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">12.3.2. לינאריזציה</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">12.3.3. באג נפוץ: לוגריתם של ערך שאינו חיובי</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">12.3.4. בדיקה על מדידות שלא שימשו להתאמה</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">12.3.5. מודל עם פרמטרים רבים מדי</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">12.3.6. נסו בעצמכם</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">12.3.7. בדקו את עצמכם</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">12.3.8. תרגול עצמי</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="id1">
+<h1><span class="section-number">12.3. </span>מודל שאינו קו ישר: לינאריזציה ובדיקת התחזית<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>‏‎<code class="docutils literal notranslate"><span class="pre">linear_fit</span></code>‎ מתאימה רק קו ישר. בעמוד זה מודל שאינו קו ישר: הגוף המתקרר מסעיף 10.3, שבו ההפרש מטמפרטורת החדר מוכפל ב-‎<code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">-</span> <span class="pre">k)</span></code>‎ בכל דקה. בעמוד שלושה כלים:</p>
+<ol class="arabic simple">
+<li><p><strong>גרף השארים</strong> מראה שקו ישר אינו מתאים למדידות.</p></li>
+<li><p><strong>לינאריזציה</strong> הופכת את המודל לקו ישר, כך ש-‎<code class="docutils literal notranslate"><span class="pre">linear_fit</span></code>‎ מתאימה גם לו.</p></li>
+<li><p><strong>בדיקה על מדידות שלא שימשו להתאמה</strong> משווה בין התחזיות של שני מודלים.</p></li>
+</ol>
+<p>הטמפרטורה של גוף מתקרר, בחדר של 20 מעלות, נמדדה כל 2 דקות, מ-0 עד 30 דקות (‎<code class="docutils literal notranslate"><span class="pre">minutes</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">T_meas</span></code>‎), בשגיאת מדידה של 0.2 מעלות. לפי המודל, אחרי <span class="math notranslate nohighlight">\(n\)</span> דקות הטמפרטורה היא</p>
+<div class="math notranslate nohighlight">
+\[T_n = 20 + (T_0 - 20)(1-k)^n\]</div>
+<p>הנתונים נוצרו מהמודל עם ‎<code class="docutils literal notranslate"><span class="pre">T0</span> <span class="pre">=</span> <span class="pre">60</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0.1</span></code>‎, ועם רעש מדידה קטן, כדי שאפשר יהיה להשוות את תוצאת ההתאמה לערכים שמהם נוצרו. התא הבא חוזר על ‎<code class="docutils literal notranslate"><span class="pre">linear_fit</span></code>‎ מסעיף 12.1 ועל ‎<code class="docutils literal notranslate"><span class="pre">chi2</span></code>‎ מסעיף 12.2.</p>
+<div class="cell cfs-cell-1 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">linear_fit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Least-squares line y = a0 + a1*x. Returns a0, a1."""</span>
+    <span class="n">x_dev</span> <span class="o">=</span> <span class="n">x</span> <span class="o">-</span> <span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">y_dev</span> <span class="o">=</span> <span class="n">y</span> <span class="o">-</span> <span class="n">y</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">a1</span> <span class="o">=</span> <span class="p">(</span><span class="n">x_dev</span> <span class="o">*</span> <span class="n">y_dev</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="n">x_dev</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">a0</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">a1</span> <span class="o">*</span> <span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">a0</span><span class="p">,</span> <span class="n">a1</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">chi2</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">y_fit</span><span class="p">,</span> <span class="n">dy</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Chi-squared of the model values y_fit against measurements y with errors dy."""</span>
+    <span class="k">return</span> <span class="p">(((</span><span class="n">y</span> <span class="o">-</span> <span class="n">y_fit</span><span class="p">)</span> <span class="o">/</span> <span class="n">dy</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_remove-input cfs-cell-2 docutils container">
+</div>
+<div class="cell cfs-cell-3 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dT</span> <span class="o">=</span> <span class="mf">0.2</span>                                <span class="c1"># measurement error (deg C)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">minutes</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">T_meas</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[ 0  2  4  6  8 10 12 14 16 18 20 22 24 26 28 30]
+[60.2 52.1 46.3 41.6 37.  34.  31.2 29.4 27.2 26.1 25.1 23.8 23.3 22.4
+ 22.2 21.6]
+</pre></div>
+</div>
+</div>
+</div>
+<section id="id2">
+<h2><span class="section-number">12.3.1. </span>קו ישר דרך מדידות הקירור<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>‏‎<code class="docutils literal notranslate"><span class="pre">linear_fit</span></code>‎ מחזירה קו גם למדידות שאינן על קו ישר. גרף השארים מראה זאת:</p>
+<div class="cell cfs-cell-5 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">b0</span><span class="p">,</span> <span class="n">b1</span> <span class="o">=</span> <span class="n">linear_fit</span><span class="p">(</span><span class="n">minutes</span><span class="p">,</span> <span class="n">T_meas</span><span class="p">)</span>
+<span class="n">resid_line</span> <span class="o">=</span> <span class="n">T_meas</span> <span class="o">-</span> <span class="p">(</span><span class="n">b0</span> <span class="o">+</span> <span class="n">b1</span> <span class="o">*</span> <span class="n">minutes</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">resid_line</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>                   <span class="c1"># True: the measurement is above the line</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">chi2</span><span class="p">(</span><span class="n">T_meas</span><span class="p">,</span> <span class="n">b0</span> <span class="o">+</span> <span class="n">b1</span> <span class="o">*</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">dT</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">minutes</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">minutes</span><span class="p">,</span> <span class="n">resid_line</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"t (min)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Residual (°C)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[ True  True  True False False False False False False False False False
+  True  True  True  True]
+541
+</pre></div>
+</div>
+<img alt="../../../_images/894c3395f7d0fbac4ce84a6fc07dea4ca7268960b6f915a4a9a2f2da6bd2b55c.png" src="../../../_images/894c3395f7d0fbac4ce84a6fc07dea4ca7268960b6f915a4a9a2f2da6bd2b55c.png" />
+</div>
+</div>
+<p>השארים חיוביים בתחילת המדידה ובסופה, ושליליים באמצע: הם יוצרים קשת. שארים עם מבנה כזה מראים שצורת המודל אינה מתאימה למדידות, ו-χ² המצומצם, כ-541, רחוק מאוד מ-1.</p>
+</section>
+<section id="id3">
+<h2><span class="section-number">12.3.2. </span>לינאריזציה<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>לינאריזציה היא בחירה של משתנים שבהם המודל הוא קו ישר. הזריקה כבר הייתה דוגמה לכך: הטווח אינו לינארי בזווית <span class="math notranslate nohighlight">\(\theta\)</span>, אבל הוא לינארי ב-<span class="math notranslate nohighlight">\(\sin 2\theta\)</span>, ולכן בסעיף 12.1 ‎<code class="docutils literal notranslate"><span class="pre">x</span></code>‎ הוא <span class="math notranslate nohighlight">\(\sin 2\theta\)</span> ולא <span class="math notranslate nohighlight">\(\theta\)</span>.</p>
+<p>בגוף המתקרר מעבירים את 20 לאגף שמאל ומפעילים <span class="math notranslate nohighlight">\(\ln\)</span> על שני האגפים. שני כללים של לוגריתם, <span class="math notranslate nohighlight">\(\ln(ab) = \ln a + \ln b\)</span> ו-<span class="math notranslate nohighlight">\(\ln(b^n) = n\ln b\)</span>, נותנים:</p>
+<div class="math notranslate nohighlight">
+\[\ln(T_n - 20) = \ln(T_0 - 20) + n\,\ln(1-k)\]</div>
+<p>זה קו ישר: בציר x נמצא <span class="math notranslate nohighlight">\(n\)</span>, ובציר y נמצא <span class="math notranslate nohighlight">\(\ln(T_n - 20)\)</span>. החיתוך הוא <span class="math notranslate nohighlight">\(a_0 = \ln(T_0 - 20)\)</span>, והשיפוע הוא <span class="math notranslate nohighlight">\(a_1 = \ln(1-k)\)</span>. מהחיתוך ומהשיפוע מחזירים את הפרמטרים הפיזיקליים: <span class="math notranslate nohighlight">\(k = 1 - e^{a_1}\)</span> ו-<span class="math notranslate nohighlight">\(T_0 = 20 + e^{a_0}\)</span>.</p>
+<p>בתא הבא ארבע מדידות, אחת בכל דקה, שבהן ההפרש מטמפרטורת החדר קטן בחצי בכל דקה: 16, 8, 4 ו-2. היחס בין שני הפרשים סמוכים הוא ‎<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">k</span></code>‎, ולכן ‎<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0.5</span></code>‎, וההתאמה הלינארית ל-‎<code class="docutils literal notranslate"><span class="pre">np.log</span></code>‎ של ההפרשים נותנת את אותה תוצאה:</p>
+<div class="cell cfs-cell-8 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n4</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">])</span>          <span class="c1"># minutes</span>
+<span class="n">T4</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">36.0</span><span class="p">,</span> <span class="mf">28.0</span><span class="p">,</span> <span class="mf">24.0</span><span class="p">,</span> <span class="mf">22.0</span><span class="p">])</span>      <span class="c1"># temperature (deg C), room at 20</span>
+<span class="n">gap4</span> <span class="o">=</span> <span class="n">T4</span> <span class="o">-</span> <span class="mi">20</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gap4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gap4</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">/</span> <span class="n">gap4</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>                  <span class="c1"># 1 - k between neighbouring minutes</span>
+
+<span class="n">c0</span><span class="p">,</span> <span class="n">c1</span> <span class="o">=</span> <span class="n">linear_fit</span><span class="p">(</span><span class="n">n4</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">gap4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">c1</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">c0</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>   <span class="c1"># k and T0</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[16.  8.  4.  2.]
+[0.5 0.5 0.5]
+0.5 36.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>בגרף הבא ההפרשים של המדידות האמיתיות, בשני חלונות: בציר y לינארי, ובציר y לוגריתמי, עם ‎<code class="docutils literal notranslate"><span class="pre">set_yscale</span></code>‎. ציר לוגריתמי ממקם כל ערך לפי הלוגריתם שלו, ולכן הדעיכה נראית בו כקו ישר, כמו <span class="math notranslate nohighlight">\(\ln(T_n - 20)\)</span> מול <span class="math notranslate nohighlight">\(n\)</span>:</p>
+<div class="cell cfs-cell-10 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gap</span> <span class="o">=</span> <span class="n">T_meas</span> <span class="o">-</span> <span class="mi">20</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">minutes</span><span class="p">,</span> <span class="n">gap</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Linear scale"</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">minutes</span><span class="p">,</span> <span class="n">gap</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s2">"log"</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Log scale on y"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axs</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"t (min)"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"T - 20 (°C)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="n">a0_c</span><span class="p">,</span> <span class="n">a1_c</span> <span class="o">=</span> <span class="n">linear_fit</span><span class="p">(</span><span class="n">minutes</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">T_meas</span> <span class="o">-</span> <span class="mi">20</span><span class="p">))</span>
+<span class="n">k_fit</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">a1_c</span><span class="p">)</span>
+<span class="n">T0_fit</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">a0_c</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">k_fit</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">T0_fit</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/6e998c77d3ac9f5cb2d8883b3a5448d4fb873427f5def05852100747b1992c22.png" src="../../../_images/6e998c77d3ac9f5cb2d8883b3a5448d4fb873427f5def05852100747b1992c22.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.101 60.3
+</pre></div>
+</div>
+</div>
+</div>
+<p>ההתאמה נותנת ‎<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0.101</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">T0</span> <span class="pre">=</span> <span class="pre">60.3</span></code>‎, קרוב לערכים שמהם נוצרו הנתונים, 0.1 ו-60.</p>
+</section>
+<section id="id4">
+<h2><span class="section-number">12.3.3. </span>באג נפוץ: לוגריתם של ערך שאינו חיובי<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>קרוב לטמפרטורת החדר ההפרש ‎<code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">-</span> <span class="pre">20</span></code>‎ קטן, ורעש המדידה יכול להוציא אותו אפס או שלילי. ‎<code class="docutils literal notranslate"><span class="pre">np.log</span></code>‎ אינו עוצר בשגיאה: על ערך שלילי הוא מחזיר ‎<code class="docutils literal notranslate"><span class="pre">nan</span></code>‎ עם אזהרה, וה-‎<code class="docutils literal notranslate"><span class="pre">nan</span></code>‎ עובר לסכומים של ‎<code class="docutils literal notranslate"><span class="pre">linear_fit</span></code>‎, כך ששני הפרמטרים יוצאים ‎<code class="docutils literal notranslate"><span class="pre">nan</span></code>‎. בעותק הבא של הנתונים המדידה האחרונה נמוכה מטמפרטורת החדר:</p>
+<div class="cell cfs-cell-12 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">T_bad</span> <span class="o">=</span> <span class="n">T_meas</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">T_bad</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mf">19.8</span>                       <span class="c1"># below the room temperature</span>
+<span class="n">a0_b</span><span class="p">,</span> <span class="n">a1_b</span> <span class="o">=</span> <span class="n">linear_fit</span><span class="p">(</span><span class="n">minutes</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">T_bad</span> <span class="o">-</span> <span class="mi">20</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a0_b</span><span class="p">,</span> <span class="n">a1_b</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>nan nan
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/tmp/ipykernel_20250/2258156312.py:3: RuntimeWarning: invalid value encountered in log
+  a0_b, a1_b = linear_fit(minutes, np.log(T_bad - 20))
+</pre></div>
+</div>
+</div>
+</div>
+<p>התיקון: מסכה שמשאירה רק את המדידות שבהן ‎<code class="docutils literal notranslate"><span class="pre">T_bad</span> <span class="pre">&gt;</span> <span class="pre">20</span></code>‎, לפני הלוגריתם.</p>
+<div class="cell cfs-cell-14 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">valid</span> <span class="o">=</span> <span class="n">T_bad</span> <span class="o">&gt;</span> <span class="mi">20</span>
+<span class="n">a0_v</span><span class="p">,</span> <span class="n">a1_v</span> <span class="o">=</span> <span class="n">linear_fit</span><span class="p">(</span><span class="n">minutes</span><span class="p">[</span><span class="n">valid</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">T_bad</span><span class="p">[</span><span class="n">valid</span><span class="p">]</span> <span class="o">-</span> <span class="mi">20</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">a1_v</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">a0_v</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.1 60.1
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id5">
+<h2><span class="section-number">12.3.4. </span>בדיקה על מדידות שלא שימשו להתאמה<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>ההתאמה משתמשת בכל המדידות, ולכן χ² שלה אינו בודק את התחזית של המודל למדידות חדשות. בדיקה פשוטה: מתאימים את המודל רק לחלק מהמדידות, ומשווים את התחזית שלו למדידות שנותרו. בתא הבא שני המודלים, הקו הישר והמודל המעריכי, מותאמים רק ל-10 הדקות הראשונות, ונבדקת התחזית שלהם לדקה ה-30:</p>
+<div class="cell cfs-cell-16 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">early</span> <span class="o">=</span> <span class="n">minutes</span> <span class="o">&lt;=</span> <span class="mi">10</span>                         <span class="c1"># the measurements used in the fit</span>
+<span class="n">late</span> <span class="o">=</span> <span class="n">minutes</span> <span class="o">&gt;</span> <span class="mi">10</span>                           <span class="c1"># the measurements left for the check</span>
+<span class="n">b0e</span><span class="p">,</span> <span class="n">b1e</span> <span class="o">=</span> <span class="n">linear_fit</span><span class="p">(</span><span class="n">minutes</span><span class="p">[</span><span class="n">early</span><span class="p">],</span> <span class="n">T_meas</span><span class="p">[</span><span class="n">early</span><span class="p">])</span>
+<span class="n">a0e</span><span class="p">,</span> <span class="n">a1e</span> <span class="o">=</span> <span class="n">linear_fit</span><span class="p">(</span><span class="n">minutes</span><span class="p">[</span><span class="n">early</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">T_meas</span><span class="p">[</span><span class="n">early</span><span class="p">]</span> <span class="o">-</span> <span class="mi">20</span><span class="p">))</span>
+<span class="n">k_e</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">a1e</span><span class="p">)</span>
+<span class="n">T0_e</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">a0e</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">b0e</span> <span class="o">+</span> <span class="n">b1e</span> <span class="o">*</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>                     <span class="c1"># the line at 30 min</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">T0_e</span> <span class="o">-</span> <span class="mi">20</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">k_e</span><span class="p">)</span><span class="o">**</span><span class="mi">30</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>   <span class="c1"># the cooling model at 30 min</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">T_meas</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mi">1</span><span class="p">))</span>                         <span class="c1"># measured at 30 min</span>
+
+<span class="n">t_plot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">minutes</span><span class="p">[</span><span class="n">early</span><span class="p">],</span> <span class="n">T_meas</span><span class="p">[</span><span class="n">early</span><span class="p">],</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Used in the fit"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">minutes</span><span class="p">[</span><span class="n">late</span><span class="p">],</span> <span class="n">T_meas</span><span class="p">[</span><span class="n">late</span><span class="p">],</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">mfc</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Not used in the fit"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t_plot</span><span class="p">,</span> <span class="n">b0e</span> <span class="o">+</span> <span class="n">b1e</span> <span class="o">*</span> <span class="n">t_plot</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Straight line"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t_plot</span><span class="p">,</span> <span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">T0_e</span> <span class="o">-</span> <span class="mi">20</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">k_e</span><span class="p">)</span><span class="o">**</span><span class="n">t_plot</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Cooling model"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"t (min)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"T (°C)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-19.4
+21.7
+21.6
+</pre></div>
+</div>
+<img alt="../../../_images/e99d10fcafdde3c7a598b06df5a039fa3111953897de2ebea4a68f76e1a8aa8e.png" src="../../../_images/e99d10fcafdde3c7a598b06df5a039fa3111953897de2ebea4a68f76e1a8aa8e.png" />
+</div>
+</div>
+<p>שני המודלים מתאימים היטב לשש המדידות הראשונות, אבל רק אחד מהם חוזה את המדידות האחרות. הקו הישר חוזה לדקה ה-30 טמפרטורה של ‎<code class="docutils literal notranslate"><span class="pre">-19.4</span></code>‎ מעלות, נמוכה בהרבה מטמפרטורת החדר. המודל המעריכי חוזה 21.7 מעלות, קרוב למדידה, 21.6. זו האקסטרפולציה מסעיף 12.1: תחזית מחוץ לתחום המדידות נכונה רק כשהמודל נכון גם שם. בלמידת מכונה מעריכים מודל באותה דרך, על נתונים שלא שימשו להתאמה שלו (test set).</p>
+</section>
+<section id="id6">
+<h2><span class="section-number">12.3.5. </span>מודל עם פרמטרים רבים מדי<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>הקו הישר דרך מדידות הקירור הוא מודל פשוט מדי. הבעיה ההפוכה היא מודל עם פרמטרים רבים מדי, כמו הקו דרך שתי נקודות בסעיף 12.2. ברכיב הבא המהירות של עגלה במדרון נמדדה 12 פעמים. לפי הפיזיקה המהירות היא קו ישר בזמן, אבל אפשר להתאים לה גם מודל עם יותר פרמטרים, עקומה שמתעקלת יותר. שמונה מדידות משמשות להתאמה, וארבע נשארות לבדיקה.</p>
+<div class="cfs-widget" data-widget="polyfit" dir="ltr" data-cfs='{"title":"נסו בעצמכם: מודל גמיש מדי","t":[0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0,1.1],"v":[0.0,0.097,0.159,0.219,0.322,0.385,0.512,0.649,0.66,0.74,0.87,0.949],"test":[false,false,true,false,false,true,false,false,true,false,false,true],"tt":[0.0,0.01,0.02,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.1,0.11,0.12,0.13,0.14,0.15,0.16,0.17,0.18,0.19,0.2,0.21,0.22,0.23,0.24,0.25,0.26,0.27,0.28,0.29,0.3,0.31,0.32,0.33,0.34,0.35,0.36,0.37,0.38,0.39,0.4,0.41,0.42,0.43,0.44,0.45,0.46,0.47,0.48,0.49,0.5,0.51,0.52,0.53,0.54,0.55,0.56,0.57,0.58,0.59,0.6,0.61,0.62,0.63,0.64,0.65,0.66,0.67,0.68,0.69,0.7,0.71,0.72,0.73,0.74,0.75,0.76,0.77,0.78,0.79,0.8,0.81,0.82,0.83,0.84,0.85,0.86,0.87,0.88,0.89,0.9,0.91,0.92,0.93,0.94,0.95,0.96,0.97,0.98,0.99,1.0,1.01,1.02,1.03,1.04,1.05,1.06,1.07,1.08,1.09,1.1],"models":[{"k":2,"curve":[-0.0071,0.0015,0.0102,0.0189,0.0275,0.0362,0.0449,0.0535,0.0622,0.0709,0.0795,0.0882,0.0968,0.1055,0.1142,0.1228,0.1315,0.1402,0.1488,0.1575,0.1662,0.1748,0.1835,0.1922,0.2008,0.2095,0.2182,0.2268,0.2355,0.2442,0.2528,0.2615,0.2702,0.2788,0.2875,0.2961,0.3048,0.3135,0.3221,0.3308,0.3395,0.3481,0.3568,0.3655,0.3741,0.3828,0.3915,0.4001,0.4088,0.4175,0.4261,0.4348,0.4435,0.4521,0.4608,0.4695,0.4781,0.4868,0.4954,0.5041,0.5128,0.5214,0.5301,0.5388,0.5474,0.5561,0.5648,0.5734,0.5821,0.5908,0.5994,0.6081,0.6168,0.6254,0.6341,0.6428,0.6514,0.6601,0.6688,0.6774,0.6861,0.6947,0.7034,0.7121,0.7207,0.7294,0.7381,0.7467,0.7554,0.7641,0.7727,0.7814,0.7901,0.7987,0.8074,0.8161,0.8247,0.8334,0.8421,0.8507,0.8594,0.8681,0.8767,0.8854,0.894,0.9027,0.9114,0.92,0.9287,0.9374,0.946],"chi2_fit":3.4,"chi2_test":1.5,"note":"שני פרמטרים: קו ישר, המודל של התנועה. χ² על שמונה המדידות שבהתאמה הוא 3.4, ועל ארבע המדידות האחרות 1.5."},{"k":3,"curve":[-0.0027,0.0057,0.014,0.0224,0.0307,0.0391,0.0475,0.0558,0.0642,0.0726,0.081,0.0894,0.0978,0.1062,0.1147,0.1231,0.1315,0.14,0.1484,0.1569,0.1653,0.1738,0.1823,0.1908,0.1993,0.2078,0.2163,0.2248,0.2333,0.2418,0.2503,0.2589,0.2674,0.276,0.2845,0.2931,0.3017,0.3102,0.3188,0.3274,0.336,0.3446,0.3532,0.3618,0.3704,0.3791,0.3877,0.3963,0.405,0.4137,0.4223,0.431,0.4397,0.4483,0.457,0.4657,0.4744,0.4831,0.4918,0.5006,0.5093,0.518,0.5268,0.5355,0.5443,0.553,0.5618,0.5706,0.5794,0.5882,0.5969,0.6057,0.6146,0.6234,0.6322,0.641,0.6499,0.6587,0.6675,0.6764,0.6853,0.6941,0.703,0.7119,0.7208,0.7297,0.7386,0.7475,0.7564,0.7653,0.7742,0.7832,0.7921,0.801,0.81,0.819,0.8279,0.8369,0.8459,0.8549,0.8639,0.8729,0.8819,0.8909,0.8999,0.9089,0.918,0.927,0.936,0.9451,0.9542],"chi2_fit":3.4,"chi2_test":1.3,"note":"שלושה פרמטרים: העקומה מתעקלת מעט. χ² על המדידות שבהתאמה קטן ל-3.4, ועל המדידות האחרות הוא 1.3."},{"k":4,"curve":[0.0101,0.0159,0.0219,0.028,0.0342,0.0406,0.0471,0.0538,0.0605,0.0674,0.0745,0.0816,0.0889,0.0962,0.1037,0.1113,0.119,0.1267,0.1346,0.1426,0.1507,0.1588,0.1671,0.1754,0.1838,0.1923,0.2009,0.2096,0.2183,0.2271,0.2359,0.2448,0.2538,0.2628,0.2719,0.281,0.2902,0.2995,0.3087,0.318,0.3274,0.3368,0.3462,0.3556,0.3651,0.3746,0.3841,0.3936,0.4032,0.4127,0.4223,0.4319,0.4415,0.451,0.4606,0.4702,0.4798,0.4893,0.4989,0.5084,0.5179,0.5274,0.5369,0.5463,0.5557,0.5651,0.5744,0.5837,0.593,0.6022,0.6114,0.6205,0.6296,0.6386,0.6475,0.6564,0.6653,0.674,0.6827,0.6914,0.6999,0.7084,0.7168,0.7251,0.7333,0.7415,0.7495,0.7575,0.7653,0.7731,0.7808,0.7883,0.7958,0.8031,0.8103,0.8174,0.8244,0.8313,0.838,0.8446,0.8511,0.8575,0.8637,0.8698,0.8757,0.8815,0.8872,0.8927,0.898,0.9032,0.9082],"chi2_fit":2.7,"chi2_test":2.9,"note":"ארבעה פרמטרים: χ² על המדידות שבהתאמה קטן ל-2.7, ועל המדידות האחרות הוא 2.9."},{"k":5,"curve":[0.0126,0.0174,0.0224,0.0276,0.0331,0.0388,0.0447,0.0509,0.0572,0.0638,0.0705,0.0775,0.0846,0.0918,0.0993,0.1069,0.1146,0.1225,0.1305,0.1387,0.147,0.1554,0.1639,0.1725,0.1812,0.19,0.1988,0.2078,0.2169,0.226,0.2352,0.2444,0.2537,0.263,0.2724,0.2819,0.2913,0.3009,0.3104,0.3199,0.3295,0.3391,0.3487,0.3583,0.368,0.3776,0.3872,0.3968,0.4064,0.416,0.4256,0.4352,0.4447,0.4542,0.4637,0.4732,0.4826,0.492,0.5014,0.5107,0.52,0.5293,0.5385,0.5477,0.5568,0.5659,0.5749,0.5839,0.5929,0.6018,0.6106,0.6194,0.6281,0.6368,0.6455,0.654,0.6626,0.6711,0.6795,0.6879,0.6962,0.7045,0.7127,0.7209,0.729,0.7371,0.7451,0.7531,0.7611,0.769,0.7768,0.7847,0.7925,0.8002,0.8079,0.8156,0.8233,0.8309,0.8385,0.8461,0.8537,0.8612,0.8688,0.8763,0.8838,0.8913,0.8989,0.9064,0.9139,0.9214,0.929],"chi2_fit":2.7,"chi2_test":2.2,"note":"חמישה פרמטרים: χ² על המדידות שבהתאמה הוא 2.7, ועל המדידות האחרות 2.2."},{"k":6,"curve":[-0.0011,0.0137,0.027,0.0392,0.0502,0.0603,0.0695,0.0779,0.0856,0.0928,0.0994,0.1057,0.1116,0.1172,0.1226,0.128,0.1332,0.1384,0.1436,0.1489,0.1543,0.1598,0.1655,0.1714,0.1775,0.1839,0.1905,0.1974,0.2046,0.212,0.2198,0.2279,0.2362,0.2449,0.2538,0.2631,0.2726,0.2823,0.2924,0.3026,0.3131,0.3238,0.3346,0.3457,0.3568,0.3681,0.3795,0.391,0.4025,0.4141,0.4256,0.4371,0.4486,0.4601,0.4714,0.4827,0.4938,0.5047,0.5155,0.5261,0.5365,0.5466,0.5565,0.5662,0.5756,0.5847,0.5935,0.6021,0.6103,0.6183,0.626,0.6333,0.6404,0.6472,0.6538,0.6601,0.6662,0.6721,0.6778,0.6834,0.6889,0.6943,0.6996,0.705,0.7105,0.716,0.7218,0.7278,0.7341,0.7408,0.748,0.7557,0.7641,0.7732,0.7832,0.7941,0.8061,0.8193,0.8338,0.8498,0.8674,0.8866,0.9078,0.931,0.9565,0.9843,1.0147,1.0479,1.084,1.1232,1.1659],"chi2_fit":0.8,"chi2_test":31.0,"note":"שישה פרמטרים: χ² על המדידות שבהתאמה ירד ל-0.8, אבל על המדידות האחרות הוא עלה ל-31. העקומה מתחילה לעקוב אחרי הרעש."},{"k":7,"curve":[0.0008,0.0099,0.0192,0.0288,0.0384,0.048,0.0575,0.067,0.0763,0.0854,0.0942,0.1028,0.1112,0.1193,0.1272,0.1348,0.1421,0.1492,0.1561,0.1628,0.1693,0.1757,0.1819,0.1881,0.1942,0.2002,0.2062,0.2123,0.2184,0.2246,0.2309,0.2374,0.244,0.2508,0.2578,0.265,0.2725,0.2803,0.2883,0.2967,0.3053,0.3142,0.3235,0.333,0.3429,0.353,0.3635,0.3742,0.3852,0.3964,0.4078,0.4195,0.4313,0.4433,0.4554,0.4676,0.4798,0.4921,0.5044,0.5166,0.5287,0.5407,0.5525,0.5642,0.5756,0.5867,0.5975,0.608,0.6181,0.6278,0.6371,0.6459,0.6543,0.6622,0.6696,0.6765,0.6829,0.6888,0.6943,0.6993,0.7039,0.7082,0.7121,0.7159,0.7194,0.7228,0.7263,0.7299,0.7337,0.738,0.7428,0.7483,0.7548,0.7623,0.7713,0.7818,0.7943,0.8089,0.826,0.846,0.8692,0.896,0.9268,0.9621,1.0023,1.048,1.0997,1.158,1.2235,1.2967,1.3785],"chi2_fit":0.5,"chi2_test":116.9,"note":"שבעה פרמטרים: χ² על המדידות שבהתאמה הוא 0.5, ועל המדידות האחרות 116.9."},{"k":8,"curve":[0.0,0.0293,0.0514,0.0678,0.0794,0.0872,0.0923,0.0951,0.0966,0.097,0.097,0.0969,0.0969,0.0974,0.0986,0.1004,0.1031,0.1068,0.1113,0.1167,0.123,0.1302,0.1381,0.1467,0.1559,0.1656,0.1758,0.1863,0.1971,0.208,0.219,0.23,0.241,0.2519,0.2626,0.2731,0.2834,0.2934,0.3032,0.3127,0.322,0.3311,0.3399,0.3486,0.3571,0.3655,0.3739,0.3822,0.3907,0.3992,0.4078,0.4167,0.4258,0.4352,0.445,0.4551,0.4656,0.4766,0.488,0.4998,0.512,0.5246,0.5377,0.5511,0.5647,0.5787,0.5927,0.6069,0.6211,0.6351,0.649,0.6625,0.6756,0.6881,0.7,0.711,0.7211,0.7302,0.7381,0.7448,0.7502,0.7543,0.757,0.7583,0.7584,0.7572,0.7549,0.7518,0.748,0.744,0.74,0.7366,0.7345,0.7342,0.7366,0.7426,0.7533,0.7699,0.7939,0.8266,0.87,0.9259,0.9965,1.0841,1.1915,1.3214,1.4771,1.6621,1.88,2.1351,2.4318],"chi2_fit":0.0,"chi2_test":1380.4,"note":"שמונה פרמטרים לשמונה מדידות: העקומה עוברת דרך כל אחת מהן, ו-χ² עליהן הוא 0, כמו הקו דרך שתי נקודות בסעיף 12.2. על המדידות האחרות χ² הוא 1380.4."}],"hint":"בחרו את מספר הפרמטרים של המודל. העיגולים המלאים הם המדידות שמשמשות להתאמה, והעיגולים הריקים הן המדידות שנשארות לבדיקה. בטבלה χ² על כל אחת משתי הקבוצות.","pickLabel":"מספר הפרמטרים:","headLabel":"parameters","fitLabel":"chi2, 8 fit points","testLabel":"chi2, 4 test points","fitLegend":"in the fit","testLegend":"not in the fit","xLabel":"t (s)","yLabel":"v (m/s)","xTicks":[0,0.2,0.4,0.6,0.8,1.0],"yTicks":[0,0.5,1],"tMax":1.1,"badAbove":10,"clipId":"cw-poly-clip-12-3"}'>
+<p dir="rtl"><strong>נסו בעצמכם: מודל גמיש מדי.</strong> באתר הקורס מופיע כאן רכיב אינטראקטיבי: 12 מדידות של מהירות עגלה, ומודלים עם 2 עד 8 פרמטרים שמותאמים לשמונה מהן. עם כל פרמטר נוסף χ² על שמונה המדידות שבהתאמה קטן, עד 0 עם 8 פרמטרים. χ² על ארבע המדידות האחרות קטן כל עוד המודל פשוט (1.5 עם 2 פרמטרים), ועולה ל-1380.4 עם 8 פרמטרים.</p>
+</div><p>עם כל פרמטר נוסף העקומה עוברת קרוב יותר לשמונה המדידות שבהתאמה, ו-χ² עליהן קטן, עד 0 עם 8 פרמטרים. χ² על ארבע המדידות האחרות קטן כל עוד המודל פשוט, ועולה מאוד כשהמודל גמיש מדי: העקומה מתאימה את עצמה לרעש של המדידות, ולא לתנועה. זה overfitting. מספר הפרמטרים נבחר לפי הפיזיקה, ו-χ² על המדידות שבהתאמה לבדו אינו מראה מתי הוא גדול מדי.</p>
+</section>
+<section id="id7">
+<h2><span class="section-number">12.3.6. </span>נסו בעצמכם<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<p>השלימו את הפונקציה ‎<code class="docutils literal notranslate"><span class="pre">fit_cooling</span></code>‎: היא מקבלת את זמני המדידה בדקות, את הטמפרטורות ואת טמפרטורת החדר, ומחזירה את ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ ואת ‎<code class="docutils literal notranslate"><span class="pre">T0</span></code>‎ בעזרת לינאריזציה ו-‎<code class="docutils literal notranslate"><span class="pre">linear_fit</span></code>‎. בדקו אותה על ארבע המדידות ‎<code class="docutils literal notranslate"><span class="pre">n4</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">T4</span></code>‎, ואחר כך הפעילו אותה על ‎<code class="docutils literal notranslate"><span class="pre">minutes</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">T_meas</span></code>‎.</p>
+<div class="cell tag_raises-exception tag_remove-output cfs-cell-22 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fit_cooling</span><span class="p">(</span><span class="n">minutes</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T_room</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""k and T0 of the cooling model, from a straight line through ln(T - T_room)."""</span>
+    <span class="k">pass</span>   <span class="c1"># replace with your code</span>
+
+<span class="n">k_test</span><span class="p">,</span> <span class="n">T0_test</span> <span class="o">=</span> <span class="n">fit_cooling</span><span class="p">(</span><span class="n">n4</span><span class="p">,</span> <span class="n">T4</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">k_test</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">T0_test</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="c1"># expected: 0.5 36.0</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="dropdown tip admonition">
+<p class="admonition-title">פתרון</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fit_cooling</span><span class="p">(</span><span class="n">minutes</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">T_room</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""k and T0 of the cooling model, from a straight line through ln(T - T_room)."""</span>
+    <span class="n">a0</span><span class="p">,</span> <span class="n">a1</span> <span class="o">=</span> <span class="n">linear_fit</span><span class="p">(</span><span class="n">minutes</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">T</span> <span class="o">-</span> <span class="n">T_room</span><span class="p">))</span>
+    <span class="k">return</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">a1</span><span class="p">),</span> <span class="n">T_room</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">a0</span><span class="p">)</span>
+
+<span class="n">k_test</span><span class="p">,</span> <span class="n">T0_test</span> <span class="o">=</span> <span class="n">fit_cooling</span><span class="p">(</span><span class="n">n4</span><span class="p">,</span> <span class="n">T4</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">k_test</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">T0_test</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>   <span class="c1"># 0.5 36.0</span>
+<span class="n">k_all</span><span class="p">,</span> <span class="n">T0_all</span> <span class="o">=</span> <span class="n">fit_cooling</span><span class="p">(</span><span class="n">minutes</span><span class="p">,</span> <span class="n">T_meas</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">k_all</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">T0_all</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>     <span class="c1"># 0.101 60.3</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id8">
+<h2><span class="section-number">12.3.7. </span>בדקו את עצמכם<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<p>ארבע השאלות מתייחסות לקוד הבא:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gap</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">32.0</span><span class="p">,</span> <span class="mf">24.0</span><span class="p">,</span> <span class="mf">18.0</span><span class="p">,</span> <span class="mf">13.5</span><span class="p">])</span>   <span class="c1"># T - T_room, once a minute</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gap</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">/</span> <span class="n">gap</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>                  <span class="c1"># line A</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">gap</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">gap</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>                 <span class="c1"># line B</span>
+
+<span class="n">minutes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+<span class="n">early</span> <span class="o">=</span> <span class="n">minutes</span> <span class="o">&lt;=</span> <span class="mi">4</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">minutes</span><span class="p">[</span><span class="n">early</span><span class="p">]))</span>                 <span class="c1"># line C</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">minutes</span><span class="p">[</span><span class="n">minutes</span> <span class="o">&gt;</span> <span class="mi">4</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>             <span class="c1"># line D</span>
+</pre></div>
+</div>
+<div class="cell tag_remove-input cfs-cell-25 docutils container">
+<div class="cell_output docutils container">
+<div class="output text_html"><div id="zOVlcDFOqhrX" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#zOVlcDFOqhrX {
+   --jq-multiple-choice-bg: #392061;
+   --jq-mc-button-bg: #fafafa;
+   --jq-mc-button-border: #e0e0e0e0;
+   --jq-mc-button-inset-shadow: #555555;
+   --jq-many-choice-bg: #f75c03ff;
+   --jq-numeric-bg: #392061ff;
+   --jq-numeric-input-bg: #c0c0c0;
+   --jq-numeric-input-label: #101010;
+   --jq-numeric-input-shadow: #999999;
+   --jq-string-bg: #4c1a57;
+   --jq-incorrect-color: #c80202;
+   --jq-correct-color: #009113;
+   --jq-text-color: #fafafa;
+   --jq-link-color: #9abafa;
+}
+
+.Quiz {
+    max-width: 600px;
+    margin-top: 15px;
+    margin-left: auto;
+    margin-right: auto;
+/*    margin-bottom: 15px;*/
+/*    padding-bottom: 4px;*/
+    padding-top: 4px;
+    line-height: 1.1;
+    font-size: 16pt;
+    border-radius: inherit;
+}
+
+.QuizCode {
+    font-size: 14pt;
+    margin-top: 10px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.QuizCode>pre {
+    padding: 4px;
+}
+
+.Quiz code {
+    background-color: lightgray;
+    color: black;
+}
+
+.Quiz .QuizCode code {
+    background-color: inherit;
+    color: inherit;
+}
+
+
+.Quiz .MCButton code {
+    background-color: inherit;
+    color: inherit;
+}
+
+.MCButton .QuizCode {
+    text-align: left;
+}
+
+
+.Quiz .JQLink {
+    color: var(--jq-link-color) !important;
+    text-decoration: underline;
+}
+
+
+
+.Answer {
+    border-radius: inherit;
+    display: grid;
+    grid-gap: 10px;
+    grid-template-columns: 1fr 1fr;
+    margin: 10px 0;
+}
+
+@media only screen and (max-width:480px) {
+    .Answer {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+.Feedback {
+    font-size: 16pt;
+    text-align: center;
+/*    min-height: 2em;*/
+}
+
+.Input {
+    align: left;
+    font-size: 20pt;
+}
+
+.Input-text {
+    display: block;
+    margin: 10px;
+    color: inherit;
+    width: unset;
+    min-width: 140px;
+    max-width: 93%;
+    field-sizing: content;
+    background-color: var(--jq-numeric-input-bg);
+    color: var(--jq-text-color);
+    padding: 5px;
+    padding-left: 10px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: inherit;
+    line-height: 20pt;
+    border: none;
+    border-radius: 0.2rem;
+    transition: box-shadow 0.1s);
+}
+
+.Input-text:focus {
+    /*outline: none;*/
+    background-color: var(--jq-numeric-input-bg);
+    box-shadow: 0.6rem 0.8rem 1.4rem -0.5rem var(--jq-numeric-input-shadow);
+}
+
+.MCButton {
+    background: var(--jq-mc-button-bg);
+    border: 1px solid var(--jq-mc-button-border);
+    border-radius: inherit;
+    color: #333333;
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.MCButton p {
+    color: inherit;
+}
+
+.MultipleChoiceQn {
+    padding: 10px;
+    background: var(--jq-multiple-choice-bg);
+    color: var(--jq-text-color);
+    border-radius: inherit;
+}
+
+.ManyChoiceQn {
+    padding: 10px;
+    background: var(--jq-many-choice-bg);
+    color: var(--jq-text-color);
+    border-radius: inherit;
+}
+
+.NumericQn {
+    background: var(--jq-numeric-bg);
+    border-radius: inherit;
+    color: var(--jq-text-color);
+    padding: 10px;
+}
+
+.NumericQn p {
+    color: inherit;
+}
+
+.StringQn {
+    background: var(--jq-string-bg);
+    border-radius: inherit;
+    color: var(--jq-text-color);
+    padding: 10px;
+}
+
+.StringQn p {
+    color: inherit;
+}
+
+
+.InpLabel {
+    color: var(--jq-numeric-input-label);
+    float: left;
+    font-size: 15pt;
+    line-height: 34px;
+    margin-right: 10px;
+}
+
+.incorrect {
+    color: var(--jq-incorrect-color);
+}
+
+.correct {
+    color: var(--jq-correct-color);
+}
+
+.correctButton {
+    /*
+    background: var(--jq-correct-color);
+   */
+    animation: correct-anim 0.6s ease;
+    animation-fill-mode: forwards;
+    box-shadow: inset 0 0 5px var(--jq-mc-button-inset-shadow);
+    color: var(--jq-text-color);
+    /*outline: none;*/
+}
+
+.incorrectButton {
+    animation: incorrect-anim 0.8s ease;
+    animation-fill-mode: forwards;
+    box-shadow: inset 0 0 5px var(--jq-mc-button-inset-shadow);
+    color: var(--jq-text-color);
+    /*outline: none;*/
+}
+
+@keyframes incorrect-anim {
+    100% {
+        background-color: var(--jq-incorrect-color);
+    }
+}
+
+@keyframes correct-anim {
+    100% {
+        background-color: var(--jq-correct-color);
+    }
+}
+</style></div><script type="application/javascript">var questionszOVlcDFOqhrX=[{"question": "\u05de\u05d4\u05d5 \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05e9\u05e9\u05d5\u05e8\u05d4 A \u05ea\u05d3\u05e4\u05d9\u05e1?", "type": "multiple_choice", "answers": [{"answer": "0.75", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: 24 \u05d7\u05dc\u05e7\u05d9 32. \u05db\u05dc \u05d4\u05d9\u05d7\u05e1\u05d9\u05dd \u05e9\u05d5\u05d5\u05d9\u05dd, \u05d5\u05dc\u05db\u05df \u05d4\u05d4\u05e4\u05e8\u05e9 \u05d3\u05d5\u05e2\u05da \u05d1\u05d0\u05d5\u05ea\u05d5 \u05d9\u05d7\u05e1 \u05d1\u05db\u05dc \u05d3\u05e7\u05d4."}, {"answer": "1.33", "correct": false, "feedback": "\u05dc\u05d0: 1.33 \u05d4\u05d5\u05d0 32 \u05d7\u05dc\u05e7\u05d9 24. \u05d4\u05e9\u05d5\u05e8\u05d4 \u05de\u05d7\u05dc\u05e7\u05ea \u05db\u05dc \u05e2\u05e8\u05da \u05d1\u05e2\u05e8\u05da \u05e9\u05dc\u05e4\u05e0\u05d9\u05d5."}, {"answer": "8.0", "correct": false, "feedback": "\u05dc\u05d0: 8 \u05d4\u05d5\u05d0 \u05d4\u05d4\u05e4\u05e8\u05e9 \u05d1\u05d9\u05df \u05e9\u05e0\u05d9 \u05d4\u05e2\u05e8\u05db\u05d9\u05dd \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d9\u05dd, \u05d5\u05dc\u05d0 \u05d4\u05d9\u05d7\u05e1 \u05d1\u05d9\u05e0\u05d9\u05d4\u05dd."}, {"answer": "0.25", "correct": false, "feedback": "\u05dc\u05d0: 0.25 \u05d4\u05d5\u05d0 k, \u05d0\u05d7\u05d3 \u05e4\u05d7\u05d5\u05ea \u05d4\u05d9\u05d7\u05e1. \u05d6\u05d5 \u05d4\u05ea\u05d5\u05e6\u05d0\u05d4 \u05e9\u05dc \u05e9\u05d5\u05e8\u05d4 B."}]}, {"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05d4 B?", "type": "multiple_choice", "answers": [{"answer": "0.25", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d4\u05d9\u05d7\u05e1 \u05d4\u05d5\u05d0 0.75, \u05d5\u05dc\u05db\u05df k = 1 - 0.75."}, {"answer": "0.75", "correct": false, "feedback": "\u05dc\u05d0: 0.75 \u05d4\u05d5\u05d0 \u05d4\u05d9\u05d7\u05e1 1 - k. \u05d4\u05e9\u05d5\u05e8\u05d4 \u05de\u05d7\u05e1\u05e8\u05ea \u05d0\u05d5\u05ea\u05d5 \u05de-1."}, {"answer": "8.0", "correct": false, "feedback": "\u05dc\u05d0: 8 \u05d4\u05d5\u05d0 \u05d4\u05d4\u05e4\u05e8\u05e9 \u05d1\u05d9\u05df \u05e9\u05e0\u05d9 \u05d4\u05e2\u05e8\u05db\u05d9\u05dd \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d9\u05dd."}, {"answer": "0.5", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05d9\u05d7\u05e1 \u05d1\u05d9\u05df 24 \u05dc-32 \u05d4\u05d5\u05d0 0.75, \u05d5\u05dc\u05db\u05df k \u05d0\u05d9\u05e0\u05d5 0.5."}]}, {"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05d4 C?", "type": "multiple_choice", "answers": [{"answer": "3", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d4\u05d6\u05de\u05e0\u05d9\u05dd 0, 2 \u05d5-4 \u05de\u05e7\u05d9\u05d9\u05de\u05d9\u05dd \u05d0\u05ea \u05d4\u05ea\u05e0\u05d0\u05d9."}, {"answer": "2", "correct": false, "feedback": "\u05dc\u05d0: \u05d2\u05dd 4 \u05e2\u05e6\u05de\u05d5 \u05de\u05e7\u05d9\u05d9\u05dd \u05d0\u05ea \u05d4\u05ea\u05e0\u05d0\u05d9, \u05db\u05d9 \u05d4\u05d4\u05e9\u05d5\u05d5\u05d0\u05d4 \u05db\u05d5\u05dc\u05dc\u05ea \u05e9\u05d5\u05d5\u05d9\u05d5\u05df."}, {"answer": "4", "correct": false, "feedback": "\u05dc\u05d0: 4 \u05d4\u05d5\u05d0 \u05d4\u05d6\u05de\u05df \u05d4\u05d0\u05d7\u05e8\u05d5\u05df \u05e9\u05de\u05e7\u05d9\u05d9\u05dd \u05d0\u05ea \u05d4\u05ea\u05e0\u05d0\u05d9, \u05d5\u05dc\u05d0 \u05de\u05e1\u05e4\u05e8 \u05d4\u05d6\u05de\u05e0\u05d9\u05dd."}, {"answer": "6", "correct": false, "feedback": "\u05dc\u05d0: 6 \u05d4\u05d5\u05d0 \u05de\u05e1\u05e4\u05e8 \u05db\u05dc \u05d4\u05d6\u05de\u05e0\u05d9\u05dd \u05d1\u05de\u05e2\u05e8\u05da."}]}, {"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05d4 D?", "type": "multiple_choice", "answers": [{"answer": "6", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d4\u05de\u05e1\u05db\u05d4 \u05de\u05e9\u05d0\u05d9\u05e8\u05d4 \u05d0\u05ea 6, 8 \u05d5-10, \u05d5\u05d4\u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 0 \u05d1\u05d5\u05d7\u05e8 \u05d0\u05ea \u05d4\u05e8\u05d0\u05e9\u05d5\u05df."}, {"answer": "4", "correct": false, "feedback": "\u05dc\u05d0: 4 \u05d0\u05d9\u05e0\u05d5 \u05d2\u05d3\u05d5\u05dc \u05de-4."}, {"answer": "3", "correct": false, "feedback": "\u05dc\u05d0: 3 \u05d4\u05d5\u05d0 \u05d4\u05de\u05d9\u05e7\u05d5\u05dd \u05e9\u05dc 6 \u05d1\u05de\u05e2\u05e8\u05da \u05d4\u05de\u05e7\u05d5\u05e8\u05d9. \u05d4\u05e9\u05d5\u05e8\u05d4 \u05de\u05d3\u05e4\u05d9\u05e1\u05d4 \u05e2\u05e8\u05da."}, {"answer": "8", "correct": false, "feedback": "\u05dc\u05d0: 8 \u05d4\u05d5\u05d0 \u05d4\u05e2\u05e8\u05da \u05d4\u05e9\u05e0\u05d9 \u05e9\u05e0\u05e9\u05d0\u05e8 \u05d0\u05d7\u05e8\u05d9 \u05d4\u05de\u05e1\u05db\u05d4."}]}];
+
+if (typeof Question === 'undefined') {
+// Make a random ID
+function makeid(length) {
+    var result = [];
+    var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    var charactersLength = characters.length;
+    for (var i = 0; i < length; i++) {
+        result.push(characters.charAt(Math.floor(Math.random() * charactersLength)));
+    }
+    return result.join('');
+}
+// Convert LaTeX delimiters and markdown links to HTML
+function jaxify(string) {
+    let mystring = string;
+    let count = 0, count2 = 0;
+    let loc = mystring.search(/([^\\]|^)(\$)/);
+    let loc2 = mystring.search(/([^\\]|^)(\$\$)/);
+    while (loc >= 0 || loc2 >= 0) {
+        if (loc2 >= 0) {
+            mystring = mystring.replace(/([^\\]|^)(\$\$)/, count2 % 2 ? '$1\\]' : '$1\\[');
+            count2++;
+        } else {
+            mystring = mystring.replace(/([^\\]|^)(\$)/, count % 2 ? '$1\\)' : '$1\\(');
+            count++;
+        }
+        loc = mystring.search(/([^\\]|^)(\$)/);
+        loc2 = mystring.search(/([^\\]|^)(\$\$)/);
+    }
+    // Replace markdown links
+    mystring = mystring.replace(/<http(.*?)>/g, '<a href="http$1" target="_blank" class="Quiz JQLink">http$1</a>');
+    mystring = mystring.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" class="Quiz JQLink">$1</a>');
+    return mystring;
+}
+
+// Base class for question types
+class Question {
+    static registry = {};
+    static register(type, cls) {
+        Question.registry[type] = cls;
+    }
+    static create(qa, id, index, options, rootDiv) {
+        const Cls = Question.registry[qa.type];
+        if (!Cls) {
+            console.error(`No question class registered for type "${qa.type}"`);
+            return;
+        }
+        const q = new Cls(qa, id, index, options, rootDiv);
+        q.render();
+    }
+
+    constructor(qa, id, index, options, rootDiv) {
+        this.qa = qa;
+        this.id = id;
+        this.index = index;
+        this.options = options;
+        this.rootDiv = rootDiv;
+        // wrapper
+        this.wrapper = document.createElement('div');
+        this.wrapper.id = `quizWrap${id}`;
+        this.wrapper.className = 'Quiz';
+        this.wrapper.dataset.qnum = index;
+        this.wrapper.style.maxWidth = `${options.maxWidth}px`;
+        rootDiv.appendChild(this.wrapper);
+        // question container
+        this.outerqDiv = document.createElement('div');
+        this.outerqDiv.id = `OuterquizQn${id}${index}`;
+        this.wrapper.appendChild(this.outerqDiv);
+        // question text
+        this.qDiv = document.createElement('div');
+        this.qDiv.id = `quizQn${id}${index}`;
+        if (qa.question) {
+            this.qDiv.innerHTML = jaxify(qa.question);
+            this.outerqDiv.appendChild(this.qDiv);
+        }
+        // code block
+        if (qa.code) {
+            const codeDiv = document.createElement('div');
+            codeDiv.id = `code${id}${index}`;
+            codeDiv.className = 'QuizCode';
+            const pre = document.createElement('pre');
+            const codeEl = document.createElement('code');
+            codeEl.innerHTML = qa.code;
+            pre.appendChild(codeEl);
+            codeDiv.appendChild(pre);
+            this.outerqDiv.appendChild(codeDiv);
+        }
+        // answer container
+        this.aDiv = document.createElement('div');
+        this.aDiv.id = `quizAns${id}${index}`;
+        this.aDiv.className = 'Answer';
+        this.wrapper.appendChild(this.aDiv);
+        // feedback container (append after answers)
+        this.fbDiv = document.createElement('div');
+        this.fbDiv.id = `fb${id}`;
+        this.fbDiv.className = 'Feedback';
+        this.fbDiv.dataset.answeredcorrect = 0;
+    }
+
+    render() {
+        throw new Error('render() not implemented');
+    }
+
+    preserveResponse(val) {
+        if (!this.options.preserveResponses) return;
+        const resp = document.getElementById(`responses${this.rootDiv.id}`);
+        if (!resp) return;
+        const arr = JSON.parse(resp.dataset.responses);
+        arr[this.index] = val;
+        resp.dataset.responses = JSON.stringify(arr);
+        printResponses(resp);
+    }
+
+    typeset(container) {
+        if (typeof MathJax !== 'undefined') {
+            const v = MathJax.version;
+            if (v[0] === '2') {
+                MathJax.Hub.Queue(['Typeset', MathJax.Hub]);
+            } else {
+                MathJax.typeset([container]);
+            }
+        }
+    }
+}
+
+// Choose a random subset of an array. Can also be used to shuffle the array
+function getRandomSubarray(arr, size) {
+    var shuffled = arr.slice(0), i = arr.length, temp, index;
+    while (i--) {
+        index = Math.floor((i + 1) * Math.random());
+        temp = shuffled[index];
+        shuffled[index] = shuffled[i];
+        shuffled[i] = temp;
+    }
+    return shuffled.slice(0, size);
+}
+
+function printResponses(responsesContainer) {
+    var responses=JSON.parse(responsesContainer.dataset.responses);
+    var stringResponses='<B>IMPORTANT!</B>To preserve this answer sequence for submission, when you have finalized your answers: <ol> <li> Copy the text in this cell below "Answer String"</li> <li> Double click on the cell directly below the Answer String, labeled "Replace Me"</li> <li> Select the whole "Replace Me" text</li> <li> Paste in your answer string and press shift-Enter.</li><li>Save the notebook using the save icon or File->Save Notebook menu item</li></ul><br><br><br><b>Answer String:</b><br> ';
+    console.log(responses);
+    responses.forEach((response, index) => {
+        if (response) {
+            console.log(index + ': ' + response);
+            stringResponses+= index + ': ' + response +"<BR>";
+        }
+    });
+    responsesContainer.innerHTML=stringResponses;
+}
+/* Callback function to determine whether a selected multiple-choice
+   button corresponded to a correct answer and to provide feedback
+   based on the answer */
+function check_mc() {
+    var id = this.id.split('-')[0];
+    //var response = this.id.split('-')[1];
+    //console.log(response);
+    //console.log("In check_mc(), id="+id);
+    //console.log(event.srcElement.id)           
+    //console.log(event.srcElement.dataset.correct)   
+    //console.log(event.srcElement.dataset.feedback)
+
+    var label = event.srcElement;
+    //console.log(label, label.nodeName);
+    var depth = 0;
+    while ((label.nodeName != "LABEL") && (depth < 20)) {
+        label = label.parentElement;
+        console.log(depth, label);
+        depth++;
+    }
+
+
+
+    var answers = label.parentElement.children;
+    //console.log(answers);
+
+    // Split behavior based on multiple choice vs many choice:
+    var fb = document.getElementById("fb" + id);
+
+
+
+    /* Multiple choice (1 answer). Allow for 0 correct
+       answers as an edge case */
+    if (fb.dataset.numcorrect <= 1) {
+        // What follows is for the saved responses stuff
+        var outerContainer = fb.parentElement.parentElement;
+        var responsesContainer = document.getElementById("responses" + outerContainer.id);
+        if (responsesContainer) {
+            //console.log(responsesContainer);
+            var response = label.firstChild.innerText;
+            if (label.querySelector(".QuizCode")){
+                response+= label.querySelector(".QuizCode").firstChild.innerText;
+            }
+            console.log(response);
+            //console.log(document.getElementById("quizWrap"+id));
+            var qnum = document.getElementById("quizWrap"+id).dataset.qnum;
+            console.log("Question " + qnum);
+            //console.log(id, ", got numcorrect=",fb.dataset.numcorrect);
+            var responses=JSON.parse(responsesContainer.dataset.responses);
+            console.log(responses);
+            responses[qnum]= response;
+            responsesContainer.setAttribute('data-responses', JSON.stringify(responses));
+            printResponses(responsesContainer);
+        }
+        // End code to preserve responses
+
+        for (var i = 0; i < answers.length; i++) {
+            var child = answers[i];
+            //console.log(child);
+            child.className = "MCButton";
+        }
+
+
+
+        if (label.dataset.correct == "true") {
+            // console.log("Correct action");
+            if ("feedback" in label.dataset) {
+                fb.innerHTML = jaxify(label.dataset.feedback);
+            } else {
+                fb.innerHTML = "Correct!";
+            }
+            label.classList.add("correctButton");
+
+            fb.className = "Feedback";
+            fb.classList.add("correct");
+
+        } else {
+            if ("feedback" in label.dataset) {
+                fb.innerHTML = jaxify(label.dataset.feedback);
+            } else {
+                fb.innerHTML = "Incorrect -- try again.";
+            }
+            //console.log("Error action");
+            label.classList.add("incorrectButton");
+            fb.className = "Feedback";
+            fb.classList.add("incorrect");
+        }
+    }
+    else { /* Many choice (more than 1 correct answer) */
+        var reset = false;
+        var feedback;
+         if (label.dataset.correct == "true") {
+            if ("feedback" in label.dataset) {
+                feedback = jaxify(label.dataset.feedback);
+            } else {
+                feedback = "Correct!";
+            }
+            if (label.dataset.answered <= 0) {
+                if (fb.dataset.answeredcorrect < 0) {
+                    fb.dataset.answeredcorrect = 1;
+                    reset = true;
+                } else {
+                    fb.dataset.answeredcorrect++;
+                }
+                if (reset) {
+                    for (var i = 0; i < answers.length; i++) {
+                        var child = answers[i];
+                        child.className = "MCButton";
+                        child.dataset.answered = 0;
+                    }
+                }
+                label.classList.add("correctButton");
+                label.dataset.answered = 1;
+                fb.className = "Feedback";
+                fb.classList.add("correct");
+
+            }
+        } else {
+            if ("feedback" in label.dataset) {
+                feedback = jaxify(label.dataset.feedback);
+            } else {
+                feedback = "Incorrect -- try again.";
+            }
+            if (fb.dataset.answeredcorrect > 0) {
+                fb.dataset.answeredcorrect = -1;
+                reset = true;
+            } else {
+                fb.dataset.answeredcorrect--;
+            }
+
+            if (reset) {
+                for (var i = 0; i < answers.length; i++) {
+                    var child = answers[i];
+                    child.className = "MCButton";
+                    child.dataset.answered = 0;
+                }
+            }
+            label.classList.add("incorrectButton");
+            fb.className = "Feedback";
+            fb.classList.add("incorrect");
+        }
+        // What follows is for the saved responses stuff
+        var outerContainer = fb.parentElement.parentElement;
+        var responsesContainer = document.getElementById("responses" + outerContainer.id);
+        if (responsesContainer) {
+            //console.log(responsesContainer);
+            var response = label.firstChild.innerText;
+            if (label.querySelector(".QuizCode")){
+                response+= label.querySelector(".QuizCode").firstChild.innerText;
+            }
+            console.log(response);
+            //console.log(document.getElementById("quizWrap"+id));
+            var qnum = document.getElementById("quizWrap"+id).dataset.qnum;
+            console.log("Question " + qnum);
+            //console.log(id, ", got numcorrect=",fb.dataset.numcorrect);
+            var responses=JSON.parse(responsesContainer.dataset.responses);
+            if (label.dataset.correct == "true") {
+                if (typeof(responses[qnum]) == "object"){
+                    if (!responses[qnum].includes(response))
+                        responses[qnum].push(response);
+                } else{
+                    responses[qnum]= [ response ];
+                }
+            } else {
+                responses[qnum]= response;
+            }
+            console.log(responses);
+            responsesContainer.setAttribute('data-responses', JSON.stringify(responses));
+            printResponses(responsesContainer);
+        }
+        // End save responses stuff
+
+
+
+        var numcorrect = fb.dataset.numcorrect;
+        var answeredcorrect = fb.dataset.answeredcorrect;
+        if (answeredcorrect >= 0) {
+            fb.innerHTML = feedback + " [" + answeredcorrect + "/" + numcorrect + "]";
+        } else {
+            fb.innerHTML = feedback + " [" + 0 + "/" + numcorrect + "]";
+        }
+
+
+    }
+
+    if (typeof MathJax != 'undefined') {
+        var version = MathJax.version;
+        console.log('MathJax version', version);
+        if (version[0] == "2") {
+            MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+        } else if (version[0] == "3") {
+            MathJax.typeset([fb]);
+        }
+    } else {
+        console.log('MathJax not detected');
+    }
+
+}
+
+
+/* Function to produce the HTML buttons for a multiple choice/
+   many choice question  and to update the CSS tags based on
+   the question type */
+function make_mc(qa, shuffle_answers, outerqDiv, qDiv, aDiv, id) {
+
+    var shuffled;
+    if (shuffle_answers == true) {
+        //console.log(shuffle_answers+" read as true");
+        shuffled = getRandomSubarray(qa.answers, qa.answers.length);
+    } else {
+        //console.log(shuffle_answers+" read as false");
+        shuffled = qa.answers;
+    }
+
+
+    var num_correct = 0;
+
+    shuffled.forEach((item, index, ans_array) => {
+        //console.log(answer);
+
+        // Make label for input element
+        var lab = document.createElement("label");
+        lab.className = "MCButton";
+        lab.id = id + '-' + index;
+        lab.onclick = check_mc;
+
+        // Make input element
+        var inp = document.createElement("input");
+        inp.type = "radio";
+        inp.id = "quizo" + id + index;
+        inp.name = "mcgroup-" + id; // for grouping radios
+        inp.className = "sr-only"; // or "visually-hidden" or whatever you call it
+
+
+        lab.append(inp); // input is now inside the label
+
+        var aSpan = document.createElement('span');
+        if ("answer" in item) {
+            aSpan.innerHTML = jaxify(item.answer);
+        }
+        lab.append(aSpan);
+
+        // Create div for code inside question
+        if ("code" in item) {
+            var codeSpan = document.createElement('span');
+            codeSpan.id = "code" + id + index;
+            codeSpan.className = "QuizCode";
+            var codePre = document.createElement('pre');
+            codeSpan.append(codePre);
+            var codeCode = document.createElement('code');
+            codePre.append(codeCode);
+            codeCode.innerHTML = item.code;
+            lab.append(codeSpan);
+        }
+
+        // Set the data attributes for the answer
+        lab.setAttribute('data-correct', item.correct);
+        if (item.correct) {
+            num_correct++;
+        }
+        if ("feedback" in item) {
+            lab.setAttribute('data-feedback', item.feedback);
+        }
+        lab.setAttribute('data-answered', 0);
+
+        // Only append the label (input is inside)
+        aDiv.append(lab);
+
+
+    });
+
+    if (num_correct > 1) {
+        outerqDiv.className = "ManyChoiceQn";
+    } else {
+        outerqDiv.className = "MultipleChoiceQn";
+    }
+
+    return num_correct;
+
+}
+// Object-oriented wrapper for MC/MANY choice
+class MCQuestion extends Question {
+    constructor(qa, id, idx, opts, rootDiv) { super(qa, id, idx, opts, rootDiv); }
+    render() {
+        //console.log("options.shuffleAnswers " + this.options.shuffleAnswers);
+        const numCorrect = make_mc(
+            this.qa,
+            this.options.shuffleAnswers,
+            this.outerqDiv,
+            this.qDiv,
+            this.aDiv,
+            this.id
+        );
+        if ('answer_cols' in this.qa) {
+            this.aDiv.style.gridTemplateColumns =
+                'repeat(' + this.qa.answer_cols + ', 1fr)';
+        }
+        this.fbDiv.dataset.numcorrect = numCorrect;
+        this.wrapper.appendChild(this.fbDiv);
+    }
+}
+Question.register('multiple_choice', MCQuestion);
+Question.register('many_choice', MCQuestion);
+function check_numeric(ths, event) {
+
+    if (event.keyCode === 13) {
+        ths.blur();
+
+        var id = ths.id.split('-')[0];
+
+        var submission = ths.value;
+        if (submission.indexOf('/') != -1) {
+            var sub_parts = submission.split('/');
+            //console.log(sub_parts);
+            submission = sub_parts[0] / sub_parts[1];
+        }
+        //console.log("Reader entered", submission);
+
+        if (("precision" in ths.dataset) && (ths.dataset.precision > 0)) {
+            var precision = ths.dataset.precision;
+            submission = Number(Number(submission).toPrecision(precision));
+        }
+
+
+        //console.log("In check_numeric(), id="+id);
+        //console.log(event.srcElement.id)           
+        //console.log(event.srcElement.dataset.feedback)
+
+        var fb = document.getElementById("fb" + id);
+        fb.style.display = "none";
+        fb.innerHTML = "Incorrect -- try again.";
+
+        var answers = JSON.parse(ths.dataset.answers);
+        //console.log(answers);
+
+        var defaultFB = "Incorrect. Try again.";
+        var correct;
+        var done = false;
+        answers.every(answer => {
+            //console.log(answer.type);
+
+            correct = false;
+            // if (answer.type=="value"){
+            if ('value' in answer) {
+                var value;
+                if ("precision" in ths.dataset) {
+                    value = answer.value.toPrecision(ths.dataset.precision);
+                } else {
+                    value = answer.value;
+                }
+                if (submission == value) {
+                    if ("feedback" in answer) {
+                        fb.innerHTML = jaxify(answer.feedback);
+                    } else {
+                        fb.innerHTML = jaxify("Correct");
+                    }
+                    correct = answer.correct;
+                    //console.log(answer.correct);
+                    done = true;
+                }
+
+                // } else if (answer.type=="range") {
+            } else if ('range' in answer) {
+                console.log(answer.range);
+                console.log(submission, submission >=answer.range[0], submission < answer.range[1])
+                if ((submission >= answer.range[0]) && (submission < answer.range[1])) {
+                    fb.innerHTML = jaxify(answer.feedback);
+                    correct = answer.correct;
+                    console.log(answer.correct);
+                    done = true;
+                }
+            } else if (answer.type == "default") {
+                if ("feedback" in answer) {
+                    defaultFB = answer.feedback;
+                } 
+            }
+            if (done) {
+                return false; // Break out of loop if this has been marked correct
+            } else {
+                return true; // Keep looking for case that includes this as a correct answer
+            }
+        });
+        console.log("done:", done);
+
+        if ((!done) && (defaultFB != "")) {
+            fb.innerHTML = jaxify(defaultFB);
+            //console.log("Default feedback", defaultFB);
+        }
+
+        fb.style.display = "block";
+        if (correct) {
+            ths.className = "Input-text";
+            ths.classList.add("correctButton");
+            fb.className = "Feedback";
+            fb.classList.add("correct");
+        } else {
+            ths.className = "Input-text";
+            ths.classList.add("incorrectButton");
+            fb.className = "Feedback";
+            fb.classList.add("incorrect");
+        }
+
+        // What follows is for the saved responses stuff
+        var outerContainer = fb.parentElement.parentElement;
+        var responsesContainer = document.getElementById("responses" + outerContainer.id);
+        if (responsesContainer) {
+            console.log(submission);
+            var qnum = document.getElementById("quizWrap"+id).dataset.qnum;
+            //console.log("Question " + qnum);
+            //console.log(id, ", got numcorrect=",fb.dataset.numcorrect);
+            var responses=JSON.parse(responsesContainer.dataset.responses);
+            console.log(responses);
+            if (submission == ths.value){
+                responses[qnum]= submission;
+            } else {
+                responses[qnum]= ths.value + "(" + submission +")";
+            }
+            responsesContainer.setAttribute('data-responses', JSON.stringify(responses));
+            printResponses(responsesContainer);
+        }
+        // End code to preserve responses
+
+        if (typeof MathJax != 'undefined') {
+            var version = MathJax.version;
+            console.log('MathJax version', version);
+            if (version[0] == "2") {
+                MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+            } else if (version[0] == "3") {
+                MathJax.typeset([fb]);
+            }
+        } else {
+            console.log('MathJax not detected');
+        }
+        // After correct answer, if next JupyterQuiz question exists and has a text input, scroll by current question height
+        if (correct) {
+            // find the current question wrapper
+            var wrapper = ths.closest('.Quiz');
+            if (wrapper) {
+                var nextWrapper = wrapper.nextElementSibling;
+                if (nextWrapper && nextWrapper.classList.contains('Quiz')) {
+                    var nextInput = nextWrapper.querySelector('input.Input-text');
+                    if (nextInput) {
+                        var height = wrapper.getBoundingClientRect().height;
+                        console.log(height);
+                        nextInput.focus();
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+}
+// Object-oriented wrapper for numeric questions
+class NumericQuestion extends Question {
+    constructor(qa, id, idx, opts, rootDiv) {
+        super(qa, id, idx, opts, rootDiv);
+    }
+    render() {
+        make_numeric(this.qa, this.outerqDiv, this.qDiv, this.aDiv, this.id);
+        this.wrapper.appendChild(this.fbDiv);
+    }
+}
+Question.register('numeric', NumericQuestion);
+
+function isValid(el, charC) {
+    //console.log("Input char: ", charC);
+    if (charC == 46) {
+        if (el.value.indexOf('.') === -1) {
+            return true;
+        } else if (el.value.indexOf('/') != -1) {
+            var parts = el.value.split('/');
+            if (parts[1].indexOf('.') === -1) {
+                return true;
+            }
+        }
+        else {
+            return false;
+        }
+    } else if (charC == 47) {
+        if (el.value.indexOf('/') === -1) {
+            if ((el.value != "") && (el.value != ".")) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    } else if (charC == 45) {
+        var edex = el.value.indexOf('e');
+        if (edex == -1) {
+            edex = el.value.indexOf('E');
+        }
+
+        if (el.value == "") {
+            return true;
+        } else if (edex == (el.value.length - 1)) { // If just after e or E
+            return true;
+        } else {
+            return false;
+        }
+    } else if (charC == 101) { // "e"
+        if ((el.value.indexOf('e') === -1) && (el.value.indexOf('E') === -1) && (el.value.indexOf('/') == -1)) {
+            // Prev symbol must be digit or decimal point:
+            if (el.value.slice(-1).search(/\d/) >= 0) {
+                return true;
+            } else if (el.value.slice(-1).search(/\./) >= 0) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    } else {
+        if (charC > 31 && (charC < 48 || charC > 57))
+            return false;
+    }
+    return true;
+}
+
+function numeric_keypress(evnt) {
+    var charC = (evnt.which) ? evnt.which : evnt.keyCode;
+
+    if (charC == 13) {
+        check_numeric(this, evnt);
+    } else {
+        return isValid(this, charC);
+    }
+}
+
+
+
+
+
+function make_numeric(qa, outerqDiv, qDiv, aDiv, id) {
+
+
+
+    //console.log(answer);
+
+
+    outerqDiv.className = "NumericQn";
+    aDiv.style.display = 'block';
+
+    var lab = document.createElement("label");
+    lab.className = "InpLabel";
+    lab.innerHTML = "Type numeric answer here:";
+    aDiv.append(lab);
+
+    var inp = document.createElement("input");
+    inp.type = "text";
+    //inp.id="input-"+id;
+    inp.id = id + "-0";
+    inp.className = "Input-text";
+    inp.setAttribute('data-answers', JSON.stringify(qa.answers));
+    if ("precision" in qa) {
+        inp.setAttribute('data-precision', qa.precision);
+    }
+    aDiv.append(inp);
+    //console.log(inp);
+
+    //inp.addEventListener("keypress", check_numeric);
+    //inp.addEventListener("keypress", numeric_keypress);
+    /*
+    inp.addEventListener("keypress", function(event) {
+        return numeric_keypress(this, event);
+    }
+                        );
+                        */
+    //inp.onkeypress="return numeric_keypress(this, event)";
+    inp.onkeypress = numeric_keypress;
+    inp.onpaste = event => false;
+
+    inp.addEventListener("focus", function (event) {
+        this.value = "";
+        return false;
+    }
+    );
+
+
+}
+// Override show_questions to use object-oriented Question API
+function show_questions(json, container) {
+    // Accept container element or element ID
+    if (typeof container === 'string') {
+        container = document.getElementById(container);
+    }
+    if (!container) {
+        console.error('show_questions: invalid container', container);
+        return;
+    }
+
+    const shuffleQuestions = container.dataset.shufflequestions === 'True';
+    const shuffleAnswers = container.dataset.shuffleanswers === 'True';
+    const preserveResponses = container.dataset.preserveresponses === 'true';
+    const maxWidth = parseInt(container.dataset.maxwidth, 10) || 0;
+    let numQuestions = parseInt(container.dataset.numquestions, 10) || json.length;
+    if (numQuestions > json.length) numQuestions = json.length;
+
+    let questions = json;
+    if (shuffleQuestions || numQuestions < json.length) {
+        questions = getRandomSubarray(json, numQuestions);
+    }
+
+    questions.forEach((qa, index) => {
+        const id = makeid(8);
+        const options = {
+            shuffleAnswers: shuffleAnswers,
+            preserveResponses: preserveResponses,
+            maxWidth: maxWidth
+        };
+        Question.create(qa, id, index, options, container);
+    });
+
+    if (preserveResponses) {
+        const respDiv = document.createElement('div');
+        respDiv.id = 'responses' + container.id;
+        respDiv.className = 'JCResponses';
+        respDiv.dataset.responses = JSON.stringify([]);
+        respDiv.innerHTML = '<b>Select your answers and then follow the directions that will appear here.</b>';
+        container.appendChild(respDiv);
+    }
+
+    // Trigger MathJax typesetting if available
+    if (typeof MathJax != 'undefined') {
+        console.log("MathJax version", MathJax.version);
+        var version = MathJax.version;
+        setTimeout(function(){
+            var version = MathJax.version;
+            console.log('After sleep, MathJax version', version);
+            if (version[0] == "2") {
+                MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+            } else if (version[0] == "3") {
+                if (MathJax.hasOwnProperty('typeset') ) {
+                    MathJax.typeset([container]);
+                } else {
+                    console.log('WARNING: Trying to force load MathJax 3');
+                    window.MathJax = {
+                        tex: {
+                            inlineMath: [['$', '$'], ['\\(', '\\)']]
+                        },
+                        svg: {
+                            fontCache: 'global'
+                        }
+                    };
+
+                    (function () {
+                        var script = document.createElement('script');
+                        script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js';
+                        script.async = true;
+                        document.head.appendChild(script);
+                    })();
+                }
+            }
+        }, 500);
+if (typeof version == 'undefined') {
+        } else
+        {
+            if (version[0] == "2") {
+                MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+            } else if (version[0] == "3") {
+                if (MathJax.hasOwnProperty('typeset') ) {
+                    MathJax.typeset([container]);
+                } else {
+                    console.log('WARNING: Trying to force load MathJax 3');
+                    window.MathJax = {
+                        tex: {
+                            inlineMath: [['$', '$'], ['\\(', '\\)']]
+                        },
+                        svg: {
+                            fontCache: 'global'
+                        }
+                    };
+
+                    (function () {
+                        var script = document.createElement('script');
+                        script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js';
+                        script.async = true;
+                        document.head.appendChild(script);
+                    })();
+                }
+            } else {
+                console.log("MathJax not found");
+            }
+        }
+    }
+    // if (typeof MathJax !== 'undefined') {
+    //     const v = MathJax.version;
+    //     if (v[0] === '2') {
+    //         MathJax.Hub.Queue(['Typeset', MathJax.Hub]);
+    //     } else if (v[0] === '3') {
+    //         MathJax.typeset([container]);
+    //     }
+    // }
+
+    // Prevent link clicks from bubbling up
+    Array.from(container.getElementsByClassName('Link')).forEach(link => {
+        link.addEventListener('click', e => e.stopPropagation());
+    });
+}
+function levenshteinDistance(a, b) {
+    if (a.length === 0) return b.length;
+    if (b.length === 0) return a.length;
+
+    const matrix = Array(b.length + 1).fill(null).map(() => Array(a.length + 1).fill(null));
+
+    for (let i = 0; i <= a.length; i++) {
+        matrix[0][i] = i;
+    }
+
+    for (let j = 0; j <= b.length; j++) {
+        matrix[j][0] = j;
+    }
+
+    for (let j = 1; j <= b.length; j++) {
+        for (let i = 1; i <= a.length; i++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            matrix[j][i] = Math.min(
+                matrix[j - 1][i] + 1, // Deletion
+                matrix[j][i - 1] + 1, // Insertion
+                matrix[j - 1][i - 1] + cost // Substitution
+            );
+        }
+    }
+    return matrix[b.length][a.length];
+}
+// Object-oriented wrapper for string input questions
+class StringQuestion extends Question {
+    constructor(qa, id, idx, opts, rootDiv) {
+        super(qa, id, idx, opts, rootDiv);
+    }
+    render() {
+        make_string(this.qa, this.outerqDiv, this.qDiv, this.aDiv, this.id);
+        this.wrapper.appendChild(this.fbDiv);
+    }
+}
+Question.register('string', StringQuestion);
+
+function check_string(ths, event) {
+    if (event.keyCode === 13) {
+        ths.blur();
+
+        var id = ths.id.split('-')[0];
+        var submission = ths.value.trim();
+        var fb = document.getElementById("fb" + id);
+        fb.style.display = "none";
+        fb.innerHTML = "Incorrect -- try again.";
+
+        var answers = JSON.parse(ths.dataset.answers);
+        var defaultFB = "Incorrect. Try again.";
+        var correct;
+        var done = false;
+
+        // Handle default answer pattern: filter out and capture default feedback
+        var filteredAnswers = [];
+        answers.forEach(answer => {
+            if (answer.type === "default") {
+                defaultFB = answer.feedback;
+            } else {
+                filteredAnswers.push(answer);
+            }
+        });
+        answers = filteredAnswers;
+
+        answers.every(answer => {
+            correct = false;
+
+            let match = false;
+            if (answer.match_case) {
+                match = submission === answer.answer;
+            } else {
+                match = submission.toLowerCase() === answer.answer.toLowerCase();
+            }
+            console.log(submission);
+            console.log(answer.answer);
+            console.log(match);
+
+            if (match) {
+                if ("feedback" in answer) {
+                    fb.innerHTML = jaxify(answer.feedback);
+                } else {
+                    fb.innerHTML = jaxify("Correct");
+                }
+                correct = answer.correct;
+                done = true;
+            } else if (answer.fuzzy_threshold) {
+                var max_length = Math.max(submission.length, answer.answer.length);
+                var ratio;
+                if (answer.match_case) {
+                    ratio = 1- (levenshteinDistance(submission, answer.answer) / max_length);
+                } else {
+                    ratio = 1- (levenshteinDistance(submission.toLowerCase(),
+                                                    answer.answer.toLowerCase()) / max_length);
+                }
+                if (ratio >= answer.fuzzy_threshold) {
+                    if ("feedback" in answer) {
+                        fb.innerHTML = jaxify("(Fuzzy) " + answer.feedback);
+                    } else {
+                        fb.innerHTML = jaxify("Correct");
+                    }
+                    correct = answer.correct;
+                    done = true;
+                }
+
+            }
+
+            if (done) {
+                return false;
+            } else {
+                return true;
+            }
+        });
+
+        if ((!done) && (defaultFB != "")) {
+            fb.innerHTML = jaxify(defaultFB);
+        }
+
+        fb.style.display = "block";
+        if (correct) {
+            ths.className = "Input-text";
+            ths.classList.add("correctButton");
+            fb.className = "Feedback";
+            fb.classList.add("correct");
+        } else {
+            ths.className = "Input-text";
+            ths.classList.add("incorrectButton");
+            fb.className = "Feedback";
+            fb.classList.add("incorrect");
+        }
+
+        var outerContainer = fb.parentElement.parentElement;
+        var responsesContainer = document.getElementById("responses" + outerContainer.id);
+        if (responsesContainer) {
+            var qnum = document.getElementById("quizWrap" + id).dataset.qnum;
+            var responses = JSON.parse(responsesContainer.dataset.responses);
+            responses[qnum] = submission;
+            responsesContainer.setAttribute('data-responses', JSON.stringify(responses));
+            printResponses(responsesContainer);
+        }
+
+        if (typeof MathJax != 'undefined') {
+            var version = MathJax.version;
+            if (version[0] == "2") {
+                MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+            } else if (version[0] == "3") {
+                MathJax.typeset([fb]);
+            }
+        } else {
+            console.log('MathJax not detected');
+        }
+        // After correct answer, if next JupyterQuiz question exists and has a text input, scroll by current question height
+        if (correct) {
+            var wrapper = ths.closest('.Quiz');
+            if (wrapper) {
+                var nextWrapper = wrapper.nextElementSibling;
+                if (nextWrapper && nextWrapper.classList.contains('Quiz')) {
+                    var nextInput = nextWrapper.querySelector('input.Input-text');
+                    if (nextInput) {
+                        var height = wrapper.getBoundingClientRect().height;
+                        nextInput.focus();
+                    }
+                }
+            }
+        }
+        return false;
+    }
+}
+
+function string_keypress(evnt) {
+    var charC = (evnt.which) ? evnt.which : evnt.keyCode;
+
+    if (charC == 13) {
+        check_string(this, evnt);
+    } 
+}
+
+
+function make_string(qa, outerqDiv, qDiv, aDiv, id) {
+    outerqDiv.className = "StringQn";
+    aDiv.style.display = 'block';
+
+    var lab = document.createElement("label");
+    lab.className = "InpLabel";
+    lab.innerHTML = "Type your answer here:";
+    aDiv.append(lab);
+
+    var inp = document.createElement("input");
+    inp.type = "text";
+    inp.id = id + "-0";
+    inp.className = "Input-text";
+    inp.setAttribute('data-answers', JSON.stringify(qa.answers));
+    // Apply optional input width (approx. number of characters, in em units)
+    if (qa.input_width != null) {
+        inp.style['min-width'] = qa.input_width + 'em';
+    }
+    aDiv.append(inp);
+
+    inp.onkeypress = string_keypress;
+    inp.onpaste = event => false;
+
+    inp.addEventListener("focus", function (event) {
+        this.value = "";
+        return false;
+    });
+}
+/*
+ * Handle asynchrony issues when re-running quizzes in Jupyter notebooks.
+ * Ensures show_questions is called after the container div is in the DOM.
+ */
+function try_show() {
+  if (document.getElementById("zOVlcDFOqhrX")) {
+    show_questions(questionszOVlcDFOqhrX, zOVlcDFOqhrX);
+  } else {
+    setTimeout(try_show, 200);
+  }
+};
+// Invoke immediately
+{
+  try_show();
+}
+}
+</script></div>
+</div>
+</section>
+<section id="id9">
+<h2><span class="section-number">12.3.8. </span>תרגול עצמי<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<p>לפי המודל המותאם, הגוף מגיע ל-21 מעלות אחרי סוף המדידות. חשבו את המודל עם ‎<code class="docutils literal notranslate"><span class="pre">k_fit</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">T0_fit</span></code>‎ על מערך צפוף של זמנים, ‎<code class="docutils literal notranslate"><span class="pre">np.arange(0,</span> <span class="pre">60,</span> <span class="pre">0.1)</span></code>‎, ומצאו בעזרת מסכה את הזמן הראשון שבו הטמפרטורה נמוכה מ-21 מעלות, כמו האירועים בסעיף 10.1.</p>
+<div class="cell cfs-cell-27 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># t_fine = np.arange(0, 60, 0.1)</span>
+<span class="c1"># T_model = ...</span>
+<span class="c1"># ...</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="dropdown tip admonition">
+<p class="admonition-title">פתרון</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">t_fine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
+<span class="n">T_model</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">T0_fit</span> <span class="o">-</span> <span class="mi">20</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">k_fit</span><span class="p">)</span><span class="o">**</span><span class="n">t_fine</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">t_fine</span><span class="p">[</span><span class="n">T_model</span> <span class="o">&lt;</span> <span class="mi">21</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="mi">1</span><span class="p">))</span>   <span class="c1"># 34.9</span>
+</pre></div>
+</div>
+<p>לפי המודל הגוף יורד מתחת ל-21 מעלות אחרי כ-34.9 דקות. המדידות נמשכו 30 דקות, ולכן זו אקסטרפולציה: היא נכונה רק אם המודל נכון גם אחרי סוף המדידות.</p>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "TauInnov/CFS",
+            ref: "main",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./course/weeks/week_12"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["matplotlib", "numpy"], "modules": ["numpy", "matplotlib.pyplot"], "files": [], "cells": [{"i": 1, "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\ndef linear_fit(x, y):\n    \"\"\"Least-squares line y = a0 + a1*x. Returns a0, a1.\"\"\"\n    x_dev = x - x.mean()\n    y_dev = y - y.mean()\n    a1 = (x_dev * y_dev).sum() / (x_dev**2).sum()\n    a0 = y.mean() - a1 * x.mean()\n    return a0, a1\n\ndef chi2(y, y_fit, dy):\n    \"\"\"Chi-squared of the model values y_fit against measurements y with errors dy.\"\"\"\n    return (((y - y_fit) / dy)**2).sum()", "role": "visible", "tags": []}, {"i": 2, "code": "# Measured temperatures: the model 20 + (T0 - 20)*(1 - k)**minutes\n# with T0 = 60, k = 0.1, plus small fixed deviations (measurement noise)\nminutes = np.arange(0, 31, 2)   # 0, 2, ..., 30 min\nnoise = np.array([0.2, -0.3, 0.1, 0.3, -0.2, 0.1, -0.1, 0.2,\n                  -0.2, 0.1, 0.2, -0.1, 0.1, -0.2, 0.1, -0.1])\nT_meas = 20 + (60 - 20) * (1 - 0.1)**minutes + noise", "role": "hidden", "tags": ["remove-input"]}, {"i": 3, "code": "dT = 0.2                                # measurement error (deg C)\nprint(minutes)\nprint(np.round(T_meas, 1))", "role": "visible", "tags": []}, {"i": 5, "code": "b0, b1 = linear_fit(minutes, T_meas)\nresid_line = T_meas - (b0 + b1 * minutes)\nprint(resid_line > 0)                   # True: the measurement is above the line\nprint(round(chi2(T_meas, b0 + b1 * minutes, dT) / (len(minutes) - 2)))\n\nfig, ax = plt.subplots()\nax.axhline(0, color=\"gray\", linewidth=1)\nax.plot(minutes, resid_line, \"o\")\nax.set_xlabel(\"t (min)\")\nax.set_ylabel(\"Residual (°C)\")\nplt.show()", "role": "visible", "tags": []}, {"i": 8, "code": "n4 = np.array([0.0, 1.0, 2.0, 3.0])          # minutes\nT4 = np.array([36.0, 28.0, 24.0, 22.0])      # temperature (deg C), room at 20\ngap4 = T4 - 20\nprint(gap4)\nprint(gap4[1:] / gap4[:-1])                  # 1 - k between neighbouring minutes\n\nc0, c1 = linear_fit(n4, np.log(gap4))\nprint(round(1 - np.exp(c1), 3), round(20 + np.exp(c0), 1))   # k and T0", "role": "visible", "tags": []}, {"i": 10, "code": "gap = T_meas - 20\nfig, axs = plt.subplots(1, 2, figsize=(10, 4))\naxs[0].plot(minutes, gap, \"o\")\naxs[0].set_title(\"Linear scale\")\naxs[1].plot(minutes, gap, \"o\")\naxs[1].set_yscale(\"log\")\naxs[1].set_title(\"Log scale on y\")\nfor ax in axs:\n    ax.set_xlabel(\"t (min)\")\n    ax.set_ylabel(\"T - 20 (°C)\")\nplt.show()\n\na0_c, a1_c = linear_fit(minutes, np.log(T_meas - 20))\nk_fit = 1 - np.exp(a1_c)\nT0_fit = 20 + np.exp(a0_c)\nprint(round(k_fit, 3), round(T0_fit, 1))", "role": "visible", "tags": []}, {"i": 12, "code": "T_bad = T_meas.copy()\nT_bad[-1] = 19.8                       # below the room temperature\na0_b, a1_b = linear_fit(minutes, np.log(T_bad - 20))\nprint(a0_b, a1_b)", "role": "visible", "tags": []}, {"i": 14, "code": "valid = T_bad > 20\na0_v, a1_v = linear_fit(minutes[valid], np.log(T_bad[valid] - 20))\nprint(round(1 - np.exp(a1_v), 3), round(20 + np.exp(a0_v), 1))", "role": "visible", "tags": []}, {"i": 16, "code": "early = minutes <= 10                         # the measurements used in the fit\nlate = minutes > 10                           # the measurements left for the check\nb0e, b1e = linear_fit(minutes[early], T_meas[early])\na0e, a1e = linear_fit(minutes[early], np.log(T_meas[early] - 20))\nk_e = 1 - np.exp(a1e)\nT0_e = 20 + np.exp(a0e)\n\nprint(round(b0e + b1e * 30, 1))                     # the line at 30 min\nprint(round(20 + (T0_e - 20) * (1 - k_e)**30, 1))   # the cooling model at 30 min\nprint(round(T_meas[-1], 1))                         # measured at 30 min\n\nt_plot = np.linspace(0, 30, 200)\nfig, ax = plt.subplots()\nax.plot(minutes[early], T_meas[early], \"o\", label=\"Used in the fit\")\nax.plot(minutes[late], T_meas[late], \"o\", mfc=\"none\", label=\"Not used in the fit\")\nax.plot(t_plot, b0e + b1e * t_plot, label=\"Straight line\")\nax.plot(t_plot, 20 + (T0_e - 20) * (1 - k_e)**t_plot, label=\"Cooling model\")\nax.axhline(20, color=\"gray\", linewidth=1, linestyle=\"--\")\nax.set_xlabel(\"t (min)\")\nax.set_ylabel(\"T (°C)\")\nax.legend()\nplt.show()", "role": "visible", "tags": []}, {"i": 22, "code": "def fit_cooling(minutes, T, T_room):\n    \"\"\"k and T0 of the cooling model, from a straight line through ln(T - T_room).\"\"\"\n    pass   # replace with your code\n\nk_test, T0_test = fit_cooling(n4, T4, 20.0)\nprint(round(k_test, 3), round(T0_test, 1))\n# expected: 0.5 36.0", "role": "visible", "tags": ["raises-exception", "remove-output"]}, {"i": 25, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = \\\n'''\n[\n    {\n        \"question\": \"מהו המספר הראשון ששורה A תדפיס?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"0.75\",\n                \"correct\": true,\n                \"feedback\": \"נכון: 24 חלקי 32. כל היחסים שווים, ולכן ההפרש דועך באותו יחס בכל דקה.\"\n            },\n            {\n                \"answer\": \"1.33\",\n                \"correct\": false,\n                \"feedback\": \"לא: 1.33 הוא 32 חלקי 24. השורה מחלקת כל ערך בערך שלפניו.\"\n            },\n            {\n                \"answer\": \"8.0\",\n                \"correct\": false,\n                \"feedback\": \"לא: 8 הוא ההפרש בין שני הערכים הראשונים, ולא היחס ביניהם.\"\n            },\n            {\n                \"answer\": \"0.25\",\n                \"correct\": false,\n                \"feedback\": \"לא: 0.25 הוא k, אחד פחות היחס. זו התוצאה של שורה B.\"\n            }\n        ]\n    },\n    {\n        \"question\": \"מה תדפיס שורה B?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"0.25\",\n                \"correct\": true,\n                \"feedback\": \"נכון: היחס הוא 0.75, ולכן k = 1 - 0.75.\"\n            },\n            {\n                \"answer\": \"0.75\",\n                \"correct\": false,\n                \"feedback\": \"לא: 0.75 הוא היחס 1 - k. השורה מחסרת אותו מ-1.\"\n            },\n            {\n                \"answer\": \"8.0\",\n                \"correct\": false,\n                \"feedback\": \"לא: 8 הוא ההפרש בין שני הערכים הראשונים.\"\n            },\n            {\n                \"answer\": \"0.5\",\n                \"correct\": false,\n                \"feedback\": \"לא: היחס בין 24 ל-32 הוא 0.75, ולכן k אינו 0.5.\"\n            }\n        ]\n    },\n    {\n        \"question\": \"מה תדפיס שורה C?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"3\",\n                \"correct\": true,\n                \"feedback\": \"נכון: הזמנים 0, 2 ו-4 מקיימים את התנאי.\"\n            },\n            {\n                \"answer\": \"2\",\n                \"correct\": false,\n                \"feedback\": \"לא: גם 4 עצמו מקיים את התנאי, כי ההשוואה כוללת שוויון.\"\n            },\n            {\n                \"answer\": \"4\",\n                \"correct\": false,\n                \"feedback\": \"לא: 4 הוא הזמן האחרון שמקיים את התנאי, ולא מספר הזמנים.\"\n            },\n            {\n                \"answer\": \"6\",\n                \"correct\": false,\n                \"feedback\": \"לא: 6 הוא מספר כל הזמנים במערך.\"\n            }\n        ]\n    },\n    {\n        \"question\": \"מה תדפיס שורה D?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"6\",\n                \"correct\": true,\n                \"feedback\": \"נכון: המסכה משאירה את 6, 8 ו-10, והאינדקס 0 בוחר את הראשון.\"\n            },\n            {\n                \"answer\": \"4\",\n                \"correct\": false,\n                \"feedback\": \"לא: 4 אינו גדול מ-4.\"\n            },\n            {\n                \"answer\": \"3\",\n                \"correct\": false,\n                \"feedback\": \"לא: 3 הוא המיקום של 6 במערך המקורי. השורה מדפיסה ערך.\"\n            },\n            {\n                \"answer\": \"8\",\n                \"correct\": false,\n                \"feedback\": \"לא: 8 הוא הערך השני שנשאר אחרי המסכה.\"\n            }\n        ]\n    }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 27, "code": "# t_fine = np.arange(0, 60, 0.1)\n# T_model = ...\n# ...", "role": "visible", "tags": []}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=68e8d41925">
+<script src="../../../_static/cfs-live/cfs-live.js?v=68e8d41925"></script>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="12_2_fit_quality.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">12.2. </span>מדדים לטיב ההתאמה: שארים ו-χ²</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="12_4_practice.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">12.4. </span>תרגול מסכם</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">12.3.1. קו ישר דרך מדידות הקירור</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">12.3.2. לינאריזציה</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">12.3.3. באג נפוץ: לוגריתם של ערך שאינו חיובי</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">12.3.4. בדיקה על מדידות שלא שימשו להתאמה</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">12.3.5. מודל עם פרמטרים רבים מדי</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">12.3.6. נסו בעצמכם</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">12.3.7. בדקו את עצמכם</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">12.3.8. תרגול עצמי</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/rtl.css?v=b04159b3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/cfs-widgets.css?v=80222981" />
+    <link rel="stylesheet" type="text/css" href="../../_static/cfs-widgets.css?v=52eab3f2" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -64,7 +64,7 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'vendor/virtual-pyprog/1_2_booleans';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../../_static/cfs-widgets.js?v=3952af7e"></script>
+    <script src="../../_static/cfs-widgets.js?v=a4efa170"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.8. טיפוס מחרוזת: str" href="1_3_strings.html" />
@@ -348,14 +348,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_11/11_9_practice.html">11.9. תרגול</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../course/weeks/week_12.html">12. שבוע 12 — התאמה לנתונים</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_1_residuals_chi2.html">12.1. שאריות ו-χ²</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_2_best_parameter.html">12.2. הפרמטר הכי טוב</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_3_least_squares.html">12.3. ריבועים פחותים: מהנוסחה לקוד</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_4_log_scale_linearization.html">12.4. סקאלה לוגריתמית ולינאריזציה</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_5_full_figure.html">12.5. נתונים, התאמה ושאריות — הגרף המלא</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_6_reading_fit_code.html">12.6. קריאת קוד התאמה קיים</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_7_practice.html">12.7. תרגול מסכם</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../course/weeks/week_12.html">12. שבוע 12 — התאמה של מודל למדידות</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_1_line_fit.html">12.1. התאמה של קו ישר</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_2_fit_quality.html">12.2. מדדים לטיב ההתאמה: שארים ו-χ²</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_3_nonlinear_models.html">12.3. מודל שאינו קו ישר: לינאריזציה ובדיקת התחזית</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_4_practice.html">12.4. תרגול מסכם</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../course/weeks/week_13.html">13. שבוע 13 — בקרת גרסאות עם Git</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -734,8 +731,8 @@ False
 <p><strong>שאלת חשיבה:</strong> אם נתון ש<code class="docutils literal notranslate"><span class="pre">a=False</span></code>, ולא ידוע הערך של b, מה יהיה הערך של <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">and</span> <span class="pre">b</span></code>?</p>
 <div class="cell tag_remove-input cfs-cell-11 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="cLOPOSOxCeOy" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#cLOPOSOxCeOy {
+<div class="output text_html"><div id="zRmYQccrJmRI" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#zRmYQccrJmRI {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -958,7 +955,7 @@ False
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionscLOPOSOxCeOy=[{"type": "many_choice", "answers": [{"answer": "True", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "False", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "\u05dc\u05d0 \u05e0\u05d9\u05ea\u05df \u05dc\u05d3\u05e2\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
+</style></div><script type="application/javascript">var questionszRmYQccrJmRI=[{"type": "many_choice", "answers": [{"answer": "True", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "False", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "\u05dc\u05d0 \u05e0\u05d9\u05ea\u05df \u05dc\u05d3\u05e2\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2020,8 +2017,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("cLOPOSOxCeOy")) {
-    show_questions(questionscLOPOSOxCeOy, cLOPOSOxCeOy);
+  if (document.getElementById("zRmYQccrJmRI")) {
+    show_questions(questionszRmYQccrJmRI, zRmYQccrJmRI);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2097,8 +2094,8 @@ False
 <p><strong>שאלת חשיבה:</strong> אם נתון ש<code class="docutils literal notranslate"><span class="pre">a=True</span></code>, ולא ידוע הערך של b, מה יהיה הערך של <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">or</span> <span class="pre">b</span></code>?</p>
 <div class="cell tag_remove-input cfs-cell-18 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="VVufkbnAbliF" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#VVufkbnAbliF {
+<div class="output text_html"><div id="TrJXWEBMKPvz" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#TrJXWEBMKPvz {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -2321,7 +2318,7 @@ False
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsVVufkbnAbliF=[{"type": "many_choice", "answers": [{"answer": "False", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "True", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "\u05dc\u05d0 \u05e0\u05d9\u05ea\u05df \u05dc\u05d3\u05e2\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
+</style></div><script type="application/javascript">var questionsTrJXWEBMKPvz=[{"type": "many_choice", "answers": [{"answer": "False", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "True", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "\u05dc\u05d0 \u05e0\u05d9\u05ea\u05df \u05dc\u05d3\u05e2\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -3383,8 +3380,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("VVufkbnAbliF")) {
-    show_questions(questionsVVufkbnAbliF, VVufkbnAbliF);
+  if (document.getElementById("TrJXWEBMKPvz")) {
+    show_questions(questionsTrJXWEBMKPvz, TrJXWEBMKPvz);
   } else {
     setTimeout(try_show, 200);
   }

@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/rtl.css?v=b04159b3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/cfs-widgets.css?v=80222981" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/cfs-widgets.css?v=52eab3f2" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -66,7 +66,7 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'course/weeks/week_9/9_2_axis_indexing';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../../../_static/cfs-widgets.js?v=3952af7e"></script>
+    <script src="../../../_static/cfs-widgets.js?v=a4efa170"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="9.3. reshape ו-transpose" href="9_3_reshape_transpose.html" />
@@ -350,14 +350,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../week_11/11_9_practice.html">11.9. תרגול</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../week_12.html">12. שבוע 12 — התאמה לנתונים</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../week_12/12_1_residuals_chi2.html">12.1. שאריות ו-χ²</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../week_12/12_2_best_parameter.html">12.2. הפרמטר הכי טוב</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../week_12/12_3_least_squares.html">12.3. ריבועים פחותים: מהנוסחה לקוד</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../week_12/12_4_log_scale_linearization.html">12.4. סקאלה לוגריתמית ולינאריזציה</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../week_12/12_5_full_figure.html">12.5. נתונים, התאמה ושאריות — הגרף המלא</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../week_12/12_6_reading_fit_code.html">12.6. קריאת קוד התאמה קיים</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../week_12/12_7_practice.html">12.7. תרגול מסכם</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_12.html">12. שבוע 12 — התאמה של מודל למדידות</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_12/12_1_line_fit.html">12.1. התאמה של קו ישר</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_12/12_2_fit_quality.html">12.2. מדדים לטיב ההתאמה: שארים ו-χ²</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_12/12_3_nonlinear_models.html">12.3. מודל שאינו קו ישר: לינאריזציה ובדיקת התחזית</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_12/12_4_practice.html">12.4. תרגול מסכם</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../week_13.html">13. שבוע 13 — בקרת גרסאות עם Git</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -737,8 +734,8 @@ all_x_coords.shape: (5, 60)
 </div>
 <div class="cell tag_remove-input cfs-cell-12 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="iVlCFejibzQu" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#iVlCFejibzQu {
+<div class="output text_html"><div id="aleFYPxSnmzJ" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#aleFYPxSnmzJ {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -961,7 +958,7 @@ all_x_coords.shape: (5, 60)
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsiVlCFejibzQu=[{"question": "\u05db\u05de\u05d4 \u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05d4 A?", "type": "multiple_choice", "answers": [{"answer": "3", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05d0\u05d7\u05d3 \u05d1\u05d5\u05d7\u05e8 \u05d0\u05ea \u05d4\u05e8\u05d9\u05e6\u05d4 \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4 \u05db\u05d5\u05dc\u05d4, 3 \u05e0\u05e7\u05d5\u05d3\u05d5\u05ea \u05d6\u05de\u05df."}, {"answer": "2", "correct": false, "feedback": "\u05dc\u05d0: 2 \u05de\u05e1\u05e4\u05e8\u05d9\u05dd, \u05d0\u05d7\u05d3 \u05dc\u05db\u05dc \u05e8\u05d9\u05e6\u05d4, \u05de\u05e7\u05d1\u05dc\u05d9\u05dd \u05db\u05e9\u05d1\u05d5\u05d7\u05e8\u05d9\u05dd \u05d6\u05de\u05df \u05d0\u05d7\u05d3, \u05db\u05de\u05d5 \u05d1\u05e9\u05d5\u05e8\u05d4 B."}, {"answer": "1", "correct": false, "feedback": "\u05dc\u05d0: \u05de\u05e1\u05e4\u05e8 \u05d1\u05d5\u05d3\u05d3 \u05d3\u05d5\u05e8\u05e9 \u05e9\u05e0\u05d9 \u05d0\u05d9\u05e0\u05d3\u05e7\u05e1\u05d9\u05dd, \u05e8\u05d9\u05e6\u05d4 \u05d5\u05d6\u05de\u05df."}, {"answer": "6", "correct": false, "feedback": "\u05dc\u05d0: 6 \u05d4\u05d5\u05d0 \u05de\u05e1\u05e4\u05e8 \u05d4\u05e2\u05e8\u05db\u05d9\u05dd \u05d1\u05db\u05dc \u05d4\u05de\u05e2\u05e8\u05da."}]}, {"question": "\u05db\u05de\u05d4 \u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05d4 B?", "type": "multiple_choice", "answers": [{"answer": "2", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05e0\u05e7\u05d5\u05d3\u05ea\u05d9\u05d9\u05dd \u05d1\u05e6\u05d9\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05e9\u05d5\u05de\u05e8\u05d5\u05ea \u05d0\u05ea \u05db\u05dc \u05d4\u05e8\u05d9\u05e6\u05d5\u05ea, \u05d5-2 \u05d1\u05d5\u05d7\u05e8 \u05d6\u05de\u05df \u05d0\u05d7\u05d3. \u05de\u05e7\u05d1\u05dc\u05d9\u05dd \u05d2\u05d5\u05d1\u05d4 \u05d0\u05d7\u05d3 \u05de\u05db\u05dc \u05e8\u05d9\u05e6\u05d4."}, {"answer": "3", "correct": false, "feedback": "\u05dc\u05d0: 3 \u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05de\u05e7\u05d1\u05dc\u05d9\u05dd \u05db\u05e9\u05d1\u05d5\u05d7\u05e8\u05d9\u05dd \u05e8\u05d9\u05e6\u05d4 \u05d0\u05d7\u05ea, \u05db\u05de\u05d5 \u05d1\u05e9\u05d5\u05e8\u05d4 A."}, {"answer": "1", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05e0\u05e7\u05d5\u05d3\u05ea\u05d9\u05d9\u05dd \u05e9\u05d5\u05de\u05e8\u05d5\u05ea \u05d0\u05ea \u05db\u05dc \u05d4\u05e8\u05d9\u05e6\u05d5\u05ea, \u05d5\u05dc\u05db\u05df \u05d9\u05e9 \u05d9\u05d5\u05ea\u05e8 \u05de\u05de\u05e1\u05e4\u05e8 \u05d0\u05d7\u05d3."}, {"answer": "6", "correct": false, "feedback": "\u05dc\u05d0: 6 \u05d4\u05d5\u05d0 \u05de\u05e1\u05e4\u05e8 \u05d4\u05e2\u05e8\u05db\u05d9\u05dd \u05d1\u05db\u05dc \u05d4\u05de\u05e2\u05e8\u05da."}]}];
+</style></div><script type="application/javascript">var questionsaleFYPxSnmzJ=[{"question": "\u05db\u05de\u05d4 \u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05d4 A?", "type": "multiple_choice", "answers": [{"answer": "3", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05d0\u05d7\u05d3 \u05d1\u05d5\u05d7\u05e8 \u05d0\u05ea \u05d4\u05e8\u05d9\u05e6\u05d4 \u05d4\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4 \u05db\u05d5\u05dc\u05d4, 3 \u05e0\u05e7\u05d5\u05d3\u05d5\u05ea \u05d6\u05de\u05df."}, {"answer": "2", "correct": false, "feedback": "\u05dc\u05d0: 2 \u05de\u05e1\u05e4\u05e8\u05d9\u05dd, \u05d0\u05d7\u05d3 \u05dc\u05db\u05dc \u05e8\u05d9\u05e6\u05d4, \u05de\u05e7\u05d1\u05dc\u05d9\u05dd \u05db\u05e9\u05d1\u05d5\u05d7\u05e8\u05d9\u05dd \u05d6\u05de\u05df \u05d0\u05d7\u05d3, \u05db\u05de\u05d5 \u05d1\u05e9\u05d5\u05e8\u05d4 B."}, {"answer": "1", "correct": false, "feedback": "\u05dc\u05d0: \u05de\u05e1\u05e4\u05e8 \u05d1\u05d5\u05d3\u05d3 \u05d3\u05d5\u05e8\u05e9 \u05e9\u05e0\u05d9 \u05d0\u05d9\u05e0\u05d3\u05e7\u05e1\u05d9\u05dd, \u05e8\u05d9\u05e6\u05d4 \u05d5\u05d6\u05de\u05df."}, {"answer": "6", "correct": false, "feedback": "\u05dc\u05d0: 6 \u05d4\u05d5\u05d0 \u05de\u05e1\u05e4\u05e8 \u05d4\u05e2\u05e8\u05db\u05d9\u05dd \u05d1\u05db\u05dc \u05d4\u05de\u05e2\u05e8\u05da."}]}, {"question": "\u05db\u05de\u05d4 \u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05d4 B?", "type": "multiple_choice", "answers": [{"answer": "2", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05e0\u05e7\u05d5\u05d3\u05ea\u05d9\u05d9\u05dd \u05d1\u05e6\u05d9\u05e8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05e9\u05d5\u05de\u05e8\u05d5\u05ea \u05d0\u05ea \u05db\u05dc \u05d4\u05e8\u05d9\u05e6\u05d5\u05ea, \u05d5-2 \u05d1\u05d5\u05d7\u05e8 \u05d6\u05de\u05df \u05d0\u05d7\u05d3. \u05de\u05e7\u05d1\u05dc\u05d9\u05dd \u05d2\u05d5\u05d1\u05d4 \u05d0\u05d7\u05d3 \u05de\u05db\u05dc \u05e8\u05d9\u05e6\u05d4."}, {"answer": "3", "correct": false, "feedback": "\u05dc\u05d0: 3 \u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05de\u05e7\u05d1\u05dc\u05d9\u05dd \u05db\u05e9\u05d1\u05d5\u05d7\u05e8\u05d9\u05dd \u05e8\u05d9\u05e6\u05d4 \u05d0\u05d7\u05ea, \u05db\u05de\u05d5 \u05d1\u05e9\u05d5\u05e8\u05d4 A."}, {"answer": "1", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05e0\u05e7\u05d5\u05d3\u05ea\u05d9\u05d9\u05dd \u05e9\u05d5\u05de\u05e8\u05d5\u05ea \u05d0\u05ea \u05db\u05dc \u05d4\u05e8\u05d9\u05e6\u05d5\u05ea, \u05d5\u05dc\u05db\u05df \u05d9\u05e9 \u05d9\u05d5\u05ea\u05e8 \u05de\u05de\u05e1\u05e4\u05e8 \u05d0\u05d7\u05d3."}, {"answer": "6", "correct": false, "feedback": "\u05dc\u05d0: 6 \u05d4\u05d5\u05d0 \u05de\u05e1\u05e4\u05e8 \u05d4\u05e2\u05e8\u05db\u05d9\u05dd \u05d1\u05db\u05dc \u05d4\u05de\u05e2\u05e8\u05da."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2023,8 +2020,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("iVlCFejibzQu")) {
-    show_questions(questionsiVlCFejibzQu, iVlCFejibzQu);
+  if (document.getElementById("aleFYPxSnmzJ")) {
+    show_questions(questionsaleFYPxSnmzJ, aleFYPxSnmzJ);
   } else {
     setTimeout(try_show, 200);
   }

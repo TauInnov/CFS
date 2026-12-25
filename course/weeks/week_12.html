@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>12. שבוע 12 — התאמה לנתונים &#8212; Computers For physics</title>
+    <title>12. שבוע 12 — התאמה של מודל למדידות &#8212; Computers For physics</title>
   
   
   
@@ -34,11 +34,11 @@
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/rtl.css?v=b04159b3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/cfs-widgets.css?v=80222981" />
+    <link rel="stylesheet" type="text/css" href="../../_static/cfs-widgets.css?v=52eab3f2" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -66,10 +66,10 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'course/weeks/week_12';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../../_static/cfs-widgets.js?v=3952af7e"></script>
+    <script src="../../_static/cfs-widgets.js?v=a4efa170"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="12.1. שאריות ו-χ²: מידת ההתאמה של המודל לנתונים" href="week_12/12_1_residuals_chi2.html" />
+    <link rel="next" title="12.1. התאמה של קו ישר" href="week_12/12_1_line_fit.html" />
     <link rel="prev" title="11.9. תרגול" href="week_11/11_9_practice.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -346,14 +346,11 @@
 <li class="toctree-l2"><a class="reference internal" href="week_11/11_9_practice.html">11.9. תרגול</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">12. שבוע 12 — התאמה לנתונים</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="week_12/12_1_residuals_chi2.html">12.1. שאריות ו-χ²</a></li>
-<li class="toctree-l2"><a class="reference internal" href="week_12/12_2_best_parameter.html">12.2. הפרמטר הכי טוב</a></li>
-<li class="toctree-l2"><a class="reference internal" href="week_12/12_3_least_squares.html">12.3. ריבועים פחותים: מהנוסחה לקוד</a></li>
-<li class="toctree-l2"><a class="reference internal" href="week_12/12_4_log_scale_linearization.html">12.4. סקאלה לוגריתמית ולינאריזציה</a></li>
-<li class="toctree-l2"><a class="reference internal" href="week_12/12_5_full_figure.html">12.5. נתונים, התאמה ושאריות — הגרף המלא</a></li>
-<li class="toctree-l2"><a class="reference internal" href="week_12/12_6_reading_fit_code.html">12.6. קריאת קוד התאמה קיים</a></li>
-<li class="toctree-l2"><a class="reference internal" href="week_12/12_7_practice.html">12.7. תרגול מסכם</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">12. שבוע 12 — התאמה של מודל למדידות</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="week_12/12_1_line_fit.html">12.1. התאמה של קו ישר</a></li>
+<li class="toctree-l2"><a class="reference internal" href="week_12/12_2_fit_quality.html">12.2. מדדים לטיב ההתאמה: שארים ו-χ²</a></li>
+<li class="toctree-l2"><a class="reference internal" href="week_12/12_3_nonlinear_models.html">12.3. מודל שאינו קו ישר: לינאריזציה ובדיקת התחזית</a></li>
+<li class="toctree-l2"><a class="reference internal" href="week_12/12_4_practice.html">12.4. תרגול מסכם</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="week_13.html">13. שבוע 13 — בקרת גרסאות עם Git</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -611,7 +608,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>שבוע 12 — התאמה לנתונים</h1>
+    <h1>שבוע 12 — התאמה של מודל למדידות</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -626,34 +623,30 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1><span class="section-number">12. </span>שבוע 12 — התאמה לנתונים<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<p>השבוע עונים על השאלה: האם המדידות תואמות את המודל, ומהם הפרמטרים שמתאימים להן הכי טוב? גם כאן הכלים הם תרגום של מבנים מוכרים:</p>
+<h1><span class="section-number">12. </span>שבוע 12 — התאמה של מודל למדידות<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>כמעט כל ניסוי מסתיים בהתאמה: מודל עם פרמטרים, שמשווים למדידות עם שגיאות. המושגים מוכרים מניתוח מדידות: קו מתאים, שארים, χ² ולינאריזציה. השבוע הם נכתבים בקוד, וכל אחד מהם בנוי מכלי שכבר נלמד:</p>
 <ol class="arabic simple">
-<li><p><strong>מציאת מקסימום ברשימה בלולאה</strong> (שבוע 4) ← מציאת הפרמטר הכי טוב (12.2).</p></li>
-<li><p><strong>סכומים</strong> ← χ² וריבועים פחותים (12.1, 12.3).</p></li>
+<li><p><strong>התאמה של קו ישר</strong> היא נוסחה של ממוצעים וסטיות מהממוצע, כמו בסעיף 9.7 (12.1).</p></li>
+<li><p><strong>χ²</strong> הוא סכום של ריבועי השארים, כל אחד ביחס לשגיאת המדידה שלו. הערך המיטבי של פרמטר הוא זה שנותן את ה-χ² הקטן ביותר, ומוצאים אותו בלולאה ששומרת את הטוב ביותר עד כה, כמו ‎<code class="docutils literal notranslate"><span class="pre">my_max</span></code>‎ משבוע 4 (12.2).</p></li>
+<li><p><strong>מודל שאינו קו ישר</strong> הופך לקו ישר בבחירה של משתנים, למשל בעזרת ‎<code class="docutils literal notranslate"><span class="pre">ln</span></code>‎. מודל נבדק גם על מדידות שלא שימשו להתאמה (12.3).</p></li>
 </ol>
-<p>הסימון בכל השבוע: ‎<code class="docutils literal notranslate"><span class="pre">a0</span></code>‎ לחיתוך, ‎<code class="docutils literal notranslate"><span class="pre">a1</span></code>‎ לשיפוע, ‎<code class="docutils literal notranslate"><span class="pre">dy</span></code>‎ לשגיאה של כל מדידה, ‎<code class="docutils literal notranslate"><span class="pre">chi2</span></code>‎ ל-χ², ו-‎<code class="docutils literal notranslate"><span class="pre">chi2_red</span></code>‎ ל-χ² המצומצם.</p>
+<p>בסעיף 10.4 נשארה שאלה פתוחה: איזה ערך של ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ מתאים למדידה, וכיצד אפשר לבחור אותו בלי לנחש. השבוע עונה עליה.</p>
 <p>בסוף השבוע תדעו:</p>
 <ul class="simple">
-<li><p>לחשב שאריות, χ² ו-χ² מצומצם לפי נוסחה נתונה</p></li>
-<li><p>למצוא את הפרמטר הכי טוב, קודם בלולאה ואחר כך עם מערך</p></li>
-<li><p>לכתוב את נוסחת הריבועים הפחותים בקוד</p></li>
-<li><p>לבחור סקאלה לוגריתמית, ולהפוך מודל מעריכי לישר (לינאריזציה)</p></li>
-<li><p>להרכיב גרף מלא של נתונים, התאמה ושאריות</p></li>
-<li><p>לקרוא קוד התאמה קיים ולהבין מה הוא מחשב</p></li>
+<li><p>להתאים קו ישר למדידות מנוסחה נתונה, ולהשתמש בו לתחזית</p></li>
+<li><p>לחשב שארים, χ² ו-χ² מצומצם</p></li>
+<li><p>למצוא את הערך המיטבי של פרמטר בסריקה של χ²</p></li>
+<li><p>להפוך מודל מעריכי לקו ישר, ולבדוק מודל על מדידות שלא שימשו להתאמה</p></li>
 </ul>
 <p><strong>Materials</strong></p>
 <ul class="simple">
-<li><p><a class="reference internal" href="week_12/12_1_residuals_chi2.html"><span class="doc">12.1 • שאריות ו-χ²</span></a></p></li>
-<li><p><a class="reference internal" href="week_12/12_2_best_parameter.html"><span class="doc">12.2 • הפרמטר הכי טוב</span></a></p></li>
-<li><p><a class="reference internal" href="week_12/12_3_least_squares.html"><span class="doc">12.3 • ריבועים פחותים: מהנוסחה לקוד</span></a></p></li>
-<li><p><a class="reference internal" href="week_12/12_4_log_scale_linearization.html"><span class="doc">12.4 • סקאלה לוגריתמית ולינאריזציה</span></a></p></li>
-<li><p><a class="reference internal" href="week_12/12_5_full_figure.html"><span class="doc">12.5 • נתונים, התאמה ושאריות — הגרף המלא</span></a></p></li>
-<li><p><a class="reference internal" href="week_12/12_6_reading_fit_code.html"><span class="doc">12.6 • קריאת קוד התאמה קיים</span></a></p></li>
-<li><p><a class="reference internal" href="week_12/12_7_practice.html"><span class="doc">12.7 • תרגול מסכם</span></a></p></li>
+<li><p>{doc}‎<code class="docutils literal notranslate"><span class="pre">12.1</span> <span class="pre">•</span> <span class="pre">התאמה</span> <span class="pre">של</span> <span class="pre">קו</span> <span class="pre">ישר</span> <span class="pre">&lt;../../course/weeks/week_12/12_1_line_fit&gt;</span></code>‎</p></li>
+<li><p>{doc}‎<code class="docutils literal notranslate"><span class="pre">12.2</span> <span class="pre">•</span> <span class="pre">מדדים</span> <span class="pre">לטיב</span> <span class="pre">ההתאמה:</span> <span class="pre">שארים</span> <span class="pre">ו-χ²</span> <span class="pre">&lt;../../course/weeks/week_12/12_2_fit_quality&gt;</span></code>‎</p></li>
+<li><p>{doc}‎<code class="docutils literal notranslate"><span class="pre">12.3</span> <span class="pre">•</span> <span class="pre">מודל</span> <span class="pre">שאינו</span> <span class="pre">קו</span> <span class="pre">ישר:</span> <span class="pre">לינאריזציה</span> <span class="pre">ובדיקת</span> <span class="pre">התחזית</span> <span class="pre">&lt;../../course/weeks/week_12/12_3_nonlinear_models&gt;</span></code>‎</p></li>
+<li><p>{doc}‎<code class="docutils literal notranslate"><span class="pre">12.4</span> <span class="pre">•</span> <span class="pre">תרגול</span> <span class="pre">מסכם</span> <span class="pre">&lt;../../course/weeks/week_12/12_4_practice&gt;</span></code>‎</p></li>
 </ul>
 <p><strong>קובץ נתונים</strong>
-‎<code class="docutils literal notranslate"><span class="pre">lab_measurements.csv</span></code>‎ — 40 מדידות (חמש זוויות, שמונה חזרות בכל זווית), ומשתמשים בו בכל תתי-הפרקים.</p>
+‏‎<code class="docutils literal notranslate"><span class="pre">lab_measurements.csv</span></code>‎: ‏40 זריקות, בחמש זוויות ושמונה זריקות בכל זווית (סעיפים 12.1 ו-12.2).</p>
 <div class="toctree-wrapper compound">
 </div>
 </section>
@@ -698,11 +691,11 @@
       </div>
     </a>
     <a class="right-next"
-       href="week_12/12_1_residuals_chi2.html"
+       href="week_12/12_1_line_fit.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">12.1. </span>שאריות ו-χ²: מידת ההתאמה של המודל לנתונים</p>
+        <p class="prev-next-title"><span class="section-number">12.1. </span>התאמה של קו ישר</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

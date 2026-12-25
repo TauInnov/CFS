@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/rtl.css?v=b04159b3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/cfs-widgets.css?v=17979eb6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/cfs-widgets.css?v=52eab3f2" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -64,7 +64,7 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'course/weeks/week_11/11_4_selection_filtering';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../../../_static/cfs-widgets.js?v=1032d84c"></script>
+    <script src="../../../_static/cfs-widgets.js?v=a4efa170"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="11.5. groupby: צמצום לפי קבוצה" href="11_5_groupby.html" />
@@ -348,14 +348,11 @@
 <li class="toctree-l2"><a class="reference internal" href="11_9_practice.html">11.9. תרגול</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../week_12.html">12. שבוע 12 — התאמה לנתונים</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../week_12/12_1_residuals_chi2.html">12.1. שאריות ו-χ²</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../week_12/12_2_best_parameter.html">12.2. הפרמטר הכי טוב</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../week_12/12_3_least_squares.html">12.3. ריבועים פחותים: מהנוסחה לקוד</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../week_12/12_4_log_scale_linearization.html">12.4. סקאלה לוגריתמית ולינאריזציה</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../week_12/12_5_full_figure.html">12.5. נתונים, התאמה ושאריות — הגרף המלא</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../week_12/12_6_reading_fit_code.html">12.6. קריאת קוד התאמה קיים</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../week_12/12_7_practice.html">12.7. תרגול מסכם</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_12.html">12. שבוע 12 — התאמה של מודל למדידות</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_12/12_1_line_fit.html">12.1. התאמה של קו ישר</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_12/12_2_fit_quality.html">12.2. מדדים לטיב ההתאמה: שארים ו-χ²</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_12/12_3_nonlinear_models.html">12.3. מודל שאינו קו ישר: לינאריזציה ובדיקת התחזית</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_12/12_4_practice.html">12.4. תרגול מסכם</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../week_13.html">13. שבוע 13 — בקרת גרסאות עם Git</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -765,7 +762,7 @@
 <div class="cell_output docutils container">
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">TypeError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="nn">File /home/claude/cfs-venv/lib/python3.13/site-packages/pandas/core/ops/array_ops.py:362,</span> in <span class="ni">na_logical_op</span><span class="nt">(x, y, op)</span>
+<span class="nn">File /home/claude/venv-cfs/lib/python3.13/site-packages/pandas/core/ops/array_ops.py:362,</span> in <span class="ni">na_logical_op</span><span class="nt">(x, y, op)</span>
 <span class="g g-Whitespace">    </span><span class="mi">353</span> <span class="k">try</span><span class="p">:</span>
 <span class="g g-Whitespace">    </span><span class="mi">354</span>     <span class="c1"># For exposition, write:</span>
 <span class="g g-Whitespace">    </span><span class="mi">355</span>     <span class="c1">#  yarr = isinstance(y, np.ndarray)</span>
@@ -774,7 +771,7 @@
 <span class="ne">--&gt; </span><span class="mi">362</span>     <span class="n">result</span> <span class="o">=</span> <span class="n">op</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
 <span class="g g-Whitespace">    </span><span class="mi">363</span> <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
 
-<span class="nn">File /home/claude/cfs-venv/lib/python3.13/site-packages/pandas/core/roperator.py:54,</span> in <span class="ni">rand_</span><span class="nt">(left, right)</span>
+<span class="nn">File /home/claude/venv-cfs/lib/python3.13/site-packages/pandas/core/roperator.py:54,</span> in <span class="ni">rand_</span><span class="nt">(left, right)</span>
 <span class="g g-Whitespace">     </span><span class="mi">53</span> <span class="k">def</span><span class="w"> </span><span class="nf">rand_</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">):</span>
 <span class="ne">---&gt; </span><span class="mi">54</span>     <span class="k">return</span> <span class="n">operator</span><span class="o">.</span><span class="n">and_</span><span class="p">(</span><span class="n">right</span><span class="p">,</span> <span class="n">left</span><span class="p">)</span>
 
@@ -783,7 +780,7 @@
 <span class="n">During</span> <span class="n">handling</span> <span class="n">of</span> <span class="n">the</span> <span class="n">above</span> <span class="n">exception</span><span class="p">,</span> <span class="n">another</span> <span class="n">exception</span> <span class="n">occurred</span><span class="p">:</span>
 
 <span class="ne">ValueError</span><span class="g g-Whitespace">                                </span>Traceback (most recent call last)
-<span class="nn">File /home/claude/cfs-venv/lib/python3.13/site-packages/pandas/core/ops/array_ops.py:376,</span> in <span class="ni">na_logical_op</span><span class="nt">(x, y, op)</span>
+<span class="nn">File /home/claude/venv-cfs/lib/python3.13/site-packages/pandas/core/ops/array_ops.py:376,</span> in <span class="ni">na_logical_op</span><span class="nt">(x, y, op)</span>
 <span class="g g-Whitespace">    </span><span class="mi">375</span> <span class="k">try</span><span class="p">:</span>
 <span class="ne">--&gt; </span><span class="mi">376</span>     <span class="n">result</span> <span class="o">=</span> <span class="n">libops</span><span class="o">.</span><span class="n">scalar_binop</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">op</span><span class="p">)</span>
 <span class="g g-Whitespace">    </span><span class="mi">377</span> <span class="k">except</span> <span class="p">(</span>
@@ -803,23 +800,23 @@
 <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
 <span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">bad</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"angle_deg"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">45</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"range_measured"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">]</span>   <span class="c1"># missing parentheses!</span>
 
-<span class="nn">File /home/claude/cfs-venv/lib/python3.13/site-packages/pandas/core/ops/common.py:76,</span> in <span class="ni">_unpack_zerodim_and_defer.&lt;locals&gt;.new_method</span><span class="nt">(self, other)</span>
+<span class="nn">File /home/claude/venv-cfs/lib/python3.13/site-packages/pandas/core/ops/common.py:76,</span> in <span class="ni">_unpack_zerodim_and_defer.&lt;locals&gt;.new_method</span><span class="nt">(self, other)</span>
 <span class="g g-Whitespace">     </span><span class="mi">72</span>             <span class="k">return</span> <span class="bp">NotImplemented</span>
 <span class="g g-Whitespace">     </span><span class="mi">74</span> <span class="n">other</span> <span class="o">=</span> <span class="n">item_from_zerodim</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
 <span class="ne">---&gt; </span><span class="mi">76</span> <span class="k">return</span> <span class="n">method</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">)</span>
 
-<span class="nn">File /home/claude/cfs-venv/lib/python3.13/site-packages/pandas/core/arraylike.py:74,</span> in <span class="ni">OpsMixin.__rand__</span><span class="nt">(self, other)</span>
+<span class="nn">File /home/claude/venv-cfs/lib/python3.13/site-packages/pandas/core/arraylike.py:74,</span> in <span class="ni">OpsMixin.__rand__</span><span class="nt">(self, other)</span>
 <span class="g g-Whitespace">     </span><span class="mi">72</span> <span class="nd">@unpack_zerodim_and_defer</span><span class="p">(</span><span class="s2">"__rand__"</span><span class="p">)</span>
 <span class="g g-Whitespace">     </span><span class="mi">73</span> <span class="k">def</span><span class="w"> </span><span class="fm">__rand__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
 <span class="ne">---&gt; </span><span class="mi">74</span>     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_logical_method</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">roperator</span><span class="o">.</span><span class="n">rand_</span><span class="p">)</span>
 
-<span class="nn">File /home/claude/cfs-venv/lib/python3.13/site-packages/pandas/core/series.py:6149,</span> in <span class="ni">Series._logical_method</span><span class="nt">(self, other, op)</span>
+<span class="nn">File /home/claude/venv-cfs/lib/python3.13/site-packages/pandas/core/series.py:6149,</span> in <span class="ni">Series._logical_method</span><span class="nt">(self, other, op)</span>
 <span class="g g-Whitespace">   </span><span class="mi">6146</span> <span class="n">lvalues</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_values</span>
 <span class="g g-Whitespace">   </span><span class="mi">6147</span> <span class="n">rvalues</span> <span class="o">=</span> <span class="n">extract_array</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">extract_numpy</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">extract_range</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="ne">-&gt; </span><span class="mi">6149</span> <span class="n">res_values</span> <span class="o">=</span> <span class="n">ops</span><span class="o">.</span><span class="n">logical_op</span><span class="p">(</span><span class="n">lvalues</span><span class="p">,</span> <span class="n">rvalues</span><span class="p">,</span> <span class="n">op</span><span class="p">)</span>
 <span class="g g-Whitespace">   </span><span class="mi">6150</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_construct_result</span><span class="p">(</span><span class="n">res_values</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">res_name</span><span class="p">)</span>
 
-<span class="nn">File /home/claude/cfs-venv/lib/python3.13/site-packages/pandas/core/ops/array_ops.py:454,</span> in <span class="ni">logical_op</span><span class="nt">(left, right, op)</span>
+<span class="nn">File /home/claude/venv-cfs/lib/python3.13/site-packages/pandas/core/ops/array_ops.py:454,</span> in <span class="ni">logical_op</span><span class="nt">(left, right, op)</span>
 <span class="g g-Whitespace">    </span><span class="mi">450</span> <span class="k">else</span><span class="p">:</span>
 <span class="g g-Whitespace">    </span><span class="mi">451</span>     <span class="c1"># i.e. scalar</span>
 <span class="g g-Whitespace">    </span><span class="mi">452</span>     <span class="n">is_other_int_dtype</span> <span class="o">=</span> <span class="n">lib</span><span class="o">.</span><span class="n">is_integer</span><span class="p">(</span><span class="n">rvalues</span><span class="p">)</span>
@@ -828,7 +825,7 @@
 <span class="g g-Whitespace">    </span><span class="mi">457</span> <span class="c1">#   integer dtypes.  Otherwise these are boolean ops</span>
 <span class="g g-Whitespace">    </span><span class="mi">458</span> <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">left</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">kind</span> <span class="ow">in</span> <span class="s2">"iu"</span> <span class="ow">and</span> <span class="n">is_other_int_dtype</span><span class="p">):</span>
 
-<span class="nn">File /home/claude/cfs-venv/lib/python3.13/site-packages/pandas/core/ops/array_ops.py:385,</span> in <span class="ni">na_logical_op</span><span class="nt">(x, y, op)</span>
+<span class="nn">File /home/claude/venv-cfs/lib/python3.13/site-packages/pandas/core/ops/array_ops.py:385,</span> in <span class="ni">na_logical_op</span><span class="nt">(x, y, op)</span>
 <span class="g g-Whitespace">    </span><span class="mi">377</span>         <span class="k">except</span> <span class="p">(</span>
 <span class="g g-Whitespace">    </span><span class="mi">378</span>             <span class="ne">TypeError</span><span class="p">,</span>
 <span class="g g-Whitespace">    </span><span class="mi">379</span>             <span class="ne">ValueError</span><span class="p">,</span>
@@ -955,8 +952,8 @@
 <h2><span class="section-number">11.4.4. </span>בדקו את עצמכם<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <div class="cell tag_remove-input cfs-cell-15 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="AeHVLWrGnImU" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#AeHVLWrGnImU {
+<div class="output text_html"><div id="MTshRvgHPMuI" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#MTshRvgHPMuI {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1179,7 +1176,7 @@
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsAeHVLWrGnImU=[{"question": "\u05de\u05d3\u05d5\u05e2 <code>df[df[\"angle_deg\"] == 45 and df[\"range_measured\"] > 30]</code> \u05e0\u05db\u05e9\u05dc?", "type": "multiple_choice", "answers": [{"answer": "\u05db\u05d9 angle_deg \u05dc\u05d0 \u05e7\u05d9\u05d9\u05dd \u05d1\u05d8\u05d1\u05dc\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05d1\u05e2\u05d9\u05d4 \u05d4\u05d9\u05d0 \u05dc\u05d0 \u05d1\u05e9\u05dd \u05d4\u05e2\u05de\u05d5\u05d3\u05d4."}, {"answer": "\u05db\u05d9 45 \u05d5-30 \u05e6\u05e8\u05d9\u05db\u05d9\u05dd \u05dc\u05d4\u05d9\u05d5\u05ea \u05de\u05d7\u05e8\u05d5\u05d6\u05d5\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df."}, {"answer": "\u05db\u05d9 \u05d0\u05d9 \u05d0\u05e4\u05e9\u05e8 \u05dc\u05d4\u05e9\u05d5\u05d5\u05ea \u05e2\u05de\u05d5\u05d3\u05d4 \u05dc\u05de\u05e1\u05e4\u05e8 \u05e2\u05dd ==", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05e9\u05d5\u05d5\u05d0\u05d4 \u05e2\u05dd == \u05e2\u05dc \u05e2\u05de\u05d5\u05d3\u05d4 \u05e2\u05d5\u05d1\u05d3\u05ea \u05de\u05e6\u05d5\u05d9\u05df \u05d5\u05de\u05d7\u05d6\u05d9\u05e8\u05d4 \u05de\u05e1\u05db\u05d4 \u05d1\u05d5\u05dc\u05d9\u05d0\u05e0\u05d9\u05ea; \u05d4\u05d1\u05e2\u05d9\u05d4 \u05d4\u05d9\u05d0 \u05e8\u05e7 \u05d1-and."}, {"answer": "\u05db\u05d9 and \u05dc\u05d0 \u05e2\u05d5\u05d1\u05d3 \u05e2\u05dc Series \u05e9\u05dc\u05de\u05d9\u05dd \u05d1-pandas; \u05e6\u05e8\u05d9\u05da & \u05e2\u05dd \u05e1\u05d5\u05d2\u05e8\u05d9\u05d9\u05dd \u05e1\u05d1\u05d9\u05d1 \u05db\u05dc \u05ea\u05e0\u05d0\u05d9", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}]}];
+</style></div><script type="application/javascript">var questionsMTshRvgHPMuI=[{"question": "\u05de\u05d3\u05d5\u05e2 <code>df[df[\"angle_deg\"] == 45 and df[\"range_measured\"] > 30]</code> \u05e0\u05db\u05e9\u05dc?", "type": "multiple_choice", "answers": [{"answer": "\u05db\u05d9 angle_deg \u05dc\u05d0 \u05e7\u05d9\u05d9\u05dd \u05d1\u05d8\u05d1\u05dc\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05d1\u05e2\u05d9\u05d4 \u05d4\u05d9\u05d0 \u05dc\u05d0 \u05d1\u05e9\u05dd \u05d4\u05e2\u05de\u05d5\u05d3\u05d4."}, {"answer": "\u05db\u05d9 45 \u05d5-30 \u05e6\u05e8\u05d9\u05db\u05d9\u05dd \u05dc\u05d4\u05d9\u05d5\u05ea \u05de\u05d7\u05e8\u05d5\u05d6\u05d5\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df."}, {"answer": "\u05db\u05d9 \u05d0\u05d9 \u05d0\u05e4\u05e9\u05e8 \u05dc\u05d4\u05e9\u05d5\u05d5\u05ea \u05e2\u05de\u05d5\u05d3\u05d4 \u05dc\u05de\u05e1\u05e4\u05e8 \u05e2\u05dd ==", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d4\u05e9\u05d5\u05d5\u05d0\u05d4 \u05e2\u05dd == \u05e2\u05dc \u05e2\u05de\u05d5\u05d3\u05d4 \u05e2\u05d5\u05d1\u05d3\u05ea \u05de\u05e6\u05d5\u05d9\u05df \u05d5\u05de\u05d7\u05d6\u05d9\u05e8\u05d4 \u05de\u05e1\u05db\u05d4 \u05d1\u05d5\u05dc\u05d9\u05d0\u05e0\u05d9\u05ea; \u05d4\u05d1\u05e2\u05d9\u05d4 \u05d4\u05d9\u05d0 \u05e8\u05e7 \u05d1-and."}, {"answer": "\u05db\u05d9 and \u05dc\u05d0 \u05e2\u05d5\u05d1\u05d3 \u05e2\u05dc Series \u05e9\u05dc\u05de\u05d9\u05dd \u05d1-pandas; \u05e6\u05e8\u05d9\u05da & \u05e2\u05dd \u05e1\u05d5\u05d2\u05e8\u05d9\u05d9\u05dd \u05e1\u05d1\u05d9\u05d1 \u05db\u05dc \u05ea\u05e0\u05d0\u05d9", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2241,8 +2238,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("AeHVLWrGnImU")) {
-    show_questions(questionsAeHVLWrGnImU, AeHVLWrGnImU);
+  if (document.getElementById("MTshRvgHPMuI")) {
+    show_questions(questionsMTshRvgHPMuI, MTshRvgHPMuI);
   } else {
     setTimeout(try_show, 200);
   }

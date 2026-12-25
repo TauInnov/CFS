@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/rtl.css?v=b04159b3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/cfs-widgets.css?v=80222981" />
+    <link rel="stylesheet" type="text/css" href="../../_static/cfs-widgets.css?v=52eab3f2" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -64,7 +64,7 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'vendor/virtual-pyprog/1_3_strings';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../../_static/cfs-widgets.js?v=3952af7e"></script>
+    <script src="../../_static/cfs-widgets.js?v=a4efa170"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.9. המרות בין טיפוסים" href="1_4_conversion.html" />
@@ -348,14 +348,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_11/11_9_practice.html">11.9. תרגול</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../course/weeks/week_12.html">12. שבוע 12 — התאמה לנתונים</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_1_residuals_chi2.html">12.1. שאריות ו-χ²</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_2_best_parameter.html">12.2. הפרמטר הכי טוב</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_3_least_squares.html">12.3. ריבועים פחותים: מהנוסחה לקוד</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_4_log_scale_linearization.html">12.4. סקאלה לוגריתמית ולינאריזציה</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_5_full_figure.html">12.5. נתונים, התאמה ושאריות — הגרף המלא</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_6_reading_fit_code.html">12.6. קריאת קוד התאמה קיים</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_7_practice.html">12.7. תרגול מסכם</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../course/weeks/week_12.html">12. שבוע 12 — התאמה של מודל למדידות</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_1_line_fit.html">12.1. התאמה של קו ישר</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_2_fit_quality.html">12.2. מדדים לטיב ההתאמה: שארים ו-χ²</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_3_nonlinear_models.html">12.3. מודל שאינו קו ישר: לינאריזציה ובדיקת התחזית</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../course/weeks/week_12/12_4_practice.html">12.4. תרגול מסכם</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../course/weeks/week_13.html">13. שבוע 13 — בקרת גרסאות עם Git</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -787,8 +784,8 @@
 </div>
 <div class="cell tag_remove-input cfs-cell-20 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="MNvigHRbAzHc" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#MNvigHRbAzHc {
+<div class="output text_html"><div id="XIrYMPkHeBMT" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#XIrYMPkHeBMT {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1011,7 +1008,7 @@
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsMNvigHRbAzHc=[{"type": "many_choice", "answers": [{"answer": "ab", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "abab", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "2", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "\u05de\u05d7\u05e8\u05d5\u05d6\u05ea \u05e8\u05d9\u05e7\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
+</style></div><script type="application/javascript">var questionsXIrYMPkHeBMT=[{"type": "many_choice", "answers": [{"answer": "ab", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "abab", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "2", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "\u05de\u05d7\u05e8\u05d5\u05d6\u05ea \u05e8\u05d9\u05e7\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2073,8 +2070,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("MNvigHRbAzHc")) {
-    show_questions(questionsMNvigHRbAzHc, MNvigHRbAzHc);
+  if (document.getElementById("XIrYMPkHeBMT")) {
+    show_questions(questionsXIrYMPkHeBMT, XIrYMPkHeBMT);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2361,8 +2358,8 @@ llo
 </ul>
 <div class="cell tag_remove-input cfs-cell-57 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="pyZwLKSVgbaL" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#pyZwLKSVgbaL {
+<div class="output text_html"><div id="adEaKgEbAmjK" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#adEaKgEbAmjK {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -2585,7 +2582,7 @@ llo
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionspyZwLKSVgbaL=[{"question": "\u05e1\u05de\u05e0\u05d5 \u05de\u05d1\u05d9\u05df \u05d4\u05d1\u05d9\u05d8\u05d5\u05d9\u05d9\u05dd \u05d4\u05d1\u05d0\u05d9\u05dd \u05e4\u05dc\u05d9\u05e0\u05d3\u05e8\u05d5\u05de\u05d9\u05dd \u05de\u05d5\u05e9\u05dc\u05de\u05d9\u05dd \u05d1\u05dc\u05d1\u05d3.", "type": "many_choice", "answers": [{"answer": "azaz", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "qwerty", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "sator arepo tenet opera rotas", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "racecar", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}]}];
+</style></div><script type="application/javascript">var questionsadEaKgEbAmjK=[{"question": "\u05e1\u05de\u05e0\u05d5 \u05de\u05d1\u05d9\u05df \u05d4\u05d1\u05d9\u05d8\u05d5\u05d9\u05d9\u05dd \u05d4\u05d1\u05d0\u05d9\u05dd \u05e4\u05dc\u05d9\u05e0\u05d3\u05e8\u05d5\u05de\u05d9\u05dd \u05de\u05d5\u05e9\u05dc\u05de\u05d9\u05dd \u05d1\u05dc\u05d1\u05d3.", "type": "many_choice", "answers": [{"answer": "azaz", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "qwerty", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "sator arepo tenet opera rotas", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "racecar", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -3647,8 +3644,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("pyZwLKSVgbaL")) {
-    show_questions(questionspyZwLKSVgbaL, pyZwLKSVgbaL);
+  if (document.getElementById("adEaKgEbAmjK")) {
+    show_questions(questionsadEaKgEbAmjK, adEaKgEbAmjK);
   } else {
     setTimeout(try_show, 200);
   }
@@ -3944,8 +3941,8 @@ False
 <p><strong>בחנו את עצמכם:</strong></p>
 <div class="cell tag_remove-input cfs-cell-99 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="USHlRjZUBDvn" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#USHlRjZUBDvn {
+<div class="output text_html"><div id="pdHzOJyxoony" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#pdHzOJyxoony {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -4168,7 +4165,7 @@ False
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsUSHlRjZUBDvn=[{"question": "\u05d0\u05d9\u05d6\u05d5 \u05de\u05d7\u05e8\u05d5\u05d6\u05ea \u05d9\u05d5\u05ea\u05e8 \u05d2\u05d3\u05d5\u05dc\u05d4?", "type": "many_choice", "answers": [{"answer": "'a'", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "'c'", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}]}];
+</style></div><script type="application/javascript">var questionspdHzOJyxoony=[{"question": "\u05d0\u05d9\u05d6\u05d5 \u05de\u05d7\u05e8\u05d5\u05d6\u05ea \u05d9\u05d5\u05ea\u05e8 \u05d2\u05d3\u05d5\u05dc\u05d4?", "type": "many_choice", "answers": [{"answer": "'a'", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "'c'", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -5230,8 +5227,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("USHlRjZUBDvn")) {
-    show_questions(questionsUSHlRjZUBDvn, USHlRjZUBDvn);
+  if (document.getElementById("pdHzOJyxoony")) {
+    show_questions(questionspdHzOJyxoony, pdHzOJyxoony);
   } else {
     setTimeout(try_show, 200);
   }
@@ -5245,8 +5242,8 @@ function try_show() {
 </div>
 <div class="cell tag_remove-input cfs-cell-100 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="ZGwPSIYYBWrh" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#ZGwPSIYYBWrh {
+<div class="output text_html"><div id="PJTiXvuOEAHZ" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#PJTiXvuOEAHZ {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -5469,7 +5466,7 @@ function try_show() {
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsZGwPSIYYBWrh=[{"question": "\u05d0\u05d9\u05d6\u05d5 \u05de\u05d7\u05e8\u05d5\u05d6\u05ea \u05d9\u05d5\u05ea\u05e8 \u05d2\u05d3\u05d5\u05dc\u05d4?", "type": "many_choice", "answers": [{"answer": "'A'", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "'a'", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}]}];
+</style></div><script type="application/javascript">var questionsPJTiXvuOEAHZ=[{"question": "\u05d0\u05d9\u05d6\u05d5 \u05de\u05d7\u05e8\u05d5\u05d6\u05ea \u05d9\u05d5\u05ea\u05e8 \u05d2\u05d3\u05d5\u05dc\u05d4?", "type": "many_choice", "answers": [{"answer": "'A'", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "'a'", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -6531,8 +6528,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("ZGwPSIYYBWrh")) {
-    show_questions(questionsZGwPSIYYBWrh, ZGwPSIYYBWrh);
+  if (document.getElementById("PJTiXvuOEAHZ")) {
+    show_questions(questionsPJTiXvuOEAHZ, PJTiXvuOEAHZ);
   } else {
     setTimeout(try_show, 200);
   }
@@ -6546,8 +6543,8 @@ function try_show() {
 </div>
 <div class="cell tag_remove-input cfs-cell-101 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="DsGQFhzRLemY" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#DsGQFhzRLemY {
+<div class="output text_html"><div id="mkqlwEeyMDRq" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#mkqlwEeyMDRq {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -6770,7 +6767,7 @@ function try_show() {
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsDsGQFhzRLemY=[{"question": "\u05de\u05d4 \u05d9\u05d9\u05ea\u05df \u05d4\u05d1\u05d9\u05d8\u05d5\u05d9 '*'<'+'?", "type": "many_choice", "answers": [{"answer": "True", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "False", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
+</style></div><script type="application/javascript">var questionsmkqlwEeyMDRq=[{"question": "\u05de\u05d4 \u05d9\u05d9\u05ea\u05df \u05d4\u05d1\u05d9\u05d8\u05d5\u05d9 '*'<'+'?", "type": "many_choice", "answers": [{"answer": "True", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "False", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -7832,8 +7829,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("DsGQFhzRLemY")) {
-    show_questions(questionsDsGQFhzRLemY, DsGQFhzRLemY);
+  if (document.getElementById("mkqlwEeyMDRq")) {
+    show_questions(questionsmkqlwEeyMDRq, mkqlwEeyMDRq);
   } else {
     setTimeout(try_show, 200);
   }
@@ -7848,8 +7845,8 @@ function try_show() {
 <p>באופן דומה לחיפוש במילון: אם התו הראשון זהה, אז נבצע את ההשוואה לפי התו השני.</p>
 <div class="cell tag_remove-input cfs-cell-103 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="tdsEmIUWFpah" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#tdsEmIUWFpah {
+<div class="output text_html"><div id="kbDoTTEWgNBR" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#kbDoTTEWgNBR {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -8072,7 +8069,7 @@ function try_show() {
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionstdsEmIUWFpah=[{"question": "\u05de\u05d4 \u05d9\u05d9\u05ea\u05df \u05d4\u05d1\u05d9\u05d8\u05d5\u05d9 'Air'<'Apple' ?", "type": "many_choice", "answers": [{"answer": "True", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "False", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
+</style></div><script type="application/javascript">var questionskbDoTTEWgNBR=[{"question": "\u05de\u05d4 \u05d9\u05d9\u05ea\u05df \u05d4\u05d1\u05d9\u05d8\u05d5\u05d9 'Air'<'Apple' ?", "type": "many_choice", "answers": [{"answer": "True", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}, {"answer": "False", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -9134,8 +9131,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("tdsEmIUWFpah")) {
-    show_questions(questionstdsEmIUWFpah, tdsEmIUWFpah);
+  if (document.getElementById("kbDoTTEWgNBR")) {
+    show_questions(questionskbDoTTEWgNBR, kbDoTTEWgNBR);
   } else {
     setTimeout(try_show, 200);
   }
@@ -9150,8 +9147,8 @@ function try_show() {
 <p>לבסוף, אם הגענו לסוף המחרוזת בלי שמצאנו תו שונה, אז המחרוזת הקצרה יותר היא הקטנה.</p>
 <div class="cell tag_remove-input cfs-cell-105 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="AHkCeJJeNYhK" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#AHkCeJJeNYhK {
+<div class="output text_html"><div id="TLpGbinngWek" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#TLpGbinngWek {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -9374,7 +9371,7 @@ function try_show() {
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsAHkCeJJeNYhK=[{"question": "\u05de\u05d4 \u05d9\u05d9\u05ea\u05df \u05d4\u05d1\u05d9\u05d8\u05d5\u05d9 'Hello'>'Hello world' ?", "type": "many_choice", "answers": [{"answer": "True", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "False", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}]}];
+</style></div><script type="application/javascript">var questionsTLpGbinngWek=[{"question": "\u05de\u05d4 \u05d9\u05d9\u05ea\u05df \u05d4\u05d1\u05d9\u05d8\u05d5\u05d9 'Hello'>'Hello world' ?", "type": "many_choice", "answers": [{"answer": "True", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df"}, {"answer": "False", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df!"}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -10436,8 +10433,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("AHkCeJJeNYhK")) {
-    show_questions(questionsAHkCeJJeNYhK, AHkCeJJeNYhK);
+  if (document.getElementById("TLpGbinngWek")) {
+    show_questions(questionsTLpGbinngWek, TLpGbinngWek);
   } else {
     setTimeout(try_show, 200);
   }

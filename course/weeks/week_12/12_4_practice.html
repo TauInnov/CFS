@@ -1,0 +1,980 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>12.4. תרגול מסכם &#8212; Computers For physics</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/rtl.css?v=b04159b3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/cfs-widgets.css?v=52eab3f2" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'לחצו להצגה';</script>
+    <script>let toggleHintHide = 'לחצו להסתרה';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'course/weeks/week_12/12_4_practice';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/cfs-widgets.js?v=a4efa170"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="13. שבוע 13 — בקרת גרסאות עם Git" href="../week_13.html" />
+    <link rel="prev" title="12.3. מודל שאינו קו ישר: לינאריזציה ובדיקת התחזית" href="12_3_nonlinear_models.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/tau.png" class="logo__image only-light" alt="Computers For physics - Home"/>
+    <img src="../../../_static/tau.png" class="logo__image only-dark pst-js-only" alt="Computers For physics - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../intro.html">
+                    ברוכים הבאים לקורס מחשבים לפיסיקאים
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">מידע כללי</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../0_intro.html">מנהלות</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../python_install.html">הרצת פייתון</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">שבועות הלמידה</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_1.html">1. שבוע 1 — טיפוסים</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/0_0_objectives.html">1.1. מבוא</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/0_1_hardware-to-software.html">1.2. חומרה, תוכנה והשיטה הבינארית</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/0_2_python.html">1.3. שפת התכנות פייתון</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/0_3_variables-and-assignments.html">1.4. משתנים והשמות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/1_0_intro_types.html">1.5. מבוא לטיפוסים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/1_1_numerical_types.html">1.6. טיפוסים נומריים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/1_2_booleans.html">1.7. משתנים בוליאניים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/1_3_strings.html">1.8. מחרוזות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/1_4_conversion.html">1.9. המרות בין טיפוסים</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_2.html">2. שבוע 2 — תנאים ופונקציות</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/2_0_intro-conditions.html">2.1. מבוא לתנאים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/2_1_if-else-statements.html">2.2. פקודות if ו־else</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/2_2_nested-ifs.html">2.3. תנאים מקוננים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/2_3_elif.html">2.4. elif ותנאים מרובים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/2_4_logical-operators-in-ifs.html">2.5. אופרטורים לוגיים בתנאים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_0_intro-functions.html">2.6. מבוא לפונקציות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_1_builtin-functions.html">2.7. פונקציות מובנות בפייתון</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_2_building-functions.html">2.8. בניית פונקציות משלכם</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_3_formal-and-actual-variables.html">2.9. פרמטרים וארגומנטים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_4_advanced-examples.html">2.10. דוגמאות מתקדמות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_5_caller-callee.html">2.11. קריאה הדדית בין פונקציות</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_3.html">3. שבוע 3 — רשימות</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_0_intro-list.html">3.1. מבוא לרשימות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_1_list-operators-indices.html">3.2. אופרטורים ואינדקסים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_2_built-in-functions-in-list.html">3.3. פונקציות מובנות לרשימות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_3_list-methods.html">3.4. מתודות של רשימות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_4_nested_lists.html">3.5. רשימות מקוננות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_5_list-examples.html">3.6. תרגול מסכם: רשימות</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_4.html">4. שבוע 4 — לולאות וזרימת בקרה</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/5_0_intro-loops.html">4.1. מבוא ללולאות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/6_0_for_loops.html">4.2. לולאות for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/6_1_ranges-and-for.html">4.3. range ולולאות for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/6_2_for-examples.html">4.4. תרגול מסכם: לולאות for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/6_3_for-summary.html">4.5. סיכום לולאות for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/7_0_while_loops.html">4.6. לולאות while</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/7_1_while-examples.html">4.7. תרגול מסכם: לולאות while</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/8_0_while_vs_for.html">4.8. while לעומת for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/8_1_break_and_continue.html">4.9. break ו־continue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/8_2_nested_loops.html">4.10. לולאות מקוננות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/8_3_list-comprehensions.html">4.11. List Comprehensions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_5.html">5. שבוע 5 — זיכרון ופונקציות מתקדמות</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/10_0_mutable-vs-immutable.html">5.1. Mutable vs Immutable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/10_1_memory-in-functions.html">5.2. זיכרון והתנהגות בפונקציות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/11_0_advanced_function_usage.html">5.3. שימושים מתקדמים בפונקציות</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_6.html">6. שבוע 6 — מבני נתונים וקריאה וכתיבה של מידע</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/12_0_data_structures.html">6.1. מבני נתונים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/12_1_tuples.html">6.2. טאפלים (tuple)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/12_2_dicts.html">6.3. מילונים (dict)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/13_0_string-formats.html">6.4. עיצוב מחרוזות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/13_1_files.html">6.5. קריאה וכתיבה לקבצים</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_7.html">7. שבוע 7 — NumPy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_1_vectorization.html">7.1. מרשימה למערך: וקטוריזציה</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_2_creating_arrays.html">7.2. יצירת מערכים: array, zeros, ones, arange, linspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_3_array_properties.html">7.3. תכונות מערך: shape, ndim, size, dtype וטיפוסים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_4_indexing_slicing.html">7.4. אינדוקס ופריסה בציר אחד</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_5_views_vs_copies.html">7.5. views מול copies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_7_arithmetic_ufuncs.html">7.6. פעולות חשבון על מערכים: איבר-איבר, פונקציות מתמטיות וסקלר מול מערך</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_8_boolean_masks.html">7.7. השוואות ומסכות בוליאניות, where, any, all</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_9_scipy_constants.html">7.8. קבועים פיזיקליים ויחידות (scipy.constants)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_10_common_bugs.html">7.9. מנוסחה לקוד: תהליך התרגום ושגיאות נפוצות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_11_exam_practice.html">7.10. תרגול מסכם</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_8.html">8. שבוע 8 — Matplotlib</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_1_figure_axes.html">8.1. figure ו-axes — המודל המנטלי</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_2_plot_scatter.html">8.2. plot ו-scatter: קווים, נקודות וסגנון</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_3_axes_labels_units.html">8.3. צירים, תוויות ויחידות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_4_legend_ticks_text.html">8.4. תיוג הגרף: legend, גבולות וסימוני ציר, טקסט וחצים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_5_multiple_curves.html">8.5. עקומות מרובות באותו גרף</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_6_subplots.html">8.6. subplots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_8_histogram.html">8.7. היסטוגרמה: bins, density</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_9_errorbar.html">8.8. errorbar — נקודות עם שגיאות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_10_savefig.html">8.9. שמירה לדוח: savefig, dpi, פורמט</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_11_practice.html">8.10. תרגול מסכם</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_9.html">9. שבוע 9 — צירים: מערכים רב-ממדיים</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_1_multidim_arrays.html">9.1. מבנה נתונים רב-ממדי: דו-ממד ותלת-ממד</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_2_axis_indexing.html">9.2. פריסה לפי צירים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_3_reshape_transpose.html">9.3. reshape ו-transpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_4_concatenate.html">9.4. concatenate — לאחד ריצות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_5_broadcasting_none.html">9.5. התאמת צירים: broadcasting והוספת ציר עם None</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_6_axis_reductions.html">9.6. צמצום לפי ציר</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_7_repeated_measurements.html">9.7. מדידות חוזרות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_8_practice.html">9.8. תרגול מסכם</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_10.html">10. שבוע 10 — סדרות עיתיות: מדידה, קצב שינוי ותחזית</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_10/10_1_measured_series.html">10.1. סדרה מדודה: קצב שינוי ואירועים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_10/10_2_accumulation.html">10.2. צבירה בזמן: cumsum ו-trapezoid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_10/10_3_update_loop.html">10.3. סדרה מחושבת: משוואת התנועה כלולאת עדכון</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_10/10_4_practice.html">10.4. תרגול מסכם</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_11.html">11. שבוע 11 — pandas</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_1_why_pandas.html">11.1. הצורך ב-pandas: טבלה מול מערך</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_2_dataframe_series.html">11.2. DataFrame ו-Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_3_read_csv.html">11.3. read_csv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_4_selection_filtering.html">11.4. בחירה, סינון, מיון וערכים חסרים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_5_groupby.html">11.5. groupby: צמצום לפי קבוצה</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_6_describe.html">11.6. describe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_7_to_numpy.html">11.7. מעבר ל-NumPy: to_numpy()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_8_reading_agent_code.html">11.8. קריאת קוד pandas שכתב סוכן AI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_9_practice.html">11.9. תרגול</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../week_12.html">12. שבוע 12 — התאמה של מודל למדידות</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="12_1_line_fit.html">12.1. התאמה של קו ישר</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12_2_fit_quality.html">12.2. מדדים לטיב ההתאמה: שארים ו-χ²</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12_3_nonlinear_models.html">12.3. מודל שאינו קו ישר: לינאריזציה ובדיקת התחזית</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">12.4. תרגול מסכם</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_13.html">13. שבוע 13 — בקרת גרסאות עם Git</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_13/13_1_init_add_commit.html">13.1. בקרת גרסאות: git init, add, commit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_13/13_2_log_diff_status.html">13.2. לקרוא את ההיסטוריה: git log, diff, status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_13/13_3_github_remote.html">13.3. GitHub: remote, clone, push, pull</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_13/13_4_branch_merge.html">13.4. branch ו-merge conflict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_13/13_5_practice.html">13.5. תרגול מסכם</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/TauInnov/CFS/main?urlpath=lab/tree/course/weeks/week_12/12_4_practice.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Binder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Binder logo" src="../../../_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/TauInnov/CFS/blob/main/course/weeks/week_12/12_4_practice.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="initThebeSBT()"
+  class="btn btn-sm btn-launch-thebe dropdown-item"
+  title="Launch Thebe"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-play"></i>
+  </span>
+<span class="btn__text-container">Live Code</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/TauInnov/CFS" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/TauInnov/CFS/issues/new?title=Issue%20on%20page%20%2Fcourse/weeks/week_12/12_4_practice.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/course/weeks/week_12/12_4_practice.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>תרגול מסכם</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">12.4.1. פריט 1: מה יודפס</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">12.4.2. פריט 2: באגים בסקריפט התאמה</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">12.4.3. פריט 3: שאלה מלאה</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="id1">
+<h1><span class="section-number">12.4. </span>תרגול מסכם<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>בעמוד שלושה פריטים: הבנה של קוד התאמה, באגים בסקריפט התאמה, ושאלה מלאה שמתחילה בתיאור פיזיקלי ומסתיימת בקוד. את כל החישובים אפשר לעשות בראש. ענו על כל פריט לפני שפותחים את הפתרון.</p>
+<section id="id2">
+<h2><span class="section-number">12.4.1. </span>פריט 1: מה יודפס<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>בטבלה הקטנה שש זריקות, שתיים בכל אחת משלוש זוויות. <strong>בלי להריץ</strong>, כתבו מה תדפיס כל אחת משורות ההדפסה A עד D, בדיוק כפי שהיא מודפסת.</p>
+<div class="cell tag_remove-output cfs-cell-1 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">runs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"angle_deg"</span><span class="p">:</span> <span class="p">[</span><span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">75</span><span class="p">],</span>
+    <span class="s2">"range_m"</span><span class="p">:</span> <span class="p">[</span><span class="mf">19.0</span><span class="p">,</span> <span class="mf">21.0</span><span class="p">,</span> <span class="mf">39.0</span><span class="p">,</span> <span class="mf">41.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">,</span> <span class="mf">22.0</span><span class="p">],</span>
+<span class="p">})</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">runs</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"angle_deg"</span><span class="p">)[</span><span class="s2">"range_m"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>                                  <span class="c1"># line A</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>             <span class="c1"># sin(2*theta) for 15, 45 and 75 degrees</span>
+<span class="n">resid</span> <span class="o">=</span> <span class="n">y</span> <span class="o">-</span> <span class="mi">40</span> <span class="o">*</span> <span class="n">x</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">resid</span><span class="p">)</span>                              <span class="c1"># line B</span>
+
+<span class="n">c</span> <span class="o">=</span> <span class="p">((</span><span class="n">resid</span> <span class="o">/</span> <span class="mf">0.5</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>                                  <span class="c1"># line C</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">c</span> <span class="o">/</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>                   <span class="c1"># line D</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="dropdown tip admonition">
+<p class="admonition-title">פתרון</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[20. 40. 21.]
+[0. 0. 1.]
+4.0
+2.0
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>A:</strong> ‎<code class="docutils literal notranslate"><span class="pre">groupby</span></code>‎ מצמצם כל זווית לממוצע של שתי הזריקות שלה: 20, 40 ו-21, לפי סדר הזוויות.</p></li>
+<li><p><strong>B:</strong> ערכי המודל הם ‎<code class="docutils literal notranslate"><span class="pre">40</span> <span class="pre">*</span> <span class="pre">x</span></code>‎, כלומר 20, 40 ו-20, והשארים הם ההפרשים מהמדידות.</p></li>
+<li><p><strong>C:</strong> חלקי השגיאה 0.5 השארים הם 0, 0 ו-2, וסכום הריבועים הוא 4.</p></li>
+<li><p><strong>D:</strong> שלוש נקודות ופרמטר אחד, ולכן מספר דרגות החופש הוא 2.</p></li>
+</ul>
+</div>
+</section>
+<section id="id3">
+<h2><span class="section-number">12.4.2. </span>פריט 2: באגים בסקריפט התאמה<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>הסקריפט הבא מתאים קו ישר לארבע מדידות ומדפיס את החיתוך, את השיפוע ואת χ² המצומצם. שני הפרמטרים שמורים במערך אחד, ‎<code class="docutils literal notranslate"><span class="pre">A</span></code>‎: ‎<code class="docutils literal notranslate"><span class="pre">A[0]</span></code>‎ הוא החיתוך ו-‎<code class="docutils literal notranslate"><span class="pre">A[1]</span></code>‎ הוא השיפוע. בסקריפט שלושה באגים.</p>
+<p>הקוד, כפי שקיבלתם אותו:</p>
+<div class="cell tag_raises-exception tag_remove-output cfs-cell-4 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fit_line</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="n">x_bar</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">y_bar</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">a1</span> <span class="o">=</span> <span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">x_bar</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">y_bar</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">x_bar</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">a0</span> <span class="o">=</span> <span class="n">y_bar</span> <span class="o">-</span> <span class="n">a1</span> <span class="o">*</span> <span class="n">x_bar</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">a0</span><span class="p">,</span> <span class="n">a1</span><span class="p">]))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">linear</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">A</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">])</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">,</span> <span class="mf">7.5</span><span class="p">])</span>
+<span class="n">dy</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">fit_line</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">chi2</span> <span class="o">=</span> <span class="p">(((</span><span class="n">y</span> <span class="o">-</span> <span class="n">linear</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span> <span class="o">/</span> <span class="n">dy</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">chi2_red</span> <span class="o">=</span> <span class="n">chi2</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">A</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">chi2_red</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>א.</strong> לפני שמחפשים באגים: אילו ערכים <strong>צריכה</strong> להדפיס שורה 19? חשבו את החיתוך ואת השיפוע לפי הנוסחה, את השארים ואת χ² המצומצם.</p>
+<p><strong>ב.</strong> הריצה הראשונה מדפיסה את השורה הבאה, ואחריה נעצרת בשגיאה:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[1. 2.]
+TypeError: 'NoneType' object is not subscriptable
+</pre></div>
+</div>
+<p>השגיאה מצביעה על שורה 11, שאליה הגיעה הריצה מהקריאה בשורה 17. מה הערך של ‎<code class="docutils literal notranslate"><span class="pre">A</span></code>‎ באותו רגע? באיזו שורה הבאג, ומה התיקון?</p>
+<p><strong>ג.</strong> אחרי התיקון, הריצה השנייה מדפיסה:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1.0 2.0 7.0
+</pre></div>
+</div>
+<p>החיתוך והשיפוע נכונים, אבל χ² המצומצם לא. מה מחזירה ‎<code class="docutils literal notranslate"><span class="pre">linear(A,</span> <span class="pre">x)</span></code>‎ בריצה הזו? באיזו שורה הבאג, ומה התיקון?</p>
+<p><strong>ד.</strong> אחרי התיקון השני, הריצה השלישית מדפיסה:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1.0 2.0 1.0
+</pre></div>
+</div>
+<p>מה הערך של ‎<code class="docutils literal notranslate"><span class="pre">len(x</span> <span class="pre">-</span> <span class="pre">2)</span></code>‎? באיזו שורה הבאג, ומה התיקון?</p>
+<p>לכל תיקון, הסבירו במשפט אחד מה היה לא נכון.</p>
+<div class="dropdown tip admonition">
+<p class="admonition-title">פתרון</p>
+<p><strong>א.</strong> הממוצע של ‎<code class="docutils literal notranslate"><span class="pre">x</span></code>‎ הוא 1.5, והממוצע של ‎<code class="docutils literal notranslate"><span class="pre">y</span></code>‎ הוא 4. הסטיות של ‎<code class="docutils literal notranslate"><span class="pre">x</span></code>‎ הן מינוס 1.5, מינוס 0.5, 0.5 ו-1.5, וסכום הריבועים שלהן הוא 5. סכום המכפלות של הסטיות הוא 10, ולכן השיפוע הוא 2, והחיתוך הוא <span class="math notranslate nohighlight">\(4 - 2 \cdot 1.5 = 1\)</span>. ערכי הקו הם 1, 3, 5 ו-7, והשארים הם 0.5, מינוס 0.5, מינוס 0.5 ו-0.5. כל אחד מהם חלקי השגיאה 0.5 הוא 1 או מינוס 1, והריבוע שלו 1. לכן <span class="math notranslate nohighlight">\(\chi^2 = 4\)</span>, ומספר דרגות החופש הוא <span class="math notranslate nohighlight">\(4 - 2 = 2\)</span>. השורה צריכה להדפיס ‎<code class="docutils literal notranslate"><span class="pre">1.0</span> <span class="pre">2.0</span> <span class="pre">2.0</span></code>‎.</p>
+<p><strong>ב.</strong> ‏‎<code class="docutils literal notranslate"><span class="pre">fit_line</span></code>‎ מדפיסה את הפרמטרים ואינה מחזירה אותם, ולכן ‎<code class="docutils literal notranslate"><span class="pre">A</span></code>‎ הוא ‎<code class="docutils literal notranslate"><span class="pre">None</span></code>‎, ו-‎<code class="docutils literal notranslate"><span class="pre">A[1]</span></code>‎ בשורה 11 נעצר בשגיאה. הבאג בשורה 8. התיקון: ‎<code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">np.array([a0,</span> <span class="pre">a1])</span></code>‎.</p>
+<p><strong>ג.</strong> ‏‎<code class="docutils literal notranslate"><span class="pre">linear</span></code>‎ מחליפה בין החיתוך לשיפוע: היא מחשבת ‎<code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">+</span> <span class="pre">1</span> <span class="pre">*</span> <span class="pre">x</span></code>‎, כלומר ‎<code class="docutils literal notranslate"><span class="pre">[2.</span> <span class="pre">3.</span> <span class="pre">4.</span> <span class="pre">5.]</span></code>‎, ולא את הקו ‎<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">+</span> <span class="pre">2</span> <span class="pre">*</span> <span class="pre">x</span></code>‎. ‎<code class="docutils literal notranslate"><span class="pre">fit_line</span></code>‎ אינה קוראת ל-‎<code class="docutils literal notranslate"><span class="pre">linear</span></code>‎, ולכן הפרמטרים מודפסים נכון, אבל χ² מחושב לקו אחר. הבאג בשורה 11. התיקון: ‎<code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">A[0]</span> <span class="pre">+</span> <span class="pre">A[1]</span> <span class="pre">*</span> <span class="pre">x</span></code>‎.</p>
+<p><strong>ד.</strong> ‏‎<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">-</span> <span class="pre">2</span></code>‎ הוא מערך באותו אורך כמו ‎<code class="docutils literal notranslate"><span class="pre">x</span></code>‎, ולכן ‎<code class="docutils literal notranslate"><span class="pre">len(x</span> <span class="pre">-</span> <span class="pre">2)</span></code>‎ הוא 4, ו-χ² מחולק ב-4 במקום ב-2. הבאג בשורה 18. התיקון: ‎<code class="docutils literal notranslate"><span class="pre">chi2_red</span> <span class="pre">=</span> <span class="pre">chi2</span> <span class="pre">/</span> <span class="pre">(len(x)</span> <span class="pre">-</span> <span class="pre">2)</span></code>‎. שימו לב: הערך השגוי, 1.0, נראה כמו התאמה טובה, ורק החישוב של סעיף א מראה שהוא שגוי.</p>
+<p>הקוד המתוקן:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fit_line</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="n">x_bar</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">y_bar</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">a1</span> <span class="o">=</span> <span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">x_bar</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">y_bar</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">x_bar</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">a0</span> <span class="o">=</span> <span class="n">y_bar</span> <span class="o">-</span> <span class="n">a1</span> <span class="o">*</span> <span class="n">x_bar</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">a0</span><span class="p">,</span> <span class="n">a1</span><span class="p">])</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">linear</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">A</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">])</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">,</span> <span class="mf">7.5</span><span class="p">])</span>
+<span class="n">dy</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">fit_line</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">chi2</span> <span class="o">=</span> <span class="p">(((</span><span class="n">y</span> <span class="o">-</span> <span class="n">linear</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span> <span class="o">/</span> <span class="n">dy</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">chi2_red</span> <span class="o">=</span> <span class="n">chi2</span> <span class="o">/</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">A</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">chi2_red</span><span class="p">)</span>    <span class="c1"># 1.0 2.0 2.0</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id4">
+<h2><span class="section-number">12.4.3. </span>פריט 3: שאלה מלאה<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>גוף מתקרר בחדר בטמפרטורה של 20 מעלות. בכל דקה ההפרש מטמפרטורת החדר מוכפל ב-<span class="math notranslate nohighlight">\((1-k)\)</span>, ולכן אחרי <span class="math notranslate nohighlight">\(n\)</span> דקות הטמפרטורה היא</p>
+<div class="math notranslate nohighlight">
+\[T_n = 20 + (T_0 - 20)(1-k)^n\]</div>
+<p>הטמפרטורה נמדדה בכמה זמנים: המערך ‎<code class="docutils literal notranslate"><span class="pre">minutes</span></code>‎ מכיל את זמני המדידה בדקות, המערך ‎<code class="docutils literal notranslate"><span class="pre">T_meas</span></code>‎ את הטמפרטורות שנמדדו, ו-‎<code class="docutils literal notranslate"><span class="pre">dT</span></code>‎ את שגיאת המדידה (מספר אחד לכל המדידות, או מערך עם שגיאה לכל מדידה). בסעיף 12.3 ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ נמצא בלינאריזציה. בשאלה זו הוא נמצא בדרך השנייה: סריקה של χ².</p>
+<p>השלימו את שלוש הפונקציות בתא הבא, לפי הסדר. <strong>אם לא פתרתם סעיף, הניחו שהפונקציות מהסעיפים הקודמים עובדות כמתואר</strong>, והמשיכו.</p>
+<p><strong>א.</strong> ‏‎<code class="docutils literal notranslate"><span class="pre">model(T0,</span> <span class="pre">k,</span> <span class="pre">minutes)</span></code>‎ מחזירה את הטמפרטורה אחרי ‎<code class="docutils literal notranslate"><span class="pre">minutes</span></code>‎ דקות. הפונקציה עובדת גם כאשר ‎<code class="docutils literal notranslate"><span class="pre">minutes</span></code>‎ הוא מערך של זמנים.</p>
+<p><strong>ב.</strong> ‏‎<code class="docutils literal notranslate"><span class="pre">chi2_of(k,</span> <span class="pre">T0,</span> <span class="pre">minutes,</span> <span class="pre">T_meas,</span> <span class="pre">dT)</span></code>‎ מחזירה את χ² של המודל מול המדידות, כלומר את הסכום של ‎<code class="docutils literal notranslate"><span class="pre">((T_meas</span> <span class="pre">-</span> <span class="pre">model(T0,</span> <span class="pre">k,</span> <span class="pre">minutes))</span> <span class="pre">/</span> <span class="pre">dT)**2</span></code>‎ על כל המדידות.</p>
+<p><strong>ג.</strong> ‏‎<code class="docutils literal notranslate"><span class="pre">best_k(k_values,</span> <span class="pre">T0,</span> <span class="pre">minutes,</span> <span class="pre">T_meas,</span> <span class="pre">dT)</span></code>‎ מחזירה את הערך מתוך ‎<code class="docutils literal notranslate"><span class="pre">k_values</span></code>‎ שעבורו χ² הקטן ביותר.</p>
+<p>שלוש שורות ההדפסה בסוף התא בודקות את שלושת הסעיפים מול דוגמאות שאפשר לחשב בראש.</p>
+<p><strong>ד.</strong> הפעילו את ‎<code class="docutils literal notranslate"><span class="pre">best_k</span></code>‎ על המדידות של סעיף 12.3, שנמצאות בתא שאחרי תא העבודה, עם ‎<code class="docutils literal notranslate"><span class="pre">T0</span> <span class="pre">=</span> <span class="pre">60</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">dT</span> <span class="pre">=</span> <span class="pre">0.2</span></code>‎, ועם ערכים של ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ בין 0.05 ל-0.15 בצעד של 0.001. השוו לערך של ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ שהתקבל בלינאריזציה.</p>
+<div class="cell tag_raises-exception tag_remove-output cfs-cell-8 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">model</span><span class="p">(</span><span class="n">T0</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">minutes</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Temperature (deg C) after minutes; minutes can be an array."""</span>
+    <span class="k">pass</span>   <span class="c1"># part a: replace with your code</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">chi2_of</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">T0</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">T_meas</span><span class="p">,</span> <span class="n">dT</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""chi2 of the model with T0 and k against T_meas with errors dT."""</span>
+    <span class="k">pass</span>   <span class="c1"># part b</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">best_k</span><span class="p">(</span><span class="n">k_values</span><span class="p">,</span> <span class="n">T0</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">T_meas</span><span class="p">,</span> <span class="n">dT</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The value in k_values with the smallest chi2."""</span>
+    <span class="k">pass</span>   <span class="c1"># part c</span>
+
+
+<span class="n">minutes_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="n">T_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">60.0</span><span class="p">,</span> <span class="mf">41.0</span><span class="p">,</span> <span class="mf">29.0</span><span class="p">])</span>
+<span class="c1"># expected: [60. 40. 30.]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="p">(</span><span class="mf">60.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">minutes_test</span><span class="p">))</span>
+<span class="c1"># expected: 2.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">chi2_of</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">60.0</span><span class="p">,</span> <span class="n">minutes_test</span><span class="p">,</span> <span class="n">T_test</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+<span class="c1"># expected: 0.5</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">best_k</span><span class="p">([</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">],</span> <span class="mf">60.0</span><span class="p">,</span> <span class="n">minutes_test</span><span class="p">,</span> <span class="n">T_test</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_remove-input cfs-cell-9 docutils container">
+</div>
+<div class="cell cfs-cell-10 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># part d: your code here</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="dropdown tip admonition">
+<p class="admonition-title">פתרון</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">model</span><span class="p">(</span><span class="n">T0</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">minutes</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Temperature (deg C) after minutes; minutes can be an array."""</span>
+    <span class="k">return</span> <span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">T0</span> <span class="o">-</span> <span class="mi">20</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">k</span><span class="p">)</span><span class="o">**</span><span class="n">minutes</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">chi2_of</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">T0</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">T_meas</span><span class="p">,</span> <span class="n">dT</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""chi2 of the model with T0 and k against T_meas with errors dT."""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(((</span><span class="n">T_meas</span> <span class="o">-</span> <span class="n">model</span><span class="p">(</span><span class="n">T0</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">minutes</span><span class="p">))</span> <span class="o">/</span> <span class="n">dT</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">best_k</span><span class="p">(</span><span class="n">k_values</span><span class="p">,</span> <span class="n">T0</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">T_meas</span><span class="p">,</span> <span class="n">dT</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The value in k_values with the smallest chi2."""</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="n">k_values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">best_chi2</span> <span class="o">=</span> <span class="n">chi2_of</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="n">T0</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">T_meas</span><span class="p">,</span> <span class="n">dT</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">k_values</span><span class="p">:</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">chi2_of</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">T0</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">T_meas</span><span class="p">,</span> <span class="n">dT</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">c</span> <span class="o">&lt;</span> <span class="n">best_chi2</span><span class="p">:</span>
+            <span class="n">best</span> <span class="o">=</span> <span class="n">k</span>
+            <span class="n">best_chi2</span> <span class="o">=</span> <span class="n">c</span>
+    <span class="k">return</span> <span class="n">best</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="p">(</span><span class="mf">60.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">minutes_test</span><span class="p">))</span>                          <span class="c1"># [60. 40. 30.]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">chi2_of</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">60.0</span><span class="p">,</span> <span class="n">minutes_test</span><span class="p">,</span> <span class="n">T_test</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>           <span class="c1"># 2.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">best_k</span><span class="p">([</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">],</span> <span class="mf">60.0</span><span class="p">,</span> <span class="n">minutes_test</span><span class="p">,</span> <span class="n">T_test</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>   <span class="c1"># 0.5</span>
+
+<span class="n">k_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mi">101</span><span class="p">)</span>                        <span class="c1"># step 0.001</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">best_k</span><span class="p">(</span><span class="n">k_values</span><span class="p">,</span> <span class="mf">60.0</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">T_meas</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>  <span class="c1"># part d: 0.1</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>א.</strong> עם ‎<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0.5</span></code>‎ ההפרש מטמפרטורת החדר, 40 בהתחלה, מוכפל ב-0.5 בכל דקה: <span class="math notranslate nohighlight">\(20 + 40 = 60\)</span>, אחר כך <span class="math notranslate nohighlight">\(20 + 20 = 40\)</span> ואחר כך <span class="math notranslate nohighlight">\(20 + 10 = 30\)</span>. החזקה ‎<code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">-</span> <span class="pre">k)**minutes</span></code>‎ פועלת על כל איבר של המערך ‎<code class="docutils literal notranslate"><span class="pre">minutes</span></code>‎, ולכן אותה שורה עובדת גם על מספר וגם על מערך.</p></li>
+<li><p><strong>ב.</strong> השארים הם 0, 1 ומינוס 1, וכל אחד מהם מחולק ב-‎<code class="docutils literal notranslate"><span class="pre">dT</span> <span class="pre">=</span> <span class="pre">1</span></code>‎, ולכן <span class="math notranslate nohighlight">\(\chi^2 = 0 + 1 + 1 = 2\)</span>.</p></li>
+<li><p><strong>ג.</strong> עבור ‎<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0.4</span></code>‎ מתקבל χ² של 38.16, עבור ‎<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0.5</span></code>‎ של 2, ועבור ‎<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0.6</span></code>‎ של 31.76; הקטן ביותר הוא של ‎<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0.5</span></code>‎. הלולאה שומרת ב-‎<code class="docutils literal notranslate"><span class="pre">best</span></code>‎ את הערך עם χ² הקטן ביותר עד כה, כמו הסריקה בסעיף 12.2.</p></li>
+<li><p><strong>ד.</strong> הסריקה נותנת ‎<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0.1</span></code>‎, והלינאריזציה בסעיף 12.3 נתנה ‎<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0.101</span></code>‎: שתי הדרכים מוצאות כמעט את אותו פרמטר. ההבדל הקטן נובע מהרעש במדידות, ומכך שבסריקה ‎<code class="docutils literal notranslate"><span class="pre">T0</span></code>‎ נתון, ובלינאריזציה הוא מותאם יחד עם ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎.</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "TauInnov/CFS",
+            ref: "main",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./course/weeks/week_12"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["numpy", "pandas"], "modules": ["numpy", "pandas"], "files": [], "cells": [{"i": 1, "code": "import numpy as np\nimport pandas as pd\n\nruns = pd.DataFrame({\n    \"angle_deg\": [15, 15, 45, 45, 75, 75],\n    \"range_m\": [19.0, 21.0, 39.0, 41.0, 20.0, 22.0],\n})\ny = runs.groupby(\"angle_deg\")[\"range_m\"].mean().to_numpy()\nprint(y)                                  # line A\n\nx = np.array([0.5, 1.0, 0.5])             # sin(2*theta) for 15, 45 and 75 degrees\nresid = y - 40 * x\nprint(resid)                              # line B\n\nc = ((resid / 0.5)**2).sum()\nprint(c)                                  # line C\nprint(c / (len(y) - 1))                   # line D", "role": "visible", "tags": ["remove-output"]}, {"i": 4, "code": "import numpy as np\n\ndef fit_line(x, y):\n    x_bar = x.mean()\n    y_bar = y.mean()\n    a1 = ((x - x_bar) * (y - y_bar)).sum() / ((x - x_bar)**2).sum()\n    a0 = y_bar - a1 * x_bar\n    print(np.array([a0, a1]))\n\ndef linear(A, x):\n    return A[1] + A[0] * x\n\nx = np.array([0.0, 1.0, 2.0, 3.0])\ny = np.array([1.5, 2.5, 4.5, 7.5])\ndy = 0.5\nA = fit_line(x, y)\nchi2 = (((y - linear(A, x)) / dy)**2).sum()\nchi2_red = chi2 / len(x - 2)\nprint(A[0], A[1], chi2_red)", "role": "visible", "tags": ["raises-exception", "remove-output"]}, {"i": 8, "code": "def model(T0, k, minutes):\n    \"\"\"Temperature (deg C) after minutes; minutes can be an array.\"\"\"\n    pass   # part a: replace with your code\n\n\ndef chi2_of(k, T0, minutes, T_meas, dT):\n    \"\"\"chi2 of the model with T0 and k against T_meas with errors dT.\"\"\"\n    pass   # part b\n\n\ndef best_k(k_values, T0, minutes, T_meas, dT):\n    \"\"\"The value in k_values with the smallest chi2.\"\"\"\n    pass   # part c\n\n\nminutes_test = np.array([0, 1, 2])\nT_test = np.array([60.0, 41.0, 29.0])\n# expected: [60. 40. 30.]\nprint(model(60.0, 0.5, minutes_test))\n# expected: 2.0\nprint(chi2_of(0.5, 60.0, minutes_test, T_test, 1.0))\n# expected: 0.5\nprint(best_k([0.4, 0.5, 0.6], 60.0, minutes_test, T_test, 1.0))", "role": "visible", "tags": ["raises-exception", "remove-output"]}, {"i": 9, "code": "# The measurements of 12.3: 20 + (60 - 20)*(1 - 0.1)**minutes plus noise\nminutes = np.arange(0, 31, 2)   # 0, 2, ..., 30 min\nnoise = np.array([0.2, -0.3, 0.1, 0.3, -0.2, 0.1, -0.1, 0.2,\n                  -0.2, 0.1, 0.2, -0.1, 0.1, -0.2, 0.1, -0.1])\nT_meas = 20 + (60 - 20) * (1 - 0.1)**minutes + noise", "role": "hidden", "tags": ["remove-input"]}, {"i": 10, "code": "# part d: your code here", "role": "visible", "tags": []}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=68e8d41925">
+<script src="../../../_static/cfs-live/cfs-live.js?v=68e8d41925"></script>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="12_3_nonlinear_models.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">12.3. </span>מודל שאינו קו ישר: לינאריזציה ובדיקת התחזית</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../week_13.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">13. </span>שבוע 13 — בקרת גרסאות עם Git</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">12.4.1. פריט 1: מה יודפס</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">12.4.2. פריט 2: באגים בסקריפט התאמה</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">12.4.3. פריט 3: שאלה מלאה</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
