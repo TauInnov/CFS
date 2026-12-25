@@ -3085,7 +3085,7 @@
         } else if (check.type === 'blanks') {
           var boxes = (p.steps || []).map(function (st) {
             var t = box('');
-            main.appendChild(field([h('b', { dir: 'ltr' }, '(' + st.label + ')'), ' ', rich(st.hint)], t,
+            main.appendChild(field([h('b', { dir: 'ltr' }, '(' + st.label + ')'), ' ', richMath(st.hint)], t,
                                    'cw-qg-field-blank'));
             return t;
           });
@@ -3127,18 +3127,18 @@
         if (p.options) {
           (p.notes || []).forEach(function (nt, k) {
             if (nt && k !== p.correct) {
-              ans.appendChild(h('div', { class: 'cw-note' }, h('b', {}, LETTERS[k] + '. '), rich(nt)));
+              ans.appendChild(h('div', { class: 'cw-note' }, h('b', {}, LETTERS[k] + '. '), richMath(nt)));
             }
           });
         }
         if (check.type !== 'output') {
           (p.answer || []).forEach(function (a) {
             if (a.code) { ans.appendChild(codeBlock(a.code, false, 'cw-qg-anscode')); }
-            if (a.text) { ans.appendChild(h('div', {}, rich(a.text))); }
+            if (a.text) { ans.appendChild(h('div', {}, richMath(a.text))); }
           });
         }
         if (p.explain) {
-          ans.appendChild(h('div', { class: 'cw-qg-explain' }, rich(p.explain)));
+          ans.appendChild(h('div', { class: 'cw-qg-explain' }, richMath(p.explain)));
         }
         if (p.trace && p.trace.rows && p.trace.rows.length) {
           /* the values of the tracked variables at the end of each pass, from the run */
