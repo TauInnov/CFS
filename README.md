@@ -14,6 +14,7 @@ Self-study site for the course *Computers for Physics* (Tel Aviv University, 032
 | `_ext/` | Live code inside the page (all weeks), see below. |
 | `tools/cfs-live-editor/` | Source of `_ext/cfs_live_static/cfs-live/editor.js` (the code editor of the live cells). |
 | `tools/check_live_cells.py`, `tools/serve_site.py` | Automated check of the live cells, and a local server for the built site. |
+| `_static/question_bank/` | Questions of the random-question page (`course/random_questions.md`). Built by a separate tool; do not edit by hand. |
 | `_build/` | Build output. It is tracked in git but out of date. Do not commit it (`commit_push.sh` skips it). |
 
 ## Build environment
