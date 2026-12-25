@@ -1,10 +1,9 @@
 """Week 13 figures: Git (zones, history, remotes, branches, a conflict).
 
-A commit is a circle. Git hashes change on every build, so no figure
-shows one: a commit is named by the page's own Python name for it
-(oldest_first[0]) or by the code line it changed. The commit messages
-of the pages are Hebrew, and figure text is English, so the figures
-show the code each commit changed instead of its message.
+A commit is a circle. The whole week follows one script, cart.py (the cart
+on a slope of 10.1 and 12.1). The pages fix the names and dates of the
+commits, so their hashes are the same in every build, and the figures show
+the real hashes and English commit messages of 13.2.
 Colours: main (and "your" commits) blue, the partner amber, the new
 commit or the merge (the result) green, a bug or a conflict marker red.
 A place (a zone, a computer, a file) is a rounded grey box without a
@@ -20,26 +19,29 @@ MAIN, MAIN_FILL = AX0, AX0_FILL
 PART, PART_FILL = AX1, AX1_FILL
 
 # the code of the pages, as written there
-# 13.1: projectile.py is built in three commits (cells 7, 10, 13)
-P13_1 = ['v0, theta_deg', 'R', 'print']        # the names each commit adds
-# 13.2: the line of pendulum.py that the three commits hold (cells 3, 5, 7)
-T_GOOD = 'T = 2 * np.pi * np.sqrt(L / constants.g)'
-T_BAD = 'T = 2 * np.pi * np.sqrt(L) / constants.g'
-T_LINES = [T_GOOD, T_BAD, T_BAD]                # oldest first
-DIFF_CMD = 'git diff {oldest_first[0]} {oldest_first[1]} -- pendulum.py'
-# 13.4: cooling.py after the conflict (cell 15, the output of cat)
-K_MAIN = 'k = 0.10    # cooling constant (1/min)'
-K_PART = 'k = 0.12    # cooling constant (1/min)'
+# 13.1: cart.py is built in three commits
+P13_1 = ['np.diff', 'linear_fit', 'g sin(alpha)']   # what each commit adds
+# 13.2: the four commits of cart.py (hash, message, the line of the fit call)
+CALL_GOOD = 'a0, a1 = linear_fit(t, v)'
+CALL_BAD = 'a0, a1 = linear_fit(v_cart, t_cart)'
+LOG = [('12815bf', 'Rename variables', CALL_BAD),
+       ('2641629', 'Compare with g sin(alpha)', CALL_GOOD),
+       ('5b17965', 'Acceleration from the slope of a linear fit', CALL_GOOD),
+       ('9f7c54f', 'Acceleration from np.diff', 'a = np.diff(v) / np.diff(t)')]
+DIFF_CMD = 'git diff 2641629 12815bf'
+# 13.4: cart.py after the conflict (the output of cat)
+K_MAIN = 'alpha_deg = 4.8                # protractor (deg)'
+K_PART = 'alpha_deg = 5.2                # phone app (deg)'
 CONFLICT = [
-    'T0 = 90.0   # initial temperature (C)',
+    'import numpy as np',
+    '',
     '<<<<<<< HEAD',
     K_MAIN,
     '=======',
     K_PART,
     '>>>>>>> partner',
-    'n = 10      # minutes',
-    'T = 20 + (T0 - 20) * (1 - k)**n',
-    'print(f"T after {n} min: {T:.1f} C")',
+    'a_expected = 9.8 * np.sin(np.radians(alpha_deg))',
+    'print(round(a_expected, 3))',
 ]
 
 
@@ -112,11 +114,11 @@ def fig_13_1_three_zones():
              weight='bold')
     text(ax, x0 + 2.65, -5.3 - 0.38, '(made by git init)', GREY, ha='left',
          fs=10)
-    file_icon(ax, xm - 1.2, -0.95, 'projectile.py')
-    file_icon(ax, xm - 1.2, -3.6, 'projectile.py')
+    file_icon(ax, xm - 1.2, -0.95, 'cart.py')
+    file_icon(ax, xm - 1.2, -3.6, 'cart.py')
     # the two commands
     arrow(ax, (xm, -1.62), (xm, -2.58), TEXT, lw=2)
-    chip(ax, xm + 0.4, -2.1, 'git add projectile.py', fs=10)
+    chip(ax, xm + 0.4, -2.1, 'git add cart.py', fs=10)
     arrow(ax, (xm, -4.27), (xm, -5.23), RES, lw=2)
     chip(ax, xm + 0.4, -4.75, 'git commit -m "..."', fs=10)
     # the history: three commits, the newest in green
@@ -135,44 +137,34 @@ def fig_13_1_three_zones():
 
 # ---------------------------------------------------------------- 13.2
 def fig_13_2_log_diff():
-    """The three commits in git log order; git diff of the first two."""
-    fig, ax = fig_for((-0.2, 11.6), (-6.15, 0.55), width=6.0)
-    h = 1.25
-    xh, xo, xc, xt = 0.45, 2.3, 3.95, 4.6
-    text(ax, xh, 0.2, 'hashes', GREY, mono=True, fs=10)
-    text(ax, xo, 0.2, 'oldest_first', mono=True, fs=10)
-    text(ax, xt, 0.2, 'pendulum.py', mono=True, ha='left', fs=10)
-    n = len(T_LINES)
+    """git log --oneline of cart.py, and git diff of the last two commits."""
+    fig, ax = fig_for((-0.2, 12.6), (-6.9, 0.55), width=6.3)
+    h = 1.0
+    xh, xc, xm = 0.0, 1.85, 2.4
+    text(ax, xh, 0.2, 'git log --oneline', GREY, mono=True, ha='left', fs=10)
     ys = []
-    for row in range(n):              # git log order: the newest on top
-        k = n - 1 - row               # its place in oldest_first
-        y = -0.6 - row * h
+    for row, (sha, msg, line) in enumerate(LOG):    # the newest on top
+        y = -0.5 - row * h
         ys.append(y)
-        text(ax, xh, y, f'[{row}]', GREY, mono=True, fs=10)
-        text(ax, xo, y, f'[{k}]', mono=True, fs=10)
-        commit(ax, xc, y, MAIN, MAIN_FILL)
-        bad = T_LINES[k] != T_LINES[0]
-        box(ax, xt - 0.15, y + 0.26, xt + 6.75, y - 0.26,
-            BAD_FILL if bad else CELL, r=0.1)
-        text(ax, xt, y, T_LINES[k], BAD if bad else TEXT, mono=True,
-             ha='left', fs=10)
+        bad = line == CALL_BAD
+        text(ax, xh, y, sha, BAD if bad else TEXT, mono=True, ha='left', fs=10)
+        commit(ax, xc, y, BAD if bad else MAIN, BAD_FILL if bad else MAIN_FILL, r=0.22)
+        text(ax, xm, y, msg, BAD if bad else TEXT, mono=True, ha='left', fs=10)
         if row:
-            link(ax, (xc, ys[row - 1]), (xc, y))
-    text(ax, xt + 0.1, ys[1] - 0.52, 'the bug enters here', BAD, ha='left',
-         fs=10)
-    # git diff between the first two commits
-    yd = ys[-1] - 1.3
+            link(ax, (xc, ys[row - 1]), (xc, y), r=0.22)
+    text(ax, 12.5, ys[0], 'the bug enters here', BAD, ha='right', fs=10)
+    # git diff between the last two commits: only the line of the call
+    yd = ys[-1] - 1.25
     chip(ax, 0.05, yd, DIFF_CMD, fs=10)
-    lines = [('-' + T_LINES[0], GREY_FILL, TEXT),
-             ('+' + T_LINES[1], BAD_FILL, BAD)]
-    for m, (s, fc, col) in enumerate(lines):
+    lines = [('-' + CALL_GOOD, GREY_FILL, TEXT),
+             ('+' + CALL_BAD, BAD_FILL, BAD)]
+    for m, (s_, fc, col) in enumerate(lines):
         yy = yd - 0.85 - m * 0.6
-        box(ax, -0.1, yy + 0.26, 7.15, yy - 0.26, fc, r=0.1)
-        text(ax, 0.05, yy, s, col, mono=True, ha='left', fs=10)
-    text(ax, 7.4, yd - 0.85, 'oldest_first[0]', GREY, mono=True, ha='left',
-         fs=10)
-    text(ax, 7.4, yd - 1.45, 'oldest_first[1]', BAD, mono=True, ha='left',
-         fs=10)
+        box(ax, -0.1, yy + 0.26, 7.6, yy - 0.26, fc, r=0.1)
+        text(ax, 0.05, yy, s_, col, mono=True, ha='left', fs=10)
+    text(ax, 7.85, yd - 0.85, '2641629', GREY, mono=True, ha='left', fs=10)
+    text(ax, 7.85, yd - 1.45, '12815bf: arguments swapped', BAD, mono=True,
+         ha='left', fs=10)
     return save(fig, '13_2_log_diff')
 
 
@@ -236,23 +228,23 @@ def fig_13_4_branch_merge():
         chip(ax, 0.2, top - 0.3, '\n'.join(cmds), fs=10, va='top')
         ym, yp = top - 0.85, top - 1.6       # the main and partner lines
         commit(ax, xa, ym, MAIN, MAIN_FILL)
-        text(ax, xa, ym + 0.5, 'k = 0.05', GREY, mono=True, fs=10)
+        text(ax, xa, ym + 0.5, 'alpha = 5', GREY, mono=True, fs=10)
         main_tip, part_tip = (xa, ym), (xa, ym)
         if s >= 1:
             commit(ax, xb, ym, MAIN, MAIN_FILL)
             link(ax, (xa, ym), (xb, ym), MAIN)
-            text(ax, xb, ym + 0.5, 'k = 0.10', MAIN, mono=True, fs=10)
+            text(ax, xb, ym + 0.5, 'alpha = 4.8', MAIN, mono=True, fs=10)
             main_tip = (xb, ym)
         if s >= 2:
             commit(ax, xb, yp, PART, PART_FILL)
             link(ax, (xa, ym), (xb, yp), PART)
-            text(ax, xb, yp - 0.52, 'k = 0.12', PART, mono=True, fs=10)
+            text(ax, xb, yp - 0.52, 'alpha = 5.2', PART, mono=True, fs=10)
             part_tip = (xb, yp)
         if s >= 3:
             commit(ax, xm, ym, RES, RES_FILL)
             link(ax, (xb, ym), (xm, ym), MAIN)
             link(ax, (xb, yp), (xm, ym), PART)
-            text(ax, xm, ym + 0.5, 'k = 0.12', RES, mono=True, fs=10)
+            text(ax, xm, ym + 0.5, 'alpha = 5.0', RES, mono=True, fs=10)
             main_tip = (xm, ym)
         # the branch names; HEAD marks the branch you are on
         mlabel = 'HEAD -> main' if head == 'main' else 'main'
@@ -266,9 +258,9 @@ def fig_13_4_branch_merge():
 
 
 def fig_13_4_conflict():
-    """The k line on both branches, and the conflict markers in cooling.py."""
-    fig, ax = fig_for((-0.2, 12.4), (-7.0, 0.5), width=5.6)
-    x0, x1 = 1.85, 9.35
+    """The alpha_deg line on both branches, and the conflict markers in cart.py."""
+    fig, ax = fig_for((-0.2, 15.4), (-7.0, 0.5), width=6.6)
+    x0, x1 = 1.85, 12.0
     # the same line on the two branches
     for m, (name, line, col, fill) in enumerate(
             [('main', K_MAIN, MAIN, MAIN_FILL),
@@ -277,13 +269,13 @@ def fig_13_4_conflict():
         text(ax, x0 - 0.15, y, name, col, mono=True, ha='right', fs=10)
         box(ax, x0, y + 0.27, x1, y - 0.27, fill, r=0.1)
         text(ax, x0 + 0.15, y, line, mono=True, ha='left', fs=10)
-    arrow(ax, (5.5, -0.95), (5.5, -1.8), TEXT, lw=2)
-    chip(ax, 5.85, -1.38, 'git merge partner', fs=10)
-    # cooling.py with the markers
+    arrow(ax, (6.9, -0.95), (6.9, -1.8), TEXT, lw=2)
+    chip(ax, 7.25, -1.38, 'git merge partner', fs=10)
+    # cart.py with the markers
     lh = 0.52
     ytop = -2.0
     box(ax, x0, ytop, x1, ytop - len(CONFLICT) * lh - 0.1, CELL, r=0.2)
-    text(ax, x0 - 0.15, ytop - 0.3, 'cooling.py', mono=True, ha='right',
+    text(ax, x0 - 0.15, ytop - 0.3, 'cart.py', mono=True, ha='right',
          fs=10)
     for i, line in enumerate(CONFLICT):
         y = ytop - 0.05 - i * lh - lh / 2
@@ -307,14 +299,14 @@ def fig_13_4_conflict():
     # brackets: HEAD .. ======= is main, ======= .. partner is partner
     xbk = x1 + 0.15
     for (ya, yb, col, label) in [
-            (yline(1) + 0.12, yline(3) + 0.06, MAIN, 'main (HEAD)'),
-            (yline(3) - 0.06, yline(5) - 0.12, PART, 'partner')]:
+            (yline(2) + 0.12, yline(4) + 0.06, MAIN, 'main (HEAD)'),
+            (yline(4) - 0.06, yline(6) - 0.12, PART, 'partner')]:
         ax.plot([xbk, xbk + 0.15, xbk + 0.15, xbk], [ya, ya, yb, yb],
                 color=col, lw=1.6, zorder=4, solid_capstyle='round',
                 solid_joinstyle='round')
         text(ax, xbk + 0.35, (ya + yb) / 2, label, col, ha='left', fs=10)
-    text(ax, xbk + 0.35, yline(7), 'the same', GREY, ha='left', fs=10)
-    text(ax, xbk + 0.35, yline(7) - 0.45, 'in both', GREY, ha='left', fs=10)
+    text(ax, xbk + 0.35, yline(7) - 0.2, 'the same', GREY, ha='left', fs=10)
+    text(ax, xbk + 0.35, yline(7) - 0.65, 'in both', GREY, ha='left', fs=10)
     return save(fig, '13_4_conflict')
 
 
