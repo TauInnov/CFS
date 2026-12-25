@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/rtl.css?v=b04159b3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/cfs-widgets.css?v=52eab3f2" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/cfs-widgets.css?v=7111df49" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -64,7 +64,7 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'course/weeks/week_13/13_3_github_remote';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../../../_static/cfs-widgets.js?v=a4efa170"></script>
+    <script src="../../../_static/cfs-widgets.js?v=316c240d"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="13.4. ענף, מיזוג וקונפליקט" href="13_4_branch_merge.html" />
@@ -640,7 +640,7 @@
                   
   <section id="remote-push-clone-pull-gitignore">
 <h1><span class="section-number">13.3. </span>עותק מרוחק: remote, push, clone, pull ו-.gitignore<a class="headerlink" href="#remote-push-clone-pull-gitignore" title="Link to this heading">#</a></h1>
-<p>עד עכשיו המאגר נמצא רק בתיקייה אחת, במחשב אחד. <strong>GitHub</strong> הוא שירות שמחזיק עותק של המאגר באינטרנט: <strong>מאגר מרוחק</strong> (remote). העותק משמש לשני דברים: גיבוי, כי ההיסטוריה נשמרת גם אם המחשב אובד, ועבודה משותפת, כי כל שותף מחזיק עותק מלא של אותה היסטוריה. ארבע פקודות מחברות בין המאגר המקומי למאגר המרוחק:</p>
+<p>עד עכשיו המאגר נמצא בתיקייה אחת, במחשב אחד. <strong>GitHub</strong> הוא שירות שמחזיק עותק של מאגר באינטרנט, שנקרא <strong>מאגר מרוחק</strong> (remote). לעותק כזה שני שימושים: גיבוי, כי ההיסטוריה נשמרת גם אם המחשב אובד, ועבודה משותפת, כי כל שותף מחזיק עותק מלא של אותה היסטוריה. ארבע פקודות מחברות בין המאגר המקומי למאגר המרוחק:</p>
 <ol class="arabic simple">
 <li><p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">add</span> <span class="pre">origin</span></code>‎ קושרת את המאגר המקומי למאגר המרוחק, ונותנת לו את השם ‎<code class="docutils literal notranslate"><span class="pre">origin</span></code>‎.</p></li>
 <li><p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code>‎ שולחת את הקומיטים המקומיים למאגר המרוחק.</p></li>
@@ -651,7 +651,7 @@
 <img alt="my_laptop pushes to GitHub, new_computer clones it and pushes a commit, my_laptop pulls it" class="only-dark align-center" src="../../../_images/13_3_push_clone_pull-dark.svg" />
 <section id="id1">
 <h2><span class="section-number">13.3.1. </span>דוגמה: גיבוי, ומחשב של שותף<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<p>בדוגמה תיקייה זמנית אחת מחזיקה שלוש תיקיות: ‎<code class="docutils literal notranslate"><span class="pre">origin_on_github</span></code>‎ במקום GitHub, ‎<code class="docutils literal notranslate"><span class="pre">my_laptop</span></code>‎ למחשב הראשון ו-‎<code class="docutils literal notranslate"><span class="pre">new_computer</span></code>‎ למחשב של שותף. התיקייה ‎<code class="docutils literal notranslate"><span class="pre">origin_on_github</span></code>‎ היא מאגר מרוחק ריק, שנוצר עם ‎<code class="docutils literal notranslate"><span class="pre">--bare</span></code>‎, ואת הפקודה הזו אין צורך לזכור: מול GitHub אמיתי המאגר המרוחק נוצר באתר. התא הבא יוצר את המאגר המקומי, עם ‎<code class="docutils literal notranslate"><span class="pre">cart.py</span></code>‎ מסעיף 13.1 בקומיט אחד:</p>
+<p>הדוגמה מדמה שלושה מחשבים בשלוש תיקיות, בתוך תיקייה זמנית אחת: ‎<code class="docutils literal notranslate"><span class="pre">origin_on_github</span></code>‎ במקום GitHub, ‎<code class="docutils literal notranslate"><span class="pre">my_laptop</span></code>‎ במקום המחשב הראשון, ו-‎<code class="docutils literal notranslate"><span class="pre">new_computer</span></code>‎ במקום המחשב של השותף. התיקייה ‎<code class="docutils literal notranslate"><span class="pre">origin_on_github</span></code>‎ היא מאגר מרוחק ריק, שנוצר עם הדגל ‎<code class="docutils literal notranslate"><span class="pre">--bare</span></code>‎. הדגל משמש כאן רק כדי לדמות את GitHub: מול GitHub אמיתי יוצרים את המאגר המרוחק באתר. התאים הבאים יוצרים את המאגר המרוחק ואת המאגר המקומי, ושומרים במאגר המקומי את ‎<code class="docutils literal notranslate"><span class="pre">cart.py</span></code>‎ מסעיף 13.1 בקומיט אחד:</p>
 <div class="cell tag_remove-input cfs-cell-3 docutils container">
 </div>
 <div class="cell cfs-cell-4 docutils container">
@@ -794,12 +794,15 @@
 </div>
 </div>
 </div>
-<p>עכשיו בשני המחשבים אותה היסטוריה של שני קומיטים. כך עובדים בזוג: כל שותף שולח את הקומיטים שלו עם ‎<code class="docutils literal notranslate"><span class="pre">push</span></code>‎, ומביא את הקומיטים של השותף עם ‎<code class="docutils literal notranslate"><span class="pre">pull</span></code>‎. בדוגמה השותפים עובדים בתורות. כששני השותפים משנים את אותה שורה, נוצר קונפליקט, והוא הנושא של סעיף 13.4.</p>
-</section>
+<p>עכשיו יש בשני המחשבים אותה היסטוריה של שני קומיטים. כך עובדים בזוג: כל שותף שולח את הקומיטים שלו עם ‎<code class="docutils literal notranslate"><span class="pre">push</span></code>‎, ומביא את הקומיטים של השותף עם ‎<code class="docutils literal notranslate"><span class="pre">pull</span></code>‎. בדוגמה השותפים עובדים בתורות. כששני שותפים משנים את אותה שורה, נוצר קונפליקט, וסעיף 13.4 עוסק בו.</p>
+<p>הרכיב הבא עובר שוב על הדוגמה, ומראה אחרי כל פקודה אילו קומיטים יש בכל אחד משלושת המאגרים:</p>
+<div class="cfs-widget" data-widget="gitremotes" dir="ltr" data-cfs='{"title":"נסו בעצמכם: שלושה עותקים של ההיסטוריה","hint":"לחצו על \"הבא\" כדי להריץ את הפקודה הבאה. בכל מאגר מוצגים הקומיטים שבו, והמאגר שבו רצה הפקודה מסומן.","repos":[{"name":"my_laptop","role":"המחשב הראשון"},{"name":"origin_on_github","role":"במקום GitHub"},{"name":"new_computer","role":"המחשב של השותף"}],"emptyLabel":"אין קומיטים","missingLabel":"עדיין לא קיים","steps":[{"code":["# in my_laptop","git add cart.py","git commit -q -m \"Acceleration of the cart on a slope\""],"caption":"הקומיט הראשון נמצא רק במחשב הראשון. המאגר המרוחק קיים, אבל עדיין ריק, והמחשב של השותף עוד לא קיים.","where":"my_laptop","repos":[[["5ea787b","Acceleration of the cart on a slope",true]],[],null]},{"code":["# in my_laptop","git remote add origin ../origin_on_github","git push -q -u origin main"],"caption":"`git push` שולח את הקומיט למאגר המרוחק. מעכשיו ההיסטוריה שמורה בשני מקומות.","where":"my_laptop","repos":[[["5ea787b","Acceleration of the cart on a slope",false]],[["5ea787b","Acceleration of the cart on a slope",true]],null]},{"code":["# in the folder that holds the three","git clone -q origin_on_github new_computer"],"caption":"`git clone` יוצר את `new_computer`, עם כל ההיסטוריה של המאגר המרוחק.","where":"new_computer","repos":[[["5ea787b","Acceleration of the cart on a slope",false]],[["5ea787b","Acceleration of the cart on a slope",false]],[["5ea787b","Acceleration of the cart on a slope",true]]]},{"code":["# in new_computer","git add plot_cart.py","git commit -q -m \"Plot the measurements\""],"caption":"השותף שומר קומיט חדש. הקומיט נמצא רק במחשב שלו.","where":"new_computer","repos":[[["5ea787b","Acceleration of the cart on a slope",false]],[["5ea787b","Acceleration of the cart on a slope",false]],[["2101bfa","Plot the measurements",true],["5ea787b","Acceleration of the cart on a slope",false]]]},{"code":["# in new_computer","git push -q"],"caption":"`git push` שולח את הקומיט של השותף למאגר המרוחק. המחשב הראשון עדיין לא יודע עליו.","where":"new_computer","repos":[[["5ea787b","Acceleration of the cart on a slope",false]],[["2101bfa","Plot the measurements",true],["5ea787b","Acceleration of the cart on a slope",false]],[["2101bfa","Plot the measurements",false],["5ea787b","Acceleration of the cart on a slope",false]]]},{"code":["# in my_laptop","git pull -q"],"caption":"`git pull` מביא את הקומיט החדש למחשב הראשון. עכשיו בשלושת המאגרים אותה היסטוריה.","where":"my_laptop","repos":[[["2101bfa","Plot the measurements",true],["5ea787b","Acceleration of the cart on a slope",false]],[["2101bfa","Plot the measurements",false],["5ea787b","Acceleration of the cart on a slope",false]],[["2101bfa","Plot the measurements",false],["5ea787b","Acceleration of the cart on a slope",false]]]}]}'>
+<p dir="rtl"><strong>נסו בעצמכם: שלושה עותקים של ההיסטוריה.</strong> באתר הקורס מופיע כאן רכיב אינטראקטיבי: שלושת המאגרים של הדוגמה, my_laptop, origin_on_github ו-new_computer, והקומיטים שבכל אחד מהם אחרי כל פקודה: commit, push, clone, הקומיט של השותף, push ו-pull. בסוף יש בשלושתם אותם שני קומיטים, 5ea787b ו-2101bfa.</p>
+</div></section>
 <section id="gitignore">
 <h2><span class="section-number">13.3.2. </span>קבצים שאינם נכנסים למאגר: .gitignore<a class="headerlink" href="#gitignore" title="Link to this heading">#</a></h2>
-<p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code>‎ שולחת את כל מה שנכנס לקומיטים. לכן מחליטים מראש אילו קבצים לא ייכנסו למאגר: קבצים שנוצרים מהקוד, כמו הגרף ‎<code class="docutils literal notranslate"><span class="pre">cart.png</span></code>‎, וקבצי נתונים גולמיים גדולים. התא הבא יוצר גרף ותיקיית נתונים, כמו שנוצרים בעבודה:</p>
-<div class="cell cfs-cell-15 docutils container">
+<p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code>‎ שולחת את כל מה שנכנס לקומיטים. לכן מחליטים מראש אילו קבצים לא ייכנסו למאגר: קבצים שנוצרים מהקוד, כמו הגרף ‎<code class="docutils literal notranslate"><span class="pre">cart.png</span></code>‎, וקבצי נתונים גולמיים גדולים. הקוד הבא יוצר גרף ותיקיית נתונים, כמו אלה שנוצרים בעבודה:</p>
+<div class="cell cfs-cell-17 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span>
 <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"data/run_001.csv"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
@@ -818,7 +821,7 @@
 </div>
 </div>
 <p>שני השמות מסומנים ‎<code class="docutils literal notranslate"><span class="pre">??</span></code>‎: Git אינו עוקב אחריהם, אבל ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">.</span></code>‎ היה מוסיף אותם. בקובץ ‎<code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>‎ כותבים שורה לכל שם או תבנית שאינם נכנסים למאגר. ‎<code class="docutils literal notranslate"><span class="pre">data/</span></code>‎ היא כל התיקייה, ו-‎<code class="docutils literal notranslate"><span class="pre">*.png</span></code>‎ היא כל קובץ שהשם שלו נגמר ב-‎<code class="docutils literal notranslate"><span class="pre">.png</span></code>‎:</p>
-<div class="cell cfs-cell-17 docutils container">
+<div class="cell cfs-cell-19 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> .gitignore
 <span class="n">data</span><span class="o">/</span>
@@ -832,7 +835,7 @@
 </div>
 </div>
 </div>
-<div class="cell cfs-cell-18 docutils container">
+<div class="cell cfs-cell-20 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>status<span class="w"> </span>--short
 </pre></div>
@@ -848,7 +851,7 @@
 </section>
 <section id="github">
 <h2><span class="section-number">13.3.3. </span>עבודה מול GitHub<a class="headerlink" href="#github" title="Link to this heading">#</a></h2>
-<p>מול GitHub הפקודות זהות לפקודות שבדוגמה, ושלושה דברים שונים:</p>
+<p>מול GitHub משתמשים באותן פקודות. ההבדלים הם שלושה:</p>
 <ol class="arabic simple">
 <li><p>את המאגר המרוחק יוצרים באתר, בכפתור New repository, ומעתיקים את הכתובת שלו.</p></li>
 <li><p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">add</span> <span class="pre">origin</span></code>‎ מקבלת את הכתובת הזו במקום תיקייה.</p></li>
@@ -858,7 +861,7 @@
 <section id="id2">
 <h2><span class="section-number">13.3.4. </span>נסו בעצמכם<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>המשיכו מהמצב שבסוף הדוגמה, במחשב הראשון. הוסיפו את ‎<code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>‎ בקומיט עם ההודעה ‎<code class="docutils literal notranslate"><span class="pre">Ignore</span> <span class="pre">data</span> <span class="pre">and</span> <span class="pre">figures</span></code>‎, ושלחו אותו. אחר כך עברו למחשב של השותף והביאו את הקומיט. כמה שורות ידפיס ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code>‎ במחשב של השותף, ואילו קבצים ידפיס שם ‎<code class="docutils literal notranslate"><span class="pre">ls</span></code>‎?</p>
-<div class="cell cfs-cell-21 docutils container">
+<div class="cell cfs-cell-23 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># !git add .gitignore</span>
 <span class="c1"># ...</span>
@@ -897,10 +900,10 @@ git log --oneline
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*.png
 </pre></div>
 </div>
-<div class="cell tag_remove-input cfs-cell-24 docutils container">
+<div class="cell tag_remove-input cfs-cell-26 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="CgUphGLrnsZH" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#CgUphGLrnsZH {
+<div class="output text_html"><div id="UMZcoEREUwRY" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#UMZcoEREUwRY {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1123,7 +1126,7 @@ git log --oneline
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsCgUphGLrnsZH=[{"question": "\u05db\u05de\u05d4 \u05e7\u05d5\u05de\u05d9\u05d8\u05d9\u05dd \u05d9\u05e9 \u05d1-laptop_b \u05de\u05d9\u05d3 \u05d0\u05d7\u05e8\u05d9 git clone?", "type": "multiple_choice", "answers": [{"answer": "2", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: git clone \u05de\u05e2\u05ea\u05d9\u05e7\u05d4 \u05d0\u05ea \u05db\u05dc \u05d4\u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4 \u05e9\u05dc \u05d4\u05de\u05d0\u05d2\u05e8 \u05d4\u05de\u05e8\u05d5\u05d7\u05e7."}, {"answer": "1", "correct": false, "feedback": "\u05dc\u05d0: git clone \u05d0\u05d9\u05e0\u05d4 \u05de\u05e2\u05ea\u05d9\u05e7\u05d4 \u05e8\u05e7 \u05d0\u05ea \u05d4\u05e7\u05d5\u05de\u05d9\u05d8 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df."}, {"answer": "0", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05de\u05d0\u05d2\u05e8 \u05d4\u05d7\u05d3\u05e9 \u05de\u05d2\u05d9\u05e2 \u05e2\u05dd \u05d4\u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4."}, {"answer": "3", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05e7\u05d5\u05de\u05d9\u05d8 \u05d4\u05e9\u05dc\u05d9\u05e9\u05d9 \u05e0\u05d5\u05e6\u05e8 \u05e8\u05e7 \u05d0\u05d7\u05e8\u05d9 \u05d4-clone."}]}, {"question": "\u05db\u05de\u05d4 \u05e9\u05d5\u05e8\u05d5\u05ea \u05ea\u05d3\u05e4\u05d9\u05e1 \u05d4\u05e4\u05e7\u05d5\u05d3\u05d4 \u05d4\u05d0\u05d7\u05e8\u05d5\u05e0\u05d4 \u05d1\u05e8\u05e6\u05e3?", "type": "multiple_choice", "answers": [{"answer": "3", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: git pull \u05d4\u05d1\u05d9\u05d0\u05d4 \u05d0\u05ea \u05d4\u05e7\u05d5\u05de\u05d9\u05d8 \u05e9\u05dc laptop_b."}, {"answer": "2", "correct": false, "feedback": "\u05dc\u05d0: git pull \u05de\u05d1\u05d9\u05d0\u05d4 \u05d0\u05ea \u05d4\u05e7\u05d5\u05de\u05d9\u05d8\u05d9\u05dd \u05d4\u05d7\u05d3\u05e9\u05d9\u05dd \u05de\u05d4\u05de\u05d0\u05d2\u05e8 \u05d4\u05de\u05e8\u05d5\u05d7\u05e7."}, {"answer": "1", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05e7\u05d5\u05de\u05d9\u05d8\u05d9\u05dd \u05d4\u05e7\u05d5\u05d3\u05de\u05d9\u05dd \u05e0\u05e9\u05d0\u05e8\u05d9\u05dd."}, {"answer": "4", "correct": false, "feedback": "\u05dc\u05d0: \u05e0\u05d5\u05e1\u05e3 \u05e7\u05d5\u05de\u05d9\u05d8 \u05d0\u05d7\u05d3 \u05d1\u05dc\u05d1\u05d3."}]}, {"question": "\u05d0\u05d9\u05d6\u05d4 \u05de\u05d4\u05e7\u05d1\u05e6\u05d9\u05dd \u05d4\u05d1\u05d0\u05d9\u05dd Git \u05d9\u05de\u05e9\u05d9\u05da \u05dc\u05d4\u05e6\u05d9\u05d2 \u05db\u05e7\u05d5\u05d1\u05e5 \u05e9\u05d0\u05d9\u05e0\u05d5 \u05d1\u05de\u05e2\u05e7\u05d1?", "type": "multiple_choice", "answers": [{"answer": "fit.svg", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d4\u05db\u05dc\u05dc \u05d7\u05dc \u05e8\u05e7 \u05e2\u05dc \u05e7\u05d1\u05e6\u05d9\u05dd \u05e9\u05d4\u05e9\u05dd \u05e9\u05dc\u05d4\u05dd \u05e0\u05d2\u05de\u05e8 \u05d1-.png."}, {"answer": "cart.png", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05e9\u05dd \u05e0\u05d2\u05de\u05e8 \u05d1-.png, \u05d5\u05dc\u05db\u05df Git \u05de\u05ea\u05e2\u05dc\u05dd \u05de\u05de\u05e0\u05d5 \u05dc\u05e4\u05d9 .gitignore."}, {"answer": "residuals.png", "correct": false, "feedback": "\u05dc\u05d0: \u05d2\u05dd \u05d4\u05d5\u05d0 \u05e0\u05d2\u05de\u05e8 \u05d1-.png."}, {"answer": "\u05d0\u05e3 \u05d0\u05d7\u05d3 \u05de\u05d4\u05dd", "correct": false, "feedback": "\u05dc\u05d0: fit.svg \u05d0\u05d9\u05e0\u05d5 \u05de\u05ea\u05d0\u05d9\u05dd \u05dc\u05ea\u05d1\u05e0\u05d9\u05ea."}]}];
+</style></div><script type="application/javascript">var questionsUMZcoEREUwRY=[{"question": "\u05db\u05de\u05d4 \u05e7\u05d5\u05de\u05d9\u05d8\u05d9\u05dd \u05d9\u05e9 \u05d1-laptop_b \u05de\u05d9\u05d3 \u05d0\u05d7\u05e8\u05d9 git clone?", "type": "multiple_choice", "answers": [{"answer": "2", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: git clone \u05de\u05e2\u05ea\u05d9\u05e7\u05d4 \u05d0\u05ea \u05db\u05dc \u05d4\u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4 \u05e9\u05dc \u05d4\u05de\u05d0\u05d2\u05e8 \u05d4\u05de\u05e8\u05d5\u05d7\u05e7."}, {"answer": "1", "correct": false, "feedback": "\u05dc\u05d0: git clone \u05d0\u05d9\u05e0\u05d4 \u05de\u05e2\u05ea\u05d9\u05e7\u05d4 \u05e8\u05e7 \u05d0\u05ea \u05d4\u05e7\u05d5\u05de\u05d9\u05d8 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df."}, {"answer": "0", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05de\u05d0\u05d2\u05e8 \u05d4\u05d7\u05d3\u05e9 \u05de\u05d2\u05d9\u05e2 \u05e2\u05dd \u05d4\u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4."}, {"answer": "3", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05e7\u05d5\u05de\u05d9\u05d8 \u05d4\u05e9\u05dc\u05d9\u05e9\u05d9 \u05e0\u05d5\u05e6\u05e8 \u05e8\u05e7 \u05d0\u05d7\u05e8\u05d9 \u05d4-clone."}]}, {"question": "\u05db\u05de\u05d4 \u05e9\u05d5\u05e8\u05d5\u05ea \u05ea\u05d3\u05e4\u05d9\u05e1 \u05d4\u05e4\u05e7\u05d5\u05d3\u05d4 \u05d4\u05d0\u05d7\u05e8\u05d5\u05e0\u05d4 \u05d1\u05e8\u05e6\u05e3?", "type": "multiple_choice", "answers": [{"answer": "3", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: git pull \u05d4\u05d1\u05d9\u05d0\u05d4 \u05d0\u05ea \u05d4\u05e7\u05d5\u05de\u05d9\u05d8 \u05e9\u05dc laptop_b."}, {"answer": "2", "correct": false, "feedback": "\u05dc\u05d0: git pull \u05de\u05d1\u05d9\u05d0\u05d4 \u05d0\u05ea \u05d4\u05e7\u05d5\u05de\u05d9\u05d8\u05d9\u05dd \u05d4\u05d7\u05d3\u05e9\u05d9\u05dd \u05de\u05d4\u05de\u05d0\u05d2\u05e8 \u05d4\u05de\u05e8\u05d5\u05d7\u05e7."}, {"answer": "1", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05e7\u05d5\u05de\u05d9\u05d8\u05d9\u05dd \u05d4\u05e7\u05d5\u05d3\u05de\u05d9\u05dd \u05e0\u05e9\u05d0\u05e8\u05d9\u05dd."}, {"answer": "4", "correct": false, "feedback": "\u05dc\u05d0: \u05e0\u05d5\u05e1\u05e3 \u05e7\u05d5\u05de\u05d9\u05d8 \u05d0\u05d7\u05d3 \u05d1\u05dc\u05d1\u05d3."}]}, {"question": "\u05d0\u05d9\u05d6\u05d4 \u05de\u05d4\u05e7\u05d1\u05e6\u05d9\u05dd \u05d4\u05d1\u05d0\u05d9\u05dd Git \u05d9\u05de\u05e9\u05d9\u05da \u05dc\u05d4\u05e6\u05d9\u05d2 \u05db\u05e7\u05d5\u05d1\u05e5 \u05e9\u05d0\u05d9\u05e0\u05d5 \u05d1\u05de\u05e2\u05e7\u05d1?", "type": "multiple_choice", "answers": [{"answer": "fit.svg", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d4\u05db\u05dc\u05dc \u05d7\u05dc \u05e8\u05e7 \u05e2\u05dc \u05e7\u05d1\u05e6\u05d9\u05dd \u05e9\u05d4\u05e9\u05dd \u05e9\u05dc\u05d4\u05dd \u05e0\u05d2\u05de\u05e8 \u05d1-.png."}, {"answer": "cart.png", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05e9\u05dd \u05e0\u05d2\u05de\u05e8 \u05d1-.png, \u05d5\u05dc\u05db\u05df Git \u05de\u05ea\u05e2\u05dc\u05dd \u05de\u05de\u05e0\u05d5 \u05dc\u05e4\u05d9 .gitignore."}, {"answer": "residuals.png", "correct": false, "feedback": "\u05dc\u05d0: \u05d2\u05dd \u05d4\u05d5\u05d0 \u05e0\u05d2\u05de\u05e8 \u05d1-.png."}, {"answer": "\u05d0\u05e3 \u05d0\u05d7\u05d3 \u05de\u05d4\u05dd", "correct": false, "feedback": "\u05dc\u05d0: fit.svg \u05d0\u05d9\u05e0\u05d5 \u05de\u05ea\u05d0\u05d9\u05dd \u05dc\u05ea\u05d1\u05e0\u05d9\u05ea."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2185,8 +2188,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("CgUphGLrnsZH")) {
-    show_questions(questionsCgUphGLrnsZH, CgUphGLrnsZH);
+  if (document.getElementById("UMZcoEREUwRY")) {
+    show_questions(questionsUMZcoEREUwRY, UMZcoEREUwRY);
   } else {
     setTimeout(try_show, 200);
   }

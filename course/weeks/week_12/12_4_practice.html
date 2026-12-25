@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/rtl.css?v=b04159b3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/cfs-widgets.css?v=52eab3f2" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/cfs-widgets.css?v=7111df49" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -66,7 +66,7 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'course/weeks/week_12/12_4_practice';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../../../_static/cfs-widgets.js?v=a4efa170"></script>
+    <script src="../../../_static/cfs-widgets.js?v=316c240d"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="13. שבוע 13 — בקרת גרסאות עם Git" href="../week_13.html" />
@@ -624,9 +624,9 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">12.4.1. פריט 1: מה יודפס</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">12.4.2. פריט 2: באגים בסקריפט התאמה</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">12.4.3. פריט 3: שאלה מלאה</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">12.4.1. מטבלת זריקות ל-χ² מצומצם</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">12.4.2. שלושה באגים בסקריפט התאמה</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">12.4.3. גוף מתקרר: סריקה של χ²</a></li>
 </ul>
             </nav>
         </div>
@@ -640,10 +640,10 @@
                   
   <section id="id1">
 <h1><span class="section-number">12.4. </span>תרגול מסכם<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<p>בעמוד שלושה פריטים: הבנה של קוד התאמה, באגים בסקריפט התאמה, ושאלה מלאה שמתחילה בתיאור פיזיקלי ומסתיימת בקוד. את כל החישובים אפשר לעשות בראש. ענו על כל פריט לפני שפותחים את הפתרון.</p>
+<p>העמוד מסכם את השבוע בשלוש שאלות: קריאה של קוד התאמה, מציאת באגים בסקריפט התאמה, ושאלה מלאה שמתחילה בתיאור פיזיקלי ומסתיימת בקוד. כל החישובים קצרים, ואפשר לבצע אותם בראש. ענו על כל שאלה לפני פתיחת הפתרון.</p>
 <section id="id2">
-<h2><span class="section-number">12.4.1. </span>פריט 1: מה יודפס<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
-<p>בטבלה הקטנה שש זריקות, שתיים בכל אחת משלוש זוויות. <strong>בלי להריץ</strong>, כתבו מה תדפיס כל אחת משורות ההדפסה A עד D, בדיוק כפי שהיא מודפסת.</p>
+<h2><span class="section-number">12.4.1. </span>מטבלת זריקות ל-χ² מצומצם<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>בטבלה הקטנה שש זריקות, שתיים בכל אחת משלוש זוויות. <strong>בלי להריץ את הקוד</strong>, כתבו מה תדפיס כל אחת משורות ההדפסה A עד D, בדיוק כפי שהיא מודפסת.</p>
 <div class="cell tag_remove-output cfs-cell-1 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -684,9 +684,9 @@
 </div>
 </section>
 <section id="id3">
-<h2><span class="section-number">12.4.2. </span>פריט 2: באגים בסקריפט התאמה<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">12.4.2. </span>שלושה באגים בסקריפט התאמה<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>הסקריפט הבא מתאים קו ישר לארבע מדידות ומדפיס את החיתוך, את השיפוע ואת χ² המצומצם. שני הפרמטרים שמורים במערך אחד, ‎<code class="docutils literal notranslate"><span class="pre">A</span></code>‎: ‎<code class="docutils literal notranslate"><span class="pre">A[0]</span></code>‎ הוא החיתוך ו-‎<code class="docutils literal notranslate"><span class="pre">A[1]</span></code>‎ הוא השיפוע. בסקריפט שלושה באגים.</p>
-<p>הקוד, כפי שקיבלתם אותו:</p>
+<p>הסקריפט:</p>
 <div class="cell tag_raises-exception tag_remove-output cfs-cell-4 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -759,11 +759,11 @@ TypeError: 'NoneType' object is not subscriptable
 </div>
 </section>
 <section id="id4">
-<h2><span class="section-number">12.4.3. </span>פריט 3: שאלה מלאה<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">12.4.3. </span>גוף מתקרר: סריקה של χ²<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <p>גוף מתקרר בחדר בטמפרטורה של 20 מעלות. בכל דקה ההפרש מטמפרטורת החדר מוכפל ב-<span class="math notranslate nohighlight">\((1-k)\)</span>, ולכן אחרי <span class="math notranslate nohighlight">\(n\)</span> דקות הטמפרטורה היא</p>
 <div class="math notranslate nohighlight">
 \[T_n = 20 + (T_0 - 20)(1-k)^n\]</div>
-<p>הטמפרטורה נמדדה בכמה זמנים: המערך ‎<code class="docutils literal notranslate"><span class="pre">minutes</span></code>‎ מכיל את זמני המדידה בדקות, המערך ‎<code class="docutils literal notranslate"><span class="pre">T_meas</span></code>‎ את הטמפרטורות שנמדדו, ו-‎<code class="docutils literal notranslate"><span class="pre">dT</span></code>‎ את שגיאת המדידה (מספר אחד לכל המדידות, או מערך עם שגיאה לכל מדידה). בסעיף 12.3 ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ נמצא בלינאריזציה. בשאלה זו הוא נמצא בדרך השנייה: סריקה של χ².</p>
+<p>הטמפרטורה נמדדה בכמה זמנים: המערך ‎<code class="docutils literal notranslate"><span class="pre">minutes</span></code>‎ מכיל את זמני המדידה בדקות, המערך ‎<code class="docutils literal notranslate"><span class="pre">T_meas</span></code>‎ את הטמפרטורות שנמדדו, ו-‎<code class="docutils literal notranslate"><span class="pre">dT</span></code>‎ את שגיאת המדידה (מספר אחד לכל המדידות, או מערך עם שגיאה לכל מדידה). בסעיף 12.3 ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ נמצא בלינאריזציה. בשאלה הזו מוצאים אותו בדרך השנייה: סריקה של χ².</p>
 <p>השלימו את שלוש הפונקציות בתא הבא, לפי הסדר. <strong>אם לא פתרתם סעיף, הניחו שהפונקציות מהסעיפים הקודמים עובדות כמתואר</strong>, והמשיכו.</p>
 <p><strong>א.</strong> ‏‎<code class="docutils literal notranslate"><span class="pre">model(T0,</span> <span class="pre">k,</span> <span class="pre">minutes)</span></code>‎ מחזירה את הטמפרטורה אחרי ‎<code class="docutils literal notranslate"><span class="pre">minutes</span></code>‎ דקות. הפונקציה עובדת גם כאשר ‎<code class="docutils literal notranslate"><span class="pre">minutes</span></code>‎ הוא מערך של זמנים.</p>
 <p><strong>ב.</strong> ‏‎<code class="docutils literal notranslate"><span class="pre">chi2_of(k,</span> <span class="pre">T0,</span> <span class="pre">minutes,</span> <span class="pre">T_meas,</span> <span class="pre">dT)</span></code>‎ מחזירה את χ² של המודל מול המדידות, כלומר את הסכום של ‎<code class="docutils literal notranslate"><span class="pre">((T_meas</span> <span class="pre">-</span> <span class="pre">model(T0,</span> <span class="pre">k,</span> <span class="pre">minutes))</span> <span class="pre">/</span> <span class="pre">dT)**2</span></code>‎ על כל המדידות.</p>
@@ -920,9 +920,9 @@ TypeError: 'NoneType' object is not subscriptable
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">12.4.1. פריט 1: מה יודפס</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">12.4.2. פריט 2: באגים בסקריפט התאמה</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">12.4.3. פריט 3: שאלה מלאה</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">12.4.1. מטבלת זריקות ל-χ² מצומצם</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">12.4.2. שלושה באגים בסקריפט התאמה</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">12.4.3. גוף מתקרר: סריקה של χ²</a></li>
 </ul>
   </nav></div>
 

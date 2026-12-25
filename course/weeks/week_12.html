@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/rtl.css?v=b04159b3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/cfs-widgets.css?v=52eab3f2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/cfs-widgets.css?v=7111df49" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -66,7 +66,7 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'course/weeks/week_12';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../../_static/cfs-widgets.js?v=a4efa170"></script>
+    <script src="../../_static/cfs-widgets.js?v=316c240d"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="12.1. התאמה של קו ישר" href="week_12/12_1_line_fit.html" />
@@ -624,17 +624,17 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1><span class="section-number">12. </span>שבוע 12 — התאמה של מודל למדידות<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<p>כמעט כל ניסוי מסתיים בהתאמה: מודל עם פרמטרים, שמשווים למדידות עם שגיאות. המושגים מוכרים מניתוח מדידות: קו מתאים, שארים, χ² ולינאריזציה. השבוע הם נכתבים בקוד, וכל אחד מהם בנוי מכלי שכבר נלמד:</p>
+<p>ניתוח של ניסוי מסתיים בדרך כלל בהתאמה: בוחרים מודל עם פרמטרים, מוצאים את ערכי הפרמטרים שמתארים את המדידות בצורה הטובה ביותר, ובודקים עד כמה המודל מתאים להן. המושגים מוכרים מניתוח מדידות במעבדה: קו ישר מותאם, שארים, χ² ולינאריזציה. בשבוע הזה הם נכתבים בקוד, בעיקר בעזרת פעולות על מערכים ולולאות שכבר נלמדו.</p>
 <ol class="arabic simple">
-<li><p><strong>התאמה של קו ישר</strong> היא נוסחה של ממוצעים וסטיות מהממוצע, כמו בסעיף 9.7 (12.1).</p></li>
-<li><p><strong>χ²</strong> הוא סכום של ריבועי השארים, כל אחד ביחס לשגיאת המדידה שלו. הערך המיטבי של פרמטר הוא זה שנותן את ה-χ² הקטן ביותר, ומוצאים אותו בלולאה ששומרת את הטוב ביותר עד כה, כמו ‎<code class="docutils literal notranslate"><span class="pre">my_max</span></code>‎ משבוע 4 (12.2).</p></li>
-<li><p><strong>מודל שאינו קו ישר</strong> הופך לקו ישר בבחירה של משתנים, למשל בעזרת ‎<code class="docutils literal notranslate"><span class="pre">ln</span></code>‎. מודל נבדק גם על מדידות שלא שימשו להתאמה (12.3).</p></li>
+<li><p><strong>התאמה של קו ישר (12.1).</strong> לקו שמתאים ביותר למדידות יש נוסחה סגורה, נוסחת הריבועים הפחותים. הנוסחה בנויה מממוצעים ומסטיות מהממוצע, כמו סטיית התקן בסעיף 9.7, ולכן היא נכתבת בכמה שורות של פעולות על מערכים.</p></li>
+<li><p><strong>מדדים לטיב ההתאמה (12.2).</strong> השארים, χ² ו-χ² המצומצם מודדים את המרחק בין המודל למדידות ביחס לשגיאות המדידה. בעזרת χ² אפשר גם למצוא פרמטר: סורקים ערכים אפשריים ובוחרים את הערך שנותן את ה-χ² הקטן ביותר. הלולאה בנויה כמו ‎<code class="docutils literal notranslate"><span class="pre">my_max</span></code>‎ משבוע 4.</p></li>
+<li><p><strong>מודל שאינו קו ישר (12.3).</strong> בחירה מתאימה של משתנים, למשל בעזרת לוגריתם, הופכת מודל מעריכי לקו ישר. בהמשך העמוד המודלים נבדקים על מדידות שלא שימשו להתאמה. הבדיקה הזו מראה אם מודל פשוט מדי או גמיש מדי.</p></li>
 </ol>
-<p>בסעיף 10.4 נשארה שאלה פתוחה: איזה ערך של ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ מתאים למדידה, וכיצד אפשר לבחור אותו בלי לנחש. השבוע עונה עליה.</p>
+<p>סעיף 10.4 הסתיים בשאלה פתוחה: בחירה של ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ לגוף המתקרר מתוך המדידות, בלי ניחוש. בשבוע הזה ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ נמצא בשתי דרכים: בלינאריזציה (12.3) ובסריקה של χ² (12.4).</p>
 <p>בסוף השבוע תדעו:</p>
 <ul class="simple">
-<li><p>להתאים קו ישר למדידות מנוסחה נתונה, ולהשתמש בו לתחזית</p></li>
-<li><p>לחשב שארים, χ² ו-χ² מצומצם</p></li>
+<li><p>להתאים קו ישר למדידות ולהשתמש בו לתחזית, בתוך תחום המדידות ומחוצה לו</p></li>
+<li><p>לחשב שארים, χ² ו-χ² מצומצם, ולהסיק מהם עד כמה מודל מתאים למדידות</p></li>
 <li><p>למצוא את הערך המיטבי של פרמטר בסריקה של χ²</p></li>
 <li><p>להפוך מודל מעריכי לקו ישר, ולבדוק מודל על מדידות שלא שימשו להתאמה</p></li>
 </ul>
@@ -645,8 +645,7 @@
 <li><p><a class="reference internal" href="week_12/12_3_nonlinear_models.html"><span class="doc">12.3 • מודל שאינו קו ישר: לינאריזציה ובדיקת התחזית</span></a></p></li>
 <li><p><a class="reference internal" href="week_12/12_4_practice.html"><span class="doc">12.4 • תרגול מסכם</span></a></p></li>
 </ul>
-<p><strong>קובץ נתונים</strong>
-‏‎<code class="docutils literal notranslate"><span class="pre">lab_measurements.csv</span></code>‎: ‏40 זריקות, בחמש זוויות ושמונה זריקות בכל זווית (סעיפים 12.1 ו-12.2).</p>
+<p><strong>קובץ נתונים:</strong> הקובץ ‎<code class="docutils literal notranslate"><span class="pre">lab_measurements.csv</span></code>‎ מכיל 40 זריקות, שמונה בכל אחת מחמש זוויות. הוא משמש בסעיפים 12.1 ו-12.2.</p>
 <div class="toctree-wrapper compound">
 </div>
 </section>

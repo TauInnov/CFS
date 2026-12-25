@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/rtl.css?v=b04159b3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/cfs-widgets.css?v=52eab3f2" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/cfs-widgets.css?v=7111df49" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -66,7 +66,7 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'course/weeks/week_10/10_4_practice';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../../../_static/cfs-widgets.js?v=a4efa170"></script>
+    <script src="../../../_static/cfs-widgets.js?v=316c240d"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="11. שבוע 11 — pandas" href="../week_11.html" />
@@ -624,9 +624,9 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">10.4.1. פריט 1: באגים בלולאת עדכון</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">10.4.2. פריט 2: שאלה מלאה — מצאו את שלוש הטעויות</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">10.4.3. פריט 3: תחזית מול מדידה (דוגמה פתורה)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">10.4.1. באגים בלולאת עדכון</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">10.4.2. מהירות ומרחק: שלוש טעויות בקוד</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">10.4.3. תחזית מול מדידה: דוגמה פתורה</a></li>
 </ul>
             </nav>
         </div>
@@ -640,9 +640,9 @@
                   
   <section id="id1">
 <h1><span class="section-number">10.4. </span>תרגול מסכם<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<p>בעמוד שלושה פריטים: באגים בלולאת עדכון, שאלה מלאה על ‎<code class="docutils literal notranslate"><span class="pre">np.diff</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">np.cumsum</span></code>‎, ודוגמה פתורה של תחזית מול מדידה. ענו על שני הפריטים הראשונים לפני שפותחים את הפתרון.</p>
+<p>העמוד מסכם את השבוע בשלושה חלקים: באגים בלולאת עדכון, שאלה מלאה על ‎<code class="docutils literal notranslate"><span class="pre">np.diff</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">np.cumsum</span></code>‎, ודוגמה פתורה של תחזית מול מדידה. ענו על שתי השאלות הראשונות לפני פתיחת הפתרון.</p>
 <section id="id2">
-<h2><span class="section-number">10.4.1. </span>פריט 1: באגים בלולאת עדכון<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">10.4.1. </span>באגים בלולאת עדכון<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>הפונקציה ‎<code class="docutils literal notranslate"><span class="pre">simulate_cooling</span></code>‎ אמורה לחשב, דקה אחר דקה, את הטמפרטורה של גוף מתקרר, לפי הכלל מסעיף 10.3: <span class="math notranslate nohighlight">\(T_{n+1} = T_n - k\,(T_n - T_{room})\)</span>. הפונקציה ‎<code class="docutils literal notranslate"><span class="pre">first_below</span></code>‎ אמורה להחזיר את הדקה הראשונה שבה הטמפרטורה נמוכה מ-‎<code class="docutils literal notranslate"><span class="pre">T_limit</span></code>‎, או ‎<code class="docutils literal notranslate"><span class="pre">-1</span></code>‎ אם אין כזו. בקוד ארבעה באגים: שלושה ב-‎<code class="docutils literal notranslate"><span class="pre">simulate_cooling</span></code>‎ ואחד ב-‎<code class="docutils literal notranslate"><span class="pre">first_below</span></code>‎.</p>
 <p>הקוד, כפי שקיבלתם אותו:</p>
 <div class="cell tag_raises-exception tag_remove-output cfs-cell-1 docutils container">
@@ -744,7 +744,7 @@
 </div>
 </section>
 <section id="id3">
-<h2><span class="section-number">10.4.2. </span>פריט 2: שאלה מלאה — מצאו את שלוש הטעויות<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">10.4.2. </span>מהירות ומרחק: שלוש טעויות בקוד<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>גוף נע לאורך קו ישר, ומיקומו ‎<code class="docutils literal notranslate"><span class="pre">x</span></code>‎ נמדד בזמנים ‎<code class="docutils literal notranslate"><span class="pre">t</span></code>‎. הפונקציה ‎<code class="docutils literal notranslate"><span class="pre">velocity</span></code>‎ אמורה להחזיר את המהירות בין כל שתי מדידות סמוכות, והפונקציה ‎<code class="docutils literal notranslate"><span class="pre">distance_so_far</span></code>‎ את המרחק שהגוף עבר מההתחלה ועד כל מדידה. הפלט הצפוי כתוב בהערות של שתי שורות ההדפסה.</p>
 <p>בקוד שלוש טעויות. <strong>קראו אותו בלי להריץ</strong>: מצאו כל טעות לפי מספר השורה, תקנו אותה, והסבירו במשפט אחד מה היה לא נכון. ציינו גם איזו טעות מתגלה ראשונה כשמריצים את הקוד.</p>
 <div class="cell tag_raises-exception tag_remove-output cfs-cell-5 docutils container">
@@ -805,7 +805,7 @@
 </div>
 </section>
 <section id="id4">
-<h2><span class="section-number">10.4.3. </span>פריט 3: תחזית מול מדידה (דוגמה פתורה)<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">10.4.3. </span>תחזית מול מדידה: דוגמה פתורה<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <p>כדור נזרק ישר למעלה במהירות 15 מ’/ש’, וגובהו נמדד בסרטון של 20 תמונות בשנייה, במשך 2.5 שניות (‎<code class="docutils literal notranslate"><span class="pre">t_video</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">y_video</span></code>‎, במטרים). קבוע ההתנגדות ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ לא ידוע, ולכן הקוד מחשב בלולאה של 10.3 תחזית לשלושה ערכים של ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ בבת אחת, ומשווה כל אחת למדידה. צעד הזמן של התחזית קטן פי 10 מהזמן שבין שתי תמונות, כדי ששגיאת הצעד תהיה קטנה, ו-‎<code class="docutils literal notranslate"><span class="pre">y[:,</span> <span class="pre">::10]</span></code>‎ לוקח כל ערך עשירי לאורך ציר הזמן: את התחזית ברגעי הצילום.</p>
 <div class="cell tag_remove-input cfs-cell-8 docutils container">
 </div>
@@ -917,9 +917,9 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">10.4.1. פריט 1: באגים בלולאת עדכון</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">10.4.2. פריט 2: שאלה מלאה — מצאו את שלוש הטעויות</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">10.4.3. פריט 3: תחזית מול מדידה (דוגמה פתורה)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">10.4.1. באגים בלולאת עדכון</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">10.4.2. מהירות ומרחק: שלוש טעויות בקוד</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">10.4.3. תחזית מול מדידה: דוגמה פתורה</a></li>
 </ul>
   </nav></div>
 

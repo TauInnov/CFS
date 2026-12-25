@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/rtl.css?v=b04159b3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/cfs-widgets.css?v=52eab3f2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/cfs-widgets.css?v=7111df49" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -66,7 +66,7 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'course/weeks/week_13';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../../_static/cfs-widgets.js?v=a4efa170"></script>
+    <script src="../../_static/cfs-widgets.js?v=316c240d"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="13.1. שמירת היסטוריה: git init, add, commit, status" href="week_13/13_1_init_add_commit.html" />
@@ -624,19 +624,20 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="git">
 <h1><span class="section-number">13. </span>שבוע 13 — בקרת גרסאות עם Git<a class="headerlink" href="#git" title="Link to this heading">#</a></h1>
-<p>קוד של ניתוח משתנה לאורך העבודה, ולכן ההיסטוריה שלו היא חלק מהתיעוד של הניסוי, כמו יומן מעבדה. <strong>Git</strong> שומר את ההיסטוריה הזו: סדרה של תמונות מצב, ולכל אחת הודעה שמתארת מה השתנה. כל השבוע עוסק בהיסטוריה של סקריפט אחד, ‎<code class="docutils literal notranslate"><span class="pre">cart.py</span></code>‎: התאוצה של העגלה במדרון מסעיפים 10.1 ו-12.1. כל עמוד הוא פעולה אחת על ההיסטוריה:</p>
+<p>סקריפט של ניתוח משתנה לאורך העבודה על ניסוי: מחליפים בו שיטת חישוב, מוסיפים השוואה לתאוריה ומתקנים שגיאות. כדי לדעת איזו גרסה הפיקה כל תוצאה, שומרים את הגרסאות לפי הסדר, ומצרפים לכל אחת תיאור של השינוי, כמו ביומן מעבדה. <strong>Git</strong> היא המערכת הנפוצה לכך. היא שומרת את ההיסטוריה של תיקייה כסדרה של תמונות מצב, שנקראות קומיטים (commits), ולכל קומיט מצורפת הודעה שמתארת את השינוי.</p>
+<p>הדוגמאות של השבוע עוסקות כולן בסקריפט אחד, ‎<code class="docutils literal notranslate"><span class="pre">cart.py</span></code>‎, שמחשב את התאוצה של העגלה במדרון מסעיפים 10.1 ו-12.1. כל עמוד מוסיף פעולה על ההיסטוריה שלו:</p>
 <ol class="arabic simple">
-<li><p><strong>לשמור</strong> (13.1): קומיט נוסף לסוף ההיסטוריה, כמו איבר שנוסף לרשימת היסטוריה עם ‎<code class="docutils literal notranslate"><span class="pre">append</span></code>‎ בשבוע 4.</p></li>
-<li><p><strong>לקרוא</strong> (13.2): ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code>‎, ‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>‎ מראים איזו גרסה הפיקה תוצאה, ומה השתנה בין שתי גרסאות. קריאה של diff היא קריאה של קוד לפני שינוי ואחריו.</p></li>
-<li><p><strong>לשתף</strong> (13.3): מאגר מרוחק, כמו GitHub, מחזיק עותק של ההיסטוריה לגיבוי ולעבודה בזוג.</p></li>
-<li><p><strong>למזג</strong> (13.4): ענף הוא שם שמצביע על קומיט, כמו משתנה שמצביע על אובייקט בשבוע 5. כששני ענפים משנים את אותה שורה, המיזוג נעצר בקונפליקט.</p></li>
+<li><p><strong>שמירה (13.1).</strong> ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code>‎ מוסיפים קומיט לסוף ההיסטוריה, בדומה לאיבר שנוסף לסוף רשימה עם ‎<code class="docutils literal notranslate"><span class="pre">append</span></code>‎. ‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code>‎ מראה אילו שינויים עדיין לא נשמרו.</p></li>
+<li><p><strong>קריאה (13.2).</strong> ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code>‎ מציג את רשימת הקומיטים, ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span></code>‎ מציג קובץ כפי שהיה באחד מהם, ו-‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>‎ מציג את השורות שהשתנו בין שתי גרסאות. בעזרתם מוצאים את הקומיט שהכניס באג.</p></li>
+<li><p><strong>שיתוף (13.3).</strong> מאגר מרוחק, למשל ב-GitHub, מחזיק עותק של ההיסטוריה לגיבוי ולעבודה משותפת. ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code>‎ שולח אליו קומיטים חדשים, ו-‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code>‎ מביא ממנו קומיטים של שותפים.</p></li>
+<li><p><strong>מיזוג (13.4).</strong> ענף הוא שם שמצביע על קומיט, בדומה למשתנה שמצביע על אובייקט (שבוע 5). כששני ענפים משנים את אותה שורה, Git אינו בוחר ביניהם, והמיזוג נעצר בקונפליקט שצריך לפתור.</p></li>
 </ol>
 <p>בסוף השבוע תדעו:</p>
 <ul class="simple">
-<li><p>ליצור מאגר ולשמור היסטוריה עם ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code>‎, ‏‎<code class="docutils literal notranslate"><span class="pre">add</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">commit</span></code>‎, ולקרוא את ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code>‎</p></li>
+<li><p>ליצור מאגר, לשמור בו היסטוריה עם ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code>‎, ולקרוא את הפלט של ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code>‎</p></li>
 <li><p>לקרוא את הפלט של ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code>‎, ‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>‎, ולמצוא בהיסטוריה את הקומיט שהכניס באג</p></li>
-<li><p>לגבות ולשתף מאגר עם ‎<code class="docutils literal notranslate"><span class="pre">remote</span></code>‎, ‏‎<code class="docutils literal notranslate"><span class="pre">push</span></code>‎, ‏‎<code class="docutils literal notranslate"><span class="pre">clone</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">pull</span></code>‎, ולהחליט עם ‎<code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>‎ מה לא נכנס אליו</p></li>
-<li><p>ליצור ענף, למזג אותו, ולפתור קונפליקט</p></li>
+<li><p>לגבות ולשתף מאגר עם ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code>‎, ‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code>‎, ולקבוע עם ‎<code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>‎ אילו קבצים אינם נכנסים אליו</p></li>
+<li><p>ליצור ענף, למזג אותו ולפתור קונפליקט</p></li>
 </ul>
 <p><strong>Materials</strong></p>
 <ul class="simple">

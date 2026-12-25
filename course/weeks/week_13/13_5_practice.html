@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/rtl.css?v=b04159b3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/cfs-widgets.css?v=52eab3f2" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/cfs-widgets.css?v=7111df49" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -66,7 +66,7 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'course/weeks/week_13/13_5_practice';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../../../_static/cfs-widgets.js?v=a4efa170"></script>
+    <script src="../../../_static/cfs-widgets.js?v=316c240d"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="prev" title="13.4. ענף, מיזוג וקונפליקט" href="13_4_branch_merge.html" />
@@ -623,8 +623,8 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#git">13.5.1. פריט 1: שאלת Git מדורגת</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">13.5.2. פריט 2: שאלה מלאה, היסטוריה שמסבירה באג</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">13.5.1. ההיסטוריה של סקריפט קצר</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">13.5.2. באג בלולאת עדכון ומקורו בהיסטוריה</a></li>
 </ul>
             </nav>
         </div>
@@ -638,11 +638,11 @@
                   
   <section id="id1">
 <h1><span class="section-number">13.5. </span>תרגול מסכם<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<p>בעמוד שני פריטים: שאלת Git מדורגת על ההיסטוריה של סקריפט קצר, ושאלה מלאה שבה ההיסטוריה של סקריפט מסבירה באג בלולאת עדכון. ענו על כל פריט לפני שפותחים את הפתרון.</p>
+<p>העמוד מסכם את השבוע בשתי שאלות: שאלה בשלבים על ההיסטוריה של סקריפט קצר, ושאלה מלאה שבה ההיסטוריה של סקריפט מסבירה באג בלולאת עדכון. ענו על כל שאלה לפני פתיחת הפתרון.</p>
 <div class="cell tag_remove-input cfs-cell-1 docutils container">
 </div>
-<section id="git">
-<h2><span class="section-number">13.5.1. </span>פריט 1: שאלת Git מדורגת<a class="headerlink" href="#git" title="Link to this heading">#</a></h2>
+<section id="id2">
+<h2><span class="section-number">13.5.1. </span>ההיסטוריה של סקריפט קצר<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>קיבלתם מעמית מאגר עם סקריפט קצר, ‎<code class="docutils literal notranslate"><span class="pre">speed.py</span></code>‎, שמחשב את המהירות הממוצעת <span class="math notranslate nohighlight">\(v = d/t\)</span> של כדור שעבר 7 מטרים ב-2 שניות. הסקריפט רץ בלי שגיאה, אבל התוצאה שהוא מדפיס חשודה. ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code>‎ מדפיס:</p>
 <div class="cell tag_remove-input cfs-cell-3 docutils container">
 <div class="cell_output docutils container">
@@ -699,8 +699,8 @@ index b6de3c1..96e7c47 100644
 <p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code>‎ ידפיס ארבע שורות, והתיקון יופיע בשורה העליונה. הקומיט עם הבאג אינו נמחק: כל קומיט חדש נוסף לסוף ההיסטוריה, כמו איבר שנוסף לרשימה עם ‎<code class="docutils literal notranslate"><span class="pre">append</span></code>‎, והקומיטים הקודמים נשארים בה כפי שהיו. אחרי התיקון הסקריפט מדפיס שוב ‎<code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">3.5</span> <span class="pre">m/s</span></code>‎.</p>
 </div>
 </section>
-<section id="id2">
-<h2><span class="section-number">13.5.2. </span>פריט 2: שאלה מלאה, היסטוריה שמסבירה באג<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<section id="id3">
+<h2><span class="section-number">13.5.2. </span>באג בלולאת עדכון ומקורו בהיסטוריה<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>כדור משוחרר ממנוחה בתוך שמן. כוח הכובד מאיץ אותו, וההתנגדות של השמן גדלה עם המהירות, ולכן המהירות שלו מתקרבת למהירות סופית. בכל צעד זמן של ‎<code class="docutils literal notranslate"><span class="pre">dt</span></code>‎ שניות המהירות מתעדכנת לפי <span class="math notranslate nohighlight">\(v_{i} = v_{i-1} + (g - b\,v_{i-1})\,dt\)</span>, כמו לולאות העדכון של סעיף 10.3. הסקריפט ‎<code class="docutils literal notranslate"><span class="pre">oil.py</span></code>‎ מחשב את המהירות בחמישה רגעים. במאגר שני קומיטים, ו-‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code>‎ מדפיס:</p>
 <div class="cell tag_remove-input cfs-cell-9 docutils container">
 <div class="cell_output docutils container">
@@ -839,8 +839,8 @@ index a932143..7857223 100644
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#git">13.5.1. פריט 1: שאלת Git מדורגת</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">13.5.2. פריט 2: שאלה מלאה, היסטוריה שמסבירה באג</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">13.5.1. ההיסטוריה של סקריפט קצר</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">13.5.2. באג בלולאת עדכון ומקורו בהיסטוריה</a></li>
 </ul>
   </nav></div>
 
