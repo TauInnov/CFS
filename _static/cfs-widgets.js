@@ -2408,7 +2408,8 @@
    * the left), then the question: the introduction (with a figure and formulas
    * when the long introduction is used), the numbered code and one or two parts.
    * Each part has a place for the student's answer: options to mark, a box for
-   * the printed output, the bug's line and the fix, or the missing lines.
+   * the printed output, the bug's line and the fix, the missing lines, or the
+   * code to write.
    * "סיימתי" stops the clock and checks the answers. An option, an output or a
    * line number is right or wrong; code is "זהה" when it is ours up to spaces
    * and quotes, otherwise "להשוואה" (another way of writing it can be right
@@ -2940,6 +2941,26 @@
             var same = vals.every(function (x, k) { return codeKey(linesOf(x)) === codeKey([check.code[k]]); });
             return same ? say('right', 'זהה לפתרון.')
                         : compare('השוו את תשובתכם לפתרון. ייתכן שגם כתיבה אחרת נכונה.');
+          };
+        } else if (check.type === 'write') {
+          /* code to write: a larger box; Tab indents by four spaces, Esc leaves the box */
+          var wr = box('הקוד שלכם', 'cw-qg-write');
+          wr.rows = Math.max(3, (check.code || []).length + 1);
+          wr.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') { wr.blur(); return; }
+            if (e.key !== 'Tab' || e.shiftKey || wr.readOnly) { return; }
+            e.preventDefault();
+            var a = wr.selectionStart, z = wr.selectionEnd;
+            wr.value = wr.value.slice(0, a) + '    ' + wr.value.slice(z);
+            wr.selectionStart = wr.selectionEnd = a + 4;
+          });
+          main.appendChild(field('הקוד שלכם', wr));
+          grade = function () {
+            lock(wr);
+            if (!wr.value.trim()) { return say('empty', 'הפתרון מופיע בהמשך.'); }
+            return codeKey(linesOf(wr.value)) === codeKey(check.code)
+              ? say('right', 'זהה לפתרון.')
+              : compare('השוו את הקוד שלכם לפתרון. ייתכן שגם כתיבה אחרת נכונה.');
           };
         } else {
           grade = function () { return say('empty'); };
