@@ -3426,6 +3426,425 @@
     draw();
   });
 
+  /* ------------------------------------------------------------------ */
+  /* Weeks 12-13 (Dec 2026): plots of fits, and git histories            */
+  /* ------------------------------------------------------------------ */
+  var plotCount = 0;
+
+  /* Axes of a plot. P: W, H, L, R, T, B (sizes), xMin, xMax, yMin, yMax,
+     xTicks, yTicks, xLabel, yLabel. Returns the scales X, Y and a clip-path
+     reference for curves that may leave the plot area. */
+  function plotAxes(svg, P) {
+    var X = function (u) { return P.L + (u - P.xMin) / (P.xMax - P.xMin) * (P.W - P.L - P.R); };
+    var Y = function (u) { return P.H - P.B - (u - P.yMin) / (P.yMax - P.yMin) * (P.H - P.T - P.B); };
+    var x0 = P.L;
+    var y0 = P.H - P.B;
+    var id = 'cw-plot-clip-' + (++plotCount);
+    var defs = s('defs', {});
+    var clip = s('clipPath', { id: id });
+    clip.appendChild(s('rect', { x: P.L, y: P.T, width: P.W - P.L - P.R, height: P.H - P.T - P.B }));
+    defs.appendChild(clip);
+    svg.appendChild(defs);
+    svg.appendChild(s('line', { x1: x0, y1: y0, x2: P.W - P.R, y2: y0, class: 'cw-axisline' }));
+    svg.appendChild(s('line', { x1: x0, y1: y0, x2: x0, y2: P.T, class: 'cw-axisline' }));
+    (P.yTicks || []).forEach(function (v) {
+      svg.appendChild(s('line', { x1: x0 - 4, y1: Y(v), x2: x0, y2: Y(v), class: 'cw-tick' }));
+      svg.appendChild(s('text', { x: x0 - 7, y: Y(v) + 4, 'text-anchor': 'end',
+                                  class: 'cw-t-muted cw-t-small' }, String(v)));
+    });
+    (P.xTicks || []).forEach(function (v) {
+      svg.appendChild(s('line', { x1: X(v), y1: y0, x2: X(v), y2: y0 + 4, class: 'cw-tick' }));
+      svg.appendChild(s('text', { x: X(v), y: y0 + 16, 'text-anchor': 'middle',
+                                  class: 'cw-t-muted cw-t-small' }, String(v)));
+    });
+    if (P.xLabel) {
+      svg.appendChild(s('text', { x: (P.L + P.W - P.R) / 2, y: P.H - 3, 'text-anchor': 'middle',
+                                  class: 'cw-t-muted cw-t-small' }, P.xLabel));
+    }
+    if (P.yLabel) {
+      var my = (P.T + y0) / 2;
+      svg.appendChild(s('text', { x: 10, y: my, 'text-anchor': 'middle',
+                                  transform: 'rotate(-90 10 ' + my + ')',
+                                  class: 'cw-t-muted cw-t-small' }, P.yLabel));
+    }
+    return { X: X, Y: Y, clip: 'url(#' + id + ')' };
+  }
+
+  function plotSvg(P, label) {
+    return s('svg', { viewBox: '0 0 ' + P.W + ' ' + P.H, class: 'cw-svg cw-plot-svg',
+                      role: 'img', 'aria-label': label || '' });
+  }
+
+  /* Legend lines at the top left (or top right) of a plot.
+     items: [{kind: 'dot' | 'line', cls, text}] */
+  function plotLegend(svg, P, items, right) {
+    items.forEach(function (it, k) {
+      var x = right ? P.W - P.R - (right === true ? 150 : right) : P.L + 14;
+      var y = P.T + 9 + 15 * k;
+      if (it.kind === 'line') {
+        svg.appendChild(s('line', { x1: x - 7, y1: y, x2: x + 7, y2: y, class: it.cls }));
+      } else {
+        svg.appendChild(s('circle', { cx: x, cy: y, r: 4, class: it.cls }));
+      }
+      svg.appendChild(s('text', { x: x + 13, y: y + 4, class: 'cw-t-obj cw-t-small' }, it.text));
+    });
+  }
+
+  /* A row: a Hebrew label and a group of toggle buttons. */
+  function pickRow(body, label, items, onpick) {
+    var group = toggleGroup(items, label, onpick);
+    body.appendChild(h('div', { class: 'cw-row', dir: 'rtl' },
+                       h('span', { class: 'cw-muted' }, label), group));
+    return group;
+  }
+
+  /* A small table: a header row (cols) and rows [label, values]. */
+  function valueGrid(parent, headLabel, cols, rows) {
+    var grid = h('div', { class: 'cw-grid cw-loop-grid' });
+    grid.style.gridTemplateColumns = 'auto repeat(' + cols.length + ', auto)';
+    grid.appendChild(h('span', { class: 'cw-row-label' }, headLabel));
+    var heads = cols.map(function (c) {
+      var el = h('span', { class: 'cw-head-cell' }, String(c));
+      grid.appendChild(el);
+      return el;
+    });
+    var cells = rows.map(function (r) {
+      grid.appendChild(h('span', { class: 'cw-row-label' }, r[0]));
+      return r[1].map(function (v) {
+        var c = cell(String(v));
+        grid.appendChild(c);
+        return c;
+      });
+    });
+    parent.appendChild(h('div', { class: 'cw-scroll' }, grid));
+    return { heads: heads, cells: cells };
+  }
+
+  function factsLine(el, facts) {       // facts: [[name, value, extra]]
+    clear(el);
+    (facts || []).forEach(function (f) {
+      el.appendChild(h('span', {}, f[0] + ' = ', h('b', {}, f[1]), f[2] ? ' ' + f[2] : ''));
+    });
+  }
+
+  function noteBox(body) {
+    var note = h('div', { class: 'cw-caption', dir: 'rtl', 'aria-live': 'polite' });
+    body.appendChild(note);
+    return note;
+  }
+
+  function setNote(note, text) {
+    clear(note);
+    append(note, rich(text || ''));
+  }
+
+  /* 12.1 -- least squares: lines through the point of means; each residual
+     is drawn with a square whose side is the residual, and the table gives
+     the sum of the squares for every slope. */
+  register('lsq', function (root, d) {
+    var body = frame(root, d);
+    var cur = d.start || 0;
+    var P = { W: 440, H: 250, L: 38, R: 14, T: 12, B: 34, xMin: -0.4, xMax: 2.8,
+              yMin: 0, yMax: 8.5, xTicks: [0, 1, 2], yTicks: [0, 2, 4, 6, 8],
+              xLabel: 'x', yLabel: 'y' };
+    var group = pickRow(body, d.pickLabel, d.lines.map(function (ln, k) {
+      return { label: ln.label, value: k };
+    }), function (k) { cur = k; draw(); });
+    var svg = plotSvg(P, d.alt);
+    body.appendChild(svg);
+    var facts = h('div', { class: 'cw-facts cw-mono' });
+    body.appendChild(facts);
+    var tab = valueGrid(body, 'a1', d.lines.map(function (ln) { return ln.label; }),
+                        [[d.sumLabel, d.lines.map(function (ln) { return ln.sumText; })]]);
+    var note = noteBox(body);
+    function draw() {
+      clear(svg);
+      group.pick(cur);
+      var A = plotAxes(svg, P);
+      var ln = d.lines[cur];
+      var f = function (x) { return ln.a0 + ln.a1 * x; };
+      d.x.forEach(function (x, j) {                 // the squares, under the line
+        var y1 = A.Y(d.y[j]);
+        var y2 = A.Y(f(x));
+        var side = Math.abs(y1 - y2);
+        if (side < 0.5) { return; }
+        svg.appendChild(s('rect', { x: A.X(x), y: Math.min(y1, y2), width: side, height: side,
+                                    class: 'cw-lsq-sq' }));
+        svg.appendChild(s('line', { x1: A.X(x), y1: y1, x2: A.X(x), y2: y2, class: 'cw-lsq-res' }));
+      });
+      svg.appendChild(s('line', { x1: A.X(P.xMin), y1: A.Y(f(P.xMin)), x2: A.X(P.xMax),
+                                  y2: A.Y(f(P.xMax)), 'clip-path': A.clip,
+                                  class: 'cw-lsq-line' + (cur === d.best ? ' cw-lsq-best' : '') }));
+      var mx = A.X(d.mean[0]);
+      var my = A.Y(d.mean[1]);
+      svg.appendChild(s('path', { d: 'M' + (mx - 6) + ' ' + my + 'L' + mx + ' ' + (my - 6) + 'L' +
+                                     (mx + 6) + ' ' + my + 'L' + mx + ' ' + (my + 6) + 'Z',
+                                  class: 'cw-lsq-mean' }));
+      svg.appendChild(s('text', { x: mx - 10, y: my - 8, 'text-anchor': 'end',
+                                  class: 'cw-t-muted cw-t-small' }, d.meanLabel));
+      d.x.forEach(function (x, j) {
+        svg.appendChild(s('circle', { cx: A.X(x), cy: A.Y(d.y[j]), r: 4.5, class: 'cw-poly-fit' }));
+      });
+      factsLine(facts, ln.facts);
+      tab.heads.forEach(function (hc, k) { hc.classList.toggle('cw-sel-text', k === cur); });
+      tab.cells[0].forEach(function (c, k) {
+        c.classList.toggle('cw-pick', k === cur);
+        c.classList.toggle('cw-res', k === d.best);
+      });
+      setNote(note, ln.note);
+    }
+    draw();
+  });
+
+  /* 12.1 -- one measurement of the cart moves: the chord from the first to
+     the last measurement (the mean of np.diff) and the fitted line. */
+  register('chord', function (root, d) {
+    var body = frame(root, d);
+    var cur = 0;
+    var P = { W: 440, H: 250, L: 40, R: 14, T: 12, B: 34, xMin: -0.05, xMax: 2.1,
+              yMin: -0.05, yMax: 1.95, xTicks: [0, 0.5, 1, 1.5, 2], yTicks: [0, 0.5, 1, 1.5],
+              xLabel: d.xLabel, yLabel: d.yLabel };
+    var group = pickRow(body, d.pickLabel, d.opts.map(function (o, k) {
+      return { label: o.label, value: k, code: !!o.labelCode };
+    }), function (k) { cur = k; draw(); });
+    var svg = plotSvg(P, d.alt);
+    body.appendChild(svg);
+    var facts = h('div', { class: 'cw-facts cw-mono' });
+    body.appendChild(facts);
+    var note = noteBox(body);
+    function draw() {
+      clear(svg);
+      group.pick(cur);
+      var A = plotAxes(svg, P);
+      var o = d.opts[cur];
+      var n = d.t.length;
+      var v = d.v.map(function (u, j) { return j === o.idx ? u + d.dv : u; });
+      var t1 = d.t[n - 1];
+      svg.appendChild(s('line', { x1: A.X(d.t[0]), y1: A.Y(o.b0 + o.fit * d.t[0]), x2: A.X(t1),
+                                  y2: A.Y(o.b0 + o.fit * t1), class: 'cw-chord-fit' }));
+      svg.appendChild(s('line', { x1: A.X(d.t[0]), y1: A.Y(v[0]), x2: A.X(t1), y2: A.Y(v[n - 1]),
+                                  class: 'cw-chord-chord' }));
+      d.t.forEach(function (t, j) {
+        if (j === o.idx) {
+          svg.appendChild(s('circle', { cx: A.X(t), cy: A.Y(d.v[j]), r: 4, class: 'cw-chord-old' }));
+          svg.appendChild(s('circle', { cx: A.X(t), cy: A.Y(v[j]), r: 5, class: 'cw-chord-moved' }));
+        } else {
+          svg.appendChild(s('circle', { cx: A.X(t), cy: A.Y(v[j]), r: 3.4, class: 'cw-poly-fit' }));
+        }
+      });
+      plotLegend(svg, P, [{ kind: 'line', cls: 'cw-chord-chord', text: d.chordLegend },
+                          { kind: 'line', cls: 'cw-chord-fit', text: d.fitLegend }]);
+      factsLine(facts, o.facts);
+      setNote(note, o.note);
+    }
+    draw();
+  });
+
+  /* 12.2 -- the same residuals with four measurement errors: the error bars,
+     each term of chi2, and the reduced chi2. */
+  register('errsize', function (root, d) {
+    var body = frame(root, d);
+    var cur = d.start || 0;
+    var P = { W: 440, H: 250, L: 38, R: 14, T: 12, B: 34, xMin: -0.4, xMax: 2.4,
+              yMin: -0.5, yMax: 9.5, xTicks: [0, 1, 2], yTicks: [0, 2, 4, 6, 8],
+              xLabel: 'x', yLabel: 'y' };
+    var group = pickRow(body, d.pickLabel, d.errs.map(function (e, k) {
+      return { label: e.label, value: k };
+    }), function (k) { cur = k; draw(); });
+    var svg = plotSvg(P, d.alt);
+    body.appendChild(svg);
+    var holder = h('div', {});
+    body.appendChild(holder);
+    var facts = h('div', { class: 'cw-facts cw-mono' });
+    body.appendChild(facts);
+    var note = noteBox(body);
+    function draw() {
+      clear(svg);
+      group.pick(cur);
+      var A = plotAxes(svg, P);
+      var e = d.errs[cur];
+      svg.appendChild(s('line', { x1: A.X(P.xMin), y1: A.Y(d.a0 + d.a1 * P.xMin), x2: A.X(P.xMax),
+                                  y2: A.Y(d.a0 + d.a1 * P.xMax), class: 'cw-lsq-line cw-lsq-best',
+                                  'clip-path': A.clip }));
+      d.x.forEach(function (x, j) {
+        var cx = A.X(x);
+        var lo = A.Y(d.y[j] - e.dy);
+        var hi = A.Y(d.y[j] + e.dy);
+        svg.appendChild(s('line', { x1: cx, y1: lo, x2: cx, y2: hi, class: 'cw-err-bar' }));
+        svg.appendChild(s('line', { x1: cx - 5, y1: lo, x2: cx + 5, y2: lo, class: 'cw-err-bar' }));
+        svg.appendChild(s('line', { x1: cx - 5, y1: hi, x2: cx + 5, y2: hi, class: 'cw-err-bar' }));
+        svg.appendChild(s('circle', { cx: cx, cy: A.Y(d.y[j]), r: 4.5, class: 'cw-poly-fit' }));
+      });
+      clear(holder);
+      var tab = valueGrid(holder, '', d.cols, [[d.ratioLabel, e.ratio], [d.termLabel, e.terms]]);
+      tab.cells[1].forEach(function (c) { c.classList.add('cw-pick'); });
+      factsLine(facts, e.facts);
+      setNote(note, e.note);
+    }
+    draw();
+  });
+
+  /* 12.3 -- the fit window: the straight line and the exponential model,
+     fitted to the first minutes only, against all the measurements. */
+  register('window', function (root, d) {
+    var body = frame(root, d);
+    var cur = d.start || 0;
+    var P = { W: 440, H: 260, L: 40, R: 14, T: 12, B: 34, xMin: -1, xMax: 31,
+              yMin: -40, yMax: 66, xTicks: [0, 10, 20, 30], yTicks: [-40, -20, 0, 20, 40, 60],
+              xLabel: d.xLabel, yLabel: d.yLabel };
+    var group = pickRow(body, d.pickLabel, d.wins.map(function (w, k) {
+      return { label: String(w.cut), value: k };
+    }), function (k) { cur = k; draw(); });
+    var svg = plotSvg(P, d.alt);
+    body.appendChild(svg);
+    var tab = valueGrid(body, d.headLabel, d.wins.map(function (w) { return w.cut; }),
+                        [[d.lineLabel, d.wins.map(function (w) { return w.line30; })],
+                         [d.expoLabel, d.wins.map(function (w) { return w.expo30; })]]);
+    var note = noteBox(body);
+    function poly(A, ys, cls) {
+      var pts = d.tt.map(function (t, j) { return A.X(t) + ',' + A.Y(ys[j]); }).join(' ');
+      svg.appendChild(s('polyline', { points: pts, class: cls, 'clip-path': A.clip }));
+    }
+    function draw() {
+      clear(svg);
+      group.pick(cur);
+      var A = plotAxes(svg, P);
+      var w = d.wins[cur];
+      svg.appendChild(s('rect', { x: A.X(P.xMin), y: P.T, width: A.X(w.cut + 1) - A.X(P.xMin),
+                                  height: P.H - P.T - P.B, class: 'cw-win-shade' }));
+      svg.appendChild(s('line', { x1: A.X(P.xMin), y1: A.Y(20), x2: A.X(P.xMax), y2: A.Y(20),
+                                  class: 'cw-win-room' }));
+      poly(A, w.line, 'cw-win-line');
+      poly(A, w.expo, 'cw-poly-curve');
+      d.minutes.forEach(function (m, j) {
+        svg.appendChild(s('circle', { cx: A.X(m), cy: A.Y(d.T[j]), r: 4,
+                                      class: m <= w.cut ? 'cw-poly-fit' : 'cw-poly-test' }));
+      });
+      plotLegend(svg, P, [{ kind: 'line', cls: 'cw-win-line', text: d.lineLegend },
+                          { kind: 'line', cls: 'cw-poly-curve', text: d.expoLegend },
+                          { kind: 'dot', cls: 'cw-poly-fit', text: d.fitLegend },
+                          { kind: 'dot', cls: 'cw-poly-test', text: d.testLegend }], 150);
+      tab.heads.forEach(function (hc, k) { hc.classList.toggle('cw-sel-text', k === cur); });
+      tab.cells.forEach(function (row, r) {
+        row.forEach(function (c, k) {
+          c.classList.toggle('cw-pick', k === cur);
+          c.classList.toggle('cw-bad-cell', k === cur && r === 0);
+          c.classList.toggle('cw-res', k === cur && r === 1);
+        });
+      });
+      setNote(note, w.note);
+    }
+    draw();
+  });
+
+  /* A box of items (files or commits) under a title. */
+  function zoneBox(title, sub) {
+    var items = h('div', { class: 'cw-zone-items' });
+    var box = h('div', { class: 'cw-zone' },
+                h('div', { class: 'cw-zone-title' },
+                  title ? h('code', { class: 'cw-zone-name', dir: 'ltr' }, title) : null,
+                  sub ? h('span', { class: 'cw-zone-sub', dir: 'rtl' }, sub) : null),
+                items);
+    return { box: box, items: items };
+  }
+
+  function zoneItems(z, list, emptyText) {
+    clear(z.items);
+    if (list === null) {
+      z.items.appendChild(h('span', { class: 'cw-zone-empty', dir: 'rtl' }, emptyText[1]));
+      return;
+    }
+    if (!list.length) {
+      z.items.appendChild(h('span', { class: 'cw-zone-empty', dir: 'rtl' }, emptyText[0]));
+      return;
+    }
+    list.forEach(function (it) {
+      z.items.appendChild(h('span', { class: 'cw-zone-item' + (it.hot ? ' cw-zone-hot' : '') },
+                            h('code', { dir: 'ltr' }, it.text),
+                            it.badge ? h('span', { class: 'cw-zone-badge', dir: 'rtl' }, it.badge) : null));
+    });
+  }
+
+  /* 13.1 -- the three zones (folder, staging area, repository) after each
+     command, with the output of git status --short in the listing. */
+  register('gitzones', function (root, d) {
+    var zones = null;
+    stepper(root, d, function (stage, st) {
+      if (!zones) {
+        var row = h('div', { class: 'cw-zones' });
+        zones = d.zones.map(function (z, k) {
+          var zb = zoneBox(null, z);
+          if (k > 0) {
+            row.appendChild(h('div', { class: 'cw-zone-arrow', dir: 'ltr' }, d.arrows[k - 1] + ' \u2192'));
+          }
+          row.appendChild(zb.box);
+          return zb;
+        });
+        stage.appendChild(row);
+      }
+      [st.work, st.stage, st.repo].forEach(function (list, k) {
+        zoneItems(zones[k], list, [d.emptyLabels[k], '']);
+      });
+    });
+  });
+
+  /* 13.2 -- the versions of cart.py: the file in a chosen commit, the lines
+     that the commit added (+) and removed (-), and what the script prints. */
+  register('gitversions', function (root, d) {
+    var body = frame(root, d);
+    var cur = d.start || 0;
+    var group = pickRow(body, d.pickLabel, d.versions.map(function (v, k) {
+      return { label: v.hash, value: k, code: true };
+    }), function (k) { cur = k; draw(); });
+    var note = noteBox(body);
+    var msg = h('div', { class: 'cw-file-name cw-mono' });
+    var pre = h('pre', { class: 'cw-file-text', dir: 'ltr' });
+    var outName = h('div', { class: 'cw-file-name cw-mono' }, d.runLabel);
+    var out = h('pre', { class: 'cw-file-text', dir: 'ltr' });
+    body.appendChild(h('div', {}, msg, pre));
+    body.appendChild(h('div', {}, outName, out));
+    function draw() {
+      group.pick(cur);
+      var v = d.versions[cur];
+      clear(msg);
+      append(msg, v.hash + ' ' + v.msg);
+      clear(pre);
+      v.lines.forEach(function (ln) {
+        var cls = ln[0] === '+' ? ' cw-diff-add' : (ln[0] === '-' ? ' cw-diff-del' : '');
+        pre.appendChild(h('span', { class: 'cw-line' + cls }, (cur > 0 ? ln[0] + ' ' : '') + ln[1]));
+      });
+      clear(out);
+      v.out.forEach(function (line, k) {
+        out.appendChild(h('span', { class: 'cw-line' + (v.bad && k === 0 ? ' cw-bad-text' : '') }, line));
+      });
+      setNote(note, v.note);
+    }
+    draw();
+  });
+
+  /* 13.3 -- three copies of the history: the first computer, the remote
+     repository and the partner's computer, after each command. */
+  register('gitremotes', function (root, d) {
+    var boxes = null;
+    stepper(root, d, function (stage, st) {
+      if (!boxes) {
+        var row = h('div', { class: 'cw-zones' });
+        boxes = d.repos.map(function (r) {
+          var zb = zoneBox(r.name, r.role);
+          row.appendChild(zb.box);
+          return zb;
+        });
+        stage.appendChild(row);
+      }
+      st.repos.forEach(function (list, k) {
+        boxes[k].box.classList.toggle('cw-zone-active', d.repos[k].name === st.where);
+        zoneItems(boxes[k], list === null ? null : list.map(function (c) {
+          return { text: c[0] + ' ' + c[1], hot: c[2] };
+        }), [d.emptyLabel, d.missingLabel]);
+      });
+    });
+  });
+
   global.CFSWidgets = { register: register, mount: mount, mountAll: mountAll,
                         api: api, core: core };
   if (document.readyState === 'loading') {

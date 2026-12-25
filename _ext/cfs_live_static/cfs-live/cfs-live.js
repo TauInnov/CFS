@@ -606,7 +606,10 @@
       for (const c of cells) {
         if (c.role !== "visible") continue;
         const node = document.querySelector(".cfs-cell-" + c.i);
-        const input = node && node.querySelector(":scope > .cell_input");
+        // The code is directly under the cell, or inside the toggle of a
+        // hide-input cell (data that the page shows collapsed).
+        const input = node && (node.querySelector(":scope > .cell_input") ||
+          node.querySelector(":scope > details.above-input > .cell_input"));
         if (!input) continue;
         c.el = node;
         c.inputEl = input;

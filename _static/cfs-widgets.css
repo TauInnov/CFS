@@ -837,3 +837,46 @@ html[data-theme="dark"] .cfs-widget {
 .cfs-widget .cw-poly-fit { fill: var(--cw-ax0); }
 .cfs-widget .cw-poly-test { fill: var(--cw-page); stroke: var(--cw-ax1); stroke-width: 2.2; }
 .cfs-widget .cw-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
+
+/* ---- weeks 12-13: plots of fits (lsq, chord, errsize, window) ---- */
+.cfs-widget .cw-plot-svg { max-width: 30rem; }
+.cfs-widget .cw-lsq-sq { fill: var(--cw-ax1-fill); stroke: var(--cw-ax1); stroke-width: 1.4; opacity: 0.9; }
+.cfs-widget .cw-lsq-res { stroke: var(--cw-ax1); stroke-width: 1.8; }
+.cfs-widget .cw-lsq-line { stroke: var(--cw-grey); stroke-width: 2.2; }
+.cfs-widget .cw-lsq-line.cw-lsq-best { stroke: var(--cw-res); }
+.cfs-widget .cw-lsq-mean { fill: var(--cw-sel); }
+.cfs-widget .cw-chord-fit { stroke: var(--cw-res); stroke-width: 2.2; }
+.cfs-widget .cw-chord-chord { stroke: var(--cw-ax1); stroke-width: 2; stroke-dasharray: 6 4; }
+.cfs-widget .cw-chord-old { fill: none; stroke: var(--cw-faded); stroke-width: 1.5; stroke-dasharray: 2 2; }
+.cfs-widget .cw-chord-moved { fill: var(--cw-bad); }
+.cfs-widget .cw-err-bar { stroke: var(--cw-ax0); stroke-width: 1.6; }
+.cfs-widget .cw-win-shade { fill: var(--cw-ax0-fill); opacity: 0.45; }
+.cfs-widget .cw-win-room { stroke: var(--cw-faded); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.cfs-widget .cw-win-line { fill: none; stroke: var(--cw-bad); stroke-width: 2; stroke-dasharray: 7 4; }
+
+/* ---- weeks 12-13: git zones and copies (gitzones, gitversions, gitremotes) ---- */
+.cfs-widget .cw-zones { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: stretch; }
+.cfs-widget .cw-zone {
+  flex: 1 1 9rem; min-width: 8.5rem; padding: 0.4rem 0.5rem;
+  border: 1px solid var(--pst-color-border, var(--cw-edge)); border-radius: 10px;
+  background: var(--cw-panel); transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.cfs-widget .cw-zone.cw-zone-active { border-color: var(--cw-sel); box-shadow: inset 0 0 0 1px var(--cw-sel); }
+.cfs-widget .cw-zone-title { display: flex; flex-wrap: wrap; gap: 0.1rem 0.5rem; align-items: baseline;
+  justify-content: space-between; margin-bottom: 0.35rem; }
+.cfs-widget .cw-zone-name { font-family: var(--cw-mono); font-size: 0.8rem; background: none; border: 0; padding: 0; }
+.cfs-widget .cw-zone-sub { font-size: 0.8rem; color: var(--cw-muted); }
+.cfs-widget .cw-zone-items { display: flex; flex-direction: column; gap: 0.3rem; align-items: stretch; }
+.cfs-widget .cw-zone-item {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.4rem; align-items: baseline;
+  padding: 0.12rem 0.45rem; border-radius: 6px; background: var(--cw-cell);
+  border: 1px solid var(--cw-edge); font-size: 0.78rem;
+}
+.cfs-widget .cw-zone-item code { font-family: var(--cw-mono); background: none; border: 0; padding: 0;
+  white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.78rem; color: var(--cw-text); }
+.cfs-widget .cw-zone-item.cw-zone-hot { background: var(--cw-res-fill); border-color: var(--cw-res); }
+.cfs-widget .cw-zone-badge { font-size: 0.72rem; color: var(--cw-muted); }
+.cfs-widget .cw-zone-empty { font-size: 0.78rem; color: var(--cw-faded); }
+.cfs-widget .cw-zone-arrow { align-self: center; font-family: var(--cw-mono); font-size: 0.75rem; color: var(--cw-muted); }
+.cfs-widget .cw-diff-add { background: var(--cw-res-fill); }
+.cfs-widget .cw-diff-del { background: var(--cw-bad-fill); }
