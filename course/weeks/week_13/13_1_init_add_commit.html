@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>13.1. בקרת גרסאות: git init, add, commit &#8212; Computers For physics</title>
+    <title>13.1. שמירת היסטוריה: git init, add, commit, status &#8212; Computers For physics</title>
   
   
   
@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/rtl.css?v=b04159b3" />
@@ -62,12 +62,14 @@
     <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'course/weeks/week_13/13_1_init_add_commit';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../../../_static/cfs-widgets.js?v=a4efa170"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="13.2. לקרוא את ההיסטוריה: ‎git log‎, ‎git diff‎, ‎git status‎" href="13_2_log_diff_status.html" />
+    <link rel="next" title="13.2. קריאת ההיסטוריה: git log, diff, show" href="13_2_log_diff_status.html" />
     <link rel="prev" title="13. שבוע 13 — בקרת גרסאות עם Git" href="../week_13.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -356,10 +358,10 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../week_13.html">13. שבוע 13 — בקרת גרסאות עם Git</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">13.1. בקרת גרסאות: git init, add, commit</a></li>
-<li class="toctree-l2"><a class="reference internal" href="13_2_log_diff_status.html">13.2. לקרוא את ההיסטוריה: git log, diff, status</a></li>
-<li class="toctree-l2"><a class="reference internal" href="13_3_github_remote.html">13.3. GitHub: remote, clone, push, pull</a></li>
-<li class="toctree-l2"><a class="reference internal" href="13_4_branch_merge.html">13.4. branch ו-merge conflict</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">13.1. שמירת היסטוריה: git init, add, commit, status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_2_log_diff_status.html">13.2. קריאת ההיסטוריה: git log, diff, show</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_3_github_remote.html">13.3. עותק מרוחק: remote, push, clone, pull ו-.gitignore</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_4_branch_merge.html">13.4. ענף, מיזוג וקונפליקט</a></li>
 <li class="toctree-l2"><a class="reference internal" href="13_5_practice.html">13.5. תרגול מסכם</a></li>
 </ul>
 </details></li>
@@ -612,7 +614,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>בקרת גרסאות: git init, add, commit</h1>
+    <h1>שמירת היסטוריה: git init, add, commit, status</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -622,10 +624,11 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#staging">13.1.1. תמונות מצב ואזור ה-staging</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#repo">13.1.2. דוגמה: לעטוף repo סביב סקריפט אמיתי</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">13.1.3. בדקו את עצמכם</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">13.1.4. תרגול עצמי</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">13.1.1. קומיט ואזור ההכנה</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cart-py">13.1.2. דוגמה: שלושה קומיטים ל-cart.py</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#git-status">13.1.3. git status: שלושה מצבים של קובץ</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">13.1.4. נסו בעצמכם</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">13.1.5. בדקו את עצמכם</a></li>
 </ul>
             </nav>
         </div>
@@ -637,63 +640,41 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="git-init-add-commit">
-<h1><span class="section-number">13.1. </span>בקרת גרסאות: git init, add, commit<a class="headerlink" href="#git-init-add-commit" title="Link to this heading">#</a></h1>
-<p>עד עכשיו, כשרציתם לחזור אחורה בקוד, השתמשתם ב-Ctrl+Z, או שמרתם עותקים ידניים של קובץ עם שמות כמו ‎<code class="docutils literal notranslate"><span class="pre">sim_v2.py</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">sim_v2_final.py</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">sim_v2_final_REAL.py</span></code>‎. שתי השיטות האלה נשברות בדיוק כשהכי צריך אותן:</p>
-<ul class="simple">
-<li><p><strong>Ctrl+Z</strong> נעלם ברגע שסוגרים את הקובץ, ולא עוזר כלל אם השינוי הבעייתי בוצע לפני שבוע.</p></li>
-<li><p><strong>תיקיות ‎<code class="docutils literal notranslate"><span class="pre">v1</span></code>‎/‎<code class="docutils literal notranslate"><span class="pre">v2</span></code>‎/‎<code class="docutils literal notranslate"><span class="pre">final</span></code>‎</strong> לא מתעדות <em>מדוע</em> כל גרסה נוצרה, קל לאבד עקבות אחרי איזה קובץ באמת “הכי מעודכן”, ואי אפשר בקלות לראות מה בדיוק השתנה בין שתי גרסאות.</p></li>
-</ul>
-<p><strong>בקרת גרסאות</strong> (Version Control) פותרת את זה אחרת: היא שומרת <strong>היסטוריה</strong> של תמונות מצב (snapshots) של הקוד שלכם, כל אחת מתויגת בהודעה שמסבירה מה השתנה ומדוע. אפשר לחזור לכל נקודה בהיסטוריה, להשוות בין שתי נקודות, ולדעת בדיוק מה קרה שם — גם אחרי שנה. <strong>Git</strong> היא התוכנה הנפוצה ביותר לבקרת גרסאות, וזו המערכת שנלמד השבוע.</p>
-<section id="staging">
-<h2><span class="section-number">13.1.1. </span>תמונות מצב ואזור ה-staging<a class="headerlink" href="#staging" title="Link to this heading">#</a></h2>
-<p>ב-Git, כל תמונת מצב כזו נקראת <strong>commit</strong>: תמונה שלמה של כל הקבצים שאתם עוקבים אחריהם ברגע נתון, ולא רשימת שינויים (diff). כל commit נשמר לצמיתות בהיסטוריית הפרויקט, יחד עם ההודעה שלו. ההיסטוריה דומה לרשימת ההיסטוריה שנבנתה עם ‎<code class="docutils literal notranslate"><span class="pre">append</span></code>‎ בשבוע 4: כל commit הוא תמונת מצב שנוספת לסוף ההיסטוריה, והתמונות הקודמות נשארות בה כפי שהיו.</p>
-<p>לפני שיוצרים commit, שינויים עוברים דרך <strong>אזור ה-staging</strong> (ה”מגירת טיוטה”) — מקום ביניים שבו בוחרים בדיוק אילו שינויים ייכנסו ל-snapshot הבא. זה מאפשר, למשל, לבחור רק חלק מהקבצים ששיניתם לצילום מצב אחד, ולהשאיר את השאר לצילום הבא.</p>
-<p>שלוש הפקודות הבסיסיות:</p>
-<ul class="simple">
-<li><p><strong>‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code>‎</strong> — הופך תיקייה רגילה ל-repository: תיקייה שבה Git עוקב אחרי היסטוריית הקבצים. מריצים פעם אחת בתחילת הפרויקט.</p></li>
-<li><p><strong>‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">&lt;קובץ&gt;</span></code>‎</strong> — מעביר שינויים באותו קובץ לאזור ה-staging (המגירה).</p></li>
-<li><p><strong>‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-m</span> <span class="pre">&quot;הודעה&quot;</span></code>‎</strong> — לוקח את כל מה שנמצא כרגע במגירה, ושומר אותו כתמונת מצב קבועה בהיסטוריה, עם ההודעה שכתבתם.</p></li>
-</ul>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>כל דוגמאות ה-Git בשבוע הזה רצות בתוך תיקייה <strong>זמנית</strong>, שנוצרת מחדש בכל הרצה של המחברת (‎<code class="docutils literal notranslate"><span class="pre">tempfile.mkdtemp()</span></code>‎) — כדי לא לגעת בפרויקט האמיתי שלכם. כשתתרגלו על המחשב שלכם, תריצו את אותן פקודות בדיוק בתוך תיקיית הפרויקט האמיתית.</p>
-</div>
-<img alt="git add moves projectile.py to the staging area, and git commit saves it as a new commit in the repository" class="only-light align-center" src="../../../_images/13_1_three_zones.svg" />
-<img alt="git add moves projectile.py to the staging area, and git commit saves it as a new commit in the repository" class="only-dark align-center" src="../../../_images/13_1_three_zones-dark.svg" />
-</section>
-<section id="repo">
-<h2><span class="section-number">13.1.2. </span>דוגמה: לעטוף repo סביב סקריפט אמיתי<a class="headerlink" href="#repo" title="Link to this heading">#</a></h2>
-<p>ניקח את סקריפט טווח הזריקה שכבר בנינו בסעיף 7.9 (‎<code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">=</span> <span class="pre">v0**2</span> <span class="pre">*</span> <span class="pre">sin(2*theta)</span> <span class="pre">/</span> <span class="pre">g</span></code>‎), ונבנה אותו <strong>בהדרגה, קומיט אחרי קומיט</strong> — בדיוק כמו שהייתם עושים תוך כדי עבודה אמיתית: קודם השלד, אחר כך החישוב, ולבסוף ההדפסה.</p>
+  <section id="git-init-add-commit-status">
+<h1><span class="section-number">13.1. </span>שמירת היסטוריה: git init, add, commit, status<a class="headerlink" href="#git-init-add-commit-status" title="Link to this heading">#</a></h1>
+<p>קוד של ניתוח משתנה לאורך העבודה: מחליפים שיטת חישוב, מוסיפים השוואה לתאוריה, מתקנים באג. כשהגרסאות נשמרות כעותקים בשמות כמו ‎<code class="docutils literal notranslate"><span class="pre">cart_v2_final.py</span></code>‎, אין תיעוד של מה השתנה בין שתי גרסאות ומדוע, וקשה לדעת איזו גרסה הפיקה תוצאה מסוימת.</p>
+<p><strong>בקרת גרסאות</strong> (version control) שומרת <strong>היסטוריה</strong> של הקוד: סדרה של תמונות מצב, ולכל אחת הודעה שמתארת מה השתנה. אפשר לחזור לכל נקודה בהיסטוריה ולהשוות בין כל שתי נקודות. <strong>Git</strong> היא מערכת בקרת הגרסאות הנפוצה ביותר. כל השבוע עוסק בהיסטוריה של סקריפט אחד, ‎<code class="docutils literal notranslate"><span class="pre">cart.py</span></code>‎: התאוצה של העגלה במדרון מסעיפים 10.1 ו-12.1.</p>
+<section id="id1">
+<h2><span class="section-number">13.1.1. </span>קומיט ואזור ההכנה<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>תמונת מצב של הקבצים נקראת <strong>קומיט</strong> (commit). כל קומיט נוסף לסוף ההיסטוריה, והקומיטים הקודמים נשארים בה כפי שהיו, כמו רשימת ההיסטוריה שנבנתה עם ‎<code class="docutils literal notranslate"><span class="pre">append</span></code>‎ בשבוע 4. התיקייה שבה Git שומר את ההיסטוריה נקראת <strong>מאגר</strong> (repository).</p>
+<p>לפני קומיט, השינויים עוברים דרך <strong>אזור ההכנה</strong> (staging area): מקום ביניים שבו בוחרים אילו שינויים ייכנסו לקומיט הבא. שלוש הפקודות הבסיסיות:</p>
+<ol class="arabic simple">
+<li><p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code>‎ הופכת תיקייה רגילה למאגר. מריצים אותה פעם אחת, בתחילת הפרויקט.</p></li>
+<li><p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code>‎ מעבירה את השינויים בקובץ לאזור ההכנה.</p></li>
+<li><p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-m</span></code>‎ שומרת את כל מה שבאזור ההכנה כקומיט חדש, עם ההודעה שאחרי ‎<code class="docutils literal notranslate"><span class="pre">-m</span></code>‎. ההודעות בשבוע זה כתובות באנגלית, כמקובל בפרויקטים משותפים.</p></li>
+</ol>
+<img alt="git add moves cart.py to the staging area, and git commit saves it as a new commit in the repository" class="only-light align-center" src="../../../_images/13_1_three_zones.svg" />
+<img alt="git add moves cart.py to the staging area, and git commit saves it as a new commit in the repository" class="only-dark align-center" src="../../../_images/13_1_three_zones-dark.svg" />
 <div class="note admonition">
 <p class="admonition-title">פקודות Git בתוך מחברת</p>
 <ul class="simple">
-<li><p>סימן ‎<code class="docutils literal notranslate"><span class="pre">!</span></code>‎ בתחילת שורה מריץ אותה כפקודת טרמינל מתוך תא במחברת. בטרמינל רגיל כותבים את אותן פקודות בלי ‎<code class="docutils literal notranslate"><span class="pre">!</span></code>‎.</p></li>
-<li><p>הפקודה ‎<code class="docutils literal notranslate"><span class="pre">%%writefile</span> <span class="pre">projectile.py</span></code>‎ בשורה הראשונה של תא כותבת את שאר התא לקובץ בשם הזה. עם ‎<code class="docutils literal notranslate"><span class="pre">-a</span></code>‎ (‎<code class="docutils literal notranslate"><span class="pre">%%writefile</span> <span class="pre">-a</span> <span class="pre">projectile.py</span></code>‎) התוכן מתווסף לסוף הקובץ במקום להחליף אותו.</p></li>
-<li><p>הפקודות ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">user.name</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">user.email</span></code>‎ קובעות את שם הכותב של הקומיטים. במחשב שלכם מגדירים אותן פעם אחת.</p></li>
-<li><p>הדגל ‎<code class="docutils literal notranslate"><span class="pre">-q</span></code>‎ משתיק את ההודעות של Git, והדגל ‎<code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">main</span></code>‎ נותן ל-branch הראשי את השם ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎.</p></li>
-<li><p>התא הראשון יוצר תיקייה זמנית ונכנס אליה, כדי שהתרגול לא ייגע בקבצים אחרים. אין צורך לזכור את שתי הפקודות שבו.</p></li>
+<li><p>הסימן ‎<code class="docutils literal notranslate"><span class="pre">!</span></code>‎ בתחילת שורה מריץ אותה כפקודת מסוף (terminal). במסוף עצמו כותבים את אותן פקודות בלי ‎<code class="docutils literal notranslate"><span class="pre">!</span></code>‎.</p></li>
+<li><p>הפקודה ‎<code class="docutils literal notranslate"><span class="pre">%%writefile</span> <span class="pre">cart.py</span></code>‎ בשורה הראשונה של תא כותבת את שאר התא לקובץ בשם הזה. עם ‎<code class="docutils literal notranslate"><span class="pre">-a</span></code>‎ התוכן מתווסף לסוף הקובץ, במקום להחליף אותו.</p></li>
+<li><p>הפקודות ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">user.name</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">user.email</span></code>‎ קובעות את שם הכותב של הקומיטים. במחשב אישי מגדירים אותן פעם אחת.</p></li>
+<li><p>הדגל ‎<code class="docutils literal notranslate"><span class="pre">-q</span></code>‎ משתיק את ההודעות של Git, והדגל ‎<code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">main</span></code>‎ נותן לענף הראשי את השם ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎.</p></li>
+<li><p>כל דוגמה רצה בתיקייה זמנית, כדי לא לגעת בקבצים אחרים. תא מוסתר בתחילת כל עמוד קובע שם ותאריך קבועים לכל הקומיטים, ולכן מזהי הקומיטים (hash) זהים בכל הרצה.</p></li>
 </ul>
 </div>
-<div class="cell cfs-cell-5 docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span>
-
-<span class="n">workdir</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"git_demo_"</span><span class="p">)</span>
-<span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">workdir</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"עובדים בתיקייה זמנית:"</span><span class="p">,</span> <span class="n">workdir</span><span class="p">)</span>
-</pre></div>
+<div class="cell tag_remove-input cfs-cell-4 docutils container">
 </div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>עובדים בתיקייה זמנית: /tmp/git_demo_eb9qwlmj
-</pre></div>
-</div>
-</div>
-</div>
+</section>
+<section id="cart-py">
+<h2><span class="section-number">13.1.2. </span>דוגמה: שלושה קומיטים <a class="reference external" href="http://xn---cart-hzg.py">ל-cart.py</a><a class="headerlink" href="#cart-py" title="Link to this heading">#</a></h2>
+<p>בתא הבא נוצרים תיקייה זמנית ומאגר חדש בתוכה. ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code>‎ מדווח על מצב המאגר:</p>
 <div class="cell cfs-cell-6 docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>init<span class="w"> </span>-q<span class="w"> </span>-b<span class="w"> </span>main
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"git_demo_"</span><span class="p">))</span>
+<span class="o">!</span>git<span class="w"> </span>init<span class="w"> </span>-q<span class="w"> </span>-b<span class="w"> </span>main
 <span class="o">!</span>git<span class="w"> </span>config<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"student@example.com"</span>
 <span class="o">!</span>git<span class="w"> </span>config<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"Student"</span>
 <span class="o">!</span>git<span class="w"> </span>config<span class="w"> </span>color.ui<span class="w"> </span>false
@@ -711,116 +692,262 @@ nothing to commit (create/copy files and use "git add" to track)
 </div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> מדווח: repo ריק, בלי קבצים עוקבים. עכשיו ניצור את השלד של הסקריפט, ונבצע קומיט ראשון.</p>
+<p>המאגר ריק. הגרסה הראשונה של הסקריפט מחשבת את התאוצה מהממוצע של ‎<code class="docutils literal notranslate"><span class="pre">np.diff</span></code>‎, כמו בסעיף 10.1:</p>
 <div class="cell cfs-cell-8 docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> projectile.py
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> cart.py
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">constants</span>
 
-<span class="n">v0</span> <span class="o">=</span> <span class="mf">20.0</span>
-<span class="n">theta_deg</span> <span class="o">=</span> <span class="mi">45</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span>          <span class="c1"># time (s)</span>
+<span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.00</span><span class="p">,</span> <span class="mf">0.44</span><span class="p">,</span> <span class="mf">0.84</span><span class="p">,</span> <span class="mf">1.29</span><span class="p">,</span> <span class="mf">1.71</span><span class="p">])</span>     <span class="c1"># velocity (m/s)</span>
+
+<span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>    <span class="c1"># one acceleration per interval (m/s^2)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Writing projectile.py
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Writing cart.py
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell cfs-cell-9 docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>projectile.py
-<span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"שלד: הגדרת המשתנים v0 ו-theta_deg"</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>cart.py
+<span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Acceleration from np.diff"</span>
 <span class="o">!</span>git<span class="w"> </span>log<span class="w"> </span>--oneline
+<span class="o">!</span>python3<span class="w"> </span>cart.py
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>22dbeda (HEAD -&gt; main) שלד: הגדרת המשתנים v0 ו-theta_deg
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>9f7c54f (HEAD -&gt; main) Acceleration from np.diff
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.855
 </pre></div>
 </div>
 </div>
 </div>
-<p>עכשיו נוסיף את חישוב הטווח עצמו — <strong>אותו קובץ</strong>, שינוי חדש, קומיט חדש.</p>
+<p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code>‎ מדפיס שורה לכל קומיט: המזהה המקוצר שלו (hash) וההודעה. בסעיף 12.1 התברר שהממוצע של ‎<code class="docutils literal notranslate"><span class="pre">np.diff</span></code>‎ תלוי רק בשתי המדידות שבקצוות, ושהשיפוע של התאמה לינארית משתמש בכל המדידות. הגרסה השנייה מחליפה את החישוב:</p>
 <div class="cell cfs-cell-11 docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> -a projectile.py
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> cart.py
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">theta_deg</span><span class="p">)</span>
-<span class="n">R</span> <span class="o">=</span> <span class="n">v0</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">theta</span><span class="p">)</span> <span class="o">/</span> <span class="n">constants</span><span class="o">.</span><span class="n">g</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">linear_fit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Least-squares line y = a0 + a1*x. Returns a0, a1."""</span>
+    <span class="n">x_dev</span> <span class="o">=</span> <span class="n">x</span> <span class="o">-</span> <span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">y_dev</span> <span class="o">=</span> <span class="n">y</span> <span class="o">-</span> <span class="n">y</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">a1</span> <span class="o">=</span> <span class="p">(</span><span class="n">x_dev</span> <span class="o">*</span> <span class="n">y_dev</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="n">x_dev</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">a0</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">a1</span> <span class="o">*</span> <span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">a0</span><span class="p">,</span> <span class="n">a1</span>
+
+
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span>          <span class="c1"># time (s)</span>
+<span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.00</span><span class="p">,</span> <span class="mf">0.44</span><span class="p">,</span> <span class="mf">0.84</span><span class="p">,</span> <span class="mf">1.29</span><span class="p">,</span> <span class="mf">1.71</span><span class="p">])</span>     <span class="c1"># velocity (m/s)</span>
+
+<span class="n">a0</span><span class="p">,</span> <span class="n">a1</span> <span class="o">=</span> <span class="n">linear_fit</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>      <span class="c1"># the slope is the acceleration (m/s^2)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Appending to projectile.py
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Overwriting cart.py
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell cfs-cell-12 docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>projectile.py
-<span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"הוספת חישוב טווח הזריקה R"</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>cart.py
+<span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Acceleration from the slope of a linear fit"</span>
 <span class="o">!</span>git<span class="w"> </span>log<span class="w"> </span>--oneline
+<span class="o">!</span>python3<span class="w"> </span>cart.py
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>9832a84 (HEAD -&gt; main) הוספת חישוב טווח הזריקה R
-22dbeda שלד: הגדרת המשתנים v0 ו-theta_deg
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>5b17965 (HEAD -&gt; main) Acceleration from the slope of a linear fit
+9f7c54f Acceleration from np.diff
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.854
 </pre></div>
 </div>
 </div>
 </div>
-<p>ולבסוף, שורת הדפסה — קומיט שלישי.</p>
+<p>הגרסה השלישית מוסיפה לסוף הקובץ את ההשוואה ל-<span class="math notranslate nohighlight">\(g\sin\alpha\)</span>:</p>
 <div class="cell cfs-cell-14 docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> -a projectile.py
-
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"R = </span><span class="si">{</span><span class="n">R</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> -a cart.py
+<span class="n">alpha_deg</span> <span class="o">=</span> <span class="mi">5</span>                  <span class="c1"># angle of the slope (deg)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="mf">9.8</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">alpha_deg</span><span class="p">)),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Appending to projectile.py
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Appending to cart.py
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell cfs-cell-15 docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>projectile.py
-<span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"הוספת הדפסת התוצאה"</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>cart.py
+<span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Compare with g sin(alpha)"</span>
 <span class="o">!</span>git<span class="w"> </span>log<span class="w"> </span>--oneline
-<span class="o">!</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"---"</span>
-<span class="o">!</span>python3<span class="w"> </span>projectile.py
+<span class="o">!</span>python3<span class="w"> </span>cart.py
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>8e6be77 (HEAD -&gt; main) הוספת הדפסת התוצאה
-9832a84 הוספת חישוב טווח הזריקה R
-22dbeda שלד: הגדרת המשתנים v0 ו-theta_deg
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2641629 (HEAD -&gt; main) Compare with g sin(alpha)
+5b17965 Acceleration from the slope of a linear fit
+9f7c54f Acceleration from np.diff
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.854
+0.854
+</pre></div>
+</div>
+</div>
+</div>
+<p>בהיסטוריה שלושה קומיטים, וכל אחד מהם הוא גרסה מלאה של ‎<code class="docutils literal notranslate"><span class="pre">cart.py</span></code>‎. השורה העליונה היא הקומיט האחרון. הקריאה של ההיסטוריה וההשוואה בין גרסאות הן הנושא של סעיף 13.2.</p>
+</section>
+<section id="git-status">
+<h2><span class="section-number">13.1.3. </span>git status: שלושה מצבים של קובץ<a class="headerlink" href="#git-status" title="Link to this heading">#</a></h2>
+<p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span> <span class="pre">--short</span></code>‎ מדפיס שורה לכל קובץ שאינו זהה לקומיט האחרון, ולפניה שני תווים. התו הראשון מתאר את אזור ההכנה, והשני את התיקייה עצמה:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>התחלת השורה</p></th>
+<th class="head"><p>המשמעות</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>‎<code class="docutils literal notranslate"><span class="pre">??</span></code>‎</p></td>
+<td><p>קובץ ש-Git אינו עוקב אחריו (untracked)</p></td>
+</tr>
+<tr class="row-odd"><td><p>רווח ואחריו ‎<code class="docutils literal notranslate"><span class="pre">M</span></code>‎</p></td>
+<td><p>קובץ ששונה, והשינוי עוד לא עבר ‎<code class="docutils literal notranslate"><span class="pre">add</span></code>‎</p></td>
+</tr>
+<tr class="row-even"><td><p>‎<code class="docutils literal notranslate"><span class="pre">M</span></code>‎ ואחריו רווח</p></td>
+<td><p>קובץ ששונה, והשינוי באזור ההכנה ומוכן לקומיט</p></td>
+</tr>
+<tr class="row-odd"><td><p>‎<code class="docutils literal notranslate"><span class="pre">A</span></code>‎ ואחריו רווח</p></td>
+<td><p>קובץ חדש באזור ההכנה</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>בתא הבא שלושה מצבים: קובץ הערות חדש, שינוי ב-‎<code class="docutils literal notranslate"><span class="pre">cart.py</span></code>‎, ואחר כך ‎<code class="docutils literal notranslate"><span class="pre">add</span></code>‎ של השינוי:</p>
+<div class="cell cfs-cell-18 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> notes.txt
+<span class="n">slope</span> <span class="n">angle</span> <span class="n">measured</span> <span class="k">with</span> <span class="n">a</span> <span class="n">protractor</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Writing notes.txt
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell cfs-cell-19 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>status<span class="w"> </span>--short
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>?? notes.txt
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell cfs-cell-20 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> -a cart.py
+<span class="c1"># measured on 1 Dec 2026</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Appending to cart.py
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell cfs-cell-21 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>status<span class="w"> </span>--short
+<span class="o">!</span><span class="nb">echo</span><span class="w"> </span>---
+<span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>cart.py
+<span class="o">!</span>git<span class="w"> </span>status<span class="w"> </span>--short
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> M cart.py
+?? notes.txt
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>---
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>R = 40.79 m
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>M  cart.py
+?? notes.txt
 </pre></div>
 </div>
 </div>
 </div>
-<p>שלושה קומיטים, כל אחד <strong>גרסה מלאה</strong> של ‎<code class="docutils literal notranslate"><span class="pre">projectile.py</span></code>‎ באותו רגע. אפשר לחזור לכל אחת מהן; כיצד קוראים ומשווים ביניהן נלמד בסעיף הבא.</p>
+<p>‏‎<code class="docutils literal notranslate"><span class="pre">notes.txt</span></code>‎ מסומן ‎<code class="docutils literal notranslate"><span class="pre">??</span></code>‎ לאורך כל הדוגמה, כי אף פעם לא עבר ‎<code class="docutils literal notranslate"><span class="pre">add</span></code>‎. ‎<code class="docutils literal notranslate"><span class="pre">cart.py</span></code>‎ מסומן קודם ברווח ואחריו ‎<code class="docutils literal notranslate"><span class="pre">M</span></code>‎, ואחרי ‎<code class="docutils literal notranslate"><span class="pre">add</span></code>‎ ב-‎<code class="docutils literal notranslate"><span class="pre">M</span></code>‎ ואחריו רווח: השינוי עבר לאזור ההכנה, וייכנס לקומיט הבא. ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code>‎ בלי ‎<code class="docutils literal notranslate"><span class="pre">--short</span></code>‎ מדפיס את אותו מידע במילים.</p>
 </section>
-<section id="id1">
-<h2><span class="section-number">13.1.3. </span>בדקו את עצמכם<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<div class="cell tag_remove-input cfs-cell-18 docutils container">
+<section id="id2">
+<h2><span class="section-number">13.1.4. </span>נסו בעצמכם<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>שמרו את השינוי שבאזור ההכנה כקומיט רביעי, עם ההודעה ‎<code class="docutils literal notranslate"><span class="pre">Add</span> <span class="pre">the</span> <span class="pre">date</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">measurement</span></code>‎. הוסיפו את ‎<code class="docutils literal notranslate"><span class="pre">notes.txt</span></code>‎ לאותו קומיט. כמה שורות ידפיס ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code>‎ אחרי זה, ומה ידפיס ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span> <span class="pre">--short</span></code>‎?</p>
+<div class="cell cfs-cell-24 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># !git add ...</span>
+<span class="c1"># !git commit -q -m "..."</span>
+<span class="c1"># !git log --oneline</span>
+<span class="c1"># !git status --short</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="dropdown tip admonition">
+<p class="admonition-title">פתרון</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">!</span><span class="n">git</span> <span class="n">add</span> <span class="n">notes</span><span class="o">.</span><span class="n">txt</span>
+<span class="err">!</span><span class="n">git</span> <span class="n">commit</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">m</span> <span class="s2">"Add the date of the measurement"</span>
+<span class="err">!</span><span class="n">git</span> <span class="n">log</span> <span class="o">--</span><span class="n">oneline</span>
+<span class="err">!</span><span class="n">git</span> <span class="n">status</span> <span class="o">--</span><span class="n">short</span>
+</pre></div>
+</div>
+<p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code>‎ מדפיס ארבע שורות, והעליונה היא הקומיט החדש. ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span> <span class="pre">--short</span></code>‎ אינו מדפיס דבר: שני הקבצים זהים לקומיט האחרון. השינוי ב-‎<code class="docutils literal notranslate"><span class="pre">cart.py</span></code>‎ כבר היה באזור ההכנה, ולכן מספיק ‎<code class="docutils literal notranslate"><span class="pre">add</span></code>‎ ל-‎<code class="docutils literal notranslate"><span class="pre">notes.txt</span></code>‎.</p>
+</div>
+</section>
+<section id="id3">
+<h2><span class="section-number">13.1.5. </span>בדקו את עצמכם<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>השאלות מתייחסות לפלט הבא:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ git log --oneline
+c3c3c3c Compare with g sin(alpha)
+b2b2b2b Acceleration from the slope of a linear fit
+a1a1a1a Acceleration from np.diff
+
+$ git status --short
+?? plot.py
+ M cart.py
+A  README.md
+</pre></div>
+</div>
+<div class="cell tag_remove-input cfs-cell-27 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="dakYxaNiuHuC" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#dakYxaNiuHuC {
+<div class="output text_html"><div id="nxdqMdEJVLlX" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#nxdqMdEJVLlX {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1043,7 +1170,7 @@ nothing to commit (create/copy files and use "git add" to track)
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionsdakYxaNiuHuC=[{"question": "\u05de\u05d4 \u05d4\u05d4\u05d1\u05d3\u05dc \u05d4\u05de\u05e8\u05db\u05d6\u05d9 \u05d1\u05d9\u05df \u05ea\u05d9\u05e7\u05d9\u05d5\u05ea v1/v2/final \u05dc\u05d1\u05d9\u05df \u05de\u05e2\u05e8\u05db\u05ea \u05d1\u05e7\u05e8\u05ea \u05d2\u05e8\u05e1\u05d0\u05d5\u05ea \u05db\u05de\u05d5 Git?", "type": "multiple_choice", "answers": [{"answer": "\u05d0\u05d9\u05df \u05d4\u05d1\u05d3\u05dc \u05d0\u05de\u05d9\u05ea\u05d9 \u2014 \u05e9\u05ea\u05d9\u05d4\u05df \u05e9\u05d5\u05de\u05e8\u05d5\u05ea \u05d2\u05e8\u05e1\u05d0\u05d5\u05ea \u05e9\u05d5\u05e0\u05d5\u05ea \u05e9\u05dc \u05d0\u05d5\u05ea\u05d5 \u05e7\u05d5\u05d1\u05e5", "correct": false, "feedback": "\u05d9\u05e9 \u05d4\u05d1\u05d3\u05dc \u05de\u05d4\u05d5\u05ea\u05d9: \u05d1-Git \u05db\u05dc \u05d2\u05e8\u05e1\u05d4 \u05de\u05ea\u05d5\u05e2\u05d3\u05ea \u05e2\u05dd \u05d4\u05d5\u05d3\u05e2\u05d4, \u05d0\u05e4\u05e9\u05e8 \u05dc\u05d4\u05e9\u05d5\u05d5\u05ea \u05d1\u05d9\u05e0\u05d9\u05d4\u05df \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea, \u05d5\u05d4\u05d9\u05d0 \u05dc\u05d0 \u05ea\u05dc\u05d5\u05d9\u05d4 \u05d1\u05d6\u05d9\u05db\u05e8\u05d5\u05df \u05e9\u05dc\u05db\u05dd."}, {"answer": "Git \u05e9\u05d5\u05de\u05e8 \u05d2\u05dd \u05de\u05d3\u05d5\u05e2 \u05db\u05dc \u05d2\u05e8\u05e1\u05d4 \u05e0\u05d5\u05e6\u05e8\u05d4, \u05d5\u05de\u05d0\u05e4\u05e9\u05e8 \u05dc\u05d4\u05e9\u05d5\u05d5\u05ea \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea \u05d1\u05d9\u05df \u05db\u05dc \u05e9\u05ea\u05d9 \u05d2\u05e8\u05e1\u05d0\u05d5\u05ea", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}, {"answer": "\u05ea\u05d9\u05e7\u05d9\u05d5\u05ea v1/v2/final \u05ea\u05d5\u05e4\u05e1\u05d5\u05ea \u05e4\u05d7\u05d5\u05ea \u05de\u05e7\u05d5\u05dd \u05d1\u05d3\u05d9\u05e1\u05e7", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df \u05d1\u05d4\u05db\u05e8\u05d7, \u05d5\u05d1\u05db\u05dc \u05de\u05e7\u05e8\u05d4 \u05d6\u05d4 \u05dc\u05d0 \u05d4\u05d4\u05d1\u05d3\u05dc \u05d4\u05de\u05d4\u05d5\u05ea\u05d9."}, {"answer": "Git \u05e2\u05d5\u05d1\u05d3 \u05e8\u05e7 \u05e2\u05dc \u05e7\u05d1\u05e6\u05d9 \u05d8\u05e7\u05e1\u05d8, \u05d5\u05ea\u05d9\u05e7\u05d9\u05d5\u05ea v1/v2 \u05e2\u05d5\u05d1\u05d3\u05d5\u05ea \u05e2\u05dc \u05db\u05dc \u05e1\u05d5\u05d2 \u05e7\u05d5\u05d1\u05e5", "correct": false, "feedback": "Git \u05d9\u05db\u05d5\u05dc \u05dc\u05e2\u05e7\u05d5\u05d1 \u05d0\u05d7\u05e8\u05d9 \u05db\u05dc \u05e1\u05d5\u05d2 \u05e7\u05d5\u05d1\u05e5, \u05d0\u05dd \u05db\u05d9 \u05d4\u05d5\u05d0 \u05d4\u05db\u05d9 \u05e9\u05d9\u05de\u05d5\u05e9\u05d9 \u05e2\u05d1\u05d5\u05e8 \u05d8\u05e7\u05e1\u05d8."}]}, {"question": "\u05de\u05d4 \u05d1\u05d3\u05d9\u05d5\u05e7 commit \u05d1-Git?", "type": "multiple_choice", "answers": [{"answer": "\u05e8\u05e9\u05d9\u05de\u05ea \u05d4\u05d4\u05d1\u05d3\u05dc\u05d9\u05dd (diff) \u05d1\u05d9\u05df \u05d4\u05e7\u05d5\u05d1\u05e5 \u05d4\u05d9\u05e9\u05df \u05dc\u05d7\u05d3\u05e9 \u05d1\u05dc\u05d1\u05d3", "correct": false, "feedback": "\u05dc\u05d0 \u2014 commit \u05d4\u05d5\u05d0 \u05ea\u05de\u05d5\u05e0\u05ea \u05de\u05e6\u05d1 \u05de\u05dc\u05d0\u05d4, \u05dc\u05d0 \u05e8\u05e7 \u05e8\u05e9\u05d9\u05de\u05ea \u05d4\u05d4\u05d1\u05d3\u05dc\u05d9\u05dd (\u05d0\u05dd \u05db\u05d9 Git \u05d9\u05d5\u05d3\u05e2 \u05dc\u05d7\u05e9\u05d1 diff \u05d1\u05d9\u05df \u05e9\u05e0\u05d9 commits, \u05d0\u05da \u05dc\u05d0 \u05db\u05da \u05d4\u05dd \u05e0\u05e9\u05de\u05e8\u05d9\u05dd)."}, {"answer": "\u05ea\u05de\u05d5\u05e0\u05ea \u05de\u05e6\u05d1 (snapshot) \u05e9\u05dc\u05de\u05d4 \u05e9\u05dc \u05d4\u05e7\u05d1\u05e6\u05d9\u05dd \u05d4\u05e2\u05d5\u05e7\u05d1\u05d9\u05dd, \u05d1\u05e8\u05d2\u05e2 \u05e0\u05ea\u05d5\u05df", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df."}, {"answer": "\u05d2\u05d9\u05d1\u05d5\u05d9 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9 \u05e9\u05e7\u05d5\u05e8\u05d4 \u05db\u05dc \u05db\u05de\u05d4 \u05d3\u05e7\u05d5\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u2014 commit \u05e7\u05d5\u05e8\u05d4 \u05e8\u05e7 \u05db\u05e9\u05de\u05e8\u05d9\u05e6\u05d9\u05dd git commit \u05d1\u05de\u05e4\u05d5\u05e8\u05e9, \u05dc\u05d0 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea."}, {"answer": "\u05e2\u05d5\u05ea\u05e7 \u05e9\u05dc \u05d4\u05e7\u05d5\u05d1\u05e5 \u05e9\u05e0\u05e9\u05de\u05e8 \u05d1\u05e2\u05e0\u05df", "correct": false, "feedback": "commit \u05e0\u05e9\u05de\u05e8 \u05de\u05e7\u05d5\u05de\u05d9\u05ea, \u05d1\u05ea\u05d9\u05e7\u05d9\u05d9\u05ea \u05d4-.git; \u05e9\u05d5\u05dd \u05d3\u05d1\u05e8 \u05dc\u05d0 \u05e0\u05e9\u05dc\u05d7 \u05dc\u05e2\u05e0\u05df \u05e2\u05d3 \u05e9\u05de\u05d1\u05e6\u05e2\u05d9\u05dd push (\u05e1\u05e2\u05d9\u05e3 13.3)."}]}, {"question": "\u05de\u05d4 \u05ea\u05e4\u05e7\u05d9\u05d3 git add \u05dc\u05e4\u05e0\u05d9 git commit?", "type": "multiple_choice", "answers": [{"answer": "\u05de\u05d5\u05e1\u05d9\u05e3 \u05e7\u05d5\u05d1\u05e5 \u05d7\u05d3\u05e9 \u05dc\u05d2\u05de\u05e8\u05d9 \u05dc\u05e4\u05e8\u05d5\u05d9\u05e7\u05d8 \u05dc\u05e8\u05d0\u05e9\u05d5\u05e0\u05d4 \u05d1\u05dc\u05d1\u05d3", "correct": false, "feedback": "git add \u05e2\u05d5\u05d1\u05d3 \u05d2\u05dd \u05e2\u05dc \u05e7\u05d1\u05e6\u05d9\u05dd \u05e9\u05db\u05d1\u05e8 \u05e7\u05d9\u05d9\u05de\u05d9\u05dd \u05d1-repo \u05d5\u05e9\u05d5\u05e0\u05d5, \u05dc\u05d0 \u05e8\u05e7 \u05e2\u05dc \u05e7\u05d1\u05e6\u05d9\u05dd \u05d7\u05d3\u05e9\u05d9\u05dd."}, {"answer": "\u05de\u05e2\u05d1\u05d9\u05e8 \u05e9\u05d9\u05e0\u05d5\u05d9\u05d9\u05dd \u05dc\u05d0\u05d6\u05d5\u05e8 \u05d4-staging, \u05db\u05d3\u05d9 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05de\u05d4 \u05d1\u05d3\u05d9\u05d5\u05e7 \u05d9\u05d9\u05db\u05e0\u05e1 \u05dc\u05e7\u05d5\u05de\u05d9\u05d8 \u05d4\u05d1\u05d0", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df \u2014 \u05d6\u05d4 \u05d1\u05d3\u05d9\u05d5\u05e7 \u05d4'\u05de\u05d2\u05d9\u05e8\u05d4' \u05e9\u05d3\u05d9\u05d1\u05e8\u05e0\u05d5 \u05e2\u05dc\u05d9\u05d4."}, {"answer": "\u05e9\u05d5\u05dc\u05d7 \u05d0\u05ea \u05d4\u05e7\u05d5\u05d1\u05e5 \u05dc-GitHub", "correct": false, "feedback": "\u05d6\u05d4 \u05ea\u05e4\u05e7\u05d9\u05d3\u05d4 \u05e9\u05dc git push, \u05dc\u05d0 git add \u2014 \u05e8\u05d0\u05d5 \u05e1\u05e2\u05d9\u05e3 13.3."}, {"answer": "\u05de\u05d5\u05d7\u05e7 \u05d0\u05ea \u05d4\u05d2\u05e8\u05e1\u05d4 \u05d4\u05e7\u05d5\u05d3\u05de\u05ea \u05e9\u05dc \u05d4\u05e7\u05d5\u05d1\u05e5", "correct": false, "feedback": "Git \u05dc\u05e2\u05d5\u05dc\u05dd \u05dc\u05d0 \u05de\u05d5\u05d7\u05e7 \u05d2\u05e8\u05e1\u05d0\u05d5\u05ea \u05e7\u05d5\u05d3\u05de\u05d5\u05ea \u2014 \u05d4\u05df \u05ea\u05de\u05d9\u05d3 \u05e0\u05e9\u05d0\u05e8\u05d5\u05ea \u05d6\u05de\u05d9\u05e0\u05d5\u05ea \u05d1\u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4."}]}];
+</style></div><script type="application/javascript">var questionsnxdqMdEJVLlX=[{"question": "\u05db\u05de\u05d4 \u05e7\u05d5\u05de\u05d9\u05d8\u05d9\u05dd \u05d9\u05e9 \u05d1\u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4?", "type": "multiple_choice", "answers": [{"answer": "3", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05e9\u05d5\u05e8\u05d4 \u05d0\u05d7\u05ea \u05dc\u05db\u05dc \u05e7\u05d5\u05de\u05d9\u05d8."}, {"answer": "4", "correct": false, "feedback": "\u05dc\u05d0: git log --oneline \u05de\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05d4 \u05dc\u05db\u05dc \u05e7\u05d5\u05de\u05d9\u05d8, \u05d5\u05d9\u05e9 \u05e9\u05dc\u05d5\u05e9 \u05e9\u05d5\u05e8\u05d5\u05ea."}, {"answer": "1", "correct": false, "feedback": "\u05dc\u05d0: \u05db\u05dc \u05e9\u05d5\u05e8\u05d4 \u05d4\u05d9\u05d0 \u05e7\u05d5\u05de\u05d9\u05d8 \u05d0\u05d7\u05e8."}, {"answer": "6", "correct": false, "feedback": "\u05dc\u05d0: \u05e9\u05dc\u05d5\u05e9 \u05d4\u05e9\u05d5\u05e8\u05d5\u05ea \u05e9\u05dc git status \u05de\u05ea\u05d0\u05e8\u05d5\u05ea \u05e7\u05d1\u05e6\u05d9\u05dd, \u05d5\u05dc\u05d0 \u05e7\u05d5\u05de\u05d9\u05d8\u05d9\u05dd."}]}, {"question": "\u05de\u05d4\u05d9 \u05d4\u05d4\u05d5\u05d3\u05e2\u05d4 \u05e9\u05dc \u05d4\u05e7\u05d5\u05de\u05d9\u05d8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05e9\u05e0\u05e9\u05de\u05e8?", "type": "multiple_choice", "answers": [{"answer": "Acceleration from np.diff", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: git log \u05de\u05e6\u05d9\u05d2 \u05d0\u05ea \u05d4\u05e7\u05d5\u05de\u05d9\u05d8 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df \u05dc\u05de\u05e2\u05dc\u05d4, \u05d5\u05dc\u05db\u05df \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d4\u05d5\u05d0 \u05d4\u05e9\u05d5\u05e8\u05d4 \u05d4\u05ea\u05d7\u05ea\u05d5\u05e0\u05d4."}, {"answer": "Compare with g sin(alpha)", "correct": false, "feedback": "\u05dc\u05d0: \u05d6\u05d5 \u05d4\u05e9\u05d5\u05e8\u05d4 \u05d4\u05e2\u05dc\u05d9\u05d5\u05e0\u05d4, \u05d4\u05e7\u05d5\u05de\u05d9\u05d8 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df."}, {"answer": "Acceleration from the slope of a linear fit", "correct": false, "feedback": "\u05dc\u05d0: \u05d6\u05d4 \u05d4\u05e7\u05d5\u05de\u05d9\u05d8 \u05d4\u05e9\u05e0\u05d9."}, {"answer": "README.md", "correct": false, "feedback": "\u05dc\u05d0: \u05d6\u05d4 \u05e7\u05d5\u05d1\u05e5 \u05d1\u05d0\u05d6\u05d5\u05e8 \u05d4\u05d4\u05db\u05e0\u05d4, \u05d5\u05dc\u05d0 \u05d4\u05d5\u05d3\u05e2\u05d4 \u05e9\u05dc \u05e7\u05d5\u05de\u05d9\u05d8."}]}, {"question": "\u05d0\u05d9\u05d6\u05d4 \u05e7\u05d5\u05d1\u05e5 \u05d9\u05d9\u05db\u05e0\u05e1 \u05dc\u05e7\u05d5\u05de\u05d9\u05d8 \u05d0\u05dd \u05de\u05e8\u05d9\u05e6\u05d9\u05dd \u05e2\u05db\u05e9\u05d9\u05d5 commit, \u05d1\u05dc\u05d9 add \u05e0\u05d5\u05e1\u05e3?", "type": "multiple_choice", "answers": [{"answer": "README.md", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05e8\u05e7 \u05d4\u05d5\u05d0 \u05d1\u05d0\u05d6\u05d5\u05e8 \u05d4\u05d4\u05db\u05e0\u05d4. \u05d4\u05ea\u05d5 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df, A, \u05de\u05ea\u05d0\u05e8 \u05d0\u05ea \u05d0\u05d6\u05d5\u05e8 \u05d4\u05d4\u05db\u05e0\u05d4."}, {"answer": "cart.py", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05e9\u05d9\u05e0\u05d5\u05d9 \u05d1\u05d5 \u05e2\u05d5\u05d3 \u05dc\u05d0 \u05e2\u05d1\u05e8 add. \u05d4\u05ea\u05d5 M \u05e0\u05de\u05e6\u05d0 \u05d1\u05de\u05e7\u05d5\u05dd \u05d4\u05e9\u05e0\u05d9."}, {"answer": "plot.py", "correct": false, "feedback": "\u05dc\u05d0: Git \u05d0\u05d9\u05e0\u05d5 \u05e2\u05d5\u05e7\u05d1 \u05d0\u05d7\u05e8\u05d9\u05d5, \u05d5\u05dc\u05db\u05df \u05d4\u05d5\u05d0 \u05de\u05e1\u05d5\u05de\u05df ??."}, {"answer": "\u05e9\u05dc\u05d5\u05e9\u05ea \u05d4\u05e7\u05d1\u05e6\u05d9\u05dd", "correct": false, "feedback": "\u05dc\u05d0: commit \u05e9\u05d5\u05de\u05e8 \u05e8\u05e7 \u05d0\u05ea \u05de\u05d4 \u05e9\u05d1\u05d0\u05d6\u05d5\u05e8 \u05d4\u05d4\u05db\u05e0\u05d4."}]}, {"question": "\u05d0\u05d7\u05e8\u05d9 add \u05d5-commit \u05e9\u05dc cart.py, \u05db\u05de\u05d4 \u05e7\u05d5\u05de\u05d9\u05d8\u05d9\u05dd \u05d9\u05d4\u05d9\u05d5 \u05d1\u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4?", "type": "multiple_choice", "answers": [{"answer": "4", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d4\u05e7\u05d5\u05de\u05d9\u05d8 \u05d4\u05d7\u05d3\u05e9 \u05e0\u05d5\u05e1\u05e3 \u05dc\u05e9\u05dc\u05d5\u05e9\u05ea \u05d4\u05e7\u05d9\u05d9\u05de\u05d9\u05dd."}, {"answer": "3", "correct": false, "feedback": "\u05dc\u05d0: commit \u05de\u05d5\u05e1\u05d9\u05e3 \u05e9\u05d5\u05e8\u05d4 \u05dc\u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4."}, {"answer": "1", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05e7\u05d5\u05de\u05d9\u05d8\u05d9\u05dd \u05d4\u05e7\u05d5\u05d3\u05de\u05d9\u05dd \u05e0\u05e9\u05d0\u05e8\u05d9\u05dd \u05d1\u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4."}, {"answer": "5", "correct": false, "feedback": "\u05dc\u05d0: \u05e0\u05d5\u05e1\u05e3 \u05e7\u05d5\u05de\u05d9\u05d8 \u05d0\u05d7\u05d3, \u05d2\u05dd \u05d0\u05dd \u05e0\u05db\u05e0\u05e1\u05d5 \u05d0\u05dc\u05d9\u05d5 \u05e9\u05e0\u05d9 \u05e7\u05d1\u05e6\u05d9\u05dd."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2105,8 +2232,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("dakYxaNiuHuC")) {
-    show_questions(questionsdakYxaNiuHuC, dakYxaNiuHuC);
+  if (document.getElementById("nxdqMdEJVLlX")) {
+    show_questions(questionsnxdqMdEJVLlX, nxdqMdEJVLlX);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2117,70 +2244,6 @@ function try_show() {
 }
 }
 </script></div>
-</div>
-</section>
-<section id="id2">
-<h2><span class="section-number">13.1.4. </span>תרגול עצמי<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
-<p>בנו repo חדש (בתיקייה זמנית נפרדת) סביב סקריפט המהירות מזריקה חופשית מסעיף 7.1 — <code class="docutils literal notranslate"><span class="pre">v(t)</span> <span class="pre">=</span> <span class="pre">v0</span> <span class="pre">-</span> <span class="pre">g*t</span></code>. בצעו <strong>שלושה</strong> קומיטים אמיתיים, בדיוק כמו למעלה:</p>
-<ol class="arabic simple">
-<li><p>קומיט ראשון — שלד עם <code class="docutils literal notranslate"><span class="pre">v0</span></code> ו-<code class="docutils literal notranslate"><span class="pre">g</span></code> בלבד.</p></li>
-<li><p>קומיט שני — הוספת שורת החישוב <code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">v0</span> <span class="pre">-</span> <span class="pre">g*t</span></code>.</p></li>
-<li><p>קומיט שלישי — הוספת הדפסת התוצאה.</p></li>
-</ol>
-<p>בסיום, הריצו <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code> ווודאו ששלושת הקומיטים מופיעים.</p>
-<div class="cell cfs-cell-20 docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># workdir2 = tempfile.mkdtemp(prefix="git_practice_")</span>
-<span class="c1"># os.chdir(workdir2)</span>
-<span class="c1"># !git init -q -b main</span>
-<span class="c1"># !git config user.email "student@example.com"</span>
-<span class="c1"># !git config user.name "Student"</span>
-<span class="c1">#</span>
-<span class="c1"># write the three commits here</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="dropdown tip admonition">
-<p class="admonition-title">פתרון</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">workdir2</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"git_practice_"</span><span class="p">)</span>
-<span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">workdir2</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">!</span><span class="n">git</span> <span class="n">init</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">b</span> <span class="n">main</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">config</span> <span class="n">user</span><span class="o">.</span><span class="n">email</span> <span class="s2">"student@example.com"</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">config</span> <span class="n">user</span><span class="o">.</span><span class="n">name</span> <span class="s2">"Student"</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">writefile</span> <span class="n">velocity</span><span class="o">.</span><span class="n">py</span>
-<span class="n">v0</span> <span class="o">=</span> <span class="mf">15.0</span>
-<span class="n">g</span> <span class="o">=</span> <span class="mf">9.8</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">!</span><span class="n">git</span> <span class="n">add</span> <span class="n">velocity</span><span class="o">.</span><span class="n">py</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">commit</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">m</span> <span class="s2">"שלד: הגדרת v0 ו-g"</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">writefile</span> <span class="o">-</span><span class="n">a</span> <span class="n">velocity</span><span class="o">.</span><span class="n">py</span>
-
-<span class="n">t</span> <span class="o">=</span> <span class="mf">2.0</span>
-<span class="n">v</span> <span class="o">=</span> <span class="n">v0</span> <span class="o">-</span> <span class="n">g</span> <span class="o">*</span> <span class="n">t</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">!</span><span class="n">git</span> <span class="n">add</span> <span class="n">velocity</span><span class="o">.</span><span class="n">py</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">commit</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">m</span> <span class="s2">"הוספת חישוב המהירות v"</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">writefile</span> <span class="o">-</span><span class="n">a</span> <span class="n">velocity</span><span class="o">.</span><span class="n">py</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"v = </span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> m/s"</span><span class="p">)</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">!</span><span class="n">git</span> <span class="n">add</span> <span class="n">velocity</span><span class="o">.</span><span class="n">py</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">commit</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">m</span> <span class="s2">"הוספת הדפסת התוצאה"</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">log</span> <span class="o">--</span><span class="n">oneline</span>
-</pre></div>
-</div>
 </div>
 </section>
 </section>
@@ -2229,7 +2292,7 @@ function try_show() {
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">13.2. </span>לקרוא את ההיסטוריה: ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code>‎</p>
+        <p class="prev-next-title"><span class="section-number">13.2. </span>קריאת ההיסטוריה: git log, diff, show</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -2251,10 +2314,11 @@ function try_show() {
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#staging">13.1.1. תמונות מצב ואזור ה-staging</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#repo">13.1.2. דוגמה: לעטוף repo סביב סקריפט אמיתי</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">13.1.3. בדקו את עצמכם</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">13.1.4. תרגול עצמי</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">13.1.1. קומיט ואזור ההכנה</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cart-py">13.1.2. דוגמה: שלושה קומיטים ל-cart.py</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#git-status">13.1.3. git status: שלושה מצבים של קובץ</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">13.1.4. נסו בעצמכם</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">13.1.5. בדקו את עצמכם</a></li>
 </ul>
   </nav></div>
 

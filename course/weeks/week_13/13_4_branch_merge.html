@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>13.4. בסיס שיתוף פעולה: branch ו-merge conflict אחד, מבוקר &#8212; Computers For physics</title>
+    <title>13.4. ענף, מיזוג וקונפליקט &#8212; Computers For physics</title>
   
   
   
@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/rtl.css?v=b04159b3" />
@@ -70,7 +70,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="13.5. תרגול מסכם" href="13_5_practice.html" />
-    <link rel="prev" title="13.3. גיבוי ושיתוף: GitHub — ‎remote‎, ‎clone‎, ‎push‎, ‎pull‎" href="13_3_github_remote.html" />
+    <link rel="prev" title="13.3. עותק מרוחק: remote, push, clone, pull ו-.gitignore" href="13_3_github_remote.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -358,10 +358,10 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../week_13.html">13. שבוע 13 — בקרת גרסאות עם Git</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="13_1_init_add_commit.html">13.1. בקרת גרסאות: git init, add, commit</a></li>
-<li class="toctree-l2"><a class="reference internal" href="13_2_log_diff_status.html">13.2. לקרוא את ההיסטוריה: git log, diff, status</a></li>
-<li class="toctree-l2"><a class="reference internal" href="13_3_github_remote.html">13.3. GitHub: remote, clone, push, pull</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">13.4. branch ו-merge conflict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_1_init_add_commit.html">13.1. שמירת היסטוריה: git init, add, commit, status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_2_log_diff_status.html">13.2. קריאת ההיסטוריה: git log, diff, show</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_3_github_remote.html">13.3. עותק מרוחק: remote, push, clone, pull ו-.gitignore</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">13.4. ענף, מיזוג וקונפליקט</a></li>
 <li class="toctree-l2"><a class="reference internal" href="13_5_practice.html">13.5. תרגול מסכם</a></li>
 </ul>
 </details></li>
@@ -614,7 +614,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>בסיס שיתוף פעולה: branch ו-merge conflict אחד, מבוקר</h1>
+    <h1>ענף, מיזוג וקונפליקט</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -624,9 +624,9 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">13.4.1. דוגמה: שני שותפי מעבדה, אותה שורה</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">13.4.2. בדקו את עצמכם</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">13.4.3. תרגול עצמי</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">13.4.1. דוגמה: שני שותפים, אותה שורה</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">13.4.2. נסו בעצמכם</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">13.4.3. בדקו את עצמכם</a></li>
 </ul>
             </nav>
         </div>
@@ -638,214 +638,285 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="branch-merge-conflict">
-<h1><span class="section-number">13.4. </span>בסיס שיתוף פעולה: branch ו-merge conflict אחד, מבוקר<a class="headerlink" href="#branch-merge-conflict" title="Link to this heading">#</a></h1>
-<p><strong>Branch</strong> הוא קו התפתחות נפרד של הריפו, שאפשר לנסות עליו דברים בלי לגעת ב-‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎. אם הניסוי הצליח, ממזגים (‎<code class="docutils literal notranslate"><span class="pre">merge</span></code>‎) אותו בחזרה; אם לא, מוחקים את ה-branch, ו-‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎ נשאר בדיוק כפי שהיה.</p>
-<p>Branches שימושיים במיוחד כששני אנשים (או שתי גרסאות של עצמכם) עובדים במקביל. אם שניהם ערכו את <strong>אותו קובץ, באותה שורה</strong>, על שני branches שונים, Git לא יודע בזמן המיזוג איזה שינוי “נכון” — הוא מסמן <strong>merge conflict</strong>, ומחכה שתחליטו בעצמכם.</p>
-<p>קובץ עם קונפליקט מכיל סימונים מיוחדים: מעל שורת ההפרדה נמצא התוכן מה-branch שאתם נמצאים עליו כרגע, ומתחתיה התוכן מה-branch שמנסים למזג פנימה.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span> <span class="n">HEAD</span>
-<span class="p">(</span><span class="n">the</span> <span class="n">lines</span> <span class="n">on</span> <span class="n">the</span> <span class="n">branch</span> <span class="n">you</span> <span class="n">are</span> <span class="n">on</span> <span class="n">now</span><span class="p">)</span>
-<span class="o">=======</span>
-<span class="p">(</span><span class="n">the</span> <span class="n">lines</span> <span class="n">on</span> <span class="n">the</span> <span class="n">branch</span> <span class="n">being</span> <span class="n">merged</span> <span class="ow">in</span><span class="p">)</span>
-<span class="o">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</span> <span class="n">partner</span>
-</pre></div>
-</div>
-<p>הפתרון: לערוך את הקובץ ידנית, לבחור (או לשלב) את התוכן הרצוי, למחוק את שלוש שורות הסימון, ואז ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code>‎ + ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code>‎ רגילים כדי לסיים את המיזוג.</p>
-<section id="id1">
-<h2><span class="section-number">13.4.1. </span>דוגמה: שני שותפי מעבדה, אותה שורה<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<p>שני שותפים עובדים על סקריפט קצר, ‎<code class="docutils literal notranslate"><span class="pre">cooling.py</span></code>‎, שמחשב את הטמפרטורה של גוף מתקרר אחרי ‎<code class="docutils literal notranslate"><span class="pre">n</span></code>‎ דקות לפי <span class="math notranslate nohighlight">\(T = 20 + (T_0 - 20)(1 - k)^n\)</span>. כל אחד מהם מדד את קבוע הקירור ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ בניסוי משלו. שותף א׳ (על ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎) מעדכן את השורה של ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ לערך 0.10. שותף ב׳ (על branch נפרד, ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎, שהסתעף מ<strong>אותה</strong> נקודת התחלה) מעדכן <strong>את אותה שורה בדיוק</strong> לערך 0.12.</p>
+  <section id="id1">
+<h1><span class="section-number">13.4. </span>ענף, מיזוג וקונפליקט<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p><strong>ענף</strong> (branch) הוא קו התפתחות נפרד של המאגר. על ענף אפשר לנסות שינוי בלי לגעת ב-‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎. אם השינוי מתאים, <strong>ממזגים</strong> (merge) את הענף בחזרה ל-‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎. אם לא, ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎ נשאר כפי שהיה. ענפים משמשים גם לעבודה בזוג: כל שותף עובד על ענף משלו, והענפים ממוזגים בסוף.</p>
+<p>שם של ענף, כמו ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎ או ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎, הוא שם שמצביע על קומיט, כמו משתנה שמצביע על אובייקט בשבוע 5. גם ‎<code class="docutils literal notranslate"><span class="pre">HEAD</span></code>‎ הוא שם כזה: הוא מצביע על הקומיט שעליו עובדים עכשיו. ארבע פקודות:</p>
+<ol class="arabic simple">
+<li><p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span> <span class="pre">partner</span></code>‎ יוצרת ענף חדש בשם ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎, שמצביע על הקומיט הנוכחי.</p></li>
+<li><p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">partner</span></code>‎ עוברת לענף ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎: הקבצים בתיקייה עוברים למצב של הקומיט שהוא מצביע עליו.</p></li>
+<li><p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">merge</span> <span class="pre">partner</span></code>‎ ממזגת את הקומיטים של ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎ לתוך הענף הנוכחי.</p></li>
+<li><p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span> <span class="pre">--graph</span> <span class="pre">--all</span></code>‎ מציירת את כל הענפים כגרף.</p></li>
+</ol>
+<p>כשכל ענף שינה שורות אחרות, Git ממזג לבד. כששני הענפים שינו את <strong>אותה שורה</strong>, Git אינו יכול להחליט, והמיזוג נעצר ב<strong>קונפליקט</strong> (conflict).</p>
 <img alt="Four steps: git branch partner, a commit on main, a commit on partner, and the merge commit" class="only-light align-center" src="../../../_images/13_4_branch_merge.svg" />
 <img alt="Four steps: git branch partner, a commit on main, a commit on partner, and the merge commit" class="only-dark align-center" src="../../../_images/13_4_branch_merge-dark.svg" />
-<div class="cfs-widget" data-widget="gitgraph" dir="ltr" data-cfs='{"title":"נסו בעצמכם: branch ו-merge צעד אחר צעד","hint":"לחצו על \"הבא\" כדי להריץ את הפקודות של הצעד הבא, וראו איך הגרף והקובץ משתנים.","width":390,"height":150,"fileName":"cooling.py (the k line)","nodes":[{"id":"c0","x":36,"y":50,"color":"ax0","label":"k = 0.05"},{"id":"c1","x":136,"y":50,"color":"ax0","label":"k = 0.10"},{"id":"c2","x":136,"y":108,"color":"ax1","label":"k = 0.12","labelBelow":true},{"id":"m","x":272,"y":50,"color":"res","label":"k = 0.12"}],"steps":[{"code":["git add cooling.py","git commit -q -m \"...\"","git branch partner"],"caption":"commit ראשון על `main`. הפקודה `git branch partner` יוצרת שם חדש, `partner`, שמצביע על אותו commit. `HEAD` מצביע על `main`.","nodes":[{"id":"c0","labelColor":"muted"}],"edges":[],"refs":[{"text":"HEAD -\u003e main","color":"ax0","node":"c0"},{"text":"partner","color":"ax1","node":"c0","dy":30,"link":true}],"file":["k = 0.05    # cooling constant (1/min)"],"alt":"One commit, k = 0.05; HEAD -\u003e main and partner point to it"},{"code":["# cooling.py: k = 0.10","git add cooling.py","git commit -q -m \"...\""],"caption":"שותף א׳ משנה על `main` את `k` ל-0.10 ושומר commit חדש. `main` ו-`HEAD` עוברים אליו, ו-`partner` נשאר על ה-commit הראשון.","nodes":[{"id":"c0","labelColor":"muted"},{"id":"c1"}],"edges":[["c0","c1"]],"refs":[{"text":"HEAD -\u003e main","color":"ax0","node":"c1"},{"text":"partner","color":"ax1","node":"c0","dy":30,"link":true}],"file":["k = 0.10    # cooling constant (1/min)"],"alt":"A second commit on main, k = 0.10; partner stays on the first commit"},{"code":["git checkout -q partner","# cooling.py: k = 0.12","git add cooling.py","git commit -q -m \"...\""],"caption":"הפקודה `git checkout -q partner` מחזירה את הקובץ למצב של ה-commit הראשון. שותף ב׳ משנה את אותה שורה ל-0.12, וה-commit החדש מתפצל מה-commit הראשון.","nodes":[{"id":"c0","labelColor":"muted"},{"id":"c1"},{"id":"c2"}],"edges":[["c0","c1"],["c0","c2"]],"refs":[{"text":"main","color":"ax0","node":"c1"},{"text":"HEAD -\u003e partner","color":"ax1","node":"c2","dy":8}],"file":["k = 0.12    # cooling constant (1/min)"],"alt":"A commit on partner, k = 0.12, branching from the first commit"},{"code":["git checkout -q main","git merge partner -m \"...\"","!CONFLICT (content): Merge conflict in cooling.py"],"caption":"חזרה ל-`main` ומיזוג: שני ה-branches שינו את אותה שורה, ולכן המיזוג נעצר ב-`CONFLICT`. Git כותב לקובץ את שתי הגרסאות ומחכה להחלטה.","nodes":[{"id":"c0","labelColor":"muted"},{"id":"c1"},{"id":"c2"}],"edges":[["c0","c1"],["c0","c2"]],"refs":[{"text":"HEAD -\u003e main","color":"ax0","node":"c1"},{"text":"CONFLICT","color":"bad","fill":"bad-fill","node":"c1","dx":118},{"text":"partner","color":"ax1","node":"c2","dy":8}],"file":["\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD","k = 0.10    # cooling constant (1/min)","=======","k = 0.12    # cooling constant (1/min)","\u003e\u003e\u003e\u003e\u003e\u003e\u003e partner"],"alt":"The merge stops with a conflict; no merge commit yet"},{"code":["# cooling.py: keep k = 0.12","git add cooling.py","git commit -q --no-edit"],"caption":"אחרי שבוחרים ערך אחד ומוחקים את שורות הסימון, `git add` ו-`git commit` יוצרים commit מיזוג. יש לו שני הורים: ה-commit של `main` וה-commit של `partner`.","nodes":[{"id":"c0","labelColor":"muted"},{"id":"c1"},{"id":"c2"},{"id":"m"}],"edges":[["c0","c1"],["c0","c2"],["c1","m"],["c2","m"]],"refs":[{"text":"HEAD -\u003e main","color":"ax0","node":"m"},{"text":"partner","color":"ax1","node":"c2","dy":8}],"file":["k = 0.12    # cooling constant (1/min); main had 0.10"],"alt":"The merge commit, k = 0.12, with two parents; HEAD -\u003e main points to it"}]}'>
-<p dir="rtl"><strong>נסו בעצמכם: branch ו-merge צעד אחר צעד.</strong> באתר הקורס מופיע כאן רכיב אינטראקטיבי: מתקדמים צעד אחר צעד בפקודות של הדוגמה, ורואים אחרי כל צעד את גרף ה-commits, את ‎<code dir="ltr">HEAD</code>‎ ואת השורה של ‎<code dir="ltr">k</code>‎ בקובץ.</p>
-</div><div class="cell cfs-cell-4 docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span>
-
-<span class="n">workdir</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"git_branch_"</span><span class="p">)</span>
-<span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">workdir</span><span class="p">)</span>
-
-<span class="o">!</span>git<span class="w"> </span>init<span class="w"> </span>-q<span class="w"> </span>-b<span class="w"> </span>main
-<span class="o">!</span>git<span class="w"> </span>config<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"student@example.com"</span>
-<span class="o">!</span>git<span class="w"> </span>config<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"Student"</span>
-<span class="o">!</span>git<span class="w"> </span>config<span class="w"> </span>color.ui<span class="w"> </span>false
-</pre></div>
-</div>
-</div>
+<div class="cfs-widget" data-widget="gitgraph" dir="ltr" data-cfs='{"title":"נסו בעצמכם: ענף ומיזוג צעד אחר צעד","hint":"לחצו על \"הבא\" כדי להריץ את הפקודות של הצעד הבא, וראו כיצד הגרף והקובץ משתנים.","width":390,"height":150,"fileName":"cart.py (the alpha_deg line)","nodes":[{"id":"c0","x":36,"y":50,"color":"ax0","label":"alpha = 5"},{"id":"c1","x":136,"y":50,"color":"ax0","label":"alpha = 4.8"},{"id":"c2","x":136,"y":108,"color":"ax1","label":"alpha = 5.2","labelBelow":true},{"id":"m","x":272,"y":50,"color":"res","label":"alpha = 5.0"}],"steps":[{"code":["git add cart.py","git commit -q -m \"Expected acceleration\"","git branch partner"],"caption":"קומיט ראשון על `main`. הפקודה `git branch partner` יוצרת שם חדש, `partner`, שמצביע על אותו קומיט. `HEAD` מצביע על `main`.","nodes":[{"id":"c0","labelColor":"muted"}],"edges":[],"refs":[{"text":"HEAD -> main","color":"ax0","node":"c0"},{"text":"partner","color":"ax1","node":"c0","dy":30,"link":true}],"file":["alpha_deg = 5                  # angle of the slope (deg)"],"alt":"One commit, alpha = 5; HEAD -> main and partner point to it"},{"code":["# cart.py: alpha_deg = 4.8","git add cart.py","git commit -q -m \"Angle measured with a protractor\""],"caption":"שותף א׳ משנה על `main` את הזווית ל-4.8 מעלות ושומר קומיט חדש. `main` ו-`HEAD` עוברים אליו, ו-`partner` נשאר על הקומיט הראשון.","nodes":[{"id":"c0","labelColor":"muted"},{"id":"c1"}],"edges":[["c0","c1"]],"refs":[{"text":"HEAD -> main","color":"ax0","node":"c1"},{"text":"partner","color":"ax1","node":"c0","dy":30,"link":true}],"file":["alpha_deg = 4.8                # protractor (deg)"],"alt":"A second commit on main, alpha = 4.8; partner stays on the first commit"},{"code":["git checkout -q partner","# cart.py: alpha_deg = 5.2","git add cart.py","git commit -q -m \"Angle measured with a phone app\""],"caption":"הפקודה `git checkout -q partner` מחזירה את הקובץ למצב של הקומיט הראשון. שותף ב׳ משנה את אותה שורה ל-5.2, והקומיט החדש מתפצל מהקומיט הראשון.","nodes":[{"id":"c0","labelColor":"muted"},{"id":"c1"},{"id":"c2"}],"edges":[["c0","c1"],["c0","c2"]],"refs":[{"text":"main","color":"ax0","node":"c1"},{"text":"HEAD -> partner","color":"ax1","node":"c2","dy":8}],"file":["alpha_deg = 5.2                # phone app (deg)"],"alt":"A commit on partner, alpha = 5.2, branching from the first commit"},{"code":["git checkout -q main","git merge partner -m \"Merge partner\"","!CONFLICT (content): Merge conflict in cart.py"],"caption":"חזרה ל-`main` ומיזוג: שני הענפים שינו את אותה שורה, ולכן המיזוג נעצר ב-`CONFLICT`. Git כותב לקובץ את שתי הגרסאות ומחכה להחלטה.","nodes":[{"id":"c0","labelColor":"muted"},{"id":"c1"},{"id":"c2"}],"edges":[["c0","c1"],["c0","c2"]],"refs":[{"text":"HEAD -> main","color":"ax0","node":"c1"},{"text":"CONFLICT","color":"bad","fill":"bad-fill","node":"c1","dx":118},{"text":"partner","color":"ax1","node":"c2","dy":8}],"file":["<<<<<<< HEAD","alpha_deg = 4.8                # protractor (deg)","=======","alpha_deg = 5.2                # phone app (deg)",">>>>>>> partner"],"alt":"The merge stops with a conflict; no merge commit yet"},{"code":["# cart.py: alpha_deg = 5.0","git add cart.py","git commit -q --no-edit"],"caption":"אחרי שכותבים את השורה הסופית ומוחקים את שורות הסימון, `git add` ו-`git commit` יוצרים קומיט מיזוג. יש לו שני הורים: הקומיט של `main` והקומיט של `partner`.","nodes":[{"id":"c0","labelColor":"muted"},{"id":"c1"},{"id":"c2"},{"id":"m"}],"edges":[["c0","c1"],["c0","c2"],["c1","m"],["c2","m"]],"refs":[{"text":"HEAD -> main","color":"ax0","node":"m"},{"text":"partner","color":"ax1","node":"c2","dy":8}],"file":["alpha_deg = 5.0                # mean of 4.8 and 5.2 (deg)"],"alt":"The merge commit, alpha = 5.0, with two parents; HEAD -> main points to it"}]}'>
+<p dir="rtl"><strong>נסו בעצמכם: ענף ומיזוג צעד אחר צעד.</strong> באתר הקורס מופיע כאן רכיב אינטראקטיבי: מתקדמים צעד אחר צעד בפקודות של הדוגמה, ורואים אחרי כל צעד את גרף הקומיטים, את <code dir="ltr">HEAD</code> ואת שורת <code dir="ltr">alpha_deg</code> בקובץ.</p>
+</div><section id="id2">
+<h2><span class="section-number">13.4.1. </span>דוגמה: שני שותפים, אותה שורה<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>שני שותפים עובדים על גרסה קצרה של ‎<code class="docutils literal notranslate"><span class="pre">cart.py</span></code>‎, שמחשבת רק את התאוצה הצפויה, <span class="math notranslate nohighlight">\(g\sin\alpha\)</span>. כל אחד מדד את זווית המדרון בכלי אחר: שותף א׳ במד-זווית, על ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎, ושותף ב׳ באפליקציה בטלפון, על הענף ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎. שניהם משנים את השורה של ‎<code class="docutils literal notranslate"><span class="pre">alpha_deg</span></code>‎.</p>
+<div class="cell tag_remove-input cfs-cell-4 docutils container">
 </div>
 <div class="cell cfs-cell-5 docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> cooling.py
-<span class="n">T0</span> <span class="o">=</span> <span class="mf">90.0</span>   <span class="c1"># initial temperature (C)</span>
-<span class="n">k</span> <span class="o">=</span> <span class="mf">0.05</span>    <span class="c1"># cooling constant (1/min)</span>
-<span class="n">n</span> <span class="o">=</span> <span class="mi">10</span>      <span class="c1"># minutes</span>
-<span class="n">T</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">T0</span> <span class="o">-</span> <span class="mi">20</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">k</span><span class="p">)</span><span class="o">**</span><span class="n">n</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"T after </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> min: </span><span class="si">{</span><span class="n">T</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> C"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Writing cooling.py
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"git_branch_"</span><span class="p">))</span>
+<span class="o">!</span>git<span class="w"> </span>init<span class="w"> </span>-q<span class="w"> </span>-b<span class="w"> </span>main
+<span class="o">!</span>git<span class="w"> </span>config<span class="w"> </span>color.ui<span class="w"> </span>false
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell cfs-cell-6 docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>cooling.py
-<span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"סקריפט קירור ראשוני"</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> cart.py
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">alpha_deg</span> <span class="o">=</span> <span class="mi">5</span>                  <span class="c1"># angle of the slope (deg)</span>
+<span class="n">a_expected</span> <span class="o">=</span> <span class="mf">9.8</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">alpha_deg</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">a_expected</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Writing cart.py
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell cfs-cell-7 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>cart.py
+<span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Expected acceleration"</span>
 <span class="o">!</span>git<span class="w"> </span>branch<span class="w"> </span>partner
 </pre></div>
 </div>
 </div>
 </div>
-<p>‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span> <span class="pre">partner</span></code>‎ יצר branch חדש בשם ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎, מאותה נקודה בדיוק שבה אנחנו עכשיו. שם של branch, כמו ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎ או ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎, הוא רק שם שמצביע על commit, כמו משתנה שמצביע על אובייקט (שבוע 5), וגם ‎<code class="docutils literal notranslate"><span class="pre">HEAD</span></code>‎ הוא שם כזה: הוא מצביע על ה-commit שעליו אתם עובדים כרגע. עכשיו, על ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎, שותף א׳ מעדכן את ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎:</p>
-<div class="cell cfs-cell-8 docutils container">
+<p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span> <span class="pre">partner</span></code>‎ יצרה את הענף ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎, מאותו קומיט. שותף א׳ ממשיך על ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎, ומשנה את הזווית למדידה שלו:</p>
+<div class="cell cfs-cell-9 docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> cooling.py
-<span class="n">T0</span> <span class="o">=</span> <span class="mf">90.0</span>   <span class="c1"># initial temperature (C)</span>
-<span class="n">k</span> <span class="o">=</span> <span class="mf">0.10</span>    <span class="c1"># cooling constant (1/min)</span>
-<span class="n">n</span> <span class="o">=</span> <span class="mi">10</span>      <span class="c1"># minutes</span>
-<span class="n">T</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">T0</span> <span class="o">-</span> <span class="mi">20</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">k</span><span class="p">)</span><span class="o">**</span><span class="n">n</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"T after </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> min: </span><span class="si">{</span><span class="n">T</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> C"</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> cart.py
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">alpha_deg</span> <span class="o">=</span> <span class="mf">4.8</span>                <span class="c1"># protractor (deg)</span>
+<span class="n">a_expected</span> <span class="o">=</span> <span class="mf">9.8</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">alpha_deg</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">a_expected</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Overwriting cooling.py
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Overwriting cart.py
 </pre></div>
 </div>
 </div>
 </div>
-<div class="cell cfs-cell-9 docutils container">
+<div class="cell cfs-cell-10 docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>cooling.py
-<span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"עדכון k לפי המדידה של שותף א׳"</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>cart.py
+<span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Angle measured with a protractor"</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p>עכשיו עוברים ל-branch ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎, <strong>מהנקודה המקורית</strong> (בלי העדכון של שותף א׳), ומעדכנים שם את ‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ לערך שמדד שותף ב׳, באותה שורה:</p>
-<div class="cell cfs-cell-11 docutils container">
+<p>שותף ב׳ עובר לענף ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎. שם הקובץ עדיין במצב של הקומיט הראשון, והוא משנה את אותה שורה למדידה שלו:</p>
+<div class="cell cfs-cell-12 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>checkout<span class="w"> </span>-q<span class="w"> </span>partner
 </pre></div>
 </div>
 </div>
 </div>
-<div class="cell cfs-cell-12 docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> cooling.py
-<span class="n">T0</span> <span class="o">=</span> <span class="mf">90.0</span>   <span class="c1"># initial temperature (C)</span>
-<span class="n">k</span> <span class="o">=</span> <span class="mf">0.12</span>    <span class="c1"># cooling constant (1/min)</span>
-<span class="n">n</span> <span class="o">=</span> <span class="mi">10</span>      <span class="c1"># minutes</span>
-<span class="n">T</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">T0</span> <span class="o">-</span> <span class="mi">20</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">k</span><span class="p">)</span><span class="o">**</span><span class="n">n</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"T after </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> min: </span><span class="si">{</span><span class="n">T</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> C"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Overwriting cooling.py
-</pre></div>
-</div>
-</div>
-</div>
 <div class="cell cfs-cell-13 docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>cooling.py
-<span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"עדכון k לפי המדידה של שותף ב׳"</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p>עכשיו חוזרים ל-‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎ ומנסים למזג את ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎ פנימה:</p>
-<div class="cell cfs-cell-15 docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>checkout<span class="w"> </span>-q<span class="w"> </span>main
-<span class="o">!</span>git<span class="w"> </span>merge<span class="w"> </span>partner<span class="w"> </span>-m<span class="w"> </span><span class="s2">"merge partner into main"</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> cart.py
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">alpha_deg</span> <span class="o">=</span> <span class="mf">5.2</span>                <span class="c1"># phone app (deg)</span>
+<span class="n">a_expected</span> <span class="o">=</span> <span class="mf">9.8</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">alpha_deg</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">a_expected</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Auto-merging cooling.py
-CONFLICT (content): Merge conflict in cooling.py
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Overwriting cart.py
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell cfs-cell-14 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>cart.py
+<span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Angle measured with a phone app"</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>עכשיו חוזרים ל-‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎ וממזגים לתוכו את ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎:</p>
+<div class="cell cfs-cell-16 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>checkout<span class="w"> </span>-q<span class="w"> </span>main
+<span class="o">!</span>git<span class="w"> </span>merge<span class="w"> </span>partner<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Merge partner"</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Auto-merging cart.py
+CONFLICT (content): Merge conflict in cart.py
 Automatic merge failed; fix conflicts and then commit the result.
 </pre></div>
 </div>
 </div>
 </div>
-<p>‎<code class="docutils literal notranslate"><span class="pre">CONFLICT</span></code>‎ — בדיוק כמו שציפינו: שני ה-branches שינו את אותה שורה בדרכים שונות, ו-Git לא יכול להחליט לבד. נסתכל על הקובץ:</p>
-<div class="cell cfs-cell-17 docutils container">
+<p>המיזוג נעצר ב-‎<code class="docutils literal notranslate"><span class="pre">CONFLICT</span></code>‎, כי שני הענפים שינו את אותה שורה. Git כתב לקובץ את שתי הגרסאות:</p>
+<div class="cell cfs-cell-18 docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>status<span class="w"> </span>--short
-<span class="o">!</span>cat<span class="w"> </span>cooling.py
+<span class="o">!</span>cat<span class="w"> </span>cart.py
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>UU cooling.py
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>UU cart.py
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>T0 = 90.0   # initial temperature (C)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>import numpy as np
+
 &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-k = 0.10    # cooling constant (1/min)
+alpha_deg = 4.8                # protractor (deg)
 =======
-k = 0.12    # cooling constant (1/min)
+alpha_deg = 5.2                # phone app (deg)
 &gt;&gt;&gt;&gt;&gt;&gt;&gt; partner
-n = 10      # minutes
-T = 20 + (T0 - 20) * (1 - k)**n
-print(f"T after {n} min: {T:.1f} C")
+a_expected = 9.8 * np.sin(np.radians(alpha_deg))
+print(round(a_expected, 3))
 </pre></div>
 </div>
 </div>
 </div>
-<img alt="The k line differs on main and partner, and the conflict markers in cooling.py separate the two versions" class="only-light align-center" src="../../../_images/13_4_conflict.svg" />
-<img alt="The k line differs on main and partner, and the conflict markers in cooling.py separate the two versions" class="only-dark align-center" src="../../../_images/13_4_conflict-dark.svg" />
-<p>בין שורת ה-HEAD לשורת ההפרדה נמצא מה שהיה ב-‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎ (‎<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0.10</span></code>‎), ובין שורת ההפרדה לשורת ה-partner נמצא מה שהיה ב-‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎ (‎<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">0.12</span></code>‎). שאר השורות זהות בשני ה-branches, ולכן Git מיזג אותן בלי קונפליקט. כאן אי אפשר לשלב את שתי הגרסאות: יש לבחור ערך אחד. נניח שהשותפים החליטו לשמור את 0.12 ולתעד בהערה את הערך שהיה ב-‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎. נערוך את הקובץ (ידנית, כמו שהייתם עושים בעורך קוד), ונסיים את המיזוג:</p>
-<div class="cell cfs-cell-20 docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> cooling.py
-<span class="n">T0</span> <span class="o">=</span> <span class="mf">90.0</span>   <span class="c1"># initial temperature (C)</span>
-<span class="n">k</span> <span class="o">=</span> <span class="mf">0.12</span>    <span class="c1"># cooling constant (1/min); main had 0.10</span>
-<span class="n">n</span> <span class="o">=</span> <span class="mi">10</span>      <span class="c1"># minutes</span>
-<span class="n">T</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="p">(</span><span class="n">T0</span> <span class="o">-</span> <span class="mi">20</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">k</span><span class="p">)</span><span class="o">**</span><span class="n">n</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"T after </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> min: </span><span class="si">{</span><span class="n">T</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> C"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Overwriting cooling.py
-</pre></div>
-</div>
-</div>
-</div>
+<img alt="The alpha_deg line differs on main and partner, and the conflict markers in cart.py separate the two versions" class="only-light align-center" src="../../../_images/13_4_conflict.svg" />
+<img alt="The alpha_deg line differs on main and partner, and the conflict markers in cart.py separate the two versions" class="only-dark align-center" src="../../../_images/13_4_conflict-dark.svg" />
+<p>‏‎<code class="docutils literal notranslate"><span class="pre">UU</span></code>‎ ב-‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span> <span class="pre">--short</span></code>‎ מסמן קובץ עם קונפליקט שעוד לא נפתר. בקובץ שלוש שורות סימון. בין ‎<code class="docutils literal notranslate"><span class="pre">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span> <span class="pre">HEAD</span></code>‎ לבין ‎<code class="docutils literal notranslate"><span class="pre">=======</span></code>‎ נמצאת השורה של הענף הנוכחי, ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎, ובין ‎<code class="docutils literal notranslate"><span class="pre">=======</span></code>‎ לבין ‎<code class="docutils literal notranslate"><span class="pre">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</span> <span class="pre">partner</span></code>‎ נמצאת השורה של ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎. שאר השורות זהות בשני הענפים, ולכן Git מיזג אותן בלי קונפליקט.</p>
+<p>כדי לפתור את הקונפליקט כותבים את השורה הסופית ומוחקים את שלוש שורות הסימון. השורה הסופית יכולה להיות אחת משתי הגרסאות, או שורה חדשה. כאן השותפים מחליטים על הממוצע של שתי המדידות:</p>
 <div class="cell cfs-cell-21 docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>cooling.py
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%writefile</span> cart.py
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">alpha_deg</span> <span class="o">=</span> <span class="mf">5.0</span>                <span class="c1"># mean of 4.8 and 5.2 (deg)</span>
+<span class="n">a_expected</span> <span class="o">=</span> <span class="mf">9.8</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">alpha_deg</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">a_expected</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Overwriting cart.py
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell cfs-cell-22 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>git<span class="w"> </span>add<span class="w"> </span>cart.py
 <span class="o">!</span>git<span class="w"> </span>commit<span class="w"> </span>-q<span class="w"> </span>--no-edit
 <span class="o">!</span>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>--graph<span class="w"> </span>--all
+<span class="o">!</span>python3<span class="w"> </span>cart.py
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>*   a5f2c65 (HEAD -&gt; main) merge partner into main
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>*   d2fc79e (HEAD -&gt; main) Merge partner
 |\  
-| * dee17c1 (partner) עדכון k לפי המדידה של שותף ב׳
-* | d8ab47f עדכון k לפי המדידה של שותף א׳
+| * 6931cdd (partner) Angle measured with a phone app
+* | 4eb79a0 Angle measured with a protractor
 |/  
-* 31552c9 סקריפט קירור ראשוני
+* 4f66515 Expected acceleration
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.854
 </pre></div>
 </div>
 </div>
 </div>
-<p>‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">--no-edit</span></code>‎ (אחרי שפתרנו את הקונפליקט וסימנו את זה עם ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code>‎) מסיים את המיזוג עם הודעת ברירת המחדל. גרף ההיסטוריה (‎<code class="docutils literal notranslate"><span class="pre">--graph</span> <span class="pre">--all</span></code>‎) מראה בבירור כיצד שני קווי ההתפתחות (‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎) התאחדו לקומיט מיזוג משותף אחד.</p>
+<p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code>‎ מסמן שהקונפליקט נפתר, ו-‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">--no-edit</span></code>‎ יוצר את <strong>קומיט המיזוג</strong> עם הודעת ברירת המחדל. בגרף רואים את שני קווי ההתפתחות מתפצלים מהקומיט הראשון ומתאחדים בקומיט המיזוג. לקומיט המיזוג שני הורים: הקומיט האחרון של ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎ והקומיט האחרון של ‎<code class="docutils literal notranslate"><span class="pre">partner</span></code>‎.</p>
 </section>
-<section id="id2">
-<h2><span class="section-number">13.4.2. </span>בדקו את עצמכם<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
-<div class="cell tag_remove-input cfs-cell-24 docutils container">
+<section id="id3">
+<h2><span class="section-number">13.4.2. </span>נסו בעצמכם<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>בנו קונפליקט דומה בעצמכם, על שורת ההדפסה של ‎<code class="docutils literal notranslate"><span class="pre">cart.py</span></code>‎ מהדוגמה. על ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎ שנו את השורה ל-‎<code class="docutils literal notranslate"><span class="pre">print(&quot;expected:&quot;,</span> <span class="pre">round(a_expected,</span> <span class="pre">3))</span></code>‎. על ענף חדש בשם ‎<code class="docutils literal notranslate"><span class="pre">alt</span></code>‎, שמתחיל מאותו קומיט, שנו את אותה שורה ל-‎<code class="docutils literal notranslate"><span class="pre">print(round(a_expected,</span> <span class="pre">2))</span></code>‎. מזגו את ‎<code class="docutils literal notranslate"><span class="pre">alt</span></code>‎ לתוך ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎, פתרו את הקונפליקט כך שתישאר הגרסה של ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎, וסיימו את המיזוג בקומיט. כמה הורים יש לקומיט המיזוג?</p>
+<div class="cell cfs-cell-25 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># !git branch alt</span>
+<span class="c1"># %%writefile cart.py   (in a cell of its own: the version of main)</span>
+<span class="c1"># ...</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="dropdown tip admonition">
+<p class="admonition-title">פתרון</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">!</span><span class="n">git</span> <span class="n">branch</span> <span class="n">alt</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">writefile</span> <span class="n">cart</span><span class="o">.</span><span class="n">py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">alpha_deg</span> <span class="o">=</span> <span class="mf">5.0</span>                <span class="c1"># mean of 4.8 and 5.2 (deg)</span>
+<span class="n">a_expected</span> <span class="o">=</span> <span class="mf">9.8</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">alpha_deg</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"expected:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">a_expected</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">!</span><span class="n">git</span> <span class="n">add</span> <span class="n">cart</span><span class="o">.</span><span class="n">py</span>
+<span class="err">!</span><span class="n">git</span> <span class="n">commit</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">m</span> <span class="s2">"Label the printed value"</span>
+<span class="err">!</span><span class="n">git</span> <span class="n">checkout</span> <span class="o">-</span><span class="n">q</span> <span class="n">alt</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">writefile</span> <span class="n">cart</span><span class="o">.</span><span class="n">py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">alpha_deg</span> <span class="o">=</span> <span class="mf">5.0</span>                <span class="c1"># mean of 4.8 and 5.2 (deg)</span>
+<span class="n">a_expected</span> <span class="o">=</span> <span class="mf">9.8</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">alpha_deg</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">a_expected</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">!</span><span class="n">git</span> <span class="n">add</span> <span class="n">cart</span><span class="o">.</span><span class="n">py</span>
+<span class="err">!</span><span class="n">git</span> <span class="n">commit</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">m</span> <span class="s2">"Print two decimal places"</span>
+<span class="err">!</span><span class="n">git</span> <span class="n">checkout</span> <span class="o">-</span><span class="n">q</span> <span class="n">main</span>
+<span class="err">!</span><span class="n">git</span> <span class="n">merge</span> <span class="n">alt</span> <span class="o">-</span><span class="n">m</span> <span class="s2">"Merge alt"</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">writefile</span> <span class="n">cart</span><span class="o">.</span><span class="n">py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">alpha_deg</span> <span class="o">=</span> <span class="mf">5.0</span>                <span class="c1"># mean of 4.8 and 5.2 (deg)</span>
+<span class="n">a_expected</span> <span class="o">=</span> <span class="mf">9.8</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">alpha_deg</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"expected:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">a_expected</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">!</span><span class="n">git</span> <span class="n">add</span> <span class="n">cart</span><span class="o">.</span><span class="n">py</span>
+<span class="err">!</span><span class="n">git</span> <span class="n">commit</span> <span class="o">-</span><span class="n">q</span> <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">edit</span>
+<span class="err">!</span><span class="n">git</span> <span class="n">log</span> <span class="o">--</span><span class="n">oneline</span> <span class="o">--</span><span class="n">graph</span> <span class="o">--</span><span class="nb">all</span>
+</pre></div>
+</div>
+<p>המיזוג נעצר בקונפליקט על שורת ההדפסה. אחרי שכותבים את הגרסה של ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎ ומוחקים את שורות הסימון, ‎<code class="docutils literal notranslate"><span class="pre">add</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">commit</span></code>‎ יוצרים קומיט מיזוג עם שני הורים: הקומיט של ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎ והקומיט של ‎<code class="docutils literal notranslate"><span class="pre">alt</span></code>‎.</p>
+</div>
+</section>
+<section id="id4">
+<h2><span class="section-number">13.4.3. </span>בדקו את עצמכם<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>השאלות מתייחסות לקובץ הבא, אחרי ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">merge</span></code>‎ שנעצר בקונפליקט:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>import numpy as np
+
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+dt = 0.1                 # time step (s)
+=======
+dt = 0.05                # time step (s)
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; fast
+n = int(2.0 / dt)
+print(n)
+</pre></div>
+</div>
+<div class="cell tag_remove-input cfs-cell-28 docutils container">
 <div class="cell_output docutils container">
-<div class="output text_html"><div id="kCdSzseHRfKi" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
-#kCdSzseHRfKi {
+<div class="output text_html"><div id="IlKOqYMSBqjL" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#IlKOqYMSBqjL {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -1068,7 +1139,7 @@ print(f"T after {n} min: {T:.1f} C")
         background-color: var(--jq-correct-color);
     }
 }
-</style></div><script type="application/javascript">var questionskCdSzseHRfKi=[{"question": "\u05d1\u05e7\u05d5\u05d1\u05e5 \u05e2\u05dd \u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8, \u05de\u05d4 \u05e0\u05de\u05e6\u05d0 \u05d1\u05d9\u05df \u05e9\u05d5\u05e8\u05ea \u05d4-HEAD \u05dc\u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05e4\u05e8\u05d3\u05d4?", "type": "multiple_choice", "answers": [{"answer": "\u05d4\u05ea\u05d5\u05db\u05df \u05de\u05d4-branch \u05e9\u05de\u05de\u05e0\u05d5 \u05de\u05d2\u05d9\u05e2\u05d9\u05dd \u05dc\u05ea\u05d5\u05da \u05d4\u05de\u05d9\u05d6\u05d5\u05d2 (partner, \u05d1\u05de\u05e7\u05e8\u05d4 \u05e9\u05dc\u05e0\u05d5: k = 0.12)", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d6\u05d4 \u05d1\u05d3\u05d9\u05d5\u05e7 \u05d4\u05d4\u05e4\u05da. \u05d6\u05d4 \u05de\u05d4 \u05e9\u05e0\u05de\u05e6\u05d0 \u05d0\u05d7\u05e8\u05d9 =======."}, {"answer": "\u05d4\u05ea\u05d5\u05db\u05df \u05de\u05d4-branch \u05e9\u05d0\u05ea\u05dd \u05e0\u05de\u05e6\u05d0\u05d9\u05dd \u05e2\u05dc\u05d9\u05d5 \u05db\u05e8\u05d2\u05e2 (main, \u05d1\u05de\u05e7\u05e8\u05d4 \u05e9\u05dc\u05e0\u05d5: k = 0.10)", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df \u2014 HEAD \u05de\u05e6\u05d9\u05d9\u05df \u05d0\u05ea \u05d4\u05e0\u05e7\u05d5\u05d3\u05d4 \u05e9\u05d1\u05d4 \u05d0\u05ea\u05dd \u05e0\u05de\u05e6\u05d0\u05d9\u05dd \u05e2\u05db\u05e9\u05d9\u05d5."}, {"answer": "\u05e9\u05d5\u05e8\u05d5\u05ea \u05e9\u05e0\u05de\u05d7\u05e7\u05d5 \u05dc\u05d2\u05de\u05e8\u05d9 \u05d5\u05dc\u05d0 \u05d9\u05d5\u05e4\u05d9\u05e2\u05d5 \u05d1\u05d2\u05e8\u05e1\u05d4 \u05d4\u05e1\u05d5\u05e4\u05d9\u05ea", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05e9\u05ea\u05d9 \u05d4\u05d2\u05e8\u05e1\u05d0\u05d5\u05ea \u05e2\u05d3\u05d9\u05d9\u05df \u05e7\u05d9\u05d9\u05de\u05d5\u05ea, \u05d5\u05e6\u05e8\u05d9\u05da \u05dc\u05d1\u05d7\u05d5\u05e8/\u05dc\u05e9\u05dc\u05d1 \u05d1\u05d9\u05e0\u05d9\u05d4\u05df \u05d9\u05d3\u05e0\u05d9\u05ea."}, {"answer": "\u05d4\u05e2\u05e8\u05d5\u05ea \u05e9Git \u05d4\u05d5\u05e1\u05d9\u05e3 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea \u05d5\u05d0\u05d9\u05e0\u05df \u05d7\u05dc\u05e7 \u05de\u05d4\u05e7\u05d5\u05d3 \u05e2\u05e6\u05de\u05d5", "correct": false, "feedback": "\u05e8\u05e7 \u05e1\u05d9\u05de\u05d5\u05e0\u05d9 <<<</===/>>>> \u05e2\u05e6\u05de\u05dd \u05d4\u05dd \u05ea\u05d5\u05e1\u05e4\u05ea \u05e9\u05dc Git; \u05d4\u05ea\u05d5\u05db\u05df \u05d1\u05d9\u05e0\u05d9\u05d4\u05dd \u05d4\u05d5\u05d0 \u05e7\u05d5\u05d3 \u05d0\u05de\u05d9\u05ea\u05d9 \u05de\u05e9\u05e0\u05d9 \u05d4-branches, \u05e9\u05e6\u05e8\u05d9\u05da \u05dc\u05e2\u05e8\u05d5\u05da."}]}, {"question": "\u05de\u05d3\u05d5\u05e2 \u05d1\u05d3\u05d5\u05d2\u05de\u05d4 \u05dc\u05de\u05e2\u05dc\u05d4 \u05e0\u05d5\u05e6\u05e8 \u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8, \u05d5\u05dc\u05d0 \u05de\u05d9\u05d6\u05d5\u05d2 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9 \u05d7\u05dc\u05e7?", "type": "multiple_choice", "answers": [{"answer": "\u05db\u05d9 \u05e9\u05e0\u05d9 \u05d4-branches \u05e9\u05d9\u05e0\u05d5 \u05e7\u05d1\u05e6\u05d9\u05dd \u05e9\u05d5\u05e0\u05d9\u05dd \u05dc\u05d2\u05de\u05e8\u05d9", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05d1\u05d3\u05d9\u05d5\u05e7 \u05d4\u05d4\u05e4\u05da: \u05d0\u05dd \u05d4\u05d9\u05d5 \u05de\u05e9\u05e0\u05d9\u05dd \u05e7\u05d1\u05e6\u05d9\u05dd \u05e9\u05d5\u05e0\u05d9\u05dd, Git \u05d4\u05d9\u05d4 \u05de\u05de\u05d6\u05d2 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea \u05d1\u05dc\u05d9 \u05d1\u05e2\u05d9\u05d4."}, {"answer": "\u05db\u05d9 \u05e9\u05e0\u05d9 \u05d4-branches \u05e9\u05d9\u05e0\u05d5 \u05d0\u05ea \u05d0\u05d5\u05ea\u05df \u05e9\u05d5\u05e8\u05d5\u05ea \u05d1\u05d0\u05d5\u05ea\u05d5 \u05e7\u05d5\u05d1\u05e5, \u05d1\u05d3\u05e8\u05db\u05d9\u05dd \u05e9\u05d5\u05e0\u05d5\u05ea \u05d6\u05d5 \u05de\u05d6\u05d5", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df \u2014 \u05d6\u05d4 \u05d1\u05d3\u05d9\u05d5\u05e7 \u05de\u05d4 \u05e9\u05d2\u05d5\u05e8\u05dd \u05dc-Git \u05dc\u05d0 \u05dc\u05d3\u05e2\u05ea \u05d0\u05d9\u05d6\u05d5 \u05d2\u05e8\u05e1\u05d4 \u05dc\u05d1\u05d7\u05d5\u05e8."}, {"answer": "\u05db\u05d9 \u05dc\u05d0 \u05d4\u05e8\u05e6\u05ea\u05dd git add \u05dc\u05e4\u05e0\u05d9 git merge", "correct": false, "feedback": "\u05dc\u05d0 \u05e7\u05e9\u05d5\u05e8 \u2014 git add \u05d3\u05e8\u05d5\u05e9 \u05e8\u05e7 \u05d0\u05d7\u05e8\u05d9 \u05e4\u05ea\u05e8\u05d5\u05df \u05d4\u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8, \u05dc\u05d0 \u05dc\u05e4\u05e0\u05d9 \u05d4\u05e0\u05d9\u05e1\u05d9\u05d5\u05df \u05dc\u05de\u05d6\u05d2."}, {"answer": "\u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8\u05d9\u05dd \u05e7\u05d5\u05e8\u05d9\u05dd \u05ea\u05de\u05d9\u05d3, \u05d1\u05db\u05dc \u05de\u05d9\u05d6\u05d5\u05d2, \u05dc\u05dc\u05d0 \u05e7\u05e9\u05e8 \u05dc\u05ea\u05d5\u05db\u05df \u05d4\u05e9\u05d9\u05e0\u05d5\u05d9\u05d9\u05dd", "correct": false, "feedback": "\u05dc\u05d0 \u05e0\u05db\u05d5\u05df \u2014 \u05e8\u05d5\u05d1 \u05d4\u05de\u05d9\u05d6\u05d5\u05d2\u05d9\u05dd \u05d7\u05dc\u05e7\u05d9\u05dd \u05dc\u05d2\u05de\u05e8\u05d9; \u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8 \u05e7\u05d5\u05e8\u05d4 \u05e8\u05e7 \u05db\u05e9\u05e9\u05ea\u05d9 \u05d4\u05d2\u05e8\u05e1\u05d0\u05d5\u05ea \u05de\u05ea\u05e0\u05d2\u05e9\u05d5\u05ea \u05d1\u05d0\u05d5\u05ea\u05df \u05e9\u05d5\u05e8\u05d5\u05ea."}]}, {"question": "\u05de\u05d4 \u05d9\u05d5\u05e6\u05e8\u05ea \u05d4\u05e4\u05e7\u05d5\u05d3\u05d4 git branch partner?", "type": "multiple_choice", "answers": [{"answer": "\u05e2\u05d5\u05ea\u05e7 \u05e0\u05d5\u05e1\u05e3 \u05e9\u05dc \u05db\u05dc \u05e7\u05d1\u05e6\u05d9 \u05d4\u05e4\u05e8\u05d5\u05d9\u05e7\u05d8, \u05d1\u05ea\u05d9\u05e7\u05d9\u05d9\u05d4 \u05d7\u05d3\u05e9\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u2014 \u05e9\u05d5\u05dd \u05e7\u05d5\u05d1\u05e5 \u05d0\u05d9\u05e0\u05d5 \u05de\u05d5\u05e2\u05ea\u05e7; \u05e0\u05d5\u05e6\u05e8 \u05e8\u05e7 \u05e9\u05dd \u05d7\u05d3\u05e9."}, {"answer": "\u05e9\u05dd \u05d7\u05d3\u05e9 \u05e9\u05de\u05e6\u05d1\u05d9\u05e2 \u05e2\u05dc \u05d4-commit \u05d4\u05e0\u05d5\u05db\u05d7\u05d9, \u05db\u05de\u05d5 \u05de\u05e9\u05ea\u05e0\u05d4 \u05e9\u05de\u05e6\u05d1\u05d9\u05e2 \u05e2\u05dc \u05d0\u05d5\u05d1\u05d9\u05d9\u05e7\u05d8", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df \u2014 branch \u05d4\u05d5\u05d0 \u05e9\u05dd \u05e9\u05de\u05e6\u05d1\u05d9\u05e2 \u05e2\u05dc commit, \u05d5-HEAD \u05d4\u05d5\u05d0 \u05e9\u05dd \u05e9\u05de\u05e6\u05d1\u05d9\u05e2 \u05e2\u05dc \u05d4\u05de\u05e7\u05d5\u05dd \u05e9\u05d1\u05d5 \u05d0\u05ea\u05dd \u05e2\u05d5\u05d1\u05d3\u05d9\u05dd."}, {"answer": "commit \u05d7\u05d3\u05e9 \u05d1\u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4", "correct": false, "feedback": "\u05dc\u05d0 \u2014 git branch \u05d0\u05d9\u05e0\u05d5 \u05d9\u05d5\u05e6\u05e8 commit; \u05d4\u05d4\u05d9\u05e1\u05d8\u05d5\u05e8\u05d9\u05d4 \u05dc\u05d0 \u05de\u05e9\u05ea\u05e0\u05d4."}, {"answer": "\u05e8\u05d9\u05e4\u05d5 \u05de\u05e8\u05d5\u05d7\u05e7 \u05d7\u05d3\u05e9 \u05d1-GitHub", "correct": false, "feedback": "\u05dc\u05d0 \u2014 branch \u05e0\u05d5\u05e6\u05e8 \u05d1\u05e8\u05d9\u05e4\u05d5 \u05d4\u05de\u05e7\u05d5\u05de\u05d9 \u05d1\u05dc\u05d1\u05d3."}]}];
+</style></div><script type="application/javascript">var questionsIlKOqYMSBqjL=[{"question": "\u05de\u05d4\u05d5 \u05e2\u05e8\u05da \u05d4\u05e6\u05e2\u05d3 \u05d1\u05e2\u05e0\u05e3 \u05d4\u05e0\u05d5\u05db\u05d7\u05d9?", "type": "multiple_choice", "answers": [{"answer": "0.1", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d1\u05d9\u05df \u05e9\u05d5\u05e8\u05ea HEAD \u05dc\u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05e4\u05e8\u05d3\u05d4 \u05e0\u05de\u05e6\u05d0\u05ea \u05d4\u05e9\u05d5\u05e8\u05d4 \u05e9\u05dc \u05d4\u05e2\u05e0\u05e3 \u05d4\u05e0\u05d5\u05db\u05d7\u05d9."}, {"answer": "0.05", "correct": false, "feedback": "\u05dc\u05d0: \u05d6\u05d5 \u05d4\u05e9\u05d5\u05e8\u05d4 \u05e9\u05dc \u05d4\u05e2\u05e0\u05e3 fast, \u05e9\u05de\u05de\u05d5\u05d6\u05d2 \u05dc\u05ea\u05d5\u05da \u05d4\u05e2\u05e0\u05e3 \u05d4\u05e0\u05d5\u05db\u05d7\u05d9."}, {"answer": "2.0", "correct": false, "feedback": "\u05dc\u05d0: 2.0 \u05d4\u05d5\u05d0 \u05de\u05e9\u05da \u05d4\u05d6\u05de\u05df, \u05d1\u05e9\u05d5\u05e8\u05d4 \u05e9\u05d0\u05d9\u05e0\u05d4 \u05d1\u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8."}, {"answer": "0.15", "correct": false, "feedback": "\u05dc\u05d0: Git \u05d0\u05d9\u05e0\u05d5 \u05de\u05d7\u05d1\u05e8 \u05d0\u05ea \u05e9\u05ea\u05d9 \u05d4\u05d2\u05e8\u05e1\u05d0\u05d5\u05ea; \u05d4\u05d4\u05d7\u05dc\u05d8\u05d4 \u05d1\u05d9\u05d3\u05d9 \u05de\u05d9 \u05e9\u05e4\u05d5\u05ea\u05e8 \u05d0\u05ea \u05d4\u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8."}]}, {"question": "\u05d4\u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8 \u05e0\u05e4\u05ea\u05e8 \u05d1\u05d2\u05e8\u05e1\u05d4 \u05e9\u05dc \u05d4\u05e2\u05e0\u05e3 fast. \u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05ea \u05d4\u05d4\u05d3\u05e4\u05e1\u05d4?", "type": "multiple_choice", "answers": [{"answer": "40", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: 2.0 \u05d7\u05dc\u05e7\u05d9 0.05 \u05d4\u05d5\u05d0 40."}, {"answer": "20", "correct": false, "feedback": "\u05dc\u05d0: 20 \u05de\u05ea\u05e7\u05d1\u05dc \u05e2\u05dd \u05d4\u05e6\u05e2\u05d3 \u05e9\u05dc \u05d4\u05e2\u05e0\u05e3 \u05d4\u05e0\u05d5\u05db\u05d7\u05d9, 0.1."}, {"answer": "2", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05e9\u05d5\u05e8\u05d4 \u05de\u05d3\u05e4\u05d9\u05e1\u05d4 \u05d0\u05ea \u05de\u05e1\u05e4\u05e8 \u05d4\u05e6\u05e2\u05d3\u05d9\u05dd, \u05d5\u05dc\u05d0 \u05d0\u05ea \u05de\u05e9\u05da \u05d4\u05d6\u05de\u05df."}, {"answer": "0.05", "correct": false, "feedback": "\u05dc\u05d0: \u05d4\u05e9\u05d5\u05e8\u05d4 \u05de\u05d3\u05e4\u05d9\u05e1\u05d4 \u05d0\u05ea n, \u05d5\u05dc\u05d0 \u05d0\u05ea \u05d4\u05e6\u05e2\u05d3."}]}, {"question": "\u05db\u05de\u05d4 \u05d4\u05d5\u05e8\u05d9\u05dd \u05d9\u05e9 \u05dc\u05e7\u05d5\u05de\u05d9\u05d8 \u05d4\u05de\u05d9\u05d6\u05d5\u05d2 \u05e9\u05e0\u05d5\u05e6\u05e8 \u05d0\u05d7\u05e8\u05d9 \u05e4\u05ea\u05e8\u05d5\u05df \u05d4\u05e7\u05d5\u05e0\u05e4\u05dc\u05d9\u05e7\u05d8?", "type": "multiple_choice", "answers": [{"answer": "2", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d4\u05e7\u05d5\u05de\u05d9\u05d8 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df \u05e9\u05dc \u05db\u05dc \u05d0\u05d7\u05d3 \u05de\u05e9\u05e0\u05d9 \u05d4\u05e2\u05e0\u05e4\u05d9\u05dd."}, {"answer": "1", "correct": false, "feedback": "\u05dc\u05d0: \u05dc\u05e7\u05d5\u05de\u05d9\u05d8 \u05e8\u05d2\u05d9\u05dc \u05d9\u05e9 \u05d4\u05d5\u05e8\u05d4 \u05d0\u05d7\u05d3; \u05dc\u05e7\u05d5\u05de\u05d9\u05d8 \u05de\u05d9\u05d6\u05d5\u05d2 \u05d9\u05e9 \u05e9\u05e0\u05d9\u05d9\u05dd."}, {"answer": "0", "correct": false, "feedback": "\u05dc\u05d0: \u05e8\u05e7 \u05dc\u05e7\u05d5\u05de\u05d9\u05d8 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d1\u05de\u05d0\u05d2\u05e8 \u05d0\u05d9\u05df \u05d4\u05d5\u05e8\u05d4."}, {"answer": "3", "correct": false, "feedback": "\u05dc\u05d0: \u05de\u05d9\u05d6\u05d5\u05d2 \u05e9\u05dc \u05e9\u05e0\u05d9 \u05e2\u05e0\u05e4\u05d9\u05dd \u05d9\u05d5\u05e6\u05e8 \u05e7\u05d5\u05de\u05d9\u05d8 \u05e2\u05dd \u05e9\u05e0\u05d9 \u05d4\u05d5\u05e8\u05d9\u05dd."}]}];
 
 if (typeof Question === 'undefined') {
 // Make a random ID
@@ -2130,8 +2201,8 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
  * Ensures show_questions is called after the container div is in the DOM.
  */
 function try_show() {
-  if (document.getElementById("kCdSzseHRfKi")) {
-    show_questions(questionskCdSzseHRfKi, kCdSzseHRfKi);
+  if (document.getElementById("IlKOqYMSBqjL")) {
+    show_questions(questionsIlKOqYMSBqjL, IlKOqYMSBqjL);
   } else {
     setTimeout(try_show, 200);
   }
@@ -2142,77 +2213,6 @@ function try_show() {
 }
 }
 </script></div>
-</div>
-</section>
-<section id="id3">
-<h2><span class="section-number">13.4.3. </span>תרגול עצמי<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
-<p>בנו תרחיש קונפליקט דומה בעצמכם: קובץ ‎<code class="docutils literal notranslate"><span class="pre">plot_config.py</span></code>‎ עם השורה ‎<code class="docutils literal notranslate"><span class="pre">title</span> <span class="pre">=</span> <span class="pre">&quot;Cooling</span> <span class="pre">curve&quot;</span></code>‎. על ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎, שנו את הכותרת ל-‎<code class="docutils literal notranslate"><span class="pre">&quot;Cooling</span> <span class="pre">curve,</span> <span class="pre">k</span> <span class="pre">=</span> <span class="pre">0.12&quot;</span></code>‎. על branch נפרד בשם ‎<code class="docutils literal notranslate"><span class="pre">alt</span></code>‎, שהסתעף <strong>מאותה נקודה</strong>, שנו את אותה שורה לכותרת ‎<code class="docutils literal notranslate"><span class="pre">&quot;Coffee</span> <span class="pre">cup</span> <span class="pre">cooling&quot;</span></code>‎. מזגו את ‎<code class="docutils literal notranslate"><span class="pre">alt</span></code>‎ לתוך ‎<code class="docutils literal notranslate"><span class="pre">main</span></code>‎, פתרו את הקונפליקט (בחרו כותרת אחת, או שלבו), וסיימו את המיזוג.</p>
-<div class="cell cfs-cell-26 docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># workdir2 = tempfile.mkdtemp(prefix="git_branch_practice_")</span>
-<span class="c1"># os.chdir(workdir2)</span>
-<span class="c1"># !git init -q -b main</span>
-<span class="c1"># !git config user.email "student@example.com"</span>
-<span class="c1"># !git config user.name "Student"</span>
-<span class="c1"># !git config color.ui false</span>
-<span class="c1">#</span>
-<span class="c1"># write it all: base commit, branch, edit main, edit alt, merge, resolve</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="dropdown tip admonition">
-<p class="admonition-title">פתרון</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">workdir2</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"git_branch_practice_"</span><span class="p">)</span>
-<span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">workdir2</span><span class="p">)</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">init</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">b</span> <span class="n">main</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">config</span> <span class="n">user</span><span class="o">.</span><span class="n">email</span> <span class="s2">"student@example.com"</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">config</span> <span class="n">user</span><span class="o">.</span><span class="n">name</span> <span class="s2">"Student"</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">config</span> <span class="n">color</span><span class="o">.</span><span class="n">ui</span> <span class="n">false</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">writefile</span> <span class="n">plot_config</span><span class="o">.</span><span class="n">py</span>
-<span class="n">title</span> <span class="o">=</span> <span class="s2">"Cooling curve"</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">!</span><span class="n">git</span> <span class="n">add</span> <span class="n">plot_config</span><span class="o">.</span><span class="n">py</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">commit</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">m</span> <span class="s2">"כותרת ראשונית"</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">branch</span> <span class="n">alt</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">writefile</span> <span class="n">plot_config</span><span class="o">.</span><span class="n">py</span>
-<span class="n">title</span> <span class="o">=</span> <span class="s2">"Cooling curve, k = 0.12"</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">!</span><span class="n">git</span> <span class="n">add</span> <span class="n">plot_config</span><span class="o">.</span><span class="n">py</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">commit</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">m</span> <span class="s2">"main: עדכון כותרת"</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">!</span><span class="n">git</span> <span class="n">checkout</span> <span class="o">-</span><span class="n">q</span> <span class="n">alt</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">writefile</span> <span class="n">plot_config</span><span class="o">.</span><span class="n">py</span>
-<span class="n">title</span> <span class="o">=</span> <span class="s2">"Coffee cup cooling"</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">!</span><span class="n">git</span> <span class="n">add</span> <span class="n">plot_config</span><span class="o">.</span><span class="n">py</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">commit</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">m</span> <span class="s2">"alt: עדכון כותרת"</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">!</span><span class="n">git</span> <span class="n">checkout</span> <span class="o">-</span><span class="n">q</span> <span class="n">main</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">merge</span> <span class="n">alt</span> <span class="o">-</span><span class="n">m</span> <span class="s2">"merge alt into main"</span>
-<span class="err">!</span><span class="n">cat</span> <span class="n">plot_config</span><span class="o">.</span><span class="n">py</span>   <span class="c1"># shows the conflict markers</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%%</span><span class="n">writefile</span> <span class="n">plot_config</span><span class="o">.</span><span class="n">py</span>
-<span class="n">title</span> <span class="o">=</span> <span class="s2">"Coffee cup cooling, k = 0.12"</span>
-</pre></div>
-</div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">!</span><span class="n">git</span> <span class="n">add</span> <span class="n">plot_config</span><span class="o">.</span><span class="n">py</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">commit</span> <span class="o">-</span><span class="n">q</span> <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">edit</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">log</span> <span class="o">--</span><span class="n">oneline</span> <span class="o">--</span><span class="n">graph</span> <span class="o">--</span><span class="nb">all</span>
-</pre></div>
-</div>
 </div>
 </section>
 </section>
@@ -2253,7 +2253,7 @@ function try_show() {
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">13.3. </span>גיבוי ושיתוף: GitHub — ‎<code class="docutils literal notranslate"><span class="pre">remote</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">clone</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">push</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">pull</span></code>‎</p>
+        <p class="prev-next-title"><span class="section-number">13.3. </span>עותק מרוחק: remote, push, clone, pull ו-.gitignore</p>
       </div>
     </a>
     <a class="right-next"
@@ -2283,9 +2283,9 @@ function try_show() {
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">13.4.1. דוגמה: שני שותפי מעבדה, אותה שורה</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">13.4.2. בדקו את עצמכם</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">13.4.3. תרגול עצמי</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">13.4.1. דוגמה: שני שותפים, אותה שורה</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">13.4.2. נסו בעצמכם</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">13.4.3. בדקו את עצמכם</a></li>
 </ul>
   </nav></div>
 

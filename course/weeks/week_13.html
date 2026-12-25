@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/rtl.css?v=b04159b3" />
@@ -69,7 +69,7 @@
     <script src="../../_static/cfs-widgets.js?v=a4efa170"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="13.1. בקרת גרסאות: git init, add, commit" href="week_13/13_1_init_add_commit.html" />
+    <link rel="next" title="13.1. שמירת היסטוריה: git init, add, commit, status" href="week_13/13_1_init_add_commit.html" />
     <link rel="prev" title="12.4. תרגול מסכם" href="week_12/12_4_practice.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -354,10 +354,10 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">13. שבוע 13 — בקרת גרסאות עם Git</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="week_13/13_1_init_add_commit.html">13.1. בקרת גרסאות: git init, add, commit</a></li>
-<li class="toctree-l2"><a class="reference internal" href="week_13/13_2_log_diff_status.html">13.2. לקרוא את ההיסטוריה: git log, diff, status</a></li>
-<li class="toctree-l2"><a class="reference internal" href="week_13/13_3_github_remote.html">13.3. GitHub: remote, clone, push, pull</a></li>
-<li class="toctree-l2"><a class="reference internal" href="week_13/13_4_branch_merge.html">13.4. branch ו-merge conflict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="week_13/13_1_init_add_commit.html">13.1. שמירת היסטוריה: git init, add, commit, status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="week_13/13_2_log_diff_status.html">13.2. קריאת ההיסטוריה: git log, diff, show</a></li>
+<li class="toctree-l2"><a class="reference internal" href="week_13/13_3_github_remote.html">13.3. עותק מרוחק: remote, push, clone, pull ו-.gitignore</a></li>
+<li class="toctree-l2"><a class="reference internal" href="week_13/13_4_branch_merge.html">13.4. ענף, מיזוג וקונפליקט</a></li>
 <li class="toctree-l2"><a class="reference internal" href="week_13/13_5_practice.html">13.5. תרגול מסכם</a></li>
 </ul>
 </details></li>
@@ -624,22 +624,26 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="git">
 <h1><span class="section-number">13. </span>שבוע 13 — בקרת גרסאות עם Git<a class="headerlink" href="#git" title="Link to this heading">#</a></h1>
-<p>בשבוע האחרון של הקורס נלמד כלי שהוא לא עוד ספרייה כמו NumPy או pandas, אלא הרגל עבודה: <strong>Git</strong>, מערכת בקרת הגרסאות הנפוצה בעולם.
-כל פיזיקאי שעובד עם קוד מכיר את הבעיות: קבצים בשמות כמו ‎<code class="docutils literal notranslate"><span class="pre">sim_v2_final_REAL.py</span></code>‎, שינוי “קטן” שמשבש קוד עובד בלי אפשרות לחזור אחורה, או שני שותפי מעבדה שמוחקים זה את שינויי זה.
-Git פותר את זה: הוא שומר <strong>היסטוריה</strong> מלאה של הקוד שלכם, תמונת מצב אחרי תמונת מצב, כל אחת מתועדת ובת-שחזור.
-שני רעיונות מהחצי הראשון של הקורס עוזרים כאן: <strong>רשימת היסטוריה</strong> (שבוע 4) הופכת לסדרת commit-ים, שכל אחד מהם הוא תמונת מצב שנוספת לסוף ההיסטוריה; ו<strong>שמות ואובייקטים</strong> (שבוע 5): ‎<code class="docutils literal notranslate"><span class="pre">HEAD</span></code>‎ ושם של branch הם שמות שמצביעים על commit, כמו משתנה שמצביע על אובייקט.
-השבוע לא יכסה את Git כולו, אלא את מה שנדרש ברוב העבודה היומיומית של מדען שעובד לבד או בזוג: לשמור היסטוריה, לקרוא אותה, לגבות אותה ל-GitHub, ולפתור קונפליקט מיזוג אחד.
-בסוף השבוע תדעו:</p>
+<p>קוד של ניתוח משתנה לאורך העבודה, ולכן ההיסטוריה שלו היא חלק מהתיעוד של הניסוי, כמו יומן מעבדה. <strong>Git</strong> שומר את ההיסטוריה הזו: סדרה של תמונות מצב, ולכל אחת הודעה שמתארת מה השתנה. כל השבוע עוסק בהיסטוריה של סקריפט אחד, ‎<code class="docutils literal notranslate"><span class="pre">cart.py</span></code>‎: התאוצה של העגלה במדרון מסעיפים 10.1 ו-12.1. כל עמוד הוא פעולה אחת על ההיסטוריה:</p>
+<ol class="arabic simple">
+<li><p><strong>לשמור</strong> (13.1): קומיט נוסף לסוף ההיסטוריה, כמו איבר שנוסף לרשימת היסטוריה עם ‎<code class="docutils literal notranslate"><span class="pre">append</span></code>‎ בשבוע 4.</p></li>
+<li><p><strong>לקרוא</strong> (13.2): ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code>‎, ‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>‎ מראים איזו גרסה הפיקה תוצאה, ומה השתנה בין שתי גרסאות. קריאה של diff היא קריאה של קוד לפני שינוי ואחריו.</p></li>
+<li><p><strong>לשתף</strong> (13.3): מאגר מרוחק, כמו GitHub, מחזיק עותק של ההיסטוריה לגיבוי ולעבודה בזוג.</p></li>
+<li><p><strong>למזג</strong> (13.4): ענף הוא שם שמצביע על קומיט, כמו משתנה שמצביע על אובייקט בשבוע 5. כששני ענפים משנים את אותה שורה, המיזוג נעצר בקונפליקט.</p></li>
+</ol>
+<p>בסוף השבוע תדעו:</p>
 <ul class="simple">
-<li><p>מדוע בקרת גרסאות פותרת בעיה מוכרת, וליצור repo ולשמור היסטוריה עם ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">add</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">commit</span></code>‎</p></li>
-<li><p>לקרוא היסטוריה קיימת ולאתר בה באגים עם ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code>‎</p></li>
-<li><p>לגבות ולשתף קוד עם GitHub — ‎<code class="docutils literal notranslate"><span class="pre">remote</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">push</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">clone</span></code>‎, ‎<code class="docutils literal notranslate"><span class="pre">pull</span></code>‎ — ולהחליט מה לא עולה אליו עם ‎<code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>‎</p></li>
-<li><p>להסתעף עם branch, ולפתור merge conflict אחד בביטחון
-<strong>Materials</strong></p></li>
-<li><p><a class="reference internal" href="week_13/13_1_init_add_commit.html"><span class="doc">13.1 • בקרת גרסאות: git init, add, commit</span></a></p></li>
-<li><p><a class="reference internal" href="week_13/13_2_log_diff_status.html"><span class="doc">13.2 • לקרוא את ההיסטוריה: git log, diff, status</span></a></p></li>
-<li><p><a class="reference internal" href="week_13/13_3_github_remote.html"><span class="doc">13.3 • GitHub: remote, clone, push, pull</span></a></p></li>
-<li><p><a class="reference internal" href="week_13/13_4_branch_merge.html"><span class="doc">13.4 • branch ו-merge conflict</span></a></p></li>
+<li><p>ליצור מאגר ולשמור היסטוריה עם ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code>‎, ‏‎<code class="docutils literal notranslate"><span class="pre">add</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">commit</span></code>‎, ולקרוא את ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code>‎</p></li>
+<li><p>לקרוא את הפלט של ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code>‎, ‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>‎, ולמצוא בהיסטוריה את הקומיט שהכניס באג</p></li>
+<li><p>לגבות ולשתף מאגר עם ‎<code class="docutils literal notranslate"><span class="pre">remote</span></code>‎, ‏‎<code class="docutils literal notranslate"><span class="pre">push</span></code>‎, ‏‎<code class="docutils literal notranslate"><span class="pre">clone</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">pull</span></code>‎, ולהחליט עם ‎<code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>‎ מה לא נכנס אליו</p></li>
+<li><p>ליצור ענף, למזג אותו, ולפתור קונפליקט</p></li>
+</ul>
+<p><strong>Materials</strong></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="week_13/13_1_init_add_commit.html"><span class="doc">13.1 • שמירת היסטוריה: git init, add, commit, status</span></a></p></li>
+<li><p><a class="reference internal" href="week_13/13_2_log_diff_status.html"><span class="doc">13.2 • קריאת ההיסטוריה: git log, diff, show</span></a></p></li>
+<li><p><a class="reference internal" href="week_13/13_3_github_remote.html"><span class="doc">13.3 • עותק מרוחק: remote, push, clone, pull ו-.gitignore</span></a></p></li>
+<li><p><a class="reference internal" href="week_13/13_4_branch_merge.html"><span class="doc">13.4 • ענף, מיזוג וקונפליקט</span></a></p></li>
 <li><p><a class="reference internal" href="week_13/13_5_practice.html"><span class="doc">13.5 • תרגול מסכם</span></a></p></li>
 </ul>
 <div class="toctree-wrapper compound">
@@ -690,7 +694,7 @@ Git פותר את זה: הוא שומר <strong>היסטוריה</strong> מלא
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">13.1. </span>בקרת גרסאות: git init, add, commit</p>
+        <p class="prev-next-title"><span class="section-number">13.1. </span>שמירת היסטוריה: git init, add, commit, status</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

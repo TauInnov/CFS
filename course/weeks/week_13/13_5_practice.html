@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/rtl.css?v=b04159b3" />
@@ -69,7 +69,7 @@
     <script src="../../../_static/cfs-widgets.js?v=a4efa170"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="prev" title="13.4. בסיס שיתוף פעולה: branch ו-merge conflict אחד, מבוקר" href="13_4_branch_merge.html" />
+    <link rel="prev" title="13.4. ענף, מיזוג וקונפליקט" href="13_4_branch_merge.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -357,10 +357,10 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../week_13.html">13. שבוע 13 — בקרת גרסאות עם Git</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="13_1_init_add_commit.html">13.1. בקרת גרסאות: git init, add, commit</a></li>
-<li class="toctree-l2"><a class="reference internal" href="13_2_log_diff_status.html">13.2. לקרוא את ההיסטוריה: git log, diff, status</a></li>
-<li class="toctree-l2"><a class="reference internal" href="13_3_github_remote.html">13.3. GitHub: remote, clone, push, pull</a></li>
-<li class="toctree-l2"><a class="reference internal" href="13_4_branch_merge.html">13.4. branch ו-merge conflict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_1_init_add_commit.html">13.1. שמירת היסטוריה: git init, add, commit, status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_2_log_diff_status.html">13.2. קריאת ההיסטוריה: git log, diff, show</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_3_github_remote.html">13.3. עותק מרוחק: remote, push, clone, pull ו-.gitignore</a></li>
+<li class="toctree-l2"><a class="reference internal" href="13_4_branch_merge.html">13.4. ענף, מיזוג וקונפליקט</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">13.5. תרגול מסכם</a></li>
 </ul>
 </details></li>
@@ -624,7 +624,7 @@
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#git">13.5.1. פריט 1: שאלת Git מדורגת</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">13.5.2. פריט 2: שאלה מלאה — מצאו את שלוש הטעויות</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">13.5.2. פריט 2: שאלה מלאה, היסטוריה שמסבירה באג</a></li>
 </ul>
             </nav>
         </div>
@@ -638,21 +638,23 @@
                   
   <section id="id1">
 <h1><span class="section-number">13.5. </span>תרגול מסכם<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
-<p>בעמוד שני פריטים: שאלת Git מדורגת על ההיסטוריה של סקריפט קצר, ושאלה מלאה שחוזרת על הקורס: שלוש טעויות בקוד של גוף מתקרר. ענו על כל פריט לפני שאתם פותחים את הפתרון.</p>
+<p>בעמוד שני פריטים: שאלת Git מדורגת על ההיסטוריה של סקריפט קצר, ושאלה מלאה שבה ההיסטוריה של סקריפט מסבירה באג בלולאת עדכון. ענו על כל פריט לפני שפותחים את הפתרון.</p>
+<div class="cell tag_remove-input cfs-cell-1 docutils container">
+</div>
 <section id="git">
 <h2><span class="section-number">13.5.1. </span>פריט 1: שאלת Git מדורגת<a class="headerlink" href="#git" title="Link to this heading">#</a></h2>
-<p>קיבלתם מעמית ריפו עם סקריפט קצר, ‎<code class="docutils literal notranslate"><span class="pre">speed.py</span></code>‎, שמחשב את המהירות הממוצעת <span class="math notranslate nohighlight">\(v = d/t\)</span> של כדור שעבר 7 מטרים ב-2 שניות. הסקריפט רץ בלי שגיאה, אבל התוצאה שהוא מדפיס חשודה. הפקודה ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code>‎ מדפיסה:</p>
-<div class="cell tag_remove-input cfs-cell-2 docutils container">
+<p>קיבלתם מעמית מאגר עם סקריפט קצר, ‎<code class="docutils literal notranslate"><span class="pre">speed.py</span></code>‎, שמחשב את המהירות הממוצעת <span class="math notranslate nohighlight">\(v = d/t\)</span> של כדור שעבר 7 מטרים ב-2 שניות. הסקריפט רץ בלי שגיאה, אבל התוצאה שהוא מדפיס חשודה. ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code>‎ מדפיס:</p>
+<div class="cell tag_remove-input cfs-cell-3 docutils container">
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>45a6a02 (HEAD -&gt; main) שיפור הודעת ההדפסה
-d01b58b פישוט: הסרת נקודות עשרוניות מיותרות
-1530822 חישוב מהירות ממוצעת
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>26615a7 (HEAD -&gt; main) Improve the print message
+8f5f573 Simplify: drop unneeded decimal points
+801b3e4 Average speed
 </pre></div>
 </div>
 </div>
 </div>
-<p>הפקודה ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">1530822</span> <span class="pre">d01b58b</span> <span class="pre">--</span> <span class="pre">speed.py</span></code>‎, שמשווה את שני ה-commit-ים הראשונים, מדפיסה:</p>
-<div class="cell tag_remove-input cfs-cell-4 docutils container">
+<p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">801b3e4</span> <span class="pre">8f5f573</span> <span class="pre">--</span> <span class="pre">speed.py</span></code>‎, שמשווה את שני הקומיטים הראשונים, מדפיס:</p>
+<div class="cell tag_remove-input cfs-cell-5 docutils container">
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>diff --git a/speed.py b/speed.py
 index b6de3c1..96e7c47 100644
@@ -671,105 +673,111 @@ index b6de3c1..96e7c47 100644
 </div>
 </div>
 <p>ענו על הסעיפים לפי הסדר, <strong>בלי להריץ דבר</strong>:</p>
-<p><strong>א.</strong> כמה commit-ים יש בהיסטוריה? מהו ה-hash של ה-commit הראשון שנשמר, וכיצד אפשר לדעת שהוא הראשון?</p>
-<p><strong>ב.</strong> בפלט של ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>‎, מה מסמנות השורות שמתחילות ב-‎<code class="docutils literal notranslate"><span class="pre">-</span></code>‎, ומה מסמנות השורות שמתחילות ב-‎<code class="docutils literal notranslate"><span class="pre">+</span></code>‎? אילו שורות של ‎<code class="docutils literal notranslate"><span class="pre">speed.py</span></code>‎ השתנו בין שני ה-commit-ים, ואיזו שורה לא השתנתה?</p>
-<p><strong>ג.</strong> כתבו מה תדפיס הפקודה ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span> <span class="pre">1530822:speed.py</span></code>‎, כלומר את התוכן של ‎<code class="docutils literal notranslate"><span class="pre">speed.py</span></code>‎ ב-commit הראשון. מה הדפיס הסקריפט באותו commit?</p>
-<p><strong>ד.</strong> הודעת ה-commit השני מתארת פישוט: הסרת נקודות עשרוניות מיותרות. איזה מבין שלושת השינויים בו משנה את התוצאה, ומה מדפיס הסקריפט אחריו? האם התוצאה הייתה משתנה אילו הוסרו רק הנקודות העשרוניות?</p>
-<p><strong>ה.</strong> ה-commit השלישי שינה רק את הודעת ההדפסה, והבאג עדיין בקובץ. אחרי שמתקנים את השורה הבעייתית בעורך, אילו פקודות שומרות את התיקון כ-commit חדש? כמה שורות ידפיס ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code>‎ אחרי זה, והאם ה-commit עם הבאג יימחק מההיסטוריה?</p>
+<p><strong>א.</strong> כמה קומיטים יש בהיסטוריה? מהו המזהה של הקומיט הראשון שנשמר, וכיצד אפשר לדעת שהוא הראשון?</p>
+<p><strong>ב.</strong> בפלט של ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>‎, מה מסמנות השורות שמתחילות ב-‎<code class="docutils literal notranslate"><span class="pre">-</span></code>‎, ומה מסמנות השורות שמתחילות ב-‎<code class="docutils literal notranslate"><span class="pre">+</span></code>‎? אילו שורות של ‎<code class="docutils literal notranslate"><span class="pre">speed.py</span></code>‎ השתנו בין שני הקומיטים, ואיזו שורה לא השתנתה?</p>
+<p><strong>ג.</strong> כתבו מה תדפיס הפקודה ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span> <span class="pre">801b3e4:speed.py</span></code>‎, כלומר את התוכן של ‎<code class="docutils literal notranslate"><span class="pre">speed.py</span></code>‎ בקומיט הראשון. מה הדפיס הסקריפט באותו קומיט?</p>
+<p><strong>ד.</strong> הודעת הקומיט השני מתארת פישוט: הסרת נקודות עשרוניות מיותרות. איזה משלושת השינויים בו משנה את התוצאה, ומה מדפיס הסקריפט אחריו? האם התוצאה הייתה משתנה אילו הוסרו רק הנקודות העשרוניות?</p>
+<p><strong>ה.</strong> הקומיט השלישי שינה רק את הודעת ההדפסה, והבאג עדיין בקובץ. אחרי שמתקנים את השורה הבעייתית, אילו פקודות שומרות את התיקון כקומיט חדש? כמה שורות ידפיס ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code>‎ אחרי זה, והאם הקומיט עם הבאג יימחק מההיסטוריה?</p>
 <div class="dropdown tip admonition">
 <p class="admonition-title">פתרון</p>
-<p><strong>א.</strong> שלושה commit-ים, שורה לכל אחד. ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code>‎ מציג את ה-commit החדש ביותר למעלה, ולכן ה-commit הראשון הוא השורה התחתונה: ‎<code class="docutils literal notranslate"><span class="pre">1530822</span></code>‎, עם ההודעה “חישוב מהירות ממוצעת”.</p>
-<p><strong>ב.</strong> שורה שמתחילה ב-‎<code class="docutils literal notranslate"><span class="pre">-</span></code>‎ קיימת ב-commit הראשון (‎<code class="docutils literal notranslate"><span class="pre">1530822</span></code>‎) ואינה קיימת בשני, ושורה שמתחילה ב-‎<code class="docutils literal notranslate"><span class="pre">+</span></code>‎ קיימת ב-commit השני (‎<code class="docutils literal notranslate"><span class="pre">d01b58b</span></code>‎) ואינה קיימת בראשון. שלוש השורות הראשונות של הקובץ השתנו: ‎<code class="docutils literal notranslate"><span class="pre">d</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">t</span></code>‎ איבדו את הנקודה העשרונית, ו-‎<code class="docutils literal notranslate"><span class="pre">/</span></code>‎ הפך ל-‎<code class="docutils literal notranslate"><span class="pre">//</span></code>‎. שורת ההדפסה מתחילה ברווח: היא לא השתנתה, ו-Git מציג אותה כהקשר.</p>
-<p><strong>ג.</strong> שורות ה-‎<code class="docutils literal notranslate"><span class="pre">-</span></code>‎ יחד עם שורת ההקשר הן הקובץ המלא ב-commit הראשון:</p>
+<p><strong>א.</strong> שלושה קומיטים, שורה לכל אחד. ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code>‎ מציג את הקומיט האחרון למעלה, ולכן הקומיט הראשון הוא השורה התחתונה: ‎<code class="docutils literal notranslate"><span class="pre">801b3e4</span></code>‎, עם ההודעה ‎<code class="docutils literal notranslate"><span class="pre">Average</span> <span class="pre">speed</span></code>‎.</p>
+<p><strong>ב.</strong> שורה שמתחילה ב-‎<code class="docutils literal notranslate"><span class="pre">-</span></code>‎ קיימת בקומיט הראשון (‎<code class="docutils literal notranslate"><span class="pre">801b3e4</span></code>‎) ואינה קיימת בשני, ושורה שמתחילה ב-‎<code class="docutils literal notranslate"><span class="pre">+</span></code>‎ קיימת בקומיט השני (‎<code class="docutils literal notranslate"><span class="pre">8f5f573</span></code>‎) ואינה קיימת בראשון. שלוש השורות הראשונות של הקובץ השתנו: ‎<code class="docutils literal notranslate"><span class="pre">d</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">t</span></code>‎ איבדו את הנקודה העשרונית, ו-‎<code class="docutils literal notranslate"><span class="pre">/</span></code>‎ הוחלף ב-‎<code class="docutils literal notranslate"><span class="pre">//</span></code>‎. שורת ההדפסה מתחילה ברווח: היא לא השתנתה, ו-Git מציג אותה כהקשר.</p>
+<p><strong>ג.</strong> שורות ה-‎<code class="docutils literal notranslate"><span class="pre">-</span></code>‎, יחד עם שורת ההקשר, הן הקובץ המלא בקומיט הראשון:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">d</span> <span class="o">=</span> <span class="mf">7.0</span>   <span class="c1"># distance (m)</span>
 <span class="n">t</span> <span class="o">=</span> <span class="mf">2.0</span>   <span class="c1"># time (s)</span>
 <span class="n">v</span> <span class="o">=</span> <span class="n">d</span> <span class="o">/</span> <span class="n">t</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"v = </span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2"> m/s"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>באותו commit הסקריפט הדפיס ‎<code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">3.5</span> <span class="pre">m/s</span></code>‎.</p>
-<p><strong>ד.</strong> השינוי שמשנה את התוצאה הוא המעבר מ-‎<code class="docutils literal notranslate"><span class="pre">/</span></code>‎ ל-‎<code class="docutils literal notranslate"><span class="pre">//</span></code>‎. ‎<code class="docutils literal notranslate"><span class="pre">//</span></code>‎ הוא חילוק שלמים, ו-‎<code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">//</span> <span class="pre">2</span></code>‎ נותן 3, ולכן אחרי ה-commit השני הסקריפט מדפיס ‎<code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">3</span> <span class="pre">m/s</span></code>‎: מספר שנראה סביר, אבל שגוי. הסרת הנקודות העשרוניות לבדה לא הייתה משנה את התוצאה: ב-Python, ‎<code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">/</span> <span class="pre">2</span></code>‎ נותן 3.5 גם כששני המספרים שלמים. ההודעה “פישוט” מטעה, ולכן יש לקרוא את ה-diff ולא להסתמך על ההודעות בלבד.</p>
+<p>באותו קומיט הסקריפט הדפיס ‎<code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">3.5</span> <span class="pre">m/s</span></code>‎.</p>
+<p><strong>ד.</strong> השינוי שמשנה את התוצאה הוא המעבר מ-‎<code class="docutils literal notranslate"><span class="pre">/</span></code>‎ ל-‎<code class="docutils literal notranslate"><span class="pre">//</span></code>‎. ‎<code class="docutils literal notranslate"><span class="pre">//</span></code>‎ הוא חילוק שלמים, ו-‎<code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">//</span> <span class="pre">2</span></code>‎ נותן 3, ולכן אחרי הקומיט השני הסקריפט מדפיס ‎<code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">3</span> <span class="pre">m/s</span></code>‎: מספר שנראה סביר, אבל שגוי. הסרת הנקודות העשרוניות לבדה לא הייתה משנה את התוצאה: ב-Python, ‎<code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">/</span> <span class="pre">2</span></code>‎ נותן 3.5 גם כששני המספרים שלמים. ההודעה של הקומיט אינה מתארת את השינוי שמשנה את התוצאה, ולכן קוראים את ה-diff ולא רק את ההודעות.</p>
 <p><strong>ה.</strong> מתקנים את שורה 3 ל-‎<code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">d</span> <span class="pre">/</span> <span class="pre">t</span></code>‎, ואז:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">!</span><span class="n">git</span> <span class="n">add</span> <span class="n">speed</span><span class="o">.</span><span class="n">py</span>
-<span class="err">!</span><span class="n">git</span> <span class="n">commit</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">m</span> <span class="s2">"תיקון: חילוק רגיל במקום חילוק שלמים"</span>
+<span class="err">!</span><span class="n">git</span> <span class="n">commit</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">m</span> <span class="s2">"Fix: true division instead of integer division"</span>
 </pre></div>
 </div>
-<p>‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code>‎ ידפיס ארבע שורות, והתיקון יופיע בשורה העליונה. ה-commit עם הבאג אינו נמחק: כל commit חדש נוסף לסוף ההיסטוריה, כמו איבר שנוסף לרשימה עם ‎<code class="docutils literal notranslate"><span class="pre">append</span></code>‎, וה-commit-ים הקודמים נשארים בה כפי שהיו. אחרי התיקון הסקריפט מחשב שוב ‎<code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">3.5</span></code>‎.</p>
+<p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code>‎ ידפיס ארבע שורות, והתיקון יופיע בשורה העליונה. הקומיט עם הבאג אינו נמחק: כל קומיט חדש נוסף לסוף ההיסטוריה, כמו איבר שנוסף לרשימה עם ‎<code class="docutils literal notranslate"><span class="pre">append</span></code>‎, והקומיטים הקודמים נשארים בה כפי שהיו. אחרי התיקון הסקריפט מדפיס שוב ‎<code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">3.5</span> <span class="pre">m/s</span></code>‎.</p>
 </div>
 </section>
 <section id="id2">
-<h2><span class="section-number">13.5.2. </span>פריט 2: שאלה מלאה — מצאו את שלוש הטעויות<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
-<p>גוף חם מתקרר בחדר שהטמפרטורה בו 20 מעלות. הפונקציה ‎<code class="docutils literal notranslate"><span class="pre">cool</span></code>‎ אמורה להחזיר את הטמפרטורה דקה אחת אחר כך, <span class="math notranslate nohighlight">\(T - k(T - 20)\)</span>. הפונקציה ‎<code class="docutils literal notranslate"><span class="pre">cooling_curve</span></code>‎ אמורה למלא, צעד אחרי צעד, מערך של הטמפרטורות בדקות ‎<code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">...,</span> <span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code>‎, והפונקציה ‎<code class="docutils literal notranslate"><span class="pre">first_minute_below</span></code>‎ אמורה להחזיר, בעזרת מסכה, את הדקה הראשונה שבה הטמפרטורה נמוכה מ-‎<code class="docutils literal notranslate"><span class="pre">limit</span></code>‎. הפלט הצפוי כתוב בהערות של שתי שורות ההדפסה.</p>
-<p>בקוד שלוש טעויות. <strong>קראו אותו בלי להריץ</strong>: מצאו כל טעות לפי מספר השורה, תקנו אותה, והסבירו במשפט אחד מה היה לא נכון. ציינו גם איזו טעות מתגלה ראשונה כשמריצים את הקוד, ואילו טעויות היא מסתירה.</p>
-<div class="cell tag_raises-exception tag_remove-output cfs-cell-8 docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="linenos"> 2</span>
-<span class="linenos"> 3</span><span class="k">def</span><span class="w"> </span><span class="nf">cool</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
-<span class="linenos"> 4</span><span class="w">    </span><span class="sd">"""Temperature (C) one minute later."""</span>
-<span class="linenos"> 5</span>    <span class="k">return</span> <span class="n">T</span> <span class="o">-</span> <span class="n">k</span> <span class="o">*</span> <span class="n">T</span> <span class="o">-</span> <span class="mi">20</span>
-<span class="linenos"> 6</span>
-<span class="linenos"> 7</span><span class="k">def</span><span class="w"> </span><span class="nf">cooling_curve</span><span class="p">(</span><span class="n">T0</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
-<span class="linenos"> 8</span><span class="w">    </span><span class="sd">"""Temperature (C) at minutes 0, 1, ..., n - 1."""</span>
-<span class="linenos"> 9</span>    <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-<span class="linenos">10</span>    <span class="n">T</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">T0</span>
-<span class="linenos">11</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
-<span class="linenos">12</span>        <span class="n">T</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">cool</span><span class="p">(</span><span class="n">T</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="n">k</span><span class="p">)</span>
-<span class="linenos">13</span>    <span class="k">return</span> <span class="n">T</span>
-<span class="linenos">14</span>
-<span class="linenos">15</span><span class="k">def</span><span class="w"> </span><span class="nf">first_minute_below</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">limit</span><span class="p">):</span>
-<span class="linenos">16</span><span class="w">    </span><span class="sd">"""First minute with T below limit."""</span>
-<span class="linenos">17</span>    <span class="n">below</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">T</span> <span class="o">&lt;=</span> <span class="n">limit</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-<span class="linenos">18</span>    <span class="k">return</span> <span class="n">below</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<span class="linenos">19</span>
-<span class="linenos">20</span><span class="n">T</span> <span class="o">=</span> <span class="n">cooling_curve</span><span class="p">(</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
-<span class="linenos">21</span><span class="nb">print</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>   <span class="c1"># expected: [100.   60.   40.   30.   25.   22.5]</span>
-<span class="linenos">22</span><span class="nb">print</span><span class="p">(</span><span class="n">first_minute_below</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">))</span>   <span class="c1"># expected: 4</span>
+<h2><span class="section-number">13.5.2. </span>פריט 2: שאלה מלאה, היסטוריה שמסבירה באג<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>כדור משוחרר ממנוחה בתוך שמן. כוח הכובד מאיץ אותו, וההתנגדות של השמן גדלה עם המהירות, ולכן המהירות שלו מתקרבת למהירות סופית. בכל צעד זמן של ‎<code class="docutils literal notranslate"><span class="pre">dt</span></code>‎ שניות המהירות מתעדכנת לפי <span class="math notranslate nohighlight">\(v_{i} = v_{i-1} + (g - b\,v_{i-1})\,dt\)</span>, כמו לולאות העדכון של סעיף 10.3. הסקריפט ‎<code class="docutils literal notranslate"><span class="pre">oil.py</span></code>‎ מחשב את המהירות בחמישה רגעים. במאגר שני קומיטים, ו-‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code>‎ מדפיס:</p>
+<div class="cell tag_remove-input cfs-cell-9 docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>f5ff8c2 (HEAD -&gt; main) Create the array where it is used
+cf9a20e Speed of a ball falling in oil
 </pre></div>
 </div>
 </div>
 </div>
+<p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span> <span class="pre">cf9a20e:oil.py</span></code>‎ מדפיס את הסקריפט בקומיט הראשון:</p>
+<div class="cell tag_remove-input cfs-cell-11 docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>import numpy as np
+
+
+def speeds(g, b, dt, n):
+    """Speed (m/s) of a ball falling in oil, every dt seconds."""
+    v = np.zeros(n)
+    for i in range(1, n):
+        v[i] = v[i - 1] + (g - b * v[i - 1]) * dt
+    return v
+
+
+print(speeds(10.0, 1.0, 0.5, 5))
+</pre></div>
+</div>
+</div>
+</div>
+<p>ו-‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">cf9a20e</span> <span class="pre">f5ff8c2</span></code>‎ מדפיס:</p>
+<div class="cell tag_remove-input cfs-cell-13 docutils container">
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>diff --git a/oil.py b/oil.py
+index a932143..7857223 100644
+--- a/oil.py
++++ b/oil.py
+@@ -3,8 +3,8 @@ import numpy as np
+ 
+ def speeds(g, b, dt, n):
+     """Speed (m/s) of a ball falling in oil, every dt seconds."""
+-    v = np.zeros(n)
+     for i in range(1, n):
++        v = np.zeros(n)
+         v[i] = v[i - 1] + (g - b * v[i - 1]) * dt
+     return v
+ 
+</pre></div>
+</div>
+</div>
+</div>
+<p>ענו על הסעיפים לפי הסדר, <strong>בלי להריץ דבר</strong>. את כל החישובים אפשר לעשות בראש.</p>
+<p><strong>א.</strong> מה הדפיס הסקריפט בקומיט הראשון? כתבו את הפלט בדיוק כפי שהוא מודפס.</p>
+<p><strong>ב.</strong> איזו שורה הזיז הקומיט השני, ולאן? מה מדפיס הסקריפט אחריו?</p>
+<p><strong>ג.</strong> הסבירו במשפט אחד מדוע הפלט השתנה, וכתבו את שלוש השורות הראשונות של גוף הפונקציה אחרי התיקון.</p>
+<p><strong>ד.</strong> כתבו את הפקודות ששומרות את התיקון כקומיט חדש. כמה שורות ידפיס ‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code>‎ אחריהן, ומה תהיה ההודעה בשורה העליונה?</p>
 <div class="dropdown tip admonition">
 <p class="admonition-title">פתרון</p>
-<ol class="arabic simple">
-<li><p><strong>שורה 11:</strong> ‎<code class="docutils literal notranslate"><span class="pre">range(1,</span> <span class="pre">n</span> <span class="pre">+</span> <span class="pre">1)</span></code>‎ מגיע עד ‎<code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">=</span> <span class="pre">6</span></code>‎, ואז ‎<code class="docutils literal notranslate"><span class="pre">T[i]</span></code>‎ הוא ‎<code class="docutils literal notranslate"><span class="pre">T[6]</span></code>‎, שאין לו מקום במערך באורך 6. התיקון: ‎<code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">i</span> <span class="pre">in</span> <span class="pre">range(1,</span> <span class="pre">n):</span></code>‎.</p></li>
-<li><p><strong>שורה 5:</strong> בלי סוגריים, הכפל ‎<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">*</span> <span class="pre">T</span></code>‎ מחושב קודם ו-20 מוחסר אחריו, במקום להכפיל ב-‎<code class="docutils literal notranslate"><span class="pre">k</span></code>‎ את ההפרש ‎<code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">-</span> <span class="pre">20</span></code>‎. התיקון: ‎<code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">T</span> <span class="pre">-</span> <span class="pre">k</span> <span class="pre">*</span> <span class="pre">(T</span> <span class="pre">-</span> <span class="pre">20)</span></code>‎.</p></li>
-<li><p><strong>שורה 17:</strong> התנאי ‎<code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">&lt;=</span> <span class="pre">limit</span></code>‎ מתקיים גם בדקה שבה הטמפרטורה שווה בדיוק ל-‎<code class="docutils literal notranslate"><span class="pre">limit</span></code>‎, והפונקציה צריכה את הדקה הראשונה שבה הטמפרטורה נמוכה ממנו. התיקון: ‎<code class="docutils literal notranslate"><span class="pre">below</span> <span class="pre">=</span> <span class="pre">np.where(T</span> <span class="pre">&lt;</span> <span class="pre">limit)[0]</span></code>‎.</p></li>
-</ol>
-<p><strong>הסדר שבו הטעויות מתגלות:</strong> הריצה הראשונה נעצרת בשגיאה של טעות 1, עוד לפני שורת ההדפסה הראשונה:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>IndexError: index 6 is out of bounds for axis 0 with size 6
+<p><strong>א.</strong> עם ‎<code class="docutils literal notranslate"><span class="pre">g</span> <span class="pre">=</span> <span class="pre">10</span></code>‎, ‏‎<code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">=</span> <span class="pre">1</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">dt</span> <span class="pre">=</span> <span class="pre">0.5</span></code>‎, כל צעד מוסיף <span class="math notranslate nohighlight">\((10 - v)\cdot 0.5\)</span> למהירות: <span class="math notranslate nohighlight">\(0 + 5 = 5\)</span>, אחר כך <span class="math notranslate nohighlight">\(5 + 2.5 = 7.5\)</span>, אחר כך <span class="math notranslate nohighlight">\(7.5 + 1.25 = 8.75\)</span> ואחר כך <span class="math notranslate nohighlight">\(8.75 + 0.625 = 9.375\)</span>. הפלט:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[0.    5.    7.5   8.75  9.375]
 </pre></div>
 </div>
-<p>השגיאה מוצגת בשורה 12, אבל התיקון בשורה 11. השגיאה הזו מסתירה את שתי הטעויות האחרות: אחרי התיקון הראשון, שורת ההדפסה הראשונה מדפיסה</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[100.     30.     -5.    -22.5   -31.25  -35.625]
+<p><strong>ב.</strong> הקומיט השני הזיז את השורה ‎<code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">np.zeros(n)</span></code>‎ מלפני הלולאה לתוך הלולאה. הסקריפט מדפיס:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[0. 0. 0. 0. 5.]
 </pre></div>
 </div>
-<p>והשורה השנייה מדפיסה 1. הטמפרטורה יורדת מתחת ל-20 מעלות, טמפרטורת החדר, וזה אינו אפשרי לגוף שמתקרר בחדר: זו טעות 2. רק אחרי שמתקנים גם אותה הטמפרטורות נכונות, והשורה השנייה מדפיסה 3 במקום 4: בדקה 3 הטמפרטורה היא בדיוק 30, ואינה נמוכה מ-30. זו טעות 3.</p>
-<p>הקוד המתוקן:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">cool</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Temperature (C) one minute later."""</span>
-    <span class="k">return</span> <span class="n">T</span> <span class="o">-</span> <span class="n">k</span> <span class="o">*</span> <span class="p">(</span><span class="n">T</span> <span class="o">-</span> <span class="mi">20</span><span class="p">)</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">cooling_curve</span><span class="p">(</span><span class="n">T0</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Temperature (C) at minutes 0, 1, ..., n - 1."""</span>
-    <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-    <span class="n">T</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">T0</span>
+<p><strong>ג.</strong> בתוך הלולאה, ‎<code class="docutils literal notranslate"><span class="pre">v</span> <span class="pre">=</span> <span class="pre">np.zeros(n)</span></code>‎ יוצרת בכל סיבוב מערך חדש של אפסים, ולכן הערכים שחושבו בסיבובים הקודמים נמחקים, ובסוף נשאר רק הערך של הסיבוב האחרון: <span class="math notranslate nohighlight">\(0 + (10 - 0)\cdot 0.5 = 5\)</span>. התיקון מחזיר את השורה לפני הלולאה:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
-        <span class="n">T</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">cool</span><span class="p">(</span><span class="n">T</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="n">k</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">T</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">first_minute_below</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">limit</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""First minute with T below limit."""</span>
-    <span class="n">below</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">T</span> <span class="o">&lt;</span> <span class="n">limit</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">below</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-
-<span class="n">T</span> <span class="o">=</span> <span class="n">cooling_curve</span><span class="p">(</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>   <span class="c1"># [100.   60.   40.   30.   25.   22.5]</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">first_minute_below</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">))</span>   <span class="c1"># 4</span>
+        <span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">g</span> <span class="o">-</span> <span class="n">b</span> <span class="o">*</span> <span class="n">v</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="n">dt</span>
 </pre></div>
 </div>
+<p><strong>ד.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">!</span><span class="n">git</span> <span class="n">add</span> <span class="n">oil</span><span class="o">.</span><span class="n">py</span>
+<span class="err">!</span><span class="n">git</span> <span class="n">commit</span> <span class="o">-</span><span class="n">q</span> <span class="o">-</span><span class="n">m</span> <span class="s2">"Create the array once, before the loop"</span>
+<span class="err">!</span><span class="n">git</span> <span class="n">log</span> <span class="o">--</span><span class="n">oneline</span>
+</pre></div>
+</div>
+<p>‏‎<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span></code>‎ ידפיס שלוש שורות, והעליונה תהיה ‎<code class="docutils literal notranslate"><span class="pre">Create</span> <span class="pre">the</span> <span class="pre">array</span> <span class="pre">once,</span> <span class="pre">before</span> <span class="pre">the</span> <span class="pre">loop</span></code>‎, עם המזהה של הקומיט החדש. שני הקומיטים הקודמים נשארים בהיסטוריה.</p>
 </div>
 </section>
 </section>
@@ -810,7 +818,7 @@ index b6de3c1..96e7c47 100644
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">13.4. </span>בסיס שיתוף פעולה: branch ו-merge conflict אחד, מבוקר</p>
+        <p class="prev-next-title"><span class="section-number">13.4. </span>ענף, מיזוג וקונפליקט</p>
       </div>
     </a>
 </div>
@@ -832,7 +840,7 @@ index b6de3c1..96e7c47 100644
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#git">13.5.1. פריט 1: שאלת Git מדורגת</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">13.5.2. פריט 2: שאלה מלאה — מצאו את שלוש הטעויות</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">13.5.2. פריט 2: שאלה מלאה, היסטוריה שמסבירה באג</a></li>
 </ul>
   </nav></div>
 
