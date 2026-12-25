@@ -2399,8 +2399,11 @@
    * The questions are in _static/question_bank/ (index.json and one file per
    * topic, loaded when first needed), built from the course pages and the
    * tutorials by a separate tool: every value in them was printed by running the
-   * code. A question carries its id, topic and content, and two opaque keys:
-   * g (the idea it practises) and s (its situation), used only to vary the draw.
+   * code. A question carries its id, topic and content, and three opaque keys:
+   * g (the idea it practises), s (its situation) and k (its kinds of parts),
+   * used only to vary the draw: a new question differs from the last five in all
+   * three when the topic allows, and the constraints are relaxed in that order
+   * (k, s, g) when it does not. The history is kept in memory only.
    * Layout: a toolbar (the topic list and "שאלה חדשה" on the right, the clock on
    * the left), then the question: the introduction (with a figure and formulas
    * when the long introduction is used), the numbered code and one or two parts.
@@ -2543,7 +2546,7 @@
       if (topic !== 'all' && !topicLabel[topic]) { topic = 'all'; }
       var useTimer = store('timer') !== 'off';
       var recent = [];
-      var lastGroup = null;
+      var lastFive = [];         /* {g, s, k} of the last questions shown */
       var current = null;         /* the question on the page: {setTimed} */
 
       function weeksText(w) {
@@ -2589,24 +2592,49 @@
          ideas (groups), then an idea other than the last one, then a question */
       function pickTopic() {
         if (topic !== 'all') { return topic; }
-        var total = topics.reduce(function (a, tp) { return a + tp.groups; }, 0);
+        /* weight: the topic's ideas that did not come up in the last five questions */
+        var weights = topics.map(function (tp) {
+          var seen = {};
+          lastFive.forEach(function (x) { if (x.topic === tp.id) { seen[x.g] = true; } });
+          return Math.max(tp.groups - Object.keys(seen).length, 0);
+        });
+        var total = weights.reduce(function (a, w) { return a + w; }, 0);
+        if (!total) {
+          weights = topics.map(function (tp) { return tp.groups; });
+          total = weights.reduce(function (a, w) { return a + w; }, 0);
+        }
         var r = Math.random() * total;
         for (var i = 0; i < topics.length; i++) {
-          r -= topics[i].groups;
+          r -= weights[i];
           if (r < 0) { return topics[i].id; }
         }
         return topics[topics.length - 1].id;
       }
 
       function pickFrom(qs) {
+        var fresh = qs.filter(function (q) { return recent.indexOf(q.id) < 0; });
+        if (!fresh.length) { fresh = qs; }
+        function used(key) { return lastFive.map(function (x) { return x[key]; }); }
+        var G = used('g'), S = used('s'), K = used('k');
+        var last = lastFive.length ? lastFive[lastFive.length - 1] : null;
+        var tiers = [
+          function (q) { return G.indexOf(q.g) < 0 && S.indexOf(q.s) < 0 && K.indexOf(q.k) < 0; },
+          function (q) { return G.indexOf(q.g) < 0 && S.indexOf(q.s) < 0; },
+          function (q) { return G.indexOf(q.g) < 0; },
+          function (q) { return !last || (q.g !== last.g && q.s !== last.s); },
+          function (q) { return !last || q.g !== last.g; }
+        ];
+        var pool = fresh;
+        for (var t = 0; t < tiers.length; t++) {
+          var c = fresh.filter(tiers[t]);
+          if (c.length) { pool = c; break; }
+        }
+        /* every idea about the same share: an idea first, then one of its questions */
         var byGroup = {};
-        qs.forEach(function (q) { (byGroup[q.g] = byGroup[q.g] || []).push(q); });
+        pool.forEach(function (q) { (byGroup[q.g] = byGroup[q.g] || []).push(q); });
         var groups = Object.keys(byGroup);
-        if (groups.length > 1) { groups = groups.filter(function (g) { return g !== lastGroup; }); }
-        var pool = byGroup[groups[Math.floor(Math.random() * groups.length)]];
-        var fresh = pool.filter(function (q) { return recent.indexOf(q.id) < 0; });
-        if (!fresh.length) { fresh = pool; }
-        return fresh[Math.floor(Math.random() * fresh.length)];
+        var list = byGroup[groups[Math.floor(Math.random() * groups.length)]];
+        return list[Math.floor(Math.random() * list.length)];
       }
 
       function next(wanted) {
@@ -2626,7 +2654,8 @@
           if (!q) { q = pickFrom(qs); }
           recent.push(q.id);
           if (recent.length > 60) { recent.shift(); }
-          lastGroup = q.g;
+          lastFive.push({ topic: q.topic, g: q.g, s: q.s, k: q.k });
+          if (lastFive.length > 5) { lastFive.shift(); }
           try { global.history.replaceState(null, '', '#' + q.id); } catch (e) { /* embedded view */ }
           show(q);
         }).catch(function () {
