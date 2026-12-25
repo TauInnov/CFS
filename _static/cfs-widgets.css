@@ -694,6 +694,14 @@ html[data-theme="dark"] .cfs-widget {
   font-weight: 700; font-size: 0.85rem;
 }
 .cfs-widget .cw-qg-option .cw-ic { background: none; padding: 0; font-size: 0.95rem; }
+.cfs-widget .cw-qg-options.cw-qg-wide { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+.cfs-widget .cw-qg-options.cw-qg-wide .cw-qg-option { align-items: flex-start; }
+.cfs-widget .cw-qg-options.cw-qg-long { grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); }
+.cfs-widget .cw-qg-options.cw-qg-long .cw-ic { white-space: nowrap; overflow-x: auto; max-width: 100%; }
+.cfs-widget .cw-qg-optpre {
+  margin: 0; padding: 0; background: none; border: 0; font-family: var(--cw-mono); font-size: 0.82rem;
+  line-height: 1.35; text-align: left; white-space: pre; overflow-x: auto; color: inherit;
+}
 .cfs-widget .cw-qg-option[aria-checked="true"] { border-color: var(--cw-sel); background: var(--cw-sel-fill); }
 .cfs-widget .cw-qg-option[aria-checked="true"] .cw-qg-letter {
   border-color: var(--cw-sel); background: var(--cw-sel); color: var(--cw-page);
@@ -799,6 +807,7 @@ html[data-theme="dark"] .cfs-widget {
   .cfs-widget .cw-qg-part { grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0 0.5rem; }
   .cfs-widget .cw-qg-margin { padding-inline-end: 0.35rem; }
   .cfs-widget .cw-qg-options { grid-template-columns: 1fr 1fr; }
+  .cfs-widget .cw-qg-options.cw-qg-wide, .cfs-widget .cw-qg-options.cw-qg-long { grid-template-columns: 1fr; }
   /* the stepper: dots on their own line, the three buttons under them */
   .cfs-widget .cw-dotwrap { order: -1; flex-basis: 100%; }
   .cfs-widget .cw-controls .cw-btn:nth-of-type(2) { margin-left: auto; }

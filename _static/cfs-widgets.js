@@ -2883,11 +2883,14 @@
                 optBtns.forEach(function (x, j) { x.setAttribute('aria-checked', String(j === k)); });
               } },
               h('span', { class: 'cw-qg-letter' }, LETTERS[k]),
-              /[\u0590-\u05FF]/.test(o) ? h('span', {}, rich(o))
-                                        : h('code', { class: 'cw-ic', dir: 'ltr' }, o));
+              o.indexOf('\n') >= 0 ? h('pre', { class: 'cw-qg-optpre', dir: 'ltr' }, o)
+                : /[\u0590-\u05FF]/.test(o) ? h('span', {}, rich(o))
+                : h('code', { class: 'cw-ic', dir: 'ltr' }, o));
             group.appendChild(b);
             return b;
           });
+          if (p.options.some(function (o) { return o.indexOf('\n') >= 0; })) { group.classList.add('cw-qg-wide'); }
+          else if (p.options.some(function (o) { return o.length > 16; })) { group.classList.add('cw-qg-long'); }
           main.appendChild(group);
           grade = function () {
             locked = true;
