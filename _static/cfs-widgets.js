@@ -2395,6 +2395,183 @@
     update();
   });
 
+  /* 12.2 -- a scan of chi2: the loop that keeps the best candidate so far.
+     data.candidates (labels), data.chi2 (one value per candidate), and
+     data.steps[i]: lines, done (how many chi2 values are known), cur (the
+     candidate of this round, -1 after the loop), best, replaced, formula. */
+  var SCAN = { W: 320, H: 132, L: 34, R: 8, T: 12, B: 26 };
+  register('scan', function (root, d) {
+    var parts = null;
+    var n = d.candidates.length;
+    var top = Math.max.apply(null, d.chi2);
+    function build(stage) {
+      var grid = h('div', { class: 'cw-grid cw-loop-grid' });
+      grid.style.gridTemplateColumns = 'auto repeat(' + n + ', auto)';
+      grid.appendChild(h('span', { class: 'cw-row-label' }, 'a1_try'));
+      var heads = d.candidates.map(function (c) {
+        var el = h('span', { class: 'cw-head-cell' }, c);
+        grid.appendChild(el);
+        return el;
+      });
+      grid.appendChild(h('span', { class: 'cw-row-label' }, 'c'));
+      var cs = d.candidates.map(function () {
+        var c = cell('');
+        grid.appendChild(c);
+        return c;
+      });
+      var svg = s('svg', { viewBox: '0 0 ' + SCAN.W + ' ' + SCAN.H, class: 'cw-svg cw-scan-svg',
+                           role: 'img', 'aria-label': 'chi2 of each candidate' });
+      var facts = h('div', { class: 'cw-facts cw-mono' });
+      var formula = h('pre', { class: 'cw-formula', dir: 'ltr', 'aria-live': 'polite' });
+      stage.appendChild(h('div', { class: 'cw-scroll' }, grid));
+      stage.appendChild(svg);
+      stage.appendChild(facts);
+      stage.appendChild(formula);
+      return { heads: heads, cs: cs, svg: svg, facts: facts, formula: formula };
+    }
+    function bars(st) {
+      var svg = parts.svg;
+      clear(svg);
+      var x0 = SCAN.L;
+      var y0 = SCAN.H - SCAN.B;
+      var bw = (SCAN.W - SCAN.L - SCAN.R) / n;
+      var Y = function (v) { return y0 - v / top * (y0 - SCAN.T); };
+      svg.appendChild(s('line', { x1: x0, y1: y0, x2: SCAN.W - SCAN.R, y2: y0, class: 'cw-axisline' }));
+      svg.appendChild(s('line', { x1: x0, y1: y0, x2: x0, y2: SCAN.T, class: 'cw-axisline' }));
+      svg.appendChild(s('text', { x: x0 - 6, y: SCAN.T + 9, 'text-anchor': 'end',
+                                  class: 'cw-t-muted cw-t-small' }, 'chi2'));
+      d.candidates.forEach(function (c, k) {
+        var cx = x0 + bw * (k + 0.5);
+        svg.appendChild(s('text', { x: cx, y: y0 + 16, 'text-anchor': 'middle',
+                                    class: 'cw-t-muted cw-t-small' }, c));
+        if (k >= st.done) { return; }
+        var v = d.chi2[k];
+        var cls = 'cw-scan-bar' + (k === st.best ? ' cw-scan-best' : '') +
+                  (k === st.cur ? ' cw-scan-cur' : '');
+        svg.appendChild(s('rect', { x: cx - bw * 0.3, y: Y(v), width: bw * 0.6,
+                                    height: Math.max(1, y0 - Y(v)), rx: 3, class: cls }));
+        svg.appendChild(s('text', { x: cx, y: Y(v) - 4, 'text-anchor': 'middle',
+                                    class: (k === st.best ? 'cw-t-res' : 'cw-t-obj') + ' cw-t-small' },
+                          String(v)));
+      });
+    }
+    stepper(root, d, function (stage, st) {
+      if (!parts) { parts = build(stage); }
+      parts.cs.forEach(function (c, k) {
+        var known = k < st.done;
+        c.textContent = known ? String(d.chi2[k]) : '';
+        c.classList.toggle('cw-res', known && k === st.best);
+        c.classList.toggle('cw-pick', k === st.cur);
+      });
+      parts.heads.forEach(function (hc, k) { hc.classList.toggle('cw-sel-text', k === st.cur); });
+      bars(st);
+      clear(parts.facts);
+      parts.facts.appendChild(h('span', {}, 'best_a1 = ', h('b', {}, d.candidates[st.best])));
+      parts.facts.appendChild(h('span', {}, 'best_chi2 = ', h('b', {}, String(d.chi2[st.best]))));
+      clear(parts.formula);
+      append(parts.formula, (st.formula || []).join('\n') || ' ');
+    });
+  });
+
+  /* 12.3 -- a model with too many parameters: the curve of each model
+     (data.models[k].curve over data.tt), the measurements in the fit and the
+     ones left out (data.test), and chi2 on each group. */
+  var POLY = { W: 440, H: 230, L: 44, R: 12, T: 12, B: 38, yMin: -0.1, yMax: 1.2 };
+  register('polyfit', function (root, d) {
+    var body = frame(root, d);
+    var cur = 0;
+    var X = function (t) {
+      return POLY.L + t / d.tMax * (POLY.W - POLY.L - POLY.R);
+    };
+    var Y = function (v) {
+      return POLY.H - POLY.B - (v - POLY.yMin) / (POLY.yMax - POLY.yMin) * (POLY.H - POLY.T - POLY.B);
+    };
+    var group = toggleGroup(d.models.map(function (m, k) {
+      return { label: String(m.k), value: k };
+    }), d.pickLabel, function (k) { cur = k; draw(); });
+    body.appendChild(h('div', { class: 'cw-row', dir: 'rtl' },
+      h('span', { class: 'cw-muted' }, d.pickLabel), group));
+    var svg = s('svg', { viewBox: '0 0 ' + POLY.W + ' ' + POLY.H, class: 'cw-svg cw-poly-svg',
+                         role: 'img', 'aria-label': d.yLabel + ' / ' + d.xLabel });
+    body.appendChild(svg);
+    var grid = h('div', { class: 'cw-grid cw-loop-grid' });
+    grid.style.gridTemplateColumns = 'auto repeat(' + d.models.length + ', auto)';
+    grid.appendChild(h('span', { class: 'cw-row-label' }, d.headLabel));
+    var heads = d.models.map(function (m) {
+      var el = h('span', { class: 'cw-head-cell' }, String(m.k));
+      grid.appendChild(el);
+      return el;
+    });
+    var rowsOut = [['chi2_fit', d.fitLabel], ['chi2_test', d.testLabel]].map(function (r) {
+      grid.appendChild(h('span', { class: 'cw-row-label' }, r[1]));
+      return d.models.map(function (m) {
+        var c = cell(String(m[r[0]]));
+        grid.appendChild(c);
+        return c;
+      });
+    });
+    body.appendChild(h('div', { class: 'cw-scroll' }, grid));
+    var note = h('div', { class: 'cw-caption', dir: 'rtl', 'aria-live': 'polite' });
+    body.appendChild(note);
+
+    function axes() {
+      var x0 = POLY.L;
+      var y0 = POLY.H - POLY.B;
+      svg.appendChild(s('line', { x1: x0, y1: y0, x2: POLY.W - POLY.R, y2: y0, class: 'cw-axisline' }));
+      svg.appendChild(s('line', { x1: x0, y1: y0, x2: x0, y2: POLY.T, class: 'cw-axisline' }));
+      d.yTicks.forEach(function (v) {
+        svg.appendChild(s('line', { x1: x0 - 4, y1: Y(v), x2: x0, y2: Y(v), class: 'cw-tick' }));
+        svg.appendChild(s('text', { x: x0 - 7, y: Y(v) + 4, 'text-anchor': 'end',
+                                    class: 'cw-t-muted cw-t-small' }, String(v)));
+      });
+      d.xTicks.forEach(function (v) {
+        svg.appendChild(s('line', { x1: X(v), y1: y0, x2: X(v), y2: y0 + 4, class: 'cw-tick' }));
+        svg.appendChild(s('text', { x: X(v), y: y0 + 16, 'text-anchor': 'middle',
+                                    class: 'cw-t-muted cw-t-small' }, String(v)));
+      });
+      svg.appendChild(s('text', { x: (POLY.L + POLY.W - POLY.R) / 2, y: POLY.H - 6, 'text-anchor': 'middle',
+                                  class: 'cw-t-muted' }, d.xLabel));
+      svg.appendChild(s('text', { x: 12, y: (POLY.T + y0) / 2, 'text-anchor': 'middle',
+                                  transform: 'rotate(-90 12 ' + (POLY.T + y0) / 2 + ')',
+                                  class: 'cw-t-muted' }, d.yLabel));
+      var lx = POLY.L + 14;
+      svg.appendChild(s('circle', { cx: lx, cy: POLY.T + 8, r: 4, class: 'cw-poly-fit' }));
+      svg.appendChild(s('text', { x: lx + 9, y: POLY.T + 12, class: 'cw-t-obj cw-t-small' }, d.fitLegend));
+      svg.appendChild(s('circle', { cx: lx, cy: POLY.T + 24, r: 4, class: 'cw-poly-test' }));
+      svg.appendChild(s('text', { x: lx + 9, y: POLY.T + 28, class: 'cw-t-obj cw-t-small' }, d.testLegend));
+    }
+    function draw() {
+      clear(svg);
+      group.pick(cur);
+      var defs = s('defs', {});
+      var clip = s('clipPath', { id: d.clipId || 'cw-poly-clip' });
+      clip.appendChild(s('rect', { x: POLY.L, y: POLY.T, width: POLY.W - POLY.L - POLY.R,
+                                   height: POLY.H - POLY.T - POLY.B }));
+      defs.appendChild(clip);
+      svg.appendChild(defs);
+      axes();
+      var m = d.models[cur];
+      var pts = d.tt.map(function (t, j) { return X(t) + ',' + Y(m.curve[j]); }).join(' ');
+      svg.appendChild(s('polyline', { points: pts, class: 'cw-poly-curve',
+                                      'clip-path': 'url(#' + (d.clipId || 'cw-poly-clip') + ')' }));
+      d.t.forEach(function (t, j) {
+        svg.appendChild(s('circle', { cx: X(t), cy: Y(d.v[j]), r: 4.5,
+                                      class: d.test[j] ? 'cw-poly-test' : 'cw-poly-fit' }));
+      });
+      heads.forEach(function (hc, k) { hc.classList.toggle('cw-sel-text', k === cur); });
+      rowsOut.forEach(function (row, r) {
+        row.forEach(function (c, k) {
+          c.classList.toggle('cw-pick', k === cur);
+          c.classList.toggle('cw-res', k === cur && r === 0);
+          c.classList.toggle('cw-bad-cell', k === cur && r === 1 && m.chi2_test > d.badAbove);
+        });
+      });
+      clear(note);
+      append(note, rich(m.note || ''));
+    }
+    draw();
+  });
+
   global.CFSWidgets = { register: register, mount: mount, mountAll: mountAll,
                         api: api, core: core };
   if (document.readyState === 'loading') {
