@@ -2485,9 +2485,10 @@
   }
 
   /* graph-svg:start
-     A small SVG of a figure as the question builder recorded it from matplotlib
-     (limits, ticks, scales, labels, lines, markers, horizontal lines), drawn in
-     the page's colours. Used for the options and the figure of graph parts. */
+     A small SVG of a figure as the question builder recorded it from matplotlib:
+     for each axes its place in the subplot grid, limits, ticks, scales, labels and
+     title, and its lines, markers, scatter points, bars (hist) and error bars,
+     with the horizontal lines (axhline) and the legend. Drawn in the page's colours. */
   var GRAPH_COLORS = ['var(--cw-ax0)', 'var(--cw-ax1)', 'var(--cw-res)', 'var(--cw-sel)'];
   var graphUid = 0;
   function graphTick(v) {
@@ -2498,29 +2499,21 @@
   function graphEsc(t) {
     return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
-  function graphSvg(spec, w, ht) {
-    var ax = spec && spec.axes && spec.axes[0];
-    if (!ax) { return ''; }
-    w = w || 280; ht = ht || 190;
-    var L = 42, R = 10, T = 10, B = ax.xlabel ? 34 : 22;
-    var pw = w - L - R, ph = ht - T - B;
+  function graphAxes(ax, ox, oy, w, ht, o) {
+    var L = ox + 42, T = oy + (ax.title ? 22 : 10);
+    var B = ax.xlabel ? 34 : 22, pw = w - 52, ph = ht - (T - oy) - B;
     var lx = ax.xscale === 'log', ly = ax.yscale === 'log';
     function f(v, log) { return log ? Math.log(v) / Math.LN10 : v; }
-    function X(v) {
-      var a = f(ax.xlim[0], lx), b = f(ax.xlim[1], lx);
-      return L + (f(v, lx) - a) / (b - a) * pw;
-    }
-    function Y(v) {
-      var a = f(ax.ylim[0], ly), b = f(ax.ylim[1], ly);
-      return T + ph - (f(v, ly) - a) / (b - a) * ph;
-    }
+    function X(v) { var a = f(ax.xlim[0], lx), b = f(ax.xlim[1], lx); return L + (f(v, lx) - a) / (b - a) * pw; }
+    function Y(v) { var a = f(ax.ylim[0], ly), b = f(ax.ylim[1], ly); return T + ph - (f(v, ly) - a) / (b - a) * ph; }
     function n(v) { return Math.round(v * 10) / 10; }
     var id = 'cwg' + (++graphUid);
-    var o = ['<svg viewBox="0 0 ' + w + ' ' + ht + '" xmlns="http://www.w3.org/2000/svg" role="img" ' +
-             'class="cw-qg-graph" direction="ltr" style="direction:ltr" font-size="10" ' +
-             'font-family="var(--cw-mono)" fill="none" stroke="currentColor">'];
     o.push('<defs><clipPath id="' + id + '"><rect x="' + L + '" y="' + T + '" width="' + pw +
            '" height="' + ph + '"/></clipPath></defs>');
+    if (ax.title) {
+      o.push('<text x="' + (L + pw / 2) + '" y="' + (oy + 14) + '" text-anchor="middle" stroke="none" ' +
+             'fill="currentColor" font-weight="600">' + graphEsc(ax.title) + '</text>');
+    }
     (ax.xticks || []).forEach(function (v) {
       var x = n(X(v));
       o.push('<line x1="' + x + '" y1="' + (T + ph) + '" x2="' + x + '" y2="' + (T + ph + 3) + '" stroke-opacity=".6"/>');
@@ -2535,21 +2528,40 @@
     });
     o.push('<rect x="' + L + '" y="' + T + '" width="' + pw + '" height="' + ph + '" stroke-opacity=".55"/>');
     if (ax.xlabel) {
-      o.push('<text x="' + (L + pw / 2) + '" y="' + (ht - 4) + '" text-anchor="middle" stroke="none" ' +
+      o.push('<text x="' + (L + pw / 2) + '" y="' + (T + ph + 28) + '" text-anchor="middle" stroke="none" ' +
              'fill="currentColor">' + graphEsc(ax.xlabel) + '</text>');
     }
     if (ax.ylabel) {
-      o.push('<text transform="translate(10 ' + (T + ph / 2) + ') rotate(-90)" text-anchor="middle" ' +
-             'stroke="none" fill="currentColor">' + graphEsc(ax.ylabel) + '</text>');
+      o.push('<text transform="translate(' + (ox + 10) + ' ' + (T + ph / 2) + ') rotate(-90)" ' +
+             'text-anchor="middle" stroke="none" fill="currentColor">' + graphEsc(ax.ylabel) + '</text>');
     }
     o.push('<g clip-path="url(#' + id + ')">');
     (ax.hlines || []).forEach(function (v) {
       var y = n(Y(v));
       o.push('<line x1="' + L + '" y1="' + y + '" x2="' + (L + pw) + '" y2="' + y + '" stroke-opacity=".55"/>');
     });
-    var legend = [];
-    (ax.series || []).forEach(function (s, i) {
-      var c = GRAPH_COLORS[i % GRAPH_COLORS.length];
+    var legend = [], k = 0;
+    (ax.series || []).forEach(function (s) {
+      var c = GRAPH_COLORS[k % GRAPH_COLORS.length];
+      if (s.k === 'segs') {               /* error bars: same colour as the line they belong to */
+        var cc = GRAPH_COLORS[Math.max(k - 1, 0) % GRAPH_COLORS.length];
+        s.s.forEach(function (sg) {
+          o.push('<line x1="' + n(X(sg[0][0])) + '" y1="' + n(Y(sg[0][1])) + '" x2="' + n(X(sg[1][0])) +
+                 '" y2="' + n(Y(sg[1][1])) + '" stroke="' + cc + '" stroke-width="1.3"/>');
+        });
+        return;
+      }
+      k++;
+      if (s.k === 'bars') {
+        s.r.forEach(function (r) {
+          var x0 = X(r[0]), x1 = X(r[0] + r[2]), y0 = Y(r[1]), y1 = Y(r[1] + r[3]);
+          o.push('<rect x="' + n(Math.min(x0, x1)) + '" y="' + n(Math.min(y0, y1)) + '" width="' +
+                 n(Math.abs(x1 - x0)) + '" height="' + n(Math.abs(y1 - y0)) + '" fill="' + c +
+                 '" fill-opacity=".55" stroke="' + c + '"/>');
+        });
+        if (s.label) { legend.push([s.label, c]); }
+        return;
+      }
       var pts = s.x.map(function (x, j) { return [n(X(x)), n(Y(s.y[j]))]; });
       if (s.k === 'line' && s.ls) {
         var dash = s.ls === '--' ? ' stroke-dasharray="5 3"' : s.ls === ':' ? ' stroke-dasharray="1.5 2.5"' :
@@ -2565,6 +2577,8 @@
             o.push('<path d="M' + p[0] + ' ' + (p[1] - 3.5) + 'l3.5 6h-7z" fill="' + c + '" stroke="none"/>');
           } else if (s.mk === 'x' || s.mk === '+') {
             o.push('<path d="M' + (p[0] - 3) + ' ' + (p[1] - 3) + 'l6 6m0 -6l-6 6" stroke="' + c + '"/>');
+          } else if (s.mk === '_') {
+            o.push('<line x1="' + (p[0] - 3) + '" y1="' + p[1] + '" x2="' + (p[0] + 3) + '" y2="' + p[1] + '" stroke="' + c + '"/>');
           } else {
             o.push('<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.8" fill="' + c + '" stroke="none"/>');
           }
@@ -2582,6 +2596,20 @@
                graphEsc(lg[0]) + '</text>');
       });
     }
+  }
+  function graphSvg(spec) {
+    var axes = (spec && spec.axes) || [];
+    if (!axes.length) { return ''; }
+    var rows = 1, cols = 1;
+    axes.forEach(function (ax) { if (ax.pos) { rows = Math.max(rows, ax.pos[0]); cols = Math.max(cols, ax.pos[1]); } });
+    var w = cols > 1 ? 230 : 280, ht = rows > 1 ? 170 : 190;
+    var o = ['<svg viewBox="0 0 ' + (w * cols) + ' ' + (ht * rows) + '" xmlns="http://www.w3.org/2000/svg" ' +
+             'role="img" class="cw-qg-graph" direction="ltr" style="direction:ltr" font-size="10" ' +
+             'font-family="var(--cw-mono)" fill="none" stroke="currentColor">'];
+    axes.forEach(function (ax, i) {
+      var idx = ax.pos ? ax.pos[2] : i;
+      graphAxes(ax, (idx % cols) * w, Math.floor(idx / cols) * ht, w, ht, o);
+    });
     o.push('</svg>');
     return o.join('');
   }
@@ -3001,8 +3029,12 @@
             group.appendChild(b);
             return b;
           });
-          if (p.optkind === 'graph') { group.classList.add('cw-qg-graphs'); }
+          if (p.optkind === 'graph') {
+            group.classList.add('cw-qg-graphs');
+            if (p.options.some(function (o) { return JSON.parse(o).axes.length > 1; })) { group.classList.add('cw-qg-graphs2'); }
+          }
           else if (p.options.some(function (o) { return o.indexOf('\n') >= 0; })) { group.classList.add('cw-qg-wide'); }
+          else if (p.options.some(function (o) { return o.length > 34; })) { group.classList.add('cw-qg-long', 'cw-qg-one'); }
           else if (p.options.some(function (o) { return o.length > 16; })) { group.classList.add('cw-qg-long'); }
           main.appendChild(group);
           grade = function () {
