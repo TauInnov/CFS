@@ -2812,7 +2812,7 @@
           } catch (e) { copyBtn.textContent = link; }
         } }, 'העתקת קישור לשאלה');
         sheet.appendChild(h('div', { class: 'cw-qg-meta', dir: 'rtl' },
-          h('span', { class: 'cw-qg-topicname' }, topicLabel[v.topic] || ''), copyBtn));
+          h('span', { class: 'cw-qg-topicname' }), copyBtn));   // no topic name over the question
         var content = h('div', { class: 'cw-qg-content' });
         var after = h('div', { class: 'cw-qg-after', dir: 'rtl', hidden: true });
         sheet.appendChild(content);
@@ -3042,7 +3042,7 @@
           }
           else if (p.options.some(function (o) { return o.indexOf('\n') >= 0; })) { group.classList.add('cw-qg-wide'); }
           else if (p.options.some(function (o) { return o.length > 34; })) { group.classList.add('cw-qg-long', 'cw-qg-one'); }
-          else if (p.options.some(function (o) { return o.length > 16; })) { group.classList.add('cw-qg-long'); }
+          else if (p.options.some(function (o) { return o.length > 16 || /^ | {2}/.test(o); })) { group.classList.add('cw-qg-long'); }
           main.appendChild(group);
           grade = function () {
             locked = true;
