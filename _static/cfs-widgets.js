@@ -2960,6 +2960,13 @@
         }
         intro.appendChild(h('p', {}, richMath(v.intro)));
         el.appendChild(intro);
+        Object.keys(v.files || {}).forEach(function (name) {
+          var f = h('div', { class: 'cw-qg-file' });
+          f.appendChild(h('div', { class: 'cw-qg-filename', dir: 'rtl' }, 'תוכן הקובץ ',
+                          h('code', { class: 'cw-ic', dir: 'ltr' }, name), ':'));
+          f.appendChild(codeBlock(v.files[name].replace(/\n$/, '').split('\n'), false, 'cw-qg-filebody'));
+          el.appendChild(f);
+        });
         el.appendChild(codeBlock(v.code, true, 'cw-qg-code'));
         var parts = v.parts.map(function (p, i) {
           var pt = buildPart(p, i, v.parts.length);
