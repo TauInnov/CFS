@@ -3097,6 +3097,40 @@
             return same ? say('right', 'זהה לפתרון.')
                         : compare('השוו את תשובתכם לפתרון. ייתכן שגם כתיבה אחרת נכונה.');
           };
+        } else if (check.type === 'trace') {
+          /* a trace table: the first pass and the loop variable are given, the rest is filled in */
+          var cells = [];
+          var tt = h('table', { class: 'cw-qg-trace cw-qg-traceinput', dir: 'ltr' });
+          tt.appendChild(h('tr', {}, h('th', {}, ''), check.vars.map(function (vn) {
+            return h('th', {}, h('code', {}, vn));
+          })));
+          check.rows.forEach(function (row, r) {
+            tt.appendChild(h('tr', {}, h('td', { class: 'cw-qg-pass' }, String(r + 1)),
+              row.map(function (val, c) {
+                if (r === 0 || check.given.indexOf(c) >= 0) { return h('td', {}, h('code', {}, val)); }
+                var inp = h('input', { class: 'cw-qg-input cw-qg-cell', type: 'text', dir: 'ltr',
+                                       autocomplete: 'off', spellcheck: 'false', 'aria-label':
+                                       check.vars[c] + ', סיבוב ' + (r + 1) });
+                cells.push({ input: inp, want: val });
+                return h('td', {}, inp);
+              })));
+          });
+          main.appendChild(h('div', { class: 'cw-qg-tracebox' }, tt));
+          grade = function () {
+            var empty = 0, bad = 0;
+            cells.forEach(function (c) {
+              lock(c.input);
+              var mine = squeeze(c.input.value);
+              if (!mine) { empty += 1; bad += 1; c.input.classList.add('cw-qg-cell-wrong'); return; }
+              var same = mine === squeeze(c.want) ||
+                (/^-?[\d.]+$/.test(mine) && /^-?[\d.]+$/.test(c.want) && parseFloat(mine) === parseFloat(c.want));
+              c.input.classList.add(same ? 'cw-qg-cell-right' : 'cw-qg-cell-wrong');
+              if (!same) { bad += 1; }
+            });
+            if (empty === cells.length) { return say('empty', 'הטבלה המלאה מופיעה בפתרון.'); }
+            return bad ? say('wrong', 'הערכים המסומנים שגויים או חסרים. הטבלה המלאה מופיעה בפתרון.')
+                       : say('right', 'כל הערכים נכונים.');
+          };
         } else if (check.type === 'write') {
           /* code to write: a larger box; Tab indents by four spaces, Esc leaves the box */
           var wr = box('הקוד שלכם', 'cw-qg-write');
