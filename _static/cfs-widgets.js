@@ -3133,15 +3133,21 @@
           };
         } else if (check.type === 'trace') {
           /* a trace table: the first pass and the loop variable are given, the rest is filled in */
+          /* also a table of variants or of steps: Hebrew headings, text columns, no given row */
           var cells = [];
-          var tt = h('table', { class: 'cw-qg-trace cw-qg-traceinput', dir: 'ltr' });
-          tt.appendChild(h('tr', {}, h('th', {}, ''), check.vars.map(function (vn) {
-            return h('th', {}, h('code', {}, vn));
+          var textCols = check.text || [];
+          var tt = h('table', { class: 'cw-qg-trace cw-qg-traceinput' + (check.rtl ? ' cw-qg-gridrtl' : ''),
+                                dir: check.rtl ? 'rtl' : 'ltr' });
+          tt.appendChild(h('tr', {}, h('th', {}, ''), check.vars.map(function (vn, c) {
+            return h('th', {}, check.heads ? check.heads[c] : h('code', {}, vn));
           })));
           check.rows.forEach(function (row, r) {
             tt.appendChild(h('tr', {}, h('td', { class: 'cw-qg-pass' }, String(r + 1)),
               row.map(function (val, c) {
-                if (r === 0 || check.given.indexOf(c) >= 0) { return h('td', {}, h('code', {}, val)); }
+                if ((r === 0 && check.first !== false) || check.given.indexOf(c) >= 0) {
+                  return textCols.indexOf(c) >= 0 ? h('td', { class: 'cw-qg-steptext' }, rich(val))
+                                                  : h('td', {}, h('code', { dir: 'ltr' }, val));
+                }
                 var inp = h('input', { class: 'cw-qg-input cw-qg-cell', type: 'text', dir: 'ltr',
                                        autocomplete: 'off', spellcheck: 'false', 'aria-label':
                                        check.vars[c] + ', סיבוב ' + (r + 1) });
@@ -3210,17 +3216,21 @@
         }
         if (p.trace && p.trace.rows && p.trace.rows.length) {
           /* the values of the tracked variables at the end of each pass, from the run */
-          var tb = h('table', { class: 'cw-qg-trace', dir: 'ltr' });
-          tb.appendChild(h('tr', {}, h('th', {}, ''), p.trace.vars.map(function (vn) {
-            return h('th', {}, h('code', {}, vn));
+          var tTxt = p.trace.text || [];
+          var tb = h('table', { class: 'cw-qg-trace', dir: p.trace.heads ? 'rtl' : 'ltr' });
+          tb.appendChild(h('tr', {}, h('th', {}, ''), p.trace.vars.map(function (vn, c) {
+            return h('th', {}, p.trace.heads ? p.trace.heads[c] : h('code', {}, vn));
           })));
           p.trace.rows.forEach(function (row, r) {
             tb.appendChild(h('tr', {}, h('td', { class: 'cw-qg-pass' }, String(r + 1)),
-                             row.map(function (val) { return h('td', {}, h('code', {}, val)); })));
+                             row.map(function (val, c) {
+                               return tTxt.indexOf(c) >= 0 ? h('td', { class: 'cw-qg-steptext' }, rich(val))
+                                                           : h('td', {}, h('code', { dir: 'ltr' }, val));
+                             })));
           });
           ans.appendChild(h('div', { class: 'cw-qg-tracebox' },
             h('div', { class: 'cw-qg-tracetitle' },
-              (p.trace.title ? p.trace.title + ': ' : '') + 'הערכים בסוף כל סיבוב'),
+              p.trace.heads ? 'הטבלה המלאה' : (p.trace.title ? p.trace.title + ': ' : '') + 'הערכים בסוף כל סיבוב'),
             tb));
         }
         var toggle = h('button', { type: 'button', class: 'cw-qg-link cw-qg-solution', 'aria-expanded': 'false',
