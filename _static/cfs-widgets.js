@@ -2996,6 +2996,16 @@
         if (p.graph) {
           main.appendChild(h('div', { class: 'cw-qg-figure-shown' }, graphNode(p.graph)));
         }
+        if (p.tests && p.tests.length) {
+          /* tests of a function: the call, the right value and the returned one */
+          var tt2 = h('table', { class: 'cw-qg-tests' },
+            h('tr', {}, h('th', {}, 'הקריאה'), h('th', {}, 'הערך הנכון'), h('th', {}, 'הערך שהוחזר')));
+          p.tests.forEach(function (rw) {
+            tt2.appendChild(h('tr', { class: rw[1] === rw[2] ? '' : 'cw-qg-failed' },
+              rw.map(function (c) { return h('td', { dir: 'ltr' }, h('code', { class: 'cw-ic' }, c)); })));
+          });
+          main.appendChild(h('div', { class: 'cw-qg-tracebox' }, tt2));
+        }
         var verdict = h('div', { class: 'cw-qg-verdict', 'aria-live': 'polite', hidden: true });
 
         function setMark(kind) {
@@ -3018,13 +3028,20 @@
         var grade;
         if (p.options) {
           var chosen = -1;
+          var picked = {};                 /* the options marked, when several may be right */
           var locked = false;
-          var group = h('div', { class: 'cw-qg-options', role: 'radiogroup', 'aria-label': 'האפשרויות' });
+          var group = h('div', { class: 'cw-qg-options' + (p.multi ? ' cw-qg-multi' : ''),
+                                 role: p.multi ? 'group' : 'radiogroup', 'aria-label': 'האפשרויות' });
           var optBtns = p.options.map(function (o, k) {
-            var b = h('button', { type: 'button', class: 'cw-qg-option', role: 'radio',
+            var b = h('button', { type: 'button', class: 'cw-qg-option', role: p.multi ? 'checkbox' : 'radio',
               'aria-checked': 'false', dir: 'rtl',
               onclick: function () {
                 if (locked) { return; }
+                if (p.multi) {
+                  picked[k] = !picked[k];
+                  b.setAttribute('aria-checked', String(!!picked[k]));
+                  return;
+                }
                 chosen = k;
                 optBtns.forEach(function (x, j) { x.setAttribute('aria-checked', String(j === k)); });
               } },
@@ -3044,7 +3061,24 @@
           else if (p.options.some(function (o) { return o.length > 34; })) { group.classList.add('cw-qg-long', 'cw-qg-one'); }
           else if (p.options.some(function (o) { return o.length > 16 || /^ | {2}/.test(o); })) { group.classList.add('cw-qg-long'); }
           main.appendChild(group);
-          grade = function () {
+          grade = p.multi ? function () {
+            locked = true;
+            group.classList.add('cw-qg-locked');
+            var right = p.correct.map(function (j) { return LETTERS[j]; });
+            var rightText = right.length > 1
+              ? 'התשובות הנכונות הן ' + right.slice(0, -1).join(', ') + ' ו-' + right[right.length - 1] + '.'
+              : 'התשובה הנכונה היא ' + right[0] + '.';
+            var any = false, exact = true;
+            optBtns.forEach(function (x, j) {
+              var should = p.correct.indexOf(j) >= 0;
+              if (picked[j]) { any = true; }
+              if (should) { x.classList.add('cw-qg-right'); }
+              else if (picked[j]) { x.classList.add('cw-qg-wrong'); }
+              if (!!picked[j] !== should) { exact = false; }
+            });
+            if (!any) { return say('empty', 'לא סומנה אפשרות. ' + rightText); }
+            return exact ? say('right') : say('wrong', rightText);
+          } : function () {
             locked = true;
             group.classList.add('cw-qg-locked');
             optBtns.forEach(function (x, j) {
@@ -3160,7 +3194,7 @@
         var ans = h('div', { class: 'cw-qg-answer', hidden: true });
         if (p.options) {
           (p.notes || []).forEach(function (nt, k) {
-            if (nt && k !== p.correct) {
+            if (nt && (p.multi || k !== p.correct)) {
               ans.appendChild(h('div', { class: 'cw-note' }, h('b', {}, LETTERS[k] + '. '), richMath(nt)));
             }
           });
