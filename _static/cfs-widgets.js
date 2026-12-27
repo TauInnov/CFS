@@ -2667,7 +2667,7 @@
       var LETTERS = ['א', 'ב', 'ג', 'ד'];
       var MARKS = { right: '✓', wrong: '✗', empty: '–', compare: '?' };
       var MARK_NAMES = { right: 'נכון', wrong: 'לא נכון', empty: 'לא נענה', compare: 'להשוואה' };
-      var limit = (bank.timer_minutes || 12) * 60;
+      var limit = (bank.timer_minutes || 10) * 60;
       var topics = bank.topics.filter(function (tp) { return tp.count > 0; });
       var files = {};             /* topic id -> Promise of its questions */
       function load(id) {
