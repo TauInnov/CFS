@@ -2691,7 +2691,12 @@
       var useTimer = store('timer') !== 'off';
       var recent = [];
       var lastFive = [];         /* {g, s, k} of the last questions shown */
-      var current = null;         /* the question on the page: {setTimed} */
+      var current = null;         /* the question on the page: {setTimed, sync} */
+      var statsSent = {};         /* ids already counted during this visit */
+      /* time spent while the tab is hidden does not count */
+      global.document.addEventListener('visibilitychange', function () {
+        if (current && current.sync) { current.sync(); }
+      });
 
       function weeksText(w) {
         if (!w || !w.length) { return ''; }
@@ -2801,14 +2806,14 @@
           lastFive.push({ topic: q.topic, g: q.g, s: q.s, k: q.k });
           if (lastFive.length > 5) { lastFive.shift(); }
           try { global.history.replaceState(null, '', '#' + q.id); } catch (e) { /* embedded view */ }
-          show(q);
+          show(q, !!wanted && q.id === wanted);
         }).catch(function () {
           area.appendChild(h('div', { class: 'cw-muted', dir: 'rtl' },
                               'לא ניתן לטעון את השאלות. רעננו את הדף.'));
         });
       }
 
-      function show(v) {
+      function show(v, fromLink) {
         var sheet = h('div', { class: 'cw-qg-sheet' });
         var copyBtn = h('button', { type: 'button', class: 'cw-qg-link', onclick: function () {
           var link = global.location.href.split('#')[0] + '#' + v.id;
@@ -2843,6 +2848,16 @@
           pauseBtn, h('span', { class: 'cw-qg-clockcol' }, clockLabel, clock));
         clockSlot.appendChild(clockBox);
         function now() { return Date.now() / 1000; }
+        /* the time spent on the question, for the anonymous statistics: counted from
+           the moment it is shown, without pauses and without time in a hidden tab,
+           also when the timer is off */
+        var visible = false, act = 0, actOn = false, actStamp = 0;
+        function sync() {
+          var n = now();
+          if (actOn) { act += n - actStamp; }
+          actStamp = n;
+          actOn = visible && !done && !global.document.hidden && !(timed && !running);
+        }
         function paint() {
           var left = limit - elapsed;
           clockBox.classList.toggle('cw-qg-paused', timed && !running && !done && elapsed > 0);
@@ -2873,6 +2888,7 @@
           stopTick();
           tick = global.setInterval(update, 1000);
           paint();
+          sync();
         }
         function pause() {
           update();
@@ -2880,6 +2896,7 @@
           stopTick();
           pauseBtn.textContent = 'המשך';
           paint();
+          sync();
         }
         function finish() {
           if (running) { update(); }
@@ -2888,12 +2905,15 @@
           stopTick();
           pauseBtn.remove();
           if (timed) { paint(); }
+          sync();
         }
 
         var cover = null;
         function openCover() {
           if (cover) { cover.remove(); cover = null; }
           content.hidden = false;
+          visible = true;
+          sync();
           typeset(content);
         }
         function setTimed(on) {
@@ -2908,13 +2928,17 @@
             openCover();
           }
           paint();
+          sync();
         }
-        current = { setTimed: setTimed };
+        current = { setTimed: setTimed, sync: sync };
 
         buildContent(content, v, function finished(parts) {
           finish();
-          parts.forEach(function (pt) { pt.grade(); });
+          var results = parts.map(function (pt) { return pt.grade(); });
           after.hidden = false;
+          sendStats(v, results, act, [
+            'timer=' + (timed ? 1 : 0), 'over=' + (timed && elapsed > limit ? 1 : 0),
+            'link=' + (fromLink ? 1 : 0), 'topic=' + topic, 'src=' + sourceName()].join(';'));
         });
         buildAfter(after, v);
 
@@ -2929,8 +2953,47 @@
           sheet.insertBefore(cover, content);
           paint();
         } else {
+          visible = true;
+          sync();
           typeset(content);
         }
+      }
+
+      /* the engine and the build: after a rebuild an id can name another question */
+      function bankVersion() { return 'e' + bank.engine + (bank.build ? '.' + bank.build : ''); }
+
+      /* where the page runs: the course site, the review copy, a local test */
+      function sourceName() {
+        var loc = global.location;
+        if (loc.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(loc.hostname)) { return 'local'; }
+        if (/\/preview-[0-9a-f]+\//.test(loc.pathname)) { return 'preview'; }
+        return loc.hostname === 'tauinnov.github.io' ? 'site' : 'other';
+      }
+
+      /* anonymous statistics, sent once when "סיימתי" is pressed: the question id, the
+         active time, a result per part, the options marked and the answers typed. Not
+         sent: a question with no part answered, one finished within min_seconds, or
+         one already counted during this visit. Nothing that names the student. */
+      function sendStats(v, results, seconds, flags) {
+        var st = bank.stats;
+        if (!st || !st.action || statsSent[v.id]) { return; }
+        if (seconds < (st.min_seconds || 30)) { return; }
+        if (results.every(function (r) { return r.r === 'e'; })) { return; }
+        statsSent[v.id] = true;
+        var data = new URLSearchParams();
+        data.append(st.question, v.id);
+        data.append(st.version, bankVersion());
+        data.append(st.seconds, String(Math.round(seconds)));
+        data.append(st.results, results.map(function (r) { return r.r; }).join('|'));
+        data.append(st.options, results.map(function (r) { return r.o || ''; }).join('|'));
+        data.append(st.answers, JSON.stringify(results.map(function (r) {
+          return r.a ? r.a.slice(0, 1500) : null;
+        })).slice(0, 6000));
+        data.append(st.flags, flags);
+        try {
+          fetch(st.action, { method: 'POST', mode: 'no-cors', body: data, keepalive: true })
+            .catch(function () { /* the statistics never get in the student's way */ });
+        } catch (e) { /* idem */ }
       }
 
       function codeBlock(lines, numbered, cls) {
@@ -3032,6 +3095,11 @@
         }
         function compare(text) { return say('compare', text); }
 
+        /* for the statistics: the options marked (o) and the answer typed (a) */
+        var marked = function () { return ''; };
+        var typed = function () { return ''; };
+        var cellsRight = null;            /* trace tables: right cells out of all */
+
         var grade;
         if (p.options) {
           var chosen = -1;
@@ -3068,6 +3136,11 @@
           else if (p.options.some(function (o) { return o.length > 34; })) { group.classList.add('cw-qg-long', 'cw-qg-one'); }
           else if (p.options.some(function (o) { return o.length > 16 || /^ | {2}/.test(o); })) { group.classList.add('cw-qg-long'); }
           main.appendChild(group);
+          marked = function () {
+            if (!p.multi) { return chosen < 0 ? '' : String(chosen); }
+            return optBtns.map(function (x, j) { return picked[j] ? j : -1; })
+                          .filter(function (j) { return j >= 0; }).join(',');
+          };
           grade = p.multi ? function () {
             locked = true;
             group.classList.add('cw-qg-locked');
@@ -3099,6 +3172,7 @@
         } else if (check.type === 'output') {
           var out = box('הפלט, כפי שיודפס');
           main.appendChild(field('הפלט שלכם', out));
+          typed = function () { return out.value; };
           grade = function () {
             lock(out);
             var mine = outKey(linesOf(out.value));
@@ -3112,6 +3186,9 @@
           var fx = box('השורה אחרי התיקון');
           main.appendChild(h('div', { class: 'cw-qg-fields' },
             field('שורה', ln, 'cw-qg-field-short'), field('השורה המתוקנת', fx)));
+          typed = function () {
+            return (ln.value.trim() || fx.value.trim()) ? ln.value.trim() + ': ' + fx.value : '';
+          };
           grade = function () {
             lock(ln);
             lock(fx);
@@ -3130,6 +3207,11 @@
                                    'cw-qg-field-blank'));
             return t;
           });
+          typed = function () {
+            var vals = boxes.map(function (t) { return t.value; });
+            return vals.some(function (x) { return x.trim(); })
+              ? vals.map(function (x, k) { return '(' + p.steps[k].label + ') ' + x; }).join('\n') : '';
+          };
           grade = function () {
             boxes.forEach(lock);
             var vals = boxes.map(function (t) { return t.value; });
@@ -3163,6 +3245,10 @@
               })));
           });
           main.appendChild(h('div', { class: 'cw-qg-tracebox' }, tt));
+          typed = function () {
+            return cells.some(function (c) { return c.input.value.trim(); })
+              ? cells.map(function (c) { return c.input.value.trim(); }).join(' | ') : '';
+          };
           grade = function () {
             var empty = 0, bad = 0;
             cells.forEach(function (c) {
@@ -3175,6 +3261,7 @@
               if (!same) { bad += 1; }
             });
             if (empty === cells.length) { return say('empty', 'הטבלה המלאה מופיעה בפתרון.'); }
+            cellsRight = (cells.length - bad) + '/' + cells.length;
             return bad ? say('wrong', 'הערכים המסומנים שגויים או חסרים. הטבלה המלאה מופיעה בפתרון.')
                        : say('right', 'כל הערכים נכונים.');
           };
@@ -3191,6 +3278,7 @@
             wr.selectionStart = wr.selectionEnd = a + 4;
           });
           main.appendChild(field('הקוד שלכם', wr));
+          typed = function () { return wr.value; };
           grade = function () {
             lock(wr);
             if (!wr.value.trim()) { return say('empty', 'הפתרון מופיע בהמשך.'); }
@@ -3257,6 +3345,8 @@
             var k = grade();
             row.hidden = false;
             openAns(k !== 'right');
+            var code = { right: 'r', wrong: 'w', empty: 'e', compare: 'c' }[k] || 'e';
+            return { r: cellsRight && k !== 'empty' ? cellsRight : code, o: marked(), a: typed() };
           }
         };
       }
@@ -3297,7 +3387,7 @@
           var picked = form.querySelector('input[name="' + name + '"]:checked');
           var data = new URLSearchParams();
           data.append(rep.question, v.id);
-          data.append(rep.variant, 'e' + bank.engine);   /* the id names the rest, privately */
+          data.append(rep.variant, bankVersion());   /* the id names the rest, privately */
           data.append(rep.reason, picked ? picked.value : 'other');
           data.append(rep.text, note.value.slice(0, 1000));
           send.disabled = true;
