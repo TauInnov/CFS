@@ -2395,6 +2395,1046 @@
     update();
   });
 
+  /* Random practice question (page "תרגול חוזר: שאלות אקראיות").
+   * The questions are in _static/question_bank/ (index.json and one file per
+   * topic, loaded when first needed), built from the course pages and the
+   * tutorials by a separate tool: every value in them was printed by running the
+   * code. A question carries its id, topic and content, and three opaque keys:
+   * g (the idea it practises), s (its situation) and k (its kinds of parts),
+   * used only to vary the draw: a new question differs from the last five in all
+   * three when the topic allows, and the constraints are relaxed in that order
+   * (k, s, g) when it does not. The history is kept in memory only.
+   * Layout: a toolbar (the topic list and "שאלה חדשה" on the right, the clock on
+   * the left), then the question: the introduction (with a figure and formulas
+   * when the long introduction is used), the numbered code and one or two parts.
+   * Each part has a place for the student's answer: options to mark, a box for
+   * the printed output, the bug's line and the fix, the missing lines, or the
+   * code to write.
+   * "סיימתי" stops the clock and checks the answers. An option, an output or a
+   * line number is right or wrong; code is "זהה" when it is ours up to spaces
+   * and quotes, otherwise "להשוואה" (another way of writing it can be right
+   * too). Then the solutions, the links to where the material is taught and a
+   * second "שאלה חדשה" open. Each question has a link (#q-<topic>-<id>). No
+   * answer is kept or sent; difficulty is not shown and does not steer the draw.
+   * data-cfs: {"title", "bank": "question_bank/index.json",
+   *            "usage": {"intro": "...", "items": ["...", ...]}}: the explanation,
+   *            behind an "אופן השימוש" toggle under the title (closed at first) */
+  var SCRIPT_BASE = (function () {
+    var el = document.currentScript;
+    if (!el || !el.src) {
+      var all = document.querySelectorAll('script[src*="cfs-widgets.js"]');
+      el = all.length ? all[all.length - 1] : null;
+    }
+    return el && el.src ? el.src.replace(/[^/]*$/, '') : '_static/';
+  })();
+  var SITE_ROOT = SCRIPT_BASE.replace(/_static\/$/, '');
+
+  function store(key, value) {
+    try {
+      if (value === undefined) { return global.localStorage.getItem('cfs-qgen-' + key); }
+      global.localStorage.setItem('cfs-qgen-' + key, value);
+    } catch (e) { /* storage off (private mode, embedded view): the defaults hold */ }
+    return null;
+  }
+
+  function mmss(sec) {
+    var a = Math.abs(Math.round(sec));
+    var m = Math.floor(a / 60);
+    var s2 = a % 60;
+    return m + ':' + (s2 < 10 ? '0' : '') + s2;
+  }
+
+  /* Formulas ($...$ in the introductions) are typeset with MathJax, from the
+     address the other pages use, loaded when this page has none. */
+  var mathjax = null;
+  function typeset(el) {
+    if (!el.querySelector('.cw-qg-math')) { return; }
+    if (!mathjax) {
+      mathjax = new Promise(function (resolve, reject) {
+        var MJ = global.MathJax;
+        if (MJ && MJ.typesetPromise) { resolve(MJ); return; }
+        if (MJ && MJ.startup && MJ.startup.promise) {
+          MJ.startup.promise.then(function () { resolve(global.MathJax); }, reject);
+          return;
+        }
+        global.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, startup: { typeset: false } };
+        var sc = document.createElement('script');
+        sc.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';
+        sc.async = true;
+        sc.onload = function () {
+          global.MathJax.startup.promise.then(function () { resolve(global.MathJax); }, reject);
+        };
+        sc.onerror = reject;
+        document.head.appendChild(sc);
+      });
+    }
+    mathjax.then(function (MJ) { return MJ.typesetPromise([el]); })
+      .catch(function () { /* offline: the formula stays as text */ });
+  }
+
+  /* Hebrew text with `code` spans and $formulas$ (each an LTR island). */
+  function richMath(text) {
+    var out = [];
+    rich(text).forEach(function (part) {
+      if (typeof part !== 'string') { out.push(part); return; }
+      part.split(/\$([^$]+)\$/).forEach(function (bit, i) {
+        out.push(i % 2 ? h('span', { class: 'cw-qg-math', dir: 'ltr' }, '\\(' + bit + '\\)') : bit);
+      });
+    });
+    return out;
+  }
+
+  /* graph-svg:start
+     A small SVG of a figure as the question builder recorded it from matplotlib:
+     for each axes its place in the subplot grid, limits, ticks, scales, labels and
+     title, and its lines, markers, scatter points, bars (hist) and error bars,
+     with the horizontal lines (axhline) and the legend. Drawn in the page's colours. */
+  var GRAPH_COLORS = ['var(--cw-ax0)', 'var(--cw-ax1)', 'var(--cw-res)', 'var(--cw-sel)'];
+  var graphUid = 0;
+  function graphTick(v) {
+    var a = Math.abs(v);
+    if (a !== 0 && (a >= 1e5 || a < 1e-3)) { return v.toExponential(0).replace('e+', 'e'); }
+    return String(Math.round(v * 1000) / 1000);
+  }
+  function graphEsc(t) {
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function graphAxes(ax, ox, oy, w, ht, o) {
+    var L = ox + 42, T = oy + (ax.title ? 22 : 10);
+    var B = ax.xlabel ? 34 : 22, pw = w - 52, ph = ht - (T - oy) - B;
+    var lx = ax.xscale === 'log', ly = ax.yscale === 'log';
+    function f(v, log) { return log ? Math.log(v) / Math.LN10 : v; }
+    function X(v) { var a = f(ax.xlim[0], lx), b = f(ax.xlim[1], lx); return L + (f(v, lx) - a) / (b - a) * pw; }
+    function Y(v) { var a = f(ax.ylim[0], ly), b = f(ax.ylim[1], ly); return T + ph - (f(v, ly) - a) / (b - a) * ph; }
+    function n(v) { return Math.round(v * 10) / 10; }
+    var id = 'cwg' + (++graphUid);
+    o.push('<defs><clipPath id="' + id + '"><rect x="' + L + '" y="' + T + '" width="' + pw +
+           '" height="' + ph + '"/></clipPath></defs>');
+    if (ax.title) {
+      o.push('<text x="' + (L + pw / 2) + '" y="' + (oy + 14) + '" text-anchor="middle" stroke="none" ' +
+             'fill="currentColor" font-weight="600">' + graphEsc(ax.title) + '</text>');
+    }
+    (ax.xticks || []).forEach(function (v) {
+      var x = n(X(v));
+      o.push('<line x1="' + x + '" y1="' + (T + ph) + '" x2="' + x + '" y2="' + (T + ph + 3) + '" stroke-opacity=".6"/>');
+      o.push('<text x="' + x + '" y="' + (T + ph + 13) + '" text-anchor="middle" stroke="none" fill="currentColor">' +
+             graphTick(v) + '</text>');
+    });
+    (ax.yticks || []).forEach(function (v) {
+      var y = n(Y(v));
+      o.push('<line x1="' + (L - 3) + '" y1="' + y + '" x2="' + L + '" y2="' + y + '" stroke-opacity=".6"/>');
+      o.push('<text x="' + (L - 5) + '" y="' + (y + 3.5) + '" text-anchor="end" stroke="none" fill="currentColor">' +
+             graphTick(v) + '</text>');
+    });
+    o.push('<rect x="' + L + '" y="' + T + '" width="' + pw + '" height="' + ph + '" stroke-opacity=".55"/>');
+    if (ax.xlabel) {
+      o.push('<text x="' + (L + pw / 2) + '" y="' + (T + ph + 28) + '" text-anchor="middle" stroke="none" ' +
+             'fill="currentColor">' + graphEsc(ax.xlabel) + '</text>');
+    }
+    if (ax.ylabel) {
+      o.push('<text transform="translate(' + (ox + 10) + ' ' + (T + ph / 2) + ') rotate(-90)" ' +
+             'text-anchor="middle" stroke="none" fill="currentColor">' + graphEsc(ax.ylabel) + '</text>');
+    }
+    o.push('<g clip-path="url(#' + id + ')">');
+    (ax.hlines || []).forEach(function (v) {
+      var y = n(Y(v));
+      o.push('<line x1="' + L + '" y1="' + y + '" x2="' + (L + pw) + '" y2="' + y + '" stroke-opacity=".55"/>');
+    });
+    var legend = [], k = 0;
+    (ax.series || []).forEach(function (s) {
+      var c = GRAPH_COLORS[k % GRAPH_COLORS.length];
+      if (s.k === 'segs') {               /* error bars: same colour as the line they belong to */
+        var cc = GRAPH_COLORS[Math.max(k - 1, 0) % GRAPH_COLORS.length];
+        s.s.forEach(function (sg) {
+          o.push('<line x1="' + n(X(sg[0][0])) + '" y1="' + n(Y(sg[0][1])) + '" x2="' + n(X(sg[1][0])) +
+                 '" y2="' + n(Y(sg[1][1])) + '" stroke="' + cc + '" stroke-width="1.3"/>');
+        });
+        return;
+      }
+      k++;
+      if (s.k === 'bars') {
+        s.r.forEach(function (r) {
+          var x0 = X(r[0]), x1 = X(r[0] + r[2]), y0 = Y(r[1]), y1 = Y(r[1] + r[3]);
+          o.push('<rect x="' + n(Math.min(x0, x1)) + '" y="' + n(Math.min(y0, y1)) + '" width="' +
+                 n(Math.abs(x1 - x0)) + '" height="' + n(Math.abs(y1 - y0)) + '" fill="' + c +
+                 '" fill-opacity=".55" stroke="' + c + '"/>');
+        });
+        if (s.label) { legend.push([s.label, c]); }
+        return;
+      }
+      var pts = s.x.map(function (x, j) { return [n(X(x)), n(Y(s.y[j]))]; });
+      if (s.k === 'line' && s.ls) {
+        var dash = s.ls === '--' ? ' stroke-dasharray="5 3"' : s.ls === ':' ? ' stroke-dasharray="1.5 2.5"' :
+                   s.ls === '-.' ? ' stroke-dasharray="5 2 1.5 2"' : '';
+        o.push('<polyline points="' + pts.map(function (p) { return p.join(','); }).join(' ') +
+               '" stroke="' + c + '" stroke-width="1.6"' + dash + '/>');
+      }
+      if (s.mk) {
+        pts.forEach(function (p) {
+          if (s.mk === 's') {
+            o.push('<rect x="' + (p[0] - 3) + '" y="' + (p[1] - 3) + '" width="6" height="6" fill="' + c + '" stroke="none"/>');
+          } else if (s.mk === '^') {
+            o.push('<path d="M' + p[0] + ' ' + (p[1] - 3.5) + 'l3.5 6h-7z" fill="' + c + '" stroke="none"/>');
+          } else if (s.mk === 'x' || s.mk === '+') {
+            o.push('<path d="M' + (p[0] - 3) + ' ' + (p[1] - 3) + 'l6 6m0 -6l-6 6" stroke="' + c + '"/>');
+          } else if (s.mk === '_') {
+            o.push('<line x1="' + (p[0] - 3) + '" y1="' + p[1] + '" x2="' + (p[0] + 3) + '" y2="' + p[1] + '" stroke="' + c + '"/>');
+          } else {
+            o.push('<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.8" fill="' + c + '" stroke="none"/>');
+          }
+        });
+      }
+      if (s.label) { legend.push([s.label, c]); }
+    });
+    o.push('</g>');
+    if (ax.legend && legend.length) {
+      legend.forEach(function (lg, i) {
+        var y = T + 12 + i * 13;
+        o.push('<line x1="' + (L + 6) + '" y1="' + (y - 3) + '" x2="' + (L + 20) + '" y2="' + (y - 3) +
+               '" stroke="' + lg[1] + '" stroke-width="2"/>');
+        o.push('<text x="' + (L + 24) + '" y="' + y + '" stroke="none" fill="currentColor">' +
+               graphEsc(lg[0]) + '</text>');
+      });
+    }
+  }
+  function graphSvg(spec) {
+    var axes = (spec && spec.axes) || [];
+    if (!axes.length) { return ''; }
+    var rows = 1, cols = 1;
+    axes.forEach(function (ax) { if (ax.pos) { rows = Math.max(rows, ax.pos[0]); cols = Math.max(cols, ax.pos[1]); } });
+    var w = cols > 1 ? 230 : 280, ht = rows > 1 ? 170 : 190;
+    var o = ['<svg viewBox="0 0 ' + (w * cols) + ' ' + (ht * rows) + '" xmlns="http://www.w3.org/2000/svg" ' +
+             'role="img" class="cw-qg-graph" direction="ltr" style="direction:ltr" font-size="10" ' +
+             'font-family="var(--cw-mono)" fill="none" stroke="currentColor">'];
+    axes.forEach(function (ax, i) {
+      var idx = ax.pos ? ax.pos[2] : i;
+      graphAxes(ax, (idx % cols) * w, Math.floor(idx / cols) * ht, w, ht, o);
+    });
+    o.push('</svg>');
+    return o.join('');
+  }
+  function graphNode(spec) {
+    var span = h('span', { class: 'cw-qg-graphbox', dir: 'ltr' });
+    span.innerHTML = graphSvg(spec);      /* drawn from numbers in the bank, not from user text */
+    return span;
+  }
+  /* graph-svg:end */
+
+  /* Comparing a student's answer with ours: spaces and the kind of quotes do
+     not count; in code, a comment and a final ; do not count either. */
+  function squeeze(t) { return String(t).replace(/\s+/g, '').replace(/'/g, '"'); }
+  function outKey(lines) { return lines.map(squeeze).filter(Boolean).join('\n'); }
+  function codeKey(lines) {
+    return lines.map(function (l) { return squeeze(String(l).replace(/#.*$/, '')).replace(/;+$/, ''); })
+                .filter(Boolean).join('\n');
+  }
+  function linesOf(t) { return String(t).split(/\r?\n/); }
+
+  var QG_NOTICE = 'השאלות בעמוד זה נוצרות באופן אוטומטי. כל ערך בהן מחושב בהרצה של הקוד, ' +
+    'אך הניסוח, האפשרויות וההסברים עלולים להכיל טעויות, והשאלות אינן נבדקות בידי הצוות אחת-אחת. ' +
+    'במקרה של סתירה, החומר בקורס הוא הקובע. על טעות ניתן לדווח בקישור "דיווח על תקלה בשאלה".';
+  var QG_LINE = 'השאלה נוצרה באופן אוטומטי, וייתכנו בה טעויות.';
+
+  register('qgen', function (root, d) {
+    var body = frame(root, d);
+    root.classList.add('cw-qgen');
+    /* the notice is part of the widget and always shown: it cannot be folded or left out */
+    body.appendChild(h('div', { class: 'cw-qg-notice', dir: 'rtl', role: 'note' }, QG_NOTICE));
+    if (d.usage) {
+      var usage = h('div', { class: 'cw-qg-usage', dir: 'rtl', hidden: true },
+        d.usage.intro ? h('p', {}, rich(d.usage.intro)) : null,
+        h('ul', {}, (d.usage.items || []).map(function (t) { return h('li', {}, rich(t)); })));
+      var usageBtn = h('button', { type: 'button', class: 'cw-qg-link', 'aria-expanded': 'false',
+        onclick: function () {
+          usage.hidden = !usage.hidden;
+          usageBtn.setAttribute('aria-expanded', String(!usage.hidden));
+          usageBtn.textContent = usage.hidden ? 'אופן השימוש ▾' : 'אופן השימוש ▴';
+        } }, 'אופן השימוש ▾');
+      root.querySelector('.cw-head').appendChild(h('div', {}, usageBtn));
+      body.appendChild(usage);
+    }
+    var status = h('div', { class: 'cw-muted', dir: 'rtl' }, 'השאלות נטענות…');
+    body.appendChild(status);
+    var url = SCRIPT_BASE + (d.bank || 'question_bank/index.json');
+    var folder = url.replace(/[^/]*$/, '');
+    function getJSON(u) {
+      return fetch(u, { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) { throw new Error(r.status); }
+        return r.json();
+      });
+    }
+    getJSON(url).then(function (bank) {
+      body.removeChild(status);
+      start(bank);
+    }).catch(function () {
+      status.textContent = 'לא ניתן לטעון את השאלות. רעננו את הדף.';
+    });
+
+    function start(bank) {
+      var LETTERS = ['א', 'ב', 'ג', 'ד'];
+      var MARKS = { right: '✓', wrong: '✗', empty: '–', compare: '?' };
+      var MARK_NAMES = { right: 'נכון', wrong: 'לא נכון', empty: 'לא נענה', compare: 'להשוואה' };
+      var limit = (bank.timer_minutes || 10) * 60;
+      var topics = bank.topics.filter(function (tp) { return tp.count > 0; });
+      var files = {};             /* topic id -> Promise of its questions */
+      function load(id) {
+        if (!files[id]) {
+          var tp = topics.filter(function (x) { return x.id === id; })[0];
+          files[id] = getJSON(folder + tp.file).then(function (f) { return f.questions; });
+        }
+        return files[id];
+      }
+      var topicLabel = {};
+      topics.forEach(function (tp) { topicLabel[tp.id] = tp.label; });
+      var topic = store('topic') || 'all';
+      if (topic !== 'all' && !topicLabel[topic]) { topic = 'all'; }
+      var useTimer = store('timer') !== 'off';
+      var recent = [];
+      var lastFive = [];         /* {g, s, k} of the last questions shown */
+      var current = null;         /* the question on the page: {setTimed, sync} */
+      var statsSent = {};         /* ids already counted during this visit */
+      /* time spent while the tab is hidden does not count */
+      global.document.addEventListener('visibilitychange', function () {
+        if (current && current.sync) { current.sync(); }
+      });
+
+      function weeksText(w) {
+        if (!w || !w.length) { return ''; }
+        return w.length === 1 ? 'שבוע ' + w[0] : 'שבועות ' + w[0] + '–' + w[w.length - 1];
+      }
+
+      /* toolbar: the topic list and a new question on the right, the clock on the left */
+      var select = h('select', { class: 'cw-qg-select', dir: 'rtl',
+        onchange: function () { topic = select.value; store('topic', topic); next(); } },
+        h('option', { value: 'all' }, 'כל הנושאים'),
+        topics.map(function (tp) {
+          var w = weeksText(tp.weeks);
+          return h('option', { value: tp.id }, tp.label + (w ? ', ' + w : ''));
+        }));
+      select.value = topic;
+      var newBtn = button('שאלה חדשה', function () { next(); },
+                          { dir: 'rtl', class: 'cw-btn cw-btn-main' });
+      var clockSlot = h('div', { class: 'cw-qg-clockslot' });
+      var timerBtn = h('button', { type: 'button', class: 'cw-qg-switch', role: 'switch',
+        'aria-checked': String(useTimer), dir: 'rtl',
+        onclick: function () {
+          useTimer = !useTimer;
+          timerBtn.setAttribute('aria-checked', String(useTimer));
+          store('timer', useTimer ? 'on' : 'off');
+          if (current) { current.setTimed(useTimer); }
+        } }, h('span', { class: 'cw-qg-knob', 'aria-hidden': 'true' }), 'טיימר');
+      body.appendChild(h('div', { class: 'cw-qg-bar', dir: 'rtl' },
+        h('div', { class: 'cw-qg-bar-start' },
+          h('label', { class: 'cw-qg-topic' },
+            h('span', { class: 'cw-qg-topic-label' }, 'נושא'),
+            h('span', { class: 'cw-qg-select-wrap' }, select,
+              h('span', { class: 'cw-qg-chevron', 'aria-hidden': 'true' }))),
+          newBtn),
+        h('div', { class: 'cw-qg-bar-end' }, timerBtn, clockSlot)));   /* the clock at the far left */
+      var area = h('div', { class: 'cw-qg-area' });
+      body.appendChild(area);
+
+      var tick = null;
+      function stopTick() { if (tick) { global.clearInterval(tick); tick = null; } }
+
+      /* every idea gets about the same share: a topic is drawn by its number of
+         ideas (groups), then an idea other than the last one, then a question */
+      /* an idea's weight: 1, or more for the ideas the page draws more often */
+      function ideaWeight(g) { return (bank.weights && bank.weights[g]) || 1; }
+
+      function pickTopic() {
+        if (topic !== 'all') { return topic; }
+        /* weight: the weights of the topic's ideas that did not come up in the last five questions */
+        var weights = topics.map(function (tp) {
+          var seen = {};
+          lastFive.forEach(function (x) { if (x.topic === tp.id) { seen[x.g] = true; } });
+          var gone = Object.keys(seen).reduce(function (a, g) { return a + ideaWeight(g); }, 0);
+          return Math.max((tp.weight || tp.groups) - gone, 0);
+        });
+        var total = weights.reduce(function (a, w) { return a + w; }, 0);
+        if (!total) {
+          weights = topics.map(function (tp) { return tp.weight || tp.groups; });
+          total = weights.reduce(function (a, w) { return a + w; }, 0);
+        }
+        var r = Math.random() * total;
+        for (var i = 0; i < topics.length; i++) {
+          r -= weights[i];
+          if (r < 0) { return topics[i].id; }
+        }
+        return topics[topics.length - 1].id;
+      }
+
+      function pickFrom(qs) {
+        var fresh = qs.filter(function (q) { return recent.indexOf(q.id) < 0; });
+        if (!fresh.length) { fresh = qs; }
+        function used(key) { return lastFive.map(function (x) { return x[key]; }); }
+        var G = used('g'), S = used('s'), K = used('k');
+        var last = lastFive.length ? lastFive[lastFive.length - 1] : null;
+        var tiers = [
+          function (q) { return G.indexOf(q.g) < 0 && S.indexOf(q.s) < 0 && K.indexOf(q.k) < 0; },
+          function (q) { return G.indexOf(q.g) < 0 && S.indexOf(q.s) < 0; },
+          function (q) { return G.indexOf(q.g) < 0; },
+          function (q) { return !last || (q.g !== last.g && q.s !== last.s); },
+          function (q) { return !last || q.g !== last.g; }
+        ];
+        var pool = fresh;
+        for (var t = 0; t < tiers.length; t++) {
+          var c = fresh.filter(tiers[t]);
+          if (c.length) { pool = c; break; }
+        }
+        /* an idea first, by its weight (most ideas the same), then one of its questions */
+        var byGroup = {};
+        pool.forEach(function (q) { (byGroup[q.g] = byGroup[q.g] || []).push(q); });
+        var groups = Object.keys(byGroup);
+        var total = groups.reduce(function (a, g) { return a + ideaWeight(g); }, 0);
+        var r = Math.random() * total, pick = groups[groups.length - 1];
+        for (var i = 0; i < groups.length; i++) {
+          r -= ideaWeight(groups[i]);
+          if (r < 0) { pick = groups[i]; break; }
+        }
+        var list = byGroup[pick];
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function next(wanted) {
+        stopTick();
+        current = null;
+        clear(area);
+        clear(clockSlot);
+        if (!topics.length) {
+          area.appendChild(h('div', { class: 'cw-muted', dir: 'rtl' }, 'אין עדיין שאלות.'));
+          return;
+        }
+        var id = wanted ? wanted.split('-')[1] : pickTopic();
+        if (!topicLabel[id]) { id = pickTopic(); wanted = null; }
+        load(id).then(function (qs) {
+          var q = null;
+          if (wanted) { q = qs.filter(function (x) { return x.id === wanted; })[0] || null; }
+          if (!q) { q = pickFrom(qs); }
+          recent.push(q.id);
+          if (recent.length > 60) { recent.shift(); }
+          lastFive.push({ topic: q.topic, g: q.g, s: q.s, k: q.k });
+          if (lastFive.length > 5) { lastFive.shift(); }
+          try { global.history.replaceState(null, '', '#' + q.id); } catch (e) { /* embedded view */ }
+          show(q, !!wanted && q.id === wanted);
+        }).catch(function () {
+          area.appendChild(h('div', { class: 'cw-muted', dir: 'rtl' },
+                              'לא ניתן לטעון את השאלות. רעננו את הדף.'));
+        });
+      }
+
+      function show(v, fromLink) {
+        var sheet = h('div', { class: 'cw-qg-sheet' });
+        var copyBtn = h('button', { type: 'button', class: 'cw-qg-link', onclick: function () {
+          var link = global.location.href.split('#')[0] + '#' + v.id;
+          try {
+            global.navigator.clipboard.writeText(link).then(function () {
+              copyBtn.textContent = 'הקישור הועתק';
+            }, function () { copyBtn.textContent = link; });
+          } catch (e) { copyBtn.textContent = link; }
+        } }, 'העתקת קישור לשאלה');
+        sheet.appendChild(h('div', { class: 'cw-qg-meta', dir: 'rtl' },
+          h('span', { class: 'cw-qg-auto' }, QG_LINE), copyBtn));   // no topic name over the question
+        var content = h('div', { class: 'cw-qg-content' });
+        var after = h('div', { class: 'cw-qg-after', dir: 'rtl', hidden: true });
+        sheet.appendChild(content);
+        sheet.appendChild(after);
+        sheet.appendChild(reportBox(v));
+        area.appendChild(sheet);
+
+        /* the clock belongs to the student: it can be paused or switched off;
+           "סיימתי" stops it */
+        var timed = false;
+        var elapsed = 0;
+        var running = false;
+        var done = false;
+        var lastStamp = 0;
+        var clock = h('span', { class: 'cw-qg-clock', dir: 'ltr' });
+        var clockLabel = h('span', { class: 'cw-qg-clocklabel', dir: 'rtl' });
+        var pauseBtn = button('השהיה', function () {
+          if (running) { pause(); } else { resume(); }
+        }, { dir: 'rtl', class: 'cw-btn cw-qg-small', hidden: true });
+        var clockBox = h('div', { class: 'cw-qg-timer', role: 'timer', 'aria-live': 'off', hidden: true },
+          pauseBtn, h('span', { class: 'cw-qg-clockcol' }, clockLabel, clock));
+        clockSlot.appendChild(clockBox);
+        function now() { return Date.now() / 1000; }
+        /* the time spent on the question, for the anonymous statistics: counted from
+           the moment it is shown, without pauses and without time in a hidden tab,
+           also when the timer is off */
+        var visible = false, act = 0, actOn = false, actStamp = 0;
+        function sync() {
+          var n = now();
+          if (actOn) { act += n - actStamp; }
+          actStamp = n;
+          actOn = visible && !done && !global.document.hidden && !(timed && !running);
+        }
+        function paint() {
+          var left = limit - elapsed;
+          clockBox.classList.toggle('cw-qg-paused', timed && !running && !done && elapsed > 0);
+          if (done) {
+            clockLabel.textContent = 'הזמן שלקח';
+            clock.textContent = mmss(elapsed);
+            clockBox.classList.remove('cw-qg-over');
+          } else if (left >= 0) {
+            clockLabel.textContent = running ? 'זמן שנותר' : (elapsed > 0 ? 'מושהה' : 'זמן לשאלה');
+            clock.textContent = mmss(left);
+          } else {
+            clockLabel.textContent = 'זמן נוסף';
+            clock.textContent = '+' + mmss(-left);
+            clockBox.classList.add('cw-qg-over');
+          }
+        }
+        function update() {
+          var n = now();
+          elapsed += n - lastStamp;
+          lastStamp = n;
+          paint();
+        }
+        function resume() {
+          running = true;
+          pauseBtn.hidden = false;
+          pauseBtn.textContent = 'השהיה';
+          lastStamp = now();
+          stopTick();
+          tick = global.setInterval(update, 1000);
+          paint();
+          sync();
+        }
+        function pause() {
+          update();
+          running = false;
+          stopTick();
+          pauseBtn.textContent = 'המשך';
+          paint();
+          sync();
+        }
+        function finish() {
+          if (running) { update(); }
+          running = false;
+          done = true;
+          stopTick();
+          pauseBtn.remove();
+          if (timed) { paint(); }
+          sync();
+        }
+
+        var cover = null;
+        function openCover() {
+          if (cover) { cover.remove(); cover = null; }
+          content.hidden = false;
+          visible = true;
+          sync();
+          typeset(content);
+        }
+        function setTimed(on) {
+          if (done || on === timed) { return; }
+          timed = on;
+          clockBox.hidden = !on;
+          if (on) {
+            if (!cover) { resume(); }
+          } else {
+            if (running) { pause(); }
+            pauseBtn.hidden = true;
+            openCover();
+          }
+          paint();
+          sync();
+        }
+        current = { setTimed: setTimed, sync: sync };
+
+        buildContent(content, v, function finished(parts) {
+          finish();
+          var results = parts.map(function (pt) { return pt.grade(); });
+          after.hidden = false;
+          sendStats(v, results, act, [
+            'timer=' + (timed ? 1 : 0), 'over=' + (timed && elapsed > limit ? 1 : 0),
+            'link=' + (fromLink ? 1 : 0), 'topic=' + topic, 'src=' + sourceName()].join(';'));
+        });
+        buildAfter(after, v);
+
+        if (useTimer) {
+          timed = true;
+          clockBox.hidden = false;
+          content.hidden = true;
+          cover = h('div', { class: 'cw-qg-cover', dir: 'rtl' },
+            h('p', {}, 'השאלה תוצג לאחר לחיצה על "התחלה", ובאותו רגע יתחיל הטיימר.'),
+            button('התחלה', function () { openCover(); resume(); },
+                   { dir: 'rtl', class: 'cw-btn cw-btn-main' }));
+          sheet.insertBefore(cover, content);
+          paint();
+        } else {
+          visible = true;
+          sync();
+          typeset(content);
+        }
+      }
+
+      /* the engine and the build: after a rebuild an id can name another question */
+      function bankVersion() { return 'e' + bank.engine + (bank.build ? '.' + bank.build : ''); }
+
+      /* where the page runs: the course site, the review copy, a local test */
+      function sourceName() {
+        var loc = global.location;
+        if (loc.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(loc.hostname)) { return 'local'; }
+        if (/\/preview-[0-9a-f]+\//.test(loc.pathname)) { return 'preview'; }
+        return loc.hostname === 'tauinnov.github.io' ? 'site' : 'other';
+      }
+
+      /* anonymous statistics, sent once when "סיימתי" is pressed: the question id, the
+         active time, a result per part, the options marked and the answers typed. Not
+         sent: a question with no part answered, one finished within min_seconds, or
+         one already counted during this visit. Nothing that names the student. */
+      function sendStats(v, results, seconds, flags) {
+        var st = bank.stats;
+        if (!st || !st.action || statsSent[v.id]) { return; }
+        if (seconds < (st.min_seconds || 30)) { return; }
+        if (results.every(function (r) { return r.r === 'e'; })) { return; }
+        statsSent[v.id] = true;
+        var data = new URLSearchParams();
+        data.append(st.question, v.id);
+        data.append(st.version, bankVersion());
+        data.append(st.seconds, String(Math.round(seconds)));
+        data.append(st.results, results.map(function (r) { return r.r; }).join('|'));
+        data.append(st.options, results.map(function (r) { return r.o || ''; }).join('|'));
+        data.append(st.answers, JSON.stringify(results.map(function (r) {
+          return r.a ? r.a.slice(0, 1500) : null;
+        })).slice(0, 6000));
+        data.append(st.flags, flags);
+        try {
+          fetch(st.action, { method: 'POST', mode: 'no-cors', body: data, keepalive: true })
+            .catch(function () { /* the statistics never get in the student's way */ });
+        } catch (e) { /* idem */ }
+      }
+
+      function codeBlock(lines, numbered, cls) {
+        var pre = h('pre', { class: 'cw-listing' + (cls ? ' ' + cls : ''), dir: 'ltr' });
+        lines.forEach(function (line, i) {
+          pre.appendChild(h('span', { class: 'cw-line' },
+            numbered ? h('span', { class: 'cw-qg-ln', 'aria-hidden': 'true' }, String(i + 1)) : null,
+            line === '' ? ' ' : line));
+        });
+        return pre;
+      }
+
+      function grow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+      function box(placeholder, cls) {
+        var t = h('textarea', { class: 'cw-qg-input' + (cls ? ' ' + cls : ''), rows: '1', dir: 'ltr',
+                                spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off',
+                                autocorrect: 'off', placeholder: placeholder || '' });
+        t.addEventListener('input', function () { grow(t); });
+        return t;
+      }
+      function field(label, input, cls) {
+        return h('label', { class: 'cw-qg-field' + (cls ? ' ' + cls : '') },
+                 h('span', { class: 'cw-qg-flabel', dir: 'rtl' }, label), input);
+      }
+      function lock(t) { t.readOnly = true; t.classList.add('cw-qg-locked'); }
+
+      function buildContent(el, v, onFinish) {
+        var intro = h('div', { class: 'cw-qg-intro', dir: 'rtl' });
+        var svg = v.figure && bank.figures && bank.figures[v.figure];
+        if (svg) {
+          var fig = h('div', { class: 'cw-qg-figure', 'aria-hidden': 'true' });
+          fig.innerHTML = svg;      /* drawn by the bank builder, not typed by users */
+          intro.appendChild(fig);
+        }
+        intro.appendChild(h('p', {}, richMath(v.intro)));
+        el.appendChild(intro);
+        Object.keys(v.files || {}).forEach(function (name) {
+          var f = h('div', { class: 'cw-qg-file' });
+          f.appendChild(h('div', { class: 'cw-qg-filename', dir: 'rtl' }, 'תוכן הקובץ ',
+                          h('code', { class: 'cw-ic', dir: 'ltr' }, name), ':'));
+          f.appendChild(codeBlock(v.files[name].replace(/\n$/, '').split('\n'), false, 'cw-qg-filebody'));
+          el.appendChild(f);
+        });
+        el.appendChild(codeBlock(v.code, true, 'cw-qg-code'));
+        var parts = v.parts.map(function (p, i) {
+          var pt = buildPart(p, i, v.parts.length);
+          el.appendChild(pt.el);
+          return pt;
+        });
+        var finishBar = h('div', { class: 'cw-qg-finish', dir: 'rtl' },
+          button('סיימתי', function () {
+            finishBar.remove();
+            onFinish(parts);
+          }, { dir: 'rtl', class: 'cw-btn cw-btn-main' }));
+        el.appendChild(finishBar);
+      }
+
+      function buildPart(p, i, n) {
+        var check = p.check || {};
+        var mark = h('span', { class: 'cw-qg-mark' });
+        var margin = h('div', { class: 'cw-qg-margin', 'aria-hidden': n > 1 ? null : 'true' },
+          n > 1 ? h('span', { class: 'cw-qg-plabel' }, LETTERS[i]) : null, mark);
+        var main = h('div', { class: 'cw-qg-pmain' });
+        var el = h('div', { class: 'cw-qg-part', dir: 'rtl' }, margin, main);
+        main.appendChild(h('div', { class: 'cw-qg-prompt' }, richMath(p.prompt)));
+        if (p.show && p.show.length) {
+          main.appendChild(codeBlock(p.show, false,
+            /Error\b/.test(p.show[0]) ? 'cw-qg-shown cw-qg-err' : 'cw-qg-shown'));
+        }
+        if (p.graph) {
+          main.appendChild(h('div', { class: 'cw-qg-figure-shown' }, graphNode(p.graph)));
+        }
+        if (p.tests && p.tests.length) {
+          /* tests of a function: the call, the right value and the returned one */
+          var tt2 = h('table', { class: 'cw-qg-tests' },
+            h('tr', {}, h('th', {}, 'הקריאה'), h('th', {}, 'הערך הנכון'), h('th', {}, 'הערך שהוחזר')));
+          p.tests.forEach(function (rw) {
+            tt2.appendChild(h('tr', { class: rw[1] === rw[2] ? '' : 'cw-qg-failed' },
+              rw.map(function (c) { return h('td', { dir: 'ltr' }, h('code', { class: 'cw-ic' }, c)); })));
+          });
+          main.appendChild(h('div', { class: 'cw-qg-tracebox' }, tt2));
+        }
+        var verdict = h('div', { class: 'cw-qg-verdict', 'aria-live': 'polite', hidden: true });
+
+        function setMark(kind) {
+          el.classList.remove('cw-qg-is-right', 'cw-qg-is-wrong', 'cw-qg-is-empty', 'cw-qg-is-compare');
+          el.classList.add('cw-qg-is-' + kind);
+          mark.textContent = MARKS[kind];
+          mark.setAttribute('title', MARK_NAMES[kind]);
+        }
+        function say(kind, text, lines) {
+          setMark(kind);
+          clear(verdict);
+          verdict.hidden = false;
+          verdict.appendChild(h('div', { class: 'cw-qg-verdict-text' },
+            h('b', {}, MARK_NAMES[kind] + '. '), text ? rich(text) : null));
+          if (lines && lines.length) { verdict.appendChild(codeBlock(lines, false, 'cw-qg-anscode')); }
+          return kind;
+        }
+        function compare(text) { return say('compare', text); }
+
+        /* for the statistics: the options marked (o) and the answer typed (a) */
+        var marked = function () { return ''; };
+        var typed = function () { return ''; };
+        var cellsRight = null;            /* trace tables: right cells out of all */
+
+        var grade;
+        if (p.options) {
+          var chosen = -1;
+          var picked = {};                 /* the options marked, when several may be right */
+          var locked = false;
+          var group = h('div', { class: 'cw-qg-options' + (p.multi ? ' cw-qg-multi' : ''),
+                                 role: p.multi ? 'group' : 'radiogroup', 'aria-label': 'האפשרויות' });
+          var optBtns = p.options.map(function (o, k) {
+            var b = h('button', { type: 'button', class: 'cw-qg-option', role: p.multi ? 'checkbox' : 'radio',
+              'aria-checked': 'false', dir: 'rtl',
+              onclick: function () {
+                if (locked) { return; }
+                if (p.multi) {
+                  picked[k] = !picked[k];
+                  b.setAttribute('aria-checked', String(!!picked[k]));
+                  return;
+                }
+                chosen = k;
+                optBtns.forEach(function (x, j) { x.setAttribute('aria-checked', String(j === k)); });
+              } },
+              h('span', { class: 'cw-qg-letter' }, LETTERS[k]),
+              p.optkind === 'graph' ? graphNode(JSON.parse(o))
+                : o.indexOf('\n') >= 0 ? h('pre', { class: 'cw-qg-optpre', dir: 'ltr' }, o)
+                : /[\u0590-\u05FF]/.test(o) ? h('span', {}, rich(o))
+                : h('code', { class: 'cw-ic', dir: 'ltr' }, o));
+            group.appendChild(b);
+            return b;
+          });
+          if (p.optkind === 'graph') {
+            group.classList.add('cw-qg-graphs');
+            if (p.options.some(function (o) { return JSON.parse(o).axes.length > 1; })) { group.classList.add('cw-qg-graphs2'); }
+          }
+          else if (p.options.some(function (o) { return o.indexOf('\n') >= 0; })) { group.classList.add('cw-qg-wide'); }
+          else if (p.options.some(function (o) { return o.length > 34; })) { group.classList.add('cw-qg-long', 'cw-qg-one'); }
+          /* code with spaces wraps in four narrow columns: two columns from 13 characters */
+          else if (p.options.some(function (o) { return o.length > 16 || (o.length > 12 && / /.test(o)) || /^ | {2}/.test(o); })) { group.classList.add('cw-qg-long'); }
+          main.appendChild(group);
+          marked = function () {
+            if (!p.multi) { return chosen < 0 ? '' : String(chosen); }
+            return optBtns.map(function (x, j) { return picked[j] ? j : -1; })
+                          .filter(function (j) { return j >= 0; }).join(',');
+          };
+          grade = p.multi ? function () {
+            locked = true;
+            group.classList.add('cw-qg-locked');
+            var right = p.correct.map(function (j) { return LETTERS[j]; });
+            var rightText = right.length > 1
+              ? 'התשובות הנכונות הן ' + right.slice(0, -1).join(', ') + ' ו-' + right[right.length - 1] + '.'
+              : 'התשובה הנכונה היא ' + right[0] + '.';
+            var any = false, exact = true;
+            optBtns.forEach(function (x, j) {
+              var should = p.correct.indexOf(j) >= 0;
+              if (picked[j]) { any = true; }
+              if (should) { x.classList.add('cw-qg-right'); }
+              else if (picked[j]) { x.classList.add('cw-qg-wrong'); }
+              if (!!picked[j] !== should) { exact = false; }
+            });
+            if (!any) { return say('empty', 'לא סומנה אפשרות. ' + rightText); }
+            return exact ? say('right') : say('wrong', rightText);
+          } : function () {
+            locked = true;
+            group.classList.add('cw-qg-locked');
+            optBtns.forEach(function (x, j) {
+              if (j === p.correct) { x.classList.add('cw-qg-right'); }
+              else if (j === chosen) { x.classList.add('cw-qg-wrong'); }
+            });
+            var right = 'התשובה הנכונה היא ' + LETTERS[p.correct] + '.';
+            if (chosen < 0) { return say('empty', 'לא סומנה אפשרות. ' + right); }
+            return chosen === p.correct ? say('right') : say('wrong', right);
+          };
+        } else if (check.type === 'output') {
+          var out = box('הפלט, כפי שיודפס');
+          main.appendChild(field('הפלט שלכם', out));
+          typed = function () { return out.value; };
+          grade = function () {
+            lock(out);
+            var mine = outKey(linesOf(out.value));
+            if (!mine) { return say('empty', 'הפלט הנכון:', check.lines); }
+            return mine === outKey(check.lines) ? say('right')
+                                                : say('wrong', 'הפלט הנכון:', check.lines);
+          };
+        } else if (check.type === 'fix') {
+          var ln = h('input', { class: 'cw-qg-input cw-qg-lineno', type: 'text', inputmode: 'numeric',
+                                dir: 'ltr', autocomplete: 'off', maxlength: '3' });
+          var fx = box('השורה אחרי התיקון');
+          main.appendChild(h('div', { class: 'cw-qg-fields' },
+            field('שורה', ln, 'cw-qg-field-short'), field('השורה המתוקנת', fx)));
+          typed = function () {
+            return (ln.value.trim() || fx.value.trim()) ? ln.value.trim() + ': ' + fx.value : '';
+          };
+          grade = function () {
+            lock(ln);
+            lock(fx);
+            var where = 'הבאג נמצא בשורה ' + check.line + ', והתיקון מופיע בפתרון.';
+            if (!ln.value.trim() && !fx.value.trim()) { return say('empty', where); }
+            if (parseInt(ln.value, 10) !== check.line) { return say('wrong', where); }
+            if (codeKey(linesOf(fx.value)) === codeKey(check.code)) {
+              return say('right', 'השורה והתיקון זהים לפתרון.');
+            }
+            return compare('מספר השורה נכון. השוו את התיקון שלכם לתיקון שבפתרון.');
+          };
+        } else if (check.type === 'blanks') {
+          var boxes = (p.steps || []).map(function (st) {
+            var t = box('');
+            main.appendChild(field([h('b', { dir: 'ltr' }, '(' + st.label + ')'), ' ', richMath(st.hint)], t,
+                                   'cw-qg-field-blank'));
+            return t;
+          });
+          typed = function () {
+            var vals = boxes.map(function (t) { return t.value; });
+            return vals.some(function (x) { return x.trim(); })
+              ? vals.map(function (x, k) { return '(' + p.steps[k].label + ') ' + x; }).join('\n') : '';
+          };
+          grade = function () {
+            boxes.forEach(lock);
+            var vals = boxes.map(function (t) { return t.value; });
+            if (vals.every(function (x) { return !x.trim(); })) { return say('empty', 'השורות החסרות מופיעות בפתרון.'); }
+            var same = vals.every(function (x, k) { return codeKey(linesOf(x)) === codeKey([check.code[k]]); });
+            return same ? say('right', 'זהה לפתרון.')
+                        : compare('השוו את תשובתכם לפתרון. ייתכן שגם כתיבה אחרת נכונה.');
+          };
+        } else if (check.type === 'trace') {
+          /* a trace table: the first pass and the loop variable are given, the rest is filled in */
+          /* also a table of variants or of steps: Hebrew headings, text columns, no given row */
+          var cells = [];
+          var textCols = check.text || [];
+          var tt = h('table', { class: 'cw-qg-trace cw-qg-traceinput' + (check.rtl ? ' cw-qg-gridrtl' : ''),
+                                dir: check.rtl ? 'rtl' : 'ltr' });
+          tt.appendChild(h('tr', {}, h('th', {}, ''), check.vars.map(function (vn, c) {
+            return h('th', {}, check.heads ? check.heads[c] : h('code', {}, vn));
+          })));
+          check.rows.forEach(function (row, r) {
+            tt.appendChild(h('tr', {}, h('td', { class: 'cw-qg-pass' }, String(r + 1)),
+              row.map(function (val, c) {
+                if ((r === 0 && check.first !== false) || check.given.indexOf(c) >= 0) {
+                  return textCols.indexOf(c) >= 0 ? h('td', { class: 'cw-qg-steptext' }, rich(val))
+                                                  : h('td', {}, h('code', { dir: 'ltr' }, val));
+                }
+                var inp = h('input', { class: 'cw-qg-input cw-qg-cell', type: 'text', dir: 'ltr',
+                                       autocomplete: 'off', spellcheck: 'false', 'aria-label':
+                                       check.vars[c] + ', סיבוב ' + (r + 1) });
+                cells.push({ input: inp, want: val });
+                return h('td', {}, inp);
+              })));
+          });
+          main.appendChild(h('div', { class: 'cw-qg-tracebox' }, tt));
+          typed = function () {
+            return cells.some(function (c) { return c.input.value.trim(); })
+              ? cells.map(function (c) { return c.input.value.trim(); }).join(' | ') : '';
+          };
+          grade = function () {
+            var empty = 0, bad = 0;
+            cells.forEach(function (c) {
+              lock(c.input);
+              var mine = squeeze(c.input.value);
+              if (!mine) { empty += 1; bad += 1; c.input.classList.add('cw-qg-cell-wrong'); return; }
+              var same = mine === squeeze(c.want) ||
+                (/^-?[\d.]+$/.test(mine) && /^-?[\d.]+$/.test(c.want) && parseFloat(mine) === parseFloat(c.want));
+              c.input.classList.add(same ? 'cw-qg-cell-right' : 'cw-qg-cell-wrong');
+              if (!same) { bad += 1; }
+            });
+            if (empty === cells.length) { return say('empty', 'הטבלה המלאה מופיעה בפתרון.'); }
+            cellsRight = (cells.length - bad) + '/' + cells.length;
+            return bad ? say('wrong', 'הערכים המסומנים שגויים או חסרים. הטבלה המלאה מופיעה בפתרון.')
+                       : say('right', 'כל הערכים נכונים.');
+          };
+        } else if (check.type === 'write') {
+          /* code to write: a larger box; Tab indents by four spaces, Esc leaves the box */
+          var wr = box('הקוד שלכם', 'cw-qg-write');
+          wr.rows = Math.max(3, (check.code || []).length + 1);
+          wr.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') { wr.blur(); return; }
+            if (e.key !== 'Tab' || e.shiftKey || wr.readOnly) { return; }
+            e.preventDefault();
+            var a = wr.selectionStart, z = wr.selectionEnd;
+            wr.value = wr.value.slice(0, a) + '    ' + wr.value.slice(z);
+            wr.selectionStart = wr.selectionEnd = a + 4;
+          });
+          main.appendChild(field('הקוד שלכם', wr));
+          typed = function () { return wr.value; };
+          grade = function () {
+            lock(wr);
+            if (!wr.value.trim()) { return say('empty', 'הפתרון מופיע בהמשך.'); }
+            return codeKey(linesOf(wr.value)) === codeKey(check.code)
+              ? say('right', 'זהה לפתרון.')
+              : compare('השוו את הקוד שלכם לפתרון. ייתכן שגם כתיבה אחרת נכונה.');
+          };
+        } else {
+          grade = function () { return say('empty'); };
+        }
+        main.appendChild(verdict);
+
+        /* the solution and the explanation */
+        var ans = h('div', { class: 'cw-qg-answer', hidden: true });
+        if (p.options) {
+          (p.notes || []).forEach(function (nt, k) {
+            if (nt && (p.multi || k !== p.correct)) {
+              ans.appendChild(h('div', { class: 'cw-note' }, h('b', {}, LETTERS[k] + '. '), richMath(nt)));
+            }
+          });
+        }
+        if (check.type !== 'output') {
+          (p.answer || []).forEach(function (a) {
+            if (a.code) { ans.appendChild(codeBlock(a.code, false, 'cw-qg-anscode')); }
+            if (a.text) { ans.appendChild(h('div', {}, richMath(a.text))); }
+          });
+        }
+        if (p.explain) {
+          ans.appendChild(h('div', { class: 'cw-qg-explain' }, richMath(p.explain)));
+        }
+        if (p.trace && p.trace.rows && p.trace.rows.length) {
+          /* the values of the tracked variables at the end of each pass, from the run */
+          var tTxt = p.trace.text || [];
+          var tb = h('table', { class: 'cw-qg-trace', dir: p.trace.heads ? 'rtl' : 'ltr' });
+          tb.appendChild(h('tr', {}, h('th', {}, ''), p.trace.vars.map(function (vn, c) {
+            return h('th', {}, p.trace.heads ? p.trace.heads[c] : h('code', {}, vn));
+          })));
+          p.trace.rows.forEach(function (row, r) {
+            tb.appendChild(h('tr', {}, h('td', { class: 'cw-qg-pass' }, String(r + 1)),
+                             row.map(function (val, c) {
+                               return tTxt.indexOf(c) >= 0 ? h('td', { class: 'cw-qg-steptext' }, rich(val))
+                                                           : h('td', {}, h('code', { dir: 'ltr' }, val));
+                             })));
+          });
+          ans.appendChild(h('div', { class: 'cw-qg-tracebox' },
+            h('div', { class: 'cw-qg-tracetitle' },
+              p.trace.heads ? 'הטבלה המלאה' : (p.trace.title ? p.trace.title + ': ' : '') + 'הערכים בסוף כל סיבוב'),
+            tb));
+        }
+        var toggle = h('button', { type: 'button', class: 'cw-qg-link cw-qg-solution', 'aria-expanded': 'false',
+          onclick: function () { openAns(ans.hidden); } }, '');
+        function openAns(open) {
+          ans.hidden = !open;
+          toggle.textContent = open ? 'הסתרת הפתרון וההסבר ▴' : 'הפתרון וההסבר ▾';
+          toggle.setAttribute('aria-expanded', String(open));
+        }
+        var row = h('div', { class: 'cw-qg-solrow', hidden: true }, toggle);
+        main.appendChild(row);
+        main.appendChild(ans);
+
+        return {
+          el: el,
+          grade: function () {
+            var k = grade();
+            row.hidden = false;
+            openAns(k !== 'right');
+            var code = { right: 'r', wrong: 'w', empty: 'e', compare: 'c' }[k] || 'e';
+            return { r: cellsRight && k !== 'empty' ? cellsRight : code, o: marked(), a: typed() };
+          }
+        };
+      }
+
+      function buildAfter(el, v) {
+        var ul = h('ul', {});
+        v.sources.forEach(function (sr) {
+          var href = /^https?:/.test(sr.url) ? sr.url : SITE_ROOT + sr.url;
+          ul.appendChild(h('li', {}, h('a', { href: href, target: '_blank', rel: 'noopener' }, sr.label)));
+        });
+        el.appendChild(h('div', { class: 'cw-qg-sources' },
+          h('div', { class: 'cw-qg-subtitle' }, 'לחזרה על החומר'), ul));
+        el.appendChild(h('div', { class: 'cw-qg-nextrow' },
+          button('שאלה חדשה', function () {
+            next();
+            root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, { dir: 'rtl', class: 'cw-btn cw-btn-main' })));
+      }
+
+      function reportBox(v) {
+        var rep = bank.report;
+        var wrap = h('div', { class: 'cw-qg-report', dir: 'rtl' });
+        if (!rep || !rep.action) { return wrap; }
+        var REASONS = [['wrong-answer', 'התשובה שגויה'], ['unclear', 'הניסוח לא ברור'],
+                       ['not-taught', 'חומר שלא נלמד בקורס'], ['display', 'תקלה בתצוגה'],
+                       ['other', 'אחר']];
+        var form = h('div', { class: 'cw-qg-form', hidden: true });
+        var name = 'cw-qg-r-' + v.id;
+        REASONS.forEach(function (r, k) {
+          form.appendChild(h('label', { class: 'cw-qg-reason' },
+            h('input', { type: 'radio', name: name, value: r[0], checked: k === 0 }), ' ', r[1]));
+        });
+        var note = h('textarea', { class: 'cw-qg-text', rows: '3', maxlength: '1000',
+                                   placeholder: 'פירוט (רשות)', dir: 'auto' });
+        form.appendChild(note);
+        var msg = h('div', { class: 'cw-qg-msg', 'aria-live': 'polite' });
+        var send = button('שליחה', function () {
+          var picked = form.querySelector('input[name="' + name + '"]:checked');
+          var data = new URLSearchParams();
+          data.append(rep.question, v.id);
+          data.append(rep.variant, bankVersion());   /* the id names the rest, privately */
+          data.append(rep.reason, picked ? picked.value : 'other');
+          data.append(rep.text, note.value.slice(0, 1000));
+          send.disabled = true;
+          fetch(rep.action, { method: 'POST', mode: 'no-cors', body: data }).then(function () {
+            clear(form);
+            form.appendChild(h('div', { class: 'cw-qg-msg' }, 'הדיווח נשלח. תודה.'));
+          }).catch(function () {
+            send.disabled = false;
+            msg.textContent = 'השליחה נכשלה. נסו שוב מאוחר יותר.';
+          });
+        }, { dir: 'rtl', class: 'cw-btn cw-btn-main' });
+        form.appendChild(h('div', { class: 'cw-qg-row' }, send,
+          button('ביטול', function () { form.hidden = true; }, { dir: 'rtl' })));
+        form.appendChild(msg);
+        var open = h('button', { type: 'button', class: 'cw-qg-link',
+                                 onclick: function () { form.hidden = !form.hidden; } },
+                     'דיווח על תקלה בשאלה');
+        wrap.appendChild(open);
+        wrap.appendChild(form);
+        return wrap;
+      }
+
+      function fromHash() {
+        var m = /^#(q-[a-z]+-[0-9a-f]{8})$/.exec(global.location.hash || '');
+        return m ? m[1] : null;
+      }
+      /* a pasted link to a question opens it, also when this page is already open */
+      global.addEventListener('hashchange', function () {
+        var id = fromHash();
+        if (id) { next(id); }
+      });
+      next(fromHash());
+    }
+  });
+
+
   /* 12.2 -- a scan of chi2: the loop that keeps the best candidate so far.
      data.candidates (labels), data.chi2 (one value per candidate), and
      data.steps[i]: lines, done (how many chi2 values are known), cur (the
