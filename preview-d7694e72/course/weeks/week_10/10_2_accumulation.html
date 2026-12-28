@@ -1,0 +1,2445 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>10.2. צבירה בזמן: cumsum ו-trapezoid &#8212; Computers For physics</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/rtl.css?v=b04159b3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/cfs-widgets.css?v=d7c27409" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'לחצו להצגה';</script>
+    <script>let toggleHintHide = 'לחצו להסתרה';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'course/weeks/week_10/10_2_accumulation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/cfs-widgets.js?v=d6c1d0d6"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="10.3. סדרה מחושבת: משוואת התנועה כלולאת עדכון" href="10_3_update_loop.html" />
+    <link rel="prev" title="10.1. סדרה מדודה: קצב שינוי ואירועים" href="10_1_measured_series.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/tau.png" class="logo__image only-light" alt="Computers For physics - Home"/>
+    <img src="../../../_static/tau.png" class="logo__image only-dark pst-js-only" alt="Computers For physics - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../intro.html">
+                    ברוכים הבאים לקורס מחשבים לפיסיקאים
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">מידע כללי</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../0_intro.html">מנהלות</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../python_install.html">הרצת פייתון</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">שבועות הלמידה</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_1.html">1. שבוע 1 — טיפוסים</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/0_0_objectives.html">1.1. מבוא</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/0_1_hardware-to-software.html">1.2. חומרה, תוכנה והשיטה הבינארית</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/0_2_python.html">1.3. שפת התכנות פייתון</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/0_3_variables-and-assignments.html">1.4. משתנים והשמות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/1_0_intro_types.html">1.5. מבוא לטיפוסים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/1_1_numerical_types.html">1.6. טיפוסים נומריים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/1_2_booleans.html">1.7. משתנים בוליאניים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/1_3_strings.html">1.8. מחרוזות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/1_4_conversion.html">1.9. המרות בין טיפוסים</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_2.html">2. שבוע 2 — תנאים ופונקציות</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/2_0_intro-conditions.html">2.1. מבוא לתנאים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/2_1_if-else-statements.html">2.2. פקודות if ו־else</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/2_2_nested-ifs.html">2.3. תנאים מקוננים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/2_3_elif.html">2.4. elif ותנאים מרובים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/2_4_logical-operators-in-ifs.html">2.5. אופרטורים לוגיים בתנאים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_0_intro-functions.html">2.6. מבוא לפונקציות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_1_builtin-functions.html">2.7. פונקציות מובנות בפייתון</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_2_building-functions.html">2.8. בניית פונקציות משלכם</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_3_formal-and-actual-variables.html">2.9. פרמטרים וארגומנטים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_4_advanced-examples.html">2.10. דוגמאות מתקדמות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/3_5_caller-callee.html">2.11. קריאה הדדית בין פונקציות</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_3.html">3. שבוע 3 — רשימות</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_0_intro-list.html">3.1. מבוא לרשימות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_1_list-operators-indices.html">3.2. אופרטורים ואינדקסים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_2_built-in-functions-in-list.html">3.3. פונקציות מובנות לרשימות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_3_list-methods.html">3.4. מתודות של רשימות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_4_nested_lists.html">3.5. רשימות מקוננות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/4_5_list-examples.html">3.6. תרגול מסכם: רשימות</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_4.html">4. שבוע 4 — לולאות וזרימת בקרה</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/5_0_intro-loops.html">4.1. מבוא ללולאות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/6_0_for_loops.html">4.2. לולאות for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/6_1_ranges-and-for.html">4.3. range ולולאות for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/6_2_for-examples.html">4.4. תרגול מסכם: לולאות for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/6_3_for-summary.html">4.5. סיכום לולאות for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/7_0_while_loops.html">4.6. לולאות while</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/7_1_while-examples.html">4.7. תרגול מסכם: לולאות while</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/8_0_while_vs_for.html">4.8. while לעומת for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/8_1_break_and_continue.html">4.9. break ו־continue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/8_2_nested_loops.html">4.10. לולאות מקוננות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/8_3_list-comprehensions.html">4.11. List Comprehensions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_5.html">5. שבוע 5 — זיכרון ופונקציות מתקדמות</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/10_0_mutable-vs-immutable.html">5.1. Mutable vs Immutable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/10_1_memory-in-functions.html">5.2. זיכרון והתנהגות בפונקציות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/11_0_advanced_function_usage.html">5.3. שימושים מתקדמים בפונקציות</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_6.html">6. שבוע 6 — מבני נתונים וקריאה וכתיבה של מידע</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/12_0_data_structures.html">6.1. מבני נתונים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/12_1_tuples.html">6.2. טאפלים (tuple)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/12_2_dicts.html">6.3. מילונים (dict)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/13_0_string-formats.html">6.4. עיצוב מחרוזות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../vendor/virtual-pyprog/13_1_files.html">6.5. קריאה וכתיבה לקבצים</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_7.html">7. שבוע 7 — NumPy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_1_vectorization.html">7.1. מרשימה למערך: וקטוריזציה</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_2_creating_arrays.html">7.2. יצירת מערכים: array, zeros, ones, arange, linspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_3_array_properties.html">7.3. תכונות מערך: shape, ndim, size, dtype וטיפוסים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_4_indexing_slicing.html">7.4. אינדוקס ופריסה בציר אחד</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_5_views_vs_copies.html">7.5. views מול copies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_7_arithmetic_ufuncs.html">7.6. פעולות חשבון על מערכים: איבר-איבר, פונקציות מתמטיות וסקלר מול מערך</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_8_boolean_masks.html">7.7. השוואות ומסכות בוליאניות, where, any, all</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_9_scipy_constants.html">7.8. קבועים פיזיקליים ויחידות (scipy.constants)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_10_common_bugs.html">7.9. מנוסחה לקוד: תהליך התרגום ושגיאות נפוצות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_7/7_11_exam_practice.html">7.10. תרגול מסכם</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_8.html">8. שבוע 8 — Matplotlib</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_1_figure_axes.html">8.1. figure ו-axes — המודל המנטלי</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_2_plot_scatter.html">8.2. plot ו-scatter: קווים, נקודות וסגנון</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_3_axes_labels_units.html">8.3. צירים, תוויות ויחידות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_4_legend_ticks_text.html">8.4. תיוג הגרף: legend, גבולות וסימוני ציר, טקסט וחצים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_5_multiple_curves.html">8.5. עקומות מרובות באותו גרף</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_6_subplots.html">8.6. subplots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_8_histogram.html">8.7. היסטוגרמה: bins, density</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_9_errorbar.html">8.8. errorbar — נקודות עם שגיאות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_10_savefig.html">8.9. שמירה לדוח: savefig, dpi, פורמט</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_8/8_11_practice.html">8.10. תרגול מסכם</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_9.html">9. שבוע 9 — צירים: מערכים רב-ממדיים</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_1_multidim_arrays.html">9.1. מבנה נתונים רב-ממדי: דו-ממד ותלת-ממד</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_2_axis_indexing.html">9.2. פריסה לפי צירים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_3_reshape_transpose.html">9.3. reshape ו-transpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_4_concatenate.html">9.4. concatenate — לאחד ריצות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_5_broadcasting_none.html">9.5. התאמת צירים: broadcasting והוספת ציר עם None</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_6_axis_reductions.html">9.6. צמצום לפי ציר</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_7_repeated_measurements.html">9.7. מדידות חוזרות</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_9/9_8_practice.html">9.8. תרגול מסכם</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../week_10.html">10. שבוע 10 — סדרות עיתיות: מדידה, קצב שינוי ותחזית</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="10_1_measured_series.html">10.1. סדרה מדודה: קצב שינוי ואירועים</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">10.2. צבירה בזמן: cumsum ו-trapezoid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10_3_update_loop.html">10.3. סדרה מחושבת: משוואת התנועה כלולאת עדכון</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10_4_practice.html">10.4. תרגול מסכם</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_11.html">11. שבוע 11 — pandas</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_1_why_pandas.html">11.1. הצורך ב-pandas: טבלה מול מערך</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_2_dataframe_series.html">11.2. DataFrame ו-Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_3_read_csv.html">11.3. read_csv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_4_selection_filtering.html">11.4. בחירה, סינון, מיון וערכים חסרים</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_5_groupby.html">11.5. groupby: צמצום לפי קבוצה</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_6_describe.html">11.6. describe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_7_to_numpy.html">11.7. מעבר ל-NumPy: to_numpy()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_8_reading_agent_code.html">11.8. קריאת קוד pandas שכתב סוכן AI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_11/11_9_practice.html">11.9. תרגול</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_12.html">12. שבוע 12 — התאמה של מודל למדידות</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_12/12_1_line_fit.html">12.1. התאמה של קו ישר</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_12/12_2_fit_quality.html">12.2. מדדים לטיב ההתאמה: שארים ו-χ²</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_12/12_3_nonlinear_models.html">12.3. מודל שאינו קו ישר: לינאריזציה ובדיקת התחזית</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_12/12_4_practice.html">12.4. תרגול מסכם</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../week_13.html">13. שבוע 13 — בקרת גרסאות עם Git</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../week_13/13_1_init_add_commit.html">13.1. שמירת היסטוריה: git init, add, commit, status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_13/13_2_log_diff_status.html">13.2. קריאת ההיסטוריה: git log, diff, show</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_13/13_3_github_remote.html">13.3. עותק מרוחק: remote, push, clone, pull ו-.gitignore</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_13/13_4_branch_merge.html">13.4. ענף, מיזוג וקונפליקט</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../week_13/13_5_practice.html">13.5. תרגול מסכם</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">תרגול חוזר</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../random_questions.html">שאלות אקראיות</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/TauInnov/CFS/main?urlpath=lab/tree/course/weeks/week_10/10_2_accumulation.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Binder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Binder logo" src="../../../_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/TauInnov/CFS/blob/main/course/weeks/week_10/10_2_accumulation.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../../../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="initThebeSBT()"
+  class="btn btn-sm btn-launch-thebe dropdown-item"
+  title="Launch Thebe"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-play"></i>
+  </span>
+<span class="btn__text-container">Live Code</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/TauInnov/CFS" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/TauInnov/CFS/issues/new?title=Issue%20on%20page%20%2Fcourse/weeks/week_10/10_2_accumulation.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/course/weeks/week_10/10_2_accumulation.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>צבירה בזמן: cumsum ו-trapezoid</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">10.2.1. דוגמה: מהמהירות חזרה לגובה</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trapezoid">10.2.2. ערכים שנמדדו ברגעים: ‎<code class="docutils literal notranslate"><span class="pre">trapezoid</span></code>‎</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">10.2.3. דוגמה: דחף בהתנגשות</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">10.2.4. באג נפוץ: צעד אחד יותר מדי</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">10.2.5. נסו בעצמכם</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">10.2.6. בדקו את עצמכם</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">10.2.7. תרגול עצמי</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="cumsum-trapezoid">
+<h1><span class="section-number">10.2. </span>צבירה בזמן: cumsum ו-trapezoid<a class="headerlink" href="#cumsum-trapezoid" title="Link to this heading">#</a></h1>
+<p>צבירה היא סכום של ערך כפול ‎<code class="docutils literal notranslate"><span class="pre">dt</span></code>‎ לאורך הזמן: מהירות מצטברת למרחק, כוח לשינוי בתנע, הספק לאנרגיה. לצבירה יש שתי צורות:</p>
+<ul class="simple">
+<li><p><strong>הסך הכולל</strong>, מספר אחד: ‎<code class="docutils literal notranslate"><span class="pre">(v</span> <span class="pre">*</span> <span class="pre">dt).sum()</span></code>‎.</p></li>
+<li><p><strong>הצבירה עד כל רגע</strong>, סדרה: ‎<code class="docutils literal notranslate"><span class="pre">np.cumsum(v</span> <span class="pre">*</span> <span class="pre">dt)</span></code>‎. כל איבר הוא סכום האיברים עד אליו, כמו מצבר ששומר את ערכו אחרי כל סיבוב.</p></li>
+</ul>
+<p>בשתי הצורות ‎<code class="docutils literal notranslate"><span class="pre">v</span></code>‎ הוא ערך אחד לכל מרווח, כמו מהירות שחושבה מ-‎<code class="docutils literal notranslate"><span class="pre">np.diff</span></code>‎ ב-10.1. לערכים שנמדדו ברגעים עצמם צריך צעד נוסף, ‎<code class="docutils literal notranslate"><span class="pre">trapezoid</span></code>‎, שמופיע בהמשך הדף.</p>
+<p>‎<code class="docutils literal notranslate"><span class="pre">cumsum</span></code>‎ הפוך ל-‎<code class="docutils literal notranslate"><span class="pre">diff</span></code>‎: הסכום המצטבר של ההפרשים מחזיר את הערכים המקוריים, חוץ מהערך הראשון, ש-‎<code class="docutils literal notranslate"><span class="pre">diff</span></code>‎ מאבד ולכן מוסיפים אותו. בתא הבא מיקומים של כדור מתגלגל, החל מ-0.5 מטר:</p>
+<img alt="np.cumsum(d) stacks the steps: each element is the sum of the steps up to it" class="only-light align-center" src="../../../_images/10_2_cumsum_steps.svg" />
+<img alt="np.cumsum(d) stacks the steps: each element is the sum of the steps up to it" class="only-dark align-center" src="../../../_images/10_2_cumsum_steps-dark.svg" />
+<div class="cell cfs-cell-2 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">integrate</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.75</span><span class="p">])</span>    <span class="c1"># position (m)</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                          <span class="c1"># three differences</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">d</span><span class="p">))</span>                     <span class="c1"># x[1:] - x[0]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">d</span><span class="p">))</span>              <span class="c1"># x[1:] itself</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0.25 1.   2.25]
+[0.75 1.5  2.75]
+</pre></div>
+</div>
+</div>
+</div>
+<section id="id1">
+<h2><span class="section-number">10.2.1. </span>דוגמה: מהמהירות חזרה לגובה<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>אלה המדידות של שלוש הזריקות מ-10.1, והמהירויות מחושבות מהן כמו שם. הצבירה של ‎<code class="docutils literal notranslate"><span class="pre">vy</span> <span class="pre">*</span> <span class="pre">dt</span></code>‎ לאורך ציר הזמן, ועוד הגובה ההתחלתי, מחזירה את הגבהים; הסכום של ‎<code class="docutils literal notranslate"><span class="pre">vx</span> <span class="pre">*</span> <span class="pre">dt</span></code>‎ נותן את המרחק האופקי הכולל.</p>
+<div class="cell tag_hide-input cfs-cell-4 docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">לחצו להצגת הנתונים</p>
+<p class="expanded admonition-title">לחצו להסתרת הנתונים</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Measured positions (m) of three throws, from a video at 20 frames/s (as in 10.1)</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">65</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>        <span class="c1"># frame times (s)</span>
+<span class="c1"># horizontal position (m), one row per throw</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.003</span><span class="p">,</span> <span class="mf">0.677</span><span class="p">,</span> <span class="mf">1.336</span><span class="p">,</span> <span class="mf">2.015</span><span class="p">,</span> <span class="mf">2.69</span><span class="p">,</span> <span class="mf">3.363</span><span class="p">,</span> <span class="mf">4.032</span><span class="p">,</span> <span class="mf">4.707</span><span class="p">,</span> <span class="mf">5.375</span><span class="p">,</span> <span class="mf">6.047</span><span class="p">,</span>
+               <span class="mf">6.718</span><span class="p">,</span> <span class="mf">7.386</span><span class="p">,</span> <span class="mf">8.058</span><span class="p">,</span> <span class="mf">8.734</span><span class="p">,</span> <span class="mf">9.403</span><span class="p">,</span> <span class="mf">10.08</span><span class="p">,</span> <span class="mf">10.752</span><span class="p">,</span> <span class="mf">11.425</span><span class="p">,</span> <span class="mf">12.091</span><span class="p">,</span> <span class="mf">12.767</span><span class="p">,</span>
+               <span class="mf">13.432</span><span class="p">,</span> <span class="mf">14.104</span><span class="p">,</span> <span class="mf">14.779</span><span class="p">,</span> <span class="mf">15.451</span><span class="p">,</span> <span class="mf">16.117</span><span class="p">,</span> <span class="mf">16.789</span><span class="p">,</span> <span class="mf">17.467</span><span class="p">,</span> <span class="mf">18.135</span><span class="p">,</span> <span class="mf">18.813</span><span class="p">,</span> <span class="mf">19.482</span><span class="p">,</span>
+               <span class="mf">20.153</span><span class="p">,</span> <span class="mf">20.825</span><span class="p">,</span> <span class="mf">21.499</span><span class="p">,</span> <span class="mf">22.167</span><span class="p">,</span> <span class="mf">22.843</span><span class="p">,</span> <span class="mf">23.51</span><span class="p">,</span> <span class="mf">24.182</span><span class="p">,</span> <span class="mf">24.853</span><span class="p">,</span> <span class="mf">25.528</span><span class="p">,</span> <span class="mf">26.198</span><span class="p">,</span>
+               <span class="mf">26.867</span><span class="p">,</span> <span class="mf">27.548</span><span class="p">,</span> <span class="mf">28.212</span><span class="p">,</span> <span class="mf">28.885</span><span class="p">,</span> <span class="mf">29.558</span><span class="p">,</span> <span class="mf">30.234</span><span class="p">,</span> <span class="mf">30.9</span><span class="p">,</span> <span class="mf">31.574</span><span class="p">,</span> <span class="mf">32.244</span><span class="p">,</span> <span class="mf">32.911</span><span class="p">,</span>
+               <span class="mf">33.59</span><span class="p">,</span> <span class="mf">34.262</span><span class="p">,</span> <span class="mf">34.93</span><span class="p">,</span> <span class="mf">35.603</span><span class="p">,</span> <span class="mf">36.27</span><span class="p">,</span> <span class="mf">36.942</span><span class="p">,</span> <span class="mf">37.617</span><span class="p">,</span> <span class="mf">38.292</span><span class="p">,</span> <span class="mf">38.96</span><span class="p">,</span> <span class="mf">39.634</span><span class="p">,</span>
+               <span class="mf">40.308</span><span class="p">,</span> <span class="mf">40.977</span><span class="p">,</span> <span class="mf">41.65</span><span class="p">,</span> <span class="mf">42.325</span><span class="p">,</span> <span class="mf">42.988</span><span class="p">],</span>
+              <span class="p">[</span><span class="mf">0.002</span><span class="p">,</span> <span class="mf">0.701</span><span class="p">,</span> <span class="mf">1.416</span><span class="p">,</span> <span class="mf">2.122</span><span class="p">,</span> <span class="mf">2.827</span><span class="p">,</span> <span class="mf">3.532</span><span class="p">,</span> <span class="mf">4.242</span><span class="p">,</span> <span class="mf">4.949</span><span class="p">,</span> <span class="mf">5.657</span><span class="p">,</span> <span class="mf">6.361</span><span class="p">,</span>
+               <span class="mf">7.073</span><span class="p">,</span> <span class="mf">7.775</span><span class="p">,</span> <span class="mf">8.484</span><span class="p">,</span> <span class="mf">9.191</span><span class="p">,</span> <span class="mf">9.903</span><span class="p">,</span> <span class="mf">10.602</span><span class="p">,</span> <span class="mf">11.312</span><span class="p">,</span> <span class="mf">12.024</span><span class="p">,</span> <span class="mf">12.726</span><span class="p">,</span> <span class="mf">13.431</span><span class="p">,</span>
+               <span class="mf">14.143</span><span class="p">,</span> <span class="mf">14.848</span><span class="p">,</span> <span class="mf">15.559</span><span class="p">,</span> <span class="mf">16.261</span><span class="p">,</span> <span class="mf">16.971</span><span class="p">,</span> <span class="mf">17.68</span><span class="p">,</span> <span class="mf">18.388</span><span class="p">,</span> <span class="mf">19.089</span><span class="p">,</span> <span class="mf">19.803</span><span class="p">,</span> <span class="mf">20.503</span><span class="p">,</span>
+               <span class="mf">21.209</span><span class="p">,</span> <span class="mf">21.917</span><span class="p">,</span> <span class="mf">22.628</span><span class="p">,</span> <span class="mf">23.334</span><span class="p">,</span> <span class="mf">24.043</span><span class="p">,</span> <span class="mf">24.75</span><span class="p">,</span> <span class="mf">25.457</span><span class="p">,</span> <span class="mf">26.162</span><span class="p">,</span> <span class="mf">26.875</span><span class="p">,</span> <span class="mf">27.571</span><span class="p">,</span>
+               <span class="mf">28.279</span><span class="p">,</span> <span class="mf">28.99</span><span class="p">,</span> <span class="mf">29.695</span><span class="p">,</span> <span class="mf">30.398</span><span class="p">,</span> <span class="mf">31.11</span><span class="p">,</span> <span class="mf">31.818</span><span class="p">,</span> <span class="mf">32.52</span><span class="p">,</span> <span class="mf">33.237</span><span class="p">,</span> <span class="mf">33.945</span><span class="p">,</span> <span class="mf">34.652</span><span class="p">,</span>
+               <span class="mf">35.354</span><span class="p">,</span> <span class="mf">36.063</span><span class="p">,</span> <span class="mf">36.766</span><span class="p">,</span> <span class="mf">37.477</span><span class="p">,</span> <span class="mf">38.182</span><span class="p">,</span> <span class="mf">38.892</span><span class="p">,</span> <span class="mf">39.597</span><span class="p">,</span> <span class="mf">40.308</span><span class="p">,</span> <span class="mf">41.015</span><span class="p">,</span> <span class="mf">41.723</span><span class="p">,</span>
+               <span class="mf">42.422</span><span class="p">,</span> <span class="mf">43.128</span><span class="p">,</span> <span class="mf">43.842</span><span class="p">,</span> <span class="mf">44.546</span><span class="p">,</span> <span class="mf">45.256</span><span class="p">],</span>
+              <span class="p">[</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.743</span><span class="p">,</span> <span class="mf">1.488</span><span class="p">,</span> <span class="mf">2.229</span><span class="p">,</span> <span class="mf">2.971</span><span class="p">,</span> <span class="mf">3.71</span><span class="p">,</span> <span class="mf">4.46</span><span class="p">,</span> <span class="mf">5.198</span><span class="p">,</span> <span class="mf">5.943</span><span class="p">,</span> <span class="mf">6.683</span><span class="p">,</span>
+               <span class="mf">7.428</span><span class="p">,</span> <span class="mf">8.168</span><span class="p">,</span> <span class="mf">8.91</span><span class="p">,</span> <span class="mf">9.652</span><span class="p">,</span> <span class="mf">10.392</span><span class="p">,</span> <span class="mf">11.135</span><span class="p">,</span> <span class="mf">11.879</span><span class="p">,</span> <span class="mf">12.622</span><span class="p">,</span> <span class="mf">13.361</span><span class="p">,</span> <span class="mf">14.114</span><span class="p">,</span>
+               <span class="mf">14.846</span><span class="p">,</span> <span class="mf">15.591</span><span class="p">,</span> <span class="mf">16.342</span><span class="p">,</span> <span class="mf">17.075</span><span class="p">,</span> <span class="mf">17.821</span><span class="p">,</span> <span class="mf">18.564</span><span class="p">,</span> <span class="mf">19.303</span><span class="p">,</span> <span class="mf">20.042</span><span class="p">,</span> <span class="mf">20.784</span><span class="p">,</span> <span class="mf">21.531</span><span class="p">,</span>
+               <span class="mf">22.275</span><span class="p">,</span> <span class="mf">23.01</span><span class="p">,</span> <span class="mf">23.759</span><span class="p">,</span> <span class="mf">24.499</span><span class="p">,</span> <span class="mf">25.246</span><span class="p">,</span> <span class="mf">25.987</span><span class="p">,</span> <span class="mf">26.726</span><span class="p">,</span> <span class="mf">27.47</span><span class="p">,</span> <span class="mf">28.214</span><span class="p">,</span> <span class="mf">28.96</span><span class="p">,</span>
+               <span class="mf">29.708</span><span class="p">,</span> <span class="mf">30.442</span><span class="p">,</span> <span class="mf">31.184</span><span class="p">,</span> <span class="mf">31.928</span><span class="p">,</span> <span class="mf">32.668</span><span class="p">,</span> <span class="mf">33.413</span><span class="p">,</span> <span class="mf">34.155</span><span class="p">,</span> <span class="mf">34.896</span><span class="p">,</span> <span class="mf">35.636</span><span class="p">,</span> <span class="mf">36.381</span><span class="p">,</span>
+               <span class="mf">37.126</span><span class="p">,</span> <span class="mf">37.866</span><span class="p">,</span> <span class="mf">38.613</span><span class="p">,</span> <span class="mf">39.354</span><span class="p">,</span> <span class="mf">40.093</span><span class="p">,</span> <span class="mf">40.841</span><span class="p">,</span> <span class="mf">41.575</span><span class="p">,</span> <span class="mf">42.324</span><span class="p">,</span> <span class="mf">43.069</span><span class="p">,</span> <span class="mf">43.805</span><span class="p">,</span>
+               <span class="mf">44.548</span><span class="p">,</span> <span class="mf">45.293</span><span class="p">,</span> <span class="mf">46.037</span><span class="p">,</span> <span class="mf">46.777</span><span class="p">,</span> <span class="mf">47.519</span><span class="p">]])</span>
+<span class="c1"># height (m), one row per throw</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.503</span><span class="p">,</span> <span class="mf">2.161</span><span class="p">,</span> <span class="mf">2.791</span><span class="p">,</span> <span class="mf">3.405</span><span class="p">,</span> <span class="mf">3.991</span><span class="p">,</span> <span class="mf">4.548</span><span class="p">,</span> <span class="mf">5.091</span><span class="p">,</span> <span class="mf">5.6</span><span class="p">,</span> <span class="mf">6.093</span><span class="p">,</span> <span class="mf">6.549</span><span class="p">,</span>
+               <span class="mf">6.99</span><span class="p">,</span> <span class="mf">7.403</span><span class="p">,</span> <span class="mf">7.801</span><span class="p">,</span> <span class="mf">8.167</span><span class="p">,</span> <span class="mf">8.508</span><span class="p">,</span> <span class="mf">8.825</span><span class="p">,</span> <span class="mf">9.115</span><span class="p">,</span> <span class="mf">9.383</span><span class="p">,</span> <span class="mf">9.618</span><span class="p">,</span> <span class="mf">9.842</span><span class="p">,</span>
+               <span class="mf">10.034</span><span class="p">,</span> <span class="mf">10.204</span><span class="p">,</span> <span class="mf">10.346</span><span class="p">,</span> <span class="mf">10.474</span><span class="p">,</span> <span class="mf">10.567</span><span class="p">,</span> <span class="mf">10.633</span><span class="p">,</span> <span class="mf">10.686</span><span class="p">,</span> <span class="mf">10.707</span><span class="p">,</span> <span class="mf">10.702</span><span class="p">,</span> <span class="mf">10.678</span><span class="p">,</span>
+               <span class="mf">10.625</span><span class="p">,</span> <span class="mf">10.545</span><span class="p">,</span> <span class="mf">10.448</span><span class="p">,</span> <span class="mf">10.329</span><span class="p">,</span> <span class="mf">10.18</span><span class="p">,</span> <span class="mf">10.006</span><span class="p">,</span> <span class="mf">9.804</span><span class="p">,</span> <span class="mf">9.583</span><span class="p">,</span> <span class="mf">9.338</span><span class="p">,</span> <span class="mf">9.068</span><span class="p">,</span>
+               <span class="mf">8.768</span><span class="p">,</span> <span class="mf">8.446</span><span class="p">,</span> <span class="mf">8.108</span><span class="p">,</span> <span class="mf">7.735</span><span class="p">,</span> <span class="mf">7.34</span><span class="p">,</span> <span class="mf">6.92</span><span class="p">,</span> <span class="mf">6.478</span><span class="p">,</span> <span class="mf">6.017</span><span class="p">,</span> <span class="mf">5.523</span><span class="p">,</span> <span class="mf">5.002</span><span class="p">,</span>
+               <span class="mf">4.459</span><span class="p">,</span> <span class="mf">3.902</span><span class="p">,</span> <span class="mf">3.312</span><span class="p">,</span> <span class="mf">2.696</span><span class="p">,</span> <span class="mf">2.056</span><span class="p">,</span> <span class="mf">1.384</span><span class="p">,</span> <span class="mf">0.698</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.009</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.748</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.508</span><span class="p">,</span>
+               <span class="o">-</span><span class="mf">2.296</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.107</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.939</span><span class="p">,</span> <span class="o">-</span><span class="mf">4.801</span><span class="p">,</span> <span class="o">-</span><span class="mf">5.684</span><span class="p">],</span>
+              <span class="p">[</span><span class="mf">1.501</span><span class="p">,</span> <span class="mf">2.196</span><span class="p">,</span> <span class="mf">2.869</span><span class="p">,</span> <span class="mf">3.515</span><span class="p">,</span> <span class="mf">4.128</span><span class="p">,</span> <span class="mf">4.728</span><span class="p">,</span> <span class="mf">5.3</span><span class="p">,</span> <span class="mf">5.852</span><span class="p">,</span> <span class="mf">6.37</span><span class="p">,</span> <span class="mf">6.874</span><span class="p">,</span>
+               <span class="mf">7.348</span><span class="p">,</span> <span class="mf">7.798</span><span class="p">,</span> <span class="mf">8.218</span><span class="p">,</span> <span class="mf">8.621</span><span class="p">,</span> <span class="mf">8.995</span><span class="p">,</span> <span class="mf">9.352</span><span class="p">,</span> <span class="mf">9.681</span><span class="p">,</span> <span class="mf">9.976</span><span class="p">,</span> <span class="mf">10.256</span><span class="p">,</span> <span class="mf">10.512</span><span class="p">,</span>
+               <span class="mf">10.741</span><span class="p">,</span> <span class="mf">10.951</span><span class="p">,</span> <span class="mf">11.127</span><span class="p">,</span> <span class="mf">11.284</span><span class="p">,</span> <span class="mf">11.411</span><span class="p">,</span> <span class="mf">11.526</span><span class="p">,</span> <span class="mf">11.604</span><span class="p">,</span> <span class="mf">11.664</span><span class="p">,</span> <span class="mf">11.695</span><span class="p">,</span> <span class="mf">11.697</span><span class="p">,</span>
+               <span class="mf">11.683</span><span class="p">,</span> <span class="mf">11.644</span><span class="p">,</span> <span class="mf">11.585</span><span class="p">,</span> <span class="mf">11.493</span><span class="p">,</span> <span class="mf">11.382</span><span class="p">,</span> <span class="mf">11.243</span><span class="p">,</span> <span class="mf">11.081</span><span class="p">,</span> <span class="mf">10.895</span><span class="p">,</span> <span class="mf">10.682</span><span class="p">,</span> <span class="mf">10.44</span><span class="p">,</span>
+               <span class="mf">10.182</span><span class="p">,</span> <span class="mf">9.904</span><span class="p">,</span> <span class="mf">9.586</span><span class="p">,</span> <span class="mf">9.259</span><span class="p">,</span> <span class="mf">8.902</span><span class="p">,</span> <span class="mf">8.512</span><span class="p">,</span> <span class="mf">8.107</span><span class="p">,</span> <span class="mf">7.67</span><span class="p">,</span> <span class="mf">7.219</span><span class="p">,</span> <span class="mf">6.734</span><span class="p">,</span>
+               <span class="mf">6.226</span><span class="p">,</span> <span class="mf">5.699</span><span class="p">,</span> <span class="mf">5.144</span><span class="p">,</span> <span class="mf">4.565</span><span class="p">,</span> <span class="mf">3.963</span><span class="p">,</span> <span class="mf">3.334</span><span class="p">,</span> <span class="mf">2.68</span><span class="p">,</span> <span class="mf">2.008</span><span class="p">,</span> <span class="mf">1.31</span><span class="p">,</span> <span class="mf">0.577</span><span class="p">,</span>
+               <span class="o">-</span><span class="mf">0.176</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.952</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.747</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.573</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.421</span><span class="p">],</span>
+              <span class="p">[</span><span class="mf">1.494</span><span class="p">,</span> <span class="mf">2.227</span><span class="p">,</span> <span class="mf">2.932</span><span class="p">,</span> <span class="mf">3.62</span><span class="p">,</span> <span class="mf">4.273</span><span class="p">,</span> <span class="mf">4.899</span><span class="p">,</span> <span class="mf">5.515</span><span class="p">,</span> <span class="mf">6.1</span><span class="p">,</span> <span class="mf">6.66</span><span class="p">,</span> <span class="mf">7.182</span><span class="p">,</span>
+               <span class="mf">7.7</span><span class="p">,</span> <span class="mf">8.187</span><span class="p">,</span> <span class="mf">8.647</span><span class="p">,</span> <span class="mf">9.081</span><span class="p">,</span> <span class="mf">9.488</span><span class="p">,</span> <span class="mf">9.879</span><span class="p">,</span> <span class="mf">10.242</span><span class="p">,</span> <span class="mf">10.583</span><span class="p">,</span> <span class="mf">10.897</span><span class="p">,</span> <span class="mf">11.184</span><span class="p">,</span>
+               <span class="mf">11.452</span><span class="p">,</span> <span class="mf">11.686</span><span class="p">,</span> <span class="mf">11.903</span><span class="p">,</span> <span class="mf">12.096</span><span class="p">,</span> <span class="mf">12.265</span><span class="p">,</span> <span class="mf">12.404</span><span class="p">,</span> <span class="mf">12.527</span><span class="p">,</span> <span class="mf">12.617</span><span class="p">,</span> <span class="mf">12.682</span><span class="p">,</span> <span class="mf">12.729</span><span class="p">,</span>
+               <span class="mf">12.746</span><span class="p">,</span> <span class="mf">12.741</span><span class="p">,</span> <span class="mf">12.711</span><span class="p">,</span> <span class="mf">12.665</span><span class="p">,</span> <span class="mf">12.585</span><span class="p">,</span> <span class="mf">12.475</span><span class="p">,</span> <span class="mf">12.356</span><span class="p">,</span> <span class="mf">12.204</span><span class="p">,</span> <span class="mf">12.023</span><span class="p">,</span> <span class="mf">11.825</span><span class="p">,</span>
+               <span class="mf">11.605</span><span class="p">,</span> <span class="mf">11.35</span><span class="p">,</span> <span class="mf">11.076</span><span class="p">,</span> <span class="mf">10.779</span><span class="p">,</span> <span class="mf">10.449</span><span class="p">,</span> <span class="mf">10.101</span><span class="p">,</span> <span class="mf">9.728</span><span class="p">,</span> <span class="mf">9.335</span><span class="p">,</span> <span class="mf">8.917</span><span class="p">,</span> <span class="mf">8.466</span><span class="p">,</span>
+               <span class="mf">7.994</span><span class="p">,</span> <span class="mf">7.504</span><span class="p">,</span> <span class="mf">6.983</span><span class="p">,</span> <span class="mf">6.442</span><span class="p">,</span> <span class="mf">5.872</span><span class="p">,</span> <span class="mf">5.279</span><span class="p">,</span> <span class="mf">4.662</span><span class="p">,</span> <span class="mf">4.02</span><span class="p">,</span> <span class="mf">3.351</span><span class="p">,</span> <span class="mf">2.66</span><span class="p">,</span>
+               <span class="mf">1.953</span><span class="p">,</span> <span class="mf">1.217</span><span class="p">,</span> <span class="mf">0.447</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.35</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.158</span><span class="p">]])</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell cfs-cell-5 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dt</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">vx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">dt</span>                 <span class="c1"># as in 10.1: shape (3, 64)</span>
+<span class="n">vy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">dt</span>
+
+<span class="n">y0</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>                                 <span class="c1"># the starting heights</span>
+<span class="n">y_back</span> <span class="o">=</span> <span class="n">y0</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">vy</span> <span class="o">*</span> <span class="n">dt</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># heights at t[1:]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">y_back</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">y_back</span> <span class="o">-</span> <span class="n">y</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:])</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>          <span class="c1"># compared with the measurement</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">vx</span> <span class="o">*</span> <span class="n">dt</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>                 <span class="c1"># total horizontal distance (m)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(3, 64)
+8.881784197001252e-16
+[42.985 45.254 47.518]
+[42.985 45.254 47.518]
+</pre></div>
+</div>
+</div>
+</div>
+<p>ההפרש מהמדידה קטן מ-<span class="math notranslate nohighlight">\(10^{-15}\)</span>, כלומר אפס עד כדי שגיאות העיגול של המחשב: ‎<code class="docutils literal notranslate"><span class="pre">cumsum</span></code>‎ מבטל את ‎<code class="docutils literal notranslate"><span class="pre">diff</span></code>‎. ‎<code class="docutils literal notranslate"><span class="pre">y0[:,</span> <span class="pre">None]</span></code>‎ הוא עמודה, ולכן הגובה ההתחלתי של כל ריצה נוסף לכל השורה שלה. כל מהירות כאן שייכת למרווח, כי היא חושבה מהפרש, ולכן הסכום הפשוט מדויק.</p>
+<p>גם ב-‎<code class="docutils literal notranslate"><span class="pre">np.cumsum</span></code>‎ הפרמטר ‎<code class="docutils literal notranslate"><span class="pre">axis</span></code>‎ קובע את הציר שלאורכו מתבצעת הפעולה, אבל הציר לא נעלם: לכל איבר יש סכום מצטבר משלו, ולכן הצורה לא משתנה. ‎<code class="docutils literal notranslate"><span class="pre">sum</span></code>‎ לאורך אותו ציר הוא צמצום, והציר נעלם. ברכיב הבא העליות בכל שנייה של שלוש זריקות אנכיות, ‎<code class="docutils literal notranslate"><span class="pre">dy</span> <span class="pre">=</span> <span class="pre">np.diff(y,</span> <span class="pre">axis=1)</span></code>‎, כמו ב-10.1:</p>
+<div class="cfs-widget" data-widget="axisops" dir="ltr" data-cfs='{"title":"נסו בעצמכם: `cumsum` ו-`sum` לאורך ציר","hint":"בחרו פעולה וציר. ב-`dy`, שהוא (run, interval), `axis=0` הוא הזריקות ו-`axis=1` הוא המרווחים. לחצו על תא בתוצאה כדי לראות מאילו תאים הוא חושב.","axisNames":["run","interval"],"name":"dy","values":[[15,5,-5,-15],[25,15,5,-5],[35,25,15,5]],"rowLabels":["20 m/s","30 m/s","40 m/s"],"colLabels":["0-1","1-2","2-3","3-4"],"rowAxis":"axis 0: run","colAxis":"axis 1: interval","ops":["cumsum","sum"],"start":"cumsum","axis":1,"notes":{"cumsum":{"1":"`np.cumsum` מחושב לאורך ציר המרווחים, בכל שורה בנפרד. הצורה לא משתנה: לכל מרווח, הגובה בסופו, כמו `y[:, 1:]`.","0":"עם `axis=0` הצבירה מתבצעת בין זריקות באותו מרווח. הצורה לא משתנה, אבל אין לכך משמעות פיזיקלית."},"sum":{"1":"`sum` הוא צמצום: ציר המרווחים נעלם, ולכל זריקה נשאר מספר אחד, השינוי הכולל בגובה. זה גם האיבר האחרון של `cumsum` בכל שורה.","0":"עם `axis=0` הסכום מתבצע על שלוש הזריקות בכל מרווח, וציר הזריקות נעלם. אין לכך משמעות פיזיקלית כאן."}}}'>
+<p dir="rtl"><strong>נסו בעצמכם: cumsum ו-sum לאורך ציר.</strong> באתר הקורס מופיע כאן רכיב אינטראקטיבי: העליות של שלוש זריקות בכל שנייה, ובחירה בין ‎<code dir="ltr">np.cumsum</code>‎ ל-‎<code dir="ltr">dy.sum</code>‎, עם ‎<code dir="ltr">axis=0</code>‎ או ‎<code dir="ltr">axis=1</code>‎. במחברת אפשר להריץ את שתיהן בתא קוד ולהדפיס את ‎<code dir="ltr">.shape</code>‎.</p>
+</div></section>
+<section id="trapezoid">
+<h2><span class="section-number">10.2.2. </span>ערכים שנמדדו ברגעים: ‎<code class="docutils literal notranslate"><span class="pre">trapezoid</span></code>‎<a class="headerlink" href="#trapezoid" title="Link to this heading">#</a></h2>
+<p>כשהערכים נמדדים ברגעים עצמם, למשל בחיישן כוח, n מדידות תוחמות n-1 מרווחים, והערך של כל מרווח הוא הממוצע של שתי המדידות שבקצותיו: ‎<code class="docutils literal notranslate"><span class="pre">(F[:-1]</span> <span class="pre">+</span> <span class="pre">F[1:])</span> <span class="pre">/</span> <span class="pre">2</span></code>‎. זו אותה שורה כמו ‎<code class="docutils literal notranslate"><span class="pre">t_mid</span></code>‎ ב-10.1, עם ‎<code class="docutils literal notranslate"><span class="pre">F</span></code>‎ במקום ‎<code class="docutils literal notranslate"><span class="pre">t</span></code>‎.</p>
+<div class="cfs-widget" data-widget="pairs" dir="ltr" data-cfs='{"title":"נסו בעצמכם: הכוח של כל מרווח","hint":"אלה ארבע מדידות של חיישן כוח, כל 5 מילישניות, בניוטון. בחרו ביטוי, ולחצו על עמודה כדי לראות את החישוב שלה.","arrays":[{"name":"F","values":[1.71,3.39,4.97,6.48],"dec":2,"resDec":3,"names":{"mid":"F_mid"}}],"ops":["lo","hi","mid"],"start":"mid","pick":0}'>
+<p dir="rtl"><strong>נסו בעצמכם: הכוח של כל מרווח.</strong> באתר הקורס מופיע כאן רכיב אינטראקטיבי: ‎<code dir="ltr">F[:-1]</code>‎ ו-‎<code dir="ltr">F[1:]</code>‎ מוצגים זה מתחת לזה, ולחיצה על עמודה מראה את החישוב של ‎<code dir="ltr">(F[:-1] + F[1:]) / 2</code>‎ בה.</p>
+</div><p>הממוצע כפול ‎<code class="docutils literal notranslate"><span class="pre">dt</span></code>‎ הוא השטח של טרפז: שתי הצלעות האנכיות שלו הן שתי המדידות, והבסיס הוא ‎<code class="docutils literal notranslate"><span class="pre">dt</span></code>‎. סכום הטרפזים הוא השטח שמתחת לקו שמחבר את המדידות, כלומר קירוב לאינטגרל של הכוח בזמן. ‎<code class="docutils literal notranslate"><span class="pre">integrate.trapezoid(F,</span> <span class="pre">t)</span></code>‎ מחשבת בדיוק את הסכום הזה, ומכאן שמה. סדר הארגומנטים חשוב: קודם הערכים ואחר כך הזמנים. החלפה ביניהם לא נותנת שגיאה, רק מספר אחר. בתא הבא אותן ארבע מדידות:</p>
+<div class="cell cfs-cell-12 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.055</span><span class="p">,</span> <span class="mf">0.060</span><span class="p">,</span> <span class="mf">0.065</span><span class="p">,</span> <span class="mf">0.070</span><span class="p">])</span>   <span class="c1"># reading times (s)</span>
+<span class="n">F</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.71</span><span class="p">,</span> <span class="mf">3.39</span><span class="p">,</span> <span class="mf">4.97</span><span class="p">,</span> <span class="mf">6.48</span><span class="p">])</span>       <span class="c1"># force (N)</span>
+<span class="n">dt</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>                             <span class="c1"># 0.005 s</span>
+<span class="n">F_mid</span> <span class="o">=</span> <span class="p">(</span><span class="n">F</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">F</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">/</span> <span class="mi">2</span>                 <span class="c1"># one force per interval</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">F_mid</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">((</span><span class="n">F_mid</span> <span class="o">*</span> <span class="n">dt</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="mi">6</span><span class="p">))</span>          <span class="c1"># the three trapezoids, by hand</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">integrate</span><span class="o">.</span><span class="n">trapezoid</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">t</span><span class="p">),</span> <span class="mi">6</span><span class="p">))</span>   <span class="c1"># the same sum</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[2.55  4.18  5.725]
+0.062275
+0.062275
+</pre></div>
+</div>
+</div>
+</div>
+<p>‎<code class="docutils literal notranslate"><span class="pre">F_mid</span></code>‎ יוצא 2.55, 4.18 ו-5.725, ושני הסכומים שווים: ‎<code class="docutils literal notranslate"><span class="pre">trapezoid</span></code>‎ מחברת בדיוק את שלושת הטרפזים. בלי ‎<code class="docutils literal notranslate"><span class="pre">round</span></code>‎ שני המספרים נבדלים רק בספרות האחרונות, בגלל שגיאות העיגול של המחשב.</p>
+<p>ברכיב הבא אותן מדידות: צברו את הטרפזים אחד אחד, והשוו לטעות הנפוצה, מדידה כפול ‎<code class="docutils literal notranslate"><span class="pre">dt</span></code>‎ לכל מדידה.</p>
+<div class="cfs-widget" data-widget="accumulate" dir="ltr" data-cfs='{"title":"נסו בעצמכם: צבירה של טרפזים","hint":"לחצו על \"הבא\" כדי להוסיף טרפז אחד. בחרו \"באג\" כדי לראות מה קורה כשכל מדידה מוכפלת ב-`dt`.","t":[55,60,65,70],"values":[1.71,3.39,4.97,6.48],"valueLabels":["1.71","3.39","4.97","6.48"],"xMin":50,"xMax":77,"yMax":8,"xTicks":[55,60,65,70,75],"yTicks":[0,2,4,6,8],"dtPlot":5,"xLabel":"t (ms)","yLabel":"F (N)","scenarios":[{"label":"טרפזים","mode":"trap","midLabel":"F_mid","code":["F_mid = (F[:-1] + F[1:]) / 2   # one force per interval","np.cumsum(F_mid * dt)          # dt = 0.005 s","integrate.trapezoid(F, t)"],"rowName":"np.cumsum(F_mid * dt)","row":["0.012750","0.033650","0.062275"],"steps":[{"lines":[],"k":-1,"caption":"ארבע מדידות של כוח, כל 5 מילישניות, תוחמות שלושה מרווחים. לחצו על \"הבא\" כדי לצבור אותם אחד אחד."},{"lines":[0,1],"k":0,"formula":["F_mid[0] = (F[0] + F[1]) / 2 = (1.71 + 3.39) / 2 = 2.55","F_mid[0] * dt = 2.55 * 0.005 = 0.012750","np.cumsum(F_mid * dt)[0] = 0.012750"],"caption":"מרווח 0: הכוח של המרווח הוא הממוצע של שתי המדידות שבקצותיו, `F_mid[0]`. השטח של הטרפז הוא `F_mid[0] * dt`, והוא מתווסף לסכום המצטבר."},{"lines":[0,1],"k":1,"formula":["F_mid[1] = (F[1] + F[2]) / 2 = (3.39 + 4.97) / 2 = 4.18","F_mid[1] * dt = 4.18 * 0.005 = 0.020900","np.cumsum(F_mid * dt)[1] = 0.012750 + 0.020900 = 0.033650"],"caption":"מרווח 1: הכוח של המרווח הוא הממוצע של שתי המדידות שבקצותיו, `F_mid[1]`. השטח של הטרפז הוא `F_mid[1] * dt`, והוא מתווסף לסכום המצטבר."},{"lines":[0,1],"k":2,"formula":["F_mid[2] = (F[2] + F[3]) / 2 = (4.97 + 6.48) / 2 = 5.725","F_mid[2] * dt = 5.725 * 0.005 = 0.028625","np.cumsum(F_mid * dt)[2] = 0.033650 + 0.028625 = 0.062275"],"caption":"מרווח 2: הכוח של המרווח הוא הממוצע של שתי המדידות שבקצותיו, `F_mid[2]`. השטח של הטרפז הוא `F_mid[2] * dt`, והוא מתווסף לסכום המצטבר."},{"lines":[2],"k":2,"final":true,"formula":["0.012750 + 0.020900 + 0.028625 = 0.062275"],"total":["integrate.trapezoid(F, t)","0.062275"],"caption":"`trapezoid` מחברת בדיוק את שלושת השטחים: השטח שמתחת לקו שמחבר את המדידות. זה האיבר האחרון של `cumsum`."}]},{"label":"באג: כל מדידה כפול dt","mode":"rect","badLabel":"אחרי המדידה\nהאחרונה","code":["np.cumsum(F * dt)   # wrong: 4 slices"],"rowName":"np.cumsum(F * dt)","row":["0.008550","0.025500","0.050350","0.082750"],"steps":[{"lines":[0],"k":-1,"caption":"הטעות: כל מדידה כפול `dt`, כאילו הכוח נשאר קבוע עד המדידה הבאה. לחצו על \"הבא\"."},{"lines":[0],"k":0,"formula":["F[0] * dt = 1.71 * 0.005 = 0.008550","np.cumsum(F * dt)[0] = 0.008550"],"caption":"פרוסה 0: מהמדידה 0 ועוד 5 מילישניות קדימה."},{"lines":[0],"k":1,"formula":["F[1] * dt = 3.39 * 0.005 = 0.016950","np.cumsum(F * dt)[1] = 0.025500"],"caption":"פרוסה 1: מהמדידה 1 ועוד 5 מילישניות קדימה."},{"lines":[0],"k":2,"formula":["F[2] * dt = 4.97 * 0.005 = 0.024850","np.cumsum(F * dt)[2] = 0.050350"],"caption":"פרוסה 2: מהמדידה 2 ועוד 5 מילישניות קדימה."},{"lines":[0],"k":3,"formula":["F[3] * dt = 6.48 * 0.005 = 0.032400","np.cumsum(F * dt)[3] = 0.082750","0.082750 instead of 0.062275"],"caption":"פרוסה 3 מתחילה במדידה האחרונה, ב-70 מילישניות, ונמשכת עד 75: אחרי שהמדידה נגמרה. 4 פרוסות במקום 3 מרווחים, ולכן הסכום גדול מדי."}]}]}'>
+<p dir="rtl"><strong>נסו בעצמכם: צבירה של טרפזים.</strong> באתר הקורס מופיע כאן רכיב אינטראקטיבי: ארבע המדידות על גרף, וכל לחיצה מוסיפה טרפז אחד ואת השטח שלו לסכום המצטבר, עד הערך של ‎<code dir="ltr">integrate.trapezoid(F, t)</code>‎. מצב שני מראה את הטעות של ‎<code dir="ltr">F * dt</code>‎ לכל מדידה. במחברת אפשר להשוות בתא קוד את ‎<code dir="ltr">np.cumsum(F_mid * dt)</code>‎ ל-‎<code dir="ltr">np.cumsum(F * dt)</code>‎.</p>
+</div></section>
+<section id="id2">
+<h2><span class="section-number">10.2.3. </span>דוגמה: דחף בהתנגשות<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>עגלה במסה 0.5 ק”ג נעה במהירות 0.8 מ’/ש’ לעבר חיישן כוח, פוגעת בו וחוזרת. החיישן מדד את הכוח על העגלה כל 5 מילישניות (‎<code class="docutils literal notranslate"><span class="pre">t_hit</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">F</span></code>‎, בניוטון; ארבע המדידות שלמעלה הן המדידות שלו בין 55 ל-70 מילישניות). הכיוון החיובי הוא הכיוון שאליו העגלה חוזרת, ולכן התנע לפני הפגיעה הוא <span class="math notranslate nohighlight">\(p_0 = -0.4\)</span> ק”ג·מ’/ש’.</p>
+<p>הדחף, כלומר השינוי בתנע, הוא הצבירה של הכוח לאורך כל ההתנגשות: ‎<code class="docutils literal notranslate"><span class="pre">trapezoid</span></code>‎. התנע בכל רגע הוא <span class="math notranslate nohighlight">\(p_0\)</span> ועוד הצבירה עד אותו רגע: ‎<code class="docutils literal notranslate"><span class="pre">cumsum</span></code>‎ על הכוח של כל מרווח.</p>
+<div class="cell tag_hide-input cfs-cell-16 docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">לחצו להצגת הנתונים</p>
+<p class="expanded admonition-title">לחצו להסתרת הנתונים</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Measured force (N) on a cart that hits a force sensor, every 5 ms</span>
+<span class="n">t_hit</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">41</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.005</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="c1"># force (N)</span>
+<span class="n">F</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.02</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.07</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.02</span><span class="p">,</span>
+              <span class="mf">0.03</span><span class="p">,</span> <span class="mf">1.71</span><span class="p">,</span> <span class="mf">3.39</span><span class="p">,</span> <span class="mf">4.97</span><span class="p">,</span> <span class="mf">6.48</span><span class="p">,</span> <span class="mf">7.77</span><span class="p">,</span> <span class="mf">8.91</span><span class="p">,</span> <span class="mf">9.78</span><span class="p">,</span> <span class="mf">10.46</span><span class="p">,</span> <span class="mf">10.83</span><span class="p">,</span>
+              <span class="mf">11.02</span><span class="p">,</span> <span class="mf">10.87</span><span class="p">,</span> <span class="mf">10.47</span><span class="p">,</span> <span class="mf">9.81</span><span class="p">,</span> <span class="mf">8.87</span><span class="p">,</span> <span class="mf">7.8</span><span class="p">,</span> <span class="mf">6.52</span><span class="p">,</span> <span class="mf">4.94</span><span class="p">,</span> <span class="mf">3.35</span><span class="p">,</span> <span class="mf">1.67</span><span class="p">,</span>
+              <span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.03</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.01</span><span class="p">,</span>
+              <span class="mf">0.01</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell cfs-cell-17 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m</span> <span class="o">=</span> <span class="mf">0.5</span>                                  <span class="c1"># mass of the cart (kg)</span>
+<span class="n">p0</span> <span class="o">=</span> <span class="n">m</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.8</span><span class="p">)</span>                          <span class="c1"># momentum before the hit</span>
+<span class="n">dt_hit</span> <span class="o">=</span> <span class="n">t_hit</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">t_hit</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>             <span class="c1"># 0.005 s</span>
+
+<span class="n">J</span> <span class="o">=</span> <span class="n">integrate</span><span class="o">.</span><span class="n">trapezoid</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">t_hit</span><span class="p">)</span>        <span class="c1"># the impulse (N s)</span>
+<span class="n">F_mid</span> <span class="o">=</span> <span class="p">(</span><span class="n">F</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">F</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">/</span> <span class="mi">2</span>             <span class="c1"># one force per interval</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">p0</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">F_mid</span> <span class="o">*</span> <span class="n">dt_hit</span><span class="p">)</span>       <span class="c1"># momentum after each interval</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">J</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">p0</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">m</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>               <span class="c1"># velocity after the hit (m/s)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.699 0.699
+0.6
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_remove-input cfs-cell-18 docutils container">
+<div class="cell_output docutils container">
+<img alt="../../../_images/25cfab75c538eb72cca90f067475c0cc7b2c140920ef4e7df5de36982cbccc21.png" src="../../../_images/25cfab75c538eb72cca90f067475c0cc7b2c140920ef4e7df5de36982cbccc21.png" />
+</div>
+</div>
+<p>הצבירה עד הרגע האחרון שווה לדחף, כי ‎<code class="docutils literal notranslate"><span class="pre">trapezoid</span></code>‎ מחשבת את אותו סכום של ממוצעים. העגלה חוזרת במהירות של כ-0.6 מ’/ש’, פחות מ-0.8: ההתנגשות אינה אלסטית לגמרי.</p>
+</section>
+<section id="id3">
+<h2><span class="section-number">10.2.4. </span>באג נפוץ: צעד אחד יותר מדי<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>n מדידות ברגעים תוחמות n-1 מרווחים. ‎<code class="docutils literal notranslate"><span class="pre">cumsum</span></code>‎ או ‎<code class="docutils literal notranslate"><span class="pre">.sum()</span></code>‎ על כל n הערכים, כפול ‎<code class="docutils literal notranslate"><span class="pre">dt</span></code>‎, סופרים n פרוסות, ולכן מאריכים את זמן המדידה בצעד אחד. באיור, אותן ארבע מדידות של החיישן:</p>
+<img alt="Four force readings times dt give four slices; the last one runs past the last reading" class="only-light align-center" src="../../../_images/10_2_extra_slice.svg" />
+<img alt="Four force readings times dt give four slices; the last one runs past the last reading" class="only-dark align-center" src="../../../_images/10_2_extra_slice-dark.svg" />
+<p>הדוגמה הפשוטה ביותר היא עגלה במהירות קבועה של 0.5 מ’/ש’, שנמדדת 11 פעמים במשך שנייה אחת: היא עברה 0.5 מטר.</p>
+<div class="cell cfs-cell-22 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">v_const</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span>              <span class="c1"># constant velocity (m/s)</span>
+<span class="n">t_const</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>          <span class="c1"># 11 readings in 1 s</span>
+<span class="n">dt_const</span> <span class="o">=</span> <span class="n">t_const</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">t_const</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">v_const</span> <span class="o">*</span> <span class="n">dt_const</span><span class="p">))</span>     <span class="c1"># wrong: 11 slices</span>
+<span class="n">v_mid</span> <span class="o">=</span> <span class="p">(</span><span class="n">v_const</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">v_const</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">/</span> <span class="mi">2</span>   <span class="c1"># one value per interval</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">v_mid</span> <span class="o">*</span> <span class="n">dt_const</span><span class="p">))</span>       <span class="c1"># right: 10 intervals</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">integrate</span><span class="o">.</span><span class="n">trapezoid</span><span class="p">(</span><span class="n">v_const</span><span class="p">,</span> <span class="n">t_const</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0.05 0.1  0.15 0.2  0.25 0.3  0.35 0.4  0.45 0.5  0.55]
+[0.05 0.1  0.15 0.2  0.25 0.3  0.35 0.4  0.45 0.5 ]
+0.5
+</pre></div>
+</div>
+</div>
+</div>
+<p>הסדרה הראשונה מסתיימת ב-0.55 מטר, כאילו העגלה נסעה 1.1 שניות: הערך הראשון שלה, 0.05, הוא כבר המרחק אחרי מרווח אחד. בסדרה הנכונה יש ערך אחד לכל מרווח, והיא שייכת לזמנים ‎<code class="docutils literal notranslate"><span class="pre">t_const[1:]</span></code>‎.</p>
+</section>
+<section id="id4">
+<h2><span class="section-number">10.2.5. </span>נסו בעצמכם<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>מנוע מרים משא. מד הספק מדד את ההספק שהמנוע צורך כל חצי שנייה, במשך 10 שניות (‎<code class="docutils literal notranslate"><span class="pre">t_motor</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">P</span></code>‎, בוואט). האנרגיה היא הצבירה של ההספק בזמן.</p>
+<p>השלימו את הפונקציה ‎<code class="docutils literal notranslate"><span class="pre">half_energy_time</span></code>‎: היא מחשבת את האנרגיה הכוללת עם ‎<code class="docutils literal notranslate"><span class="pre">trapezoid</span></code>‎, את האנרגיה עד סוף כל מרווח עם ‎<code class="docutils literal notranslate"><span class="pre">cumsum</span></code>‎, ומחזירה את הזמן הראשון שבו נמסרה לפחות מחצית האנרגיה הכוללת. בדקו אותה על הדוגמה שבתא, ואחר כך הפעילו אותה על המדידות של המנוע.</p>
+<div class="cell tag_hide-input cfs-cell-24 docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">לחצו להצגת הנתונים</p>
+<p class="expanded admonition-title">לחצו להסתרת הנתונים</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Measured power (W) of a motor, every 0.5 s</span>
+<span class="n">t_motor</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">21</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="c1"># power (W)</span>
+<span class="n">P</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">15.4</span><span class="p">,</span> <span class="mf">30.2</span><span class="p">,</span> <span class="mf">44.3</span><span class="p">,</span> <span class="mf">60.5</span><span class="p">,</span> <span class="mf">60.2</span><span class="p">,</span> <span class="mf">59.7</span><span class="p">,</span> <span class="mf">60.3</span><span class="p">,</span> <span class="mf">60.2</span><span class="p">,</span> <span class="mf">60.1</span><span class="p">,</span>
+              <span class="mf">60.0</span><span class="p">,</span> <span class="mf">60.3</span><span class="p">,</span> <span class="mf">59.6</span><span class="p">,</span> <span class="mf">52.4</span><span class="p">,</span> <span class="mf">44.8</span><span class="p">,</span> <span class="mf">37.8</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">,</span> <span class="mf">22.4</span><span class="p">,</span> <span class="mf">14.6</span><span class="p">,</span> <span class="mf">7.4</span><span class="p">,</span>
+              <span class="mf">0.0</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell tag_remove-input cfs-cell-25 docutils container">
+<div class="cell_output docutils container">
+<img alt="../../../_images/d426901529b51fe2ef22c5289d8fc27bfc58aee3de48dd9ddff16094c9a91ae0.png" src="../../../_images/d426901529b51fe2ef22c5289d8fc27bfc58aee3de48dd9ddff16094c9a91ae0.png" />
+</div>
+</div>
+<div class="cell tag_raises-exception tag_remove-output cfs-cell-26 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">half_energy_time</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""First time (s) by which half of the total energy was delivered."""</span>
+    <span class="k">pass</span>   <span class="c1"># replace with your code</span>
+
+<span class="n">P_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>   <span class="c1"># power (W)</span>
+<span class="n">t_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">])</span>      <span class="c1"># time (s)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">integrate</span><span class="o">.</span><span class="n">trapezoid</span><span class="p">(</span><span class="n">P_test</span><span class="p">,</span> <span class="n">t_test</span><span class="p">))</span>        <span class="c1"># total energy (J)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">half_energy_time</span><span class="p">(</span><span class="n">P_test</span><span class="p">,</span> <span class="n">t_test</span><span class="p">))</span>
+<span class="c1"># expected: 30.0, then 2.0</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="dropdown tip admonition">
+<p class="admonition-title">פתרון</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">half_energy_time</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""First time (s) by which half of the total energy was delivered."""</span>
+    <span class="n">E_total</span> <span class="o">=</span> <span class="n">integrate</span><span class="o">.</span><span class="n">trapezoid</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+    <span class="n">P_mid</span> <span class="o">=</span> <span class="p">(</span><span class="n">P</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">P</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">/</span> <span class="mi">2</span>                 <span class="c1"># one power per interval</span>
+    <span class="n">E</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">P_mid</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>            <span class="c1"># energy up to t[1:]</span>
+    <span class="k">return</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:][</span><span class="n">E</span> <span class="o">&gt;=</span> <span class="n">E_total</span> <span class="o">/</span> <span class="mi">2</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">half_energy_time</span><span class="p">(</span><span class="n">P_test</span><span class="p">,</span> <span class="n">t_test</span><span class="p">))</span>            <span class="c1"># 2.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">integrate</span><span class="o">.</span><span class="n">trapezoid</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">t_motor</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>   <span class="c1"># 420.1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">half_energy_time</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">t_motor</span><span class="p">))</span>                <span class="c1"># 4.5</span>
+</pre></div>
+</div>
+<p>בדוגמה האנרגיה עד סוף כל מרווח היא 5, 15, 25 ו-30 ג’אול, ומחצית מ-30 נמסרה עד הזמן 2. המנוע צרך כ-420 ג’אול, ומחציתם נמסרה עד 4.5 שניות, לפני אמצע זמן המדידה: בגרף ההספק עולה מהר בהתחלה ויורד לאט בסוף.</p>
+</div>
+</section>
+<section id="id5">
+<h2><span class="section-number">10.2.6. </span>בדקו את עצמכם<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>שתי השאלות מתייחסות לקוד הבא:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">16.0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">a</span><span class="p">))</span>                  <span class="c1"># line A</span>
+
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">])</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">integrate</span><span class="o">.</span><span class="n">trapezoid</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>     <span class="c1"># line B</span>
+</pre></div>
+</div>
+<div class="cell tag_remove-input cfs-cell-29 docutils container">
+<div class="cell_output docutils container">
+<div class="output text_html"><div id="McMcTaaZiblv" data-shufflequestions="False" data-shuffleanswers="True" data-preserveresponses="false" data-numquestions="1000000" data-maxwidth="600" style="border-radius: 10px; text-align: left"><style>
+#McMcTaaZiblv {
+   --jq-multiple-choice-bg: #392061;
+   --jq-mc-button-bg: #fafafa;
+   --jq-mc-button-border: #e0e0e0e0;
+   --jq-mc-button-inset-shadow: #555555;
+   --jq-many-choice-bg: #f75c03ff;
+   --jq-numeric-bg: #392061ff;
+   --jq-numeric-input-bg: #c0c0c0;
+   --jq-numeric-input-label: #101010;
+   --jq-numeric-input-shadow: #999999;
+   --jq-string-bg: #4c1a57;
+   --jq-incorrect-color: #c80202;
+   --jq-correct-color: #009113;
+   --jq-text-color: #fafafa;
+   --jq-link-color: #9abafa;
+}
+
+.Quiz {
+    max-width: 600px;
+    margin-top: 15px;
+    margin-left: auto;
+    margin-right: auto;
+/*    margin-bottom: 15px;*/
+/*    padding-bottom: 4px;*/
+    padding-top: 4px;
+    line-height: 1.1;
+    font-size: 16pt;
+    border-radius: inherit;
+}
+
+.QuizCode {
+    font-size: 14pt;
+    margin-top: 10px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.QuizCode>pre {
+    padding: 4px;
+}
+
+.Quiz code {
+    background-color: lightgray;
+    color: black;
+}
+
+.Quiz .QuizCode code {
+    background-color: inherit;
+    color: inherit;
+}
+
+
+.Quiz .MCButton code {
+    background-color: inherit;
+    color: inherit;
+}
+
+.MCButton .QuizCode {
+    text-align: left;
+}
+
+
+.Quiz .JQLink {
+    color: var(--jq-link-color) !important;
+    text-decoration: underline;
+}
+
+
+
+.Answer {
+    border-radius: inherit;
+    display: grid;
+    grid-gap: 10px;
+    grid-template-columns: 1fr 1fr;
+    margin: 10px 0;
+}
+
+@media only screen and (max-width:480px) {
+    .Answer {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+.Feedback {
+    font-size: 16pt;
+    text-align: center;
+/*    min-height: 2em;*/
+}
+
+.Input {
+    align: left;
+    font-size: 20pt;
+}
+
+.Input-text {
+    display: block;
+    margin: 10px;
+    color: inherit;
+    width: unset;
+    min-width: 140px;
+    max-width: 93%;
+    field-sizing: content;
+    background-color: var(--jq-numeric-input-bg);
+    color: var(--jq-text-color);
+    padding: 5px;
+    padding-left: 10px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: inherit;
+    line-height: 20pt;
+    border: none;
+    border-radius: 0.2rem;
+    transition: box-shadow 0.1s);
+}
+
+.Input-text:focus {
+    /*outline: none;*/
+    background-color: var(--jq-numeric-input-bg);
+    box-shadow: 0.6rem 0.8rem 1.4rem -0.5rem var(--jq-numeric-input-shadow);
+}
+
+.MCButton {
+    background: var(--jq-mc-button-bg);
+    border: 1px solid var(--jq-mc-button-border);
+    border-radius: inherit;
+    color: #333333;
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.MCButton p {
+    color: inherit;
+}
+
+.MultipleChoiceQn {
+    padding: 10px;
+    background: var(--jq-multiple-choice-bg);
+    color: var(--jq-text-color);
+    border-radius: inherit;
+}
+
+.ManyChoiceQn {
+    padding: 10px;
+    background: var(--jq-many-choice-bg);
+    color: var(--jq-text-color);
+    border-radius: inherit;
+}
+
+.NumericQn {
+    background: var(--jq-numeric-bg);
+    border-radius: inherit;
+    color: var(--jq-text-color);
+    padding: 10px;
+}
+
+.NumericQn p {
+    color: inherit;
+}
+
+.StringQn {
+    background: var(--jq-string-bg);
+    border-radius: inherit;
+    color: var(--jq-text-color);
+    padding: 10px;
+}
+
+.StringQn p {
+    color: inherit;
+}
+
+
+.InpLabel {
+    color: var(--jq-numeric-input-label);
+    float: left;
+    font-size: 15pt;
+    line-height: 34px;
+    margin-right: 10px;
+}
+
+.incorrect {
+    color: var(--jq-incorrect-color);
+}
+
+.correct {
+    color: var(--jq-correct-color);
+}
+
+.correctButton {
+    /*
+    background: var(--jq-correct-color);
+   */
+    animation: correct-anim 0.6s ease;
+    animation-fill-mode: forwards;
+    box-shadow: inset 0 0 5px var(--jq-mc-button-inset-shadow);
+    color: var(--jq-text-color);
+    /*outline: none;*/
+}
+
+.incorrectButton {
+    animation: incorrect-anim 0.8s ease;
+    animation-fill-mode: forwards;
+    box-shadow: inset 0 0 5px var(--jq-mc-button-inset-shadow);
+    color: var(--jq-text-color);
+    /*outline: none;*/
+}
+
+@keyframes incorrect-anim {
+    100% {
+        background-color: var(--jq-incorrect-color);
+    }
+}
+
+@keyframes correct-anim {
+    100% {
+        background-color: var(--jq-correct-color);
+    }
+}
+</style></div><script type="application/javascript">var questionsMcMcTaaZiblv=[{"question": "\u05de\u05d4\u05d5 \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05e9\u05dc\u05d9\u05e9\u05d9 \u05e9\u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05d4 A?", "type": "multiple_choice", "answers": [{"answer": "14.0", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d4\u05e1\u05db\u05d5\u05dd \u05d4\u05de\u05e6\u05d8\u05d1\u05e8 \u05e2\u05d3 \u05d4\u05e2\u05e8\u05da \u05d4\u05e9\u05dc\u05d9\u05e9\u05d9 \u05d4\u05d5\u05d0 1 \u05d5\u05e2\u05d5\u05d3 4 \u05d5\u05e2\u05d5\u05d3 9."}, {"answer": "9.0", "correct": false, "feedback": "\u05dc\u05d0: 9.0 \u05d4\u05d5\u05d0 \u05d4\u05e2\u05e8\u05da \u05d4\u05e9\u05dc\u05d9\u05e9\u05d9 \u05e2\u05e6\u05de\u05d5; cumsum \u05de\u05d7\u05d1\u05e8 \u05d0\u05ea \u05db\u05dc \u05d4\u05e2\u05e8\u05db\u05d9\u05dd \u05e2\u05d3 \u05d0\u05dc\u05d9\u05d5."}, {"answer": "5.0", "correct": false, "feedback": "\u05dc\u05d0: 5.0 \u05d4\u05d5\u05d0 \u05d4\u05e1\u05db\u05d5\u05dd \u05d4\u05de\u05e6\u05d8\u05d1\u05e8 \u05d4\u05e9\u05e0\u05d9, 1 \u05d5\u05e2\u05d5\u05d3 4."}, {"answer": "30.0", "correct": false, "feedback": "\u05dc\u05d0: 30.0 \u05d4\u05d5\u05d0 \u05d4\u05e1\u05db\u05d5\u05dd \u05e9\u05dc \u05db\u05dc \u05d0\u05e8\u05d1\u05e2\u05ea \u05d4\u05e2\u05e8\u05db\u05d9\u05dd, \u05d4\u05de\u05e1\u05e4\u05e8 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df."}]}, {"question": "\u05de\u05d4 \u05ea\u05d3\u05e4\u05d9\u05e1 \u05e9\u05d5\u05e8\u05d4 B?", "type": "multiple_choice", "answers": [{"answer": "4.0", "correct": true, "feedback": "\u05e0\u05db\u05d5\u05df: \u05d4\u05e9\u05d8\u05d7 \u05de\u05ea\u05d7\u05ea \u05dc\u05e7\u05d5 \u05e9\u05e2\u05d5\u05dc\u05d4 \u05de-0 \u05dc-4 \u05dc\u05d0\u05d5\u05e8\u05da 2 \u05d9\u05d7\u05d9\u05d3\u05d5\u05ea \u05d4\u05d5\u05d0 \u05de\u05e9\u05d5\u05dc\u05e9, 2 \u05db\u05e4\u05d5\u05dc 4 \u05d7\u05dc\u05e7\u05d9 2."}, {"answer": "6.0", "correct": false, "feedback": "\u05dc\u05d0: 6 \u05d4\u05d5\u05d0 \u05e1\u05db\u05d5\u05dd \u05d4\u05e2\u05e8\u05db\u05d9\u05dd, \u05dc\u05d0 \u05d4\u05e9\u05d8\u05d7 \u05e9\u05de\u05ea\u05d7\u05ea\u05dd."}, {"answer": "8.0", "correct": false, "feedback": "\u05dc\u05d0: 8 \u05d4\u05d5\u05d0 \u05e9\u05d8\u05d7 \u05e9\u05dc \u05de\u05dc\u05d1\u05df \u05d1\u05d2\u05d5\u05d1\u05d4 4; \u05d4\u05e7\u05d5 \u05de\u05ea\u05d7\u05d9\u05dc \u05d1-0."}, {"answer": "2.0", "correct": false, "feedback": "\u05dc\u05d0: 2 \u05d4\u05d5\u05d0 \u05d0\u05d5\u05e8\u05da \u05d4\u05e7\u05d8\u05e2 \u05e2\u05dc \u05e6\u05d9\u05e8 x, \u05dc\u05d0 \u05d4\u05e9\u05d8\u05d7. \u05d4\u05e9\u05d8\u05d7 \u05d4\u05d5\u05d0 1 \u05d1\u05de\u05e8\u05d5\u05d5\u05d7 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05d5\u05e2\u05d5\u05d3 3 \u05d1\u05e9\u05e0\u05d9."}]}];
+
+if (typeof Question === 'undefined') {
+// Make a random ID
+function makeid(length) {
+    var result = [];
+    var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    var charactersLength = characters.length;
+    for (var i = 0; i < length; i++) {
+        result.push(characters.charAt(Math.floor(Math.random() * charactersLength)));
+    }
+    return result.join('');
+}
+// Convert LaTeX delimiters and markdown links to HTML
+function jaxify(string) {
+    let mystring = string;
+    let count = 0, count2 = 0;
+    let loc = mystring.search(/([^\\]|^)(\$)/);
+    let loc2 = mystring.search(/([^\\]|^)(\$\$)/);
+    while (loc >= 0 || loc2 >= 0) {
+        if (loc2 >= 0) {
+            mystring = mystring.replace(/([^\\]|^)(\$\$)/, count2 % 2 ? '$1\\]' : '$1\\[');
+            count2++;
+        } else {
+            mystring = mystring.replace(/([^\\]|^)(\$)/, count % 2 ? '$1\\)' : '$1\\(');
+            count++;
+        }
+        loc = mystring.search(/([^\\]|^)(\$)/);
+        loc2 = mystring.search(/([^\\]|^)(\$\$)/);
+    }
+    // Replace markdown links
+    mystring = mystring.replace(/<http(.*?)>/g, '<a href="http$1" target="_blank" class="Quiz JQLink">http$1</a>');
+    mystring = mystring.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" class="Quiz JQLink">$1</a>');
+    return mystring;
+}
+
+// Base class for question types
+class Question {
+    static registry = {};
+    static register(type, cls) {
+        Question.registry[type] = cls;
+    }
+    static create(qa, id, index, options, rootDiv) {
+        const Cls = Question.registry[qa.type];
+        if (!Cls) {
+            console.error(`No question class registered for type "${qa.type}"`);
+            return;
+        }
+        const q = new Cls(qa, id, index, options, rootDiv);
+        q.render();
+    }
+
+    constructor(qa, id, index, options, rootDiv) {
+        this.qa = qa;
+        this.id = id;
+        this.index = index;
+        this.options = options;
+        this.rootDiv = rootDiv;
+        // wrapper
+        this.wrapper = document.createElement('div');
+        this.wrapper.id = `quizWrap${id}`;
+        this.wrapper.className = 'Quiz';
+        this.wrapper.dataset.qnum = index;
+        this.wrapper.style.maxWidth = `${options.maxWidth}px`;
+        rootDiv.appendChild(this.wrapper);
+        // question container
+        this.outerqDiv = document.createElement('div');
+        this.outerqDiv.id = `OuterquizQn${id}${index}`;
+        this.wrapper.appendChild(this.outerqDiv);
+        // question text
+        this.qDiv = document.createElement('div');
+        this.qDiv.id = `quizQn${id}${index}`;
+        if (qa.question) {
+            this.qDiv.innerHTML = jaxify(qa.question);
+            this.outerqDiv.appendChild(this.qDiv);
+        }
+        // code block
+        if (qa.code) {
+            const codeDiv = document.createElement('div');
+            codeDiv.id = `code${id}${index}`;
+            codeDiv.className = 'QuizCode';
+            const pre = document.createElement('pre');
+            const codeEl = document.createElement('code');
+            codeEl.innerHTML = qa.code;
+            pre.appendChild(codeEl);
+            codeDiv.appendChild(pre);
+            this.outerqDiv.appendChild(codeDiv);
+        }
+        // answer container
+        this.aDiv = document.createElement('div');
+        this.aDiv.id = `quizAns${id}${index}`;
+        this.aDiv.className = 'Answer';
+        this.wrapper.appendChild(this.aDiv);
+        // feedback container (append after answers)
+        this.fbDiv = document.createElement('div');
+        this.fbDiv.id = `fb${id}`;
+        this.fbDiv.className = 'Feedback';
+        this.fbDiv.dataset.answeredcorrect = 0;
+    }
+
+    render() {
+        throw new Error('render() not implemented');
+    }
+
+    preserveResponse(val) {
+        if (!this.options.preserveResponses) return;
+        const resp = document.getElementById(`responses${this.rootDiv.id}`);
+        if (!resp) return;
+        const arr = JSON.parse(resp.dataset.responses);
+        arr[this.index] = val;
+        resp.dataset.responses = JSON.stringify(arr);
+        printResponses(resp);
+    }
+
+    typeset(container) {
+        if (typeof MathJax !== 'undefined') {
+            const v = MathJax.version;
+            if (v[0] === '2') {
+                MathJax.Hub.Queue(['Typeset', MathJax.Hub]);
+            } else {
+                MathJax.typeset([container]);
+            }
+        }
+    }
+}
+
+// Choose a random subset of an array. Can also be used to shuffle the array
+function getRandomSubarray(arr, size) {
+    var shuffled = arr.slice(0), i = arr.length, temp, index;
+    while (i--) {
+        index = Math.floor((i + 1) * Math.random());
+        temp = shuffled[index];
+        shuffled[index] = shuffled[i];
+        shuffled[i] = temp;
+    }
+    return shuffled.slice(0, size);
+}
+
+function printResponses(responsesContainer) {
+    var responses=JSON.parse(responsesContainer.dataset.responses);
+    var stringResponses='<B>IMPORTANT!</B>To preserve this answer sequence for submission, when you have finalized your answers: <ol> <li> Copy the text in this cell below "Answer String"</li> <li> Double click on the cell directly below the Answer String, labeled "Replace Me"</li> <li> Select the whole "Replace Me" text</li> <li> Paste in your answer string and press shift-Enter.</li><li>Save the notebook using the save icon or File->Save Notebook menu item</li></ul><br><br><br><b>Answer String:</b><br> ';
+    console.log(responses);
+    responses.forEach((response, index) => {
+        if (response) {
+            console.log(index + ': ' + response);
+            stringResponses+= index + ': ' + response +"<BR>";
+        }
+    });
+    responsesContainer.innerHTML=stringResponses;
+}
+/* Callback function to determine whether a selected multiple-choice
+   button corresponded to a correct answer and to provide feedback
+   based on the answer */
+function check_mc() {
+    var id = this.id.split('-')[0];
+    //var response = this.id.split('-')[1];
+    //console.log(response);
+    //console.log("In check_mc(), id="+id);
+    //console.log(event.srcElement.id)           
+    //console.log(event.srcElement.dataset.correct)   
+    //console.log(event.srcElement.dataset.feedback)
+
+    var label = event.srcElement;
+    //console.log(label, label.nodeName);
+    var depth = 0;
+    while ((label.nodeName != "LABEL") && (depth < 20)) {
+        label = label.parentElement;
+        console.log(depth, label);
+        depth++;
+    }
+
+
+
+    var answers = label.parentElement.children;
+    //console.log(answers);
+
+    // Split behavior based on multiple choice vs many choice:
+    var fb = document.getElementById("fb" + id);
+
+
+
+    /* Multiple choice (1 answer). Allow for 0 correct
+       answers as an edge case */
+    if (fb.dataset.numcorrect <= 1) {
+        // What follows is for the saved responses stuff
+        var outerContainer = fb.parentElement.parentElement;
+        var responsesContainer = document.getElementById("responses" + outerContainer.id);
+        if (responsesContainer) {
+            //console.log(responsesContainer);
+            var response = label.firstChild.innerText;
+            if (label.querySelector(".QuizCode")){
+                response+= label.querySelector(".QuizCode").firstChild.innerText;
+            }
+            console.log(response);
+            //console.log(document.getElementById("quizWrap"+id));
+            var qnum = document.getElementById("quizWrap"+id).dataset.qnum;
+            console.log("Question " + qnum);
+            //console.log(id, ", got numcorrect=",fb.dataset.numcorrect);
+            var responses=JSON.parse(responsesContainer.dataset.responses);
+            console.log(responses);
+            responses[qnum]= response;
+            responsesContainer.setAttribute('data-responses', JSON.stringify(responses));
+            printResponses(responsesContainer);
+        }
+        // End code to preserve responses
+
+        for (var i = 0; i < answers.length; i++) {
+            var child = answers[i];
+            //console.log(child);
+            child.className = "MCButton";
+        }
+
+
+
+        if (label.dataset.correct == "true") {
+            // console.log("Correct action");
+            if ("feedback" in label.dataset) {
+                fb.innerHTML = jaxify(label.dataset.feedback);
+            } else {
+                fb.innerHTML = "Correct!";
+            }
+            label.classList.add("correctButton");
+
+            fb.className = "Feedback";
+            fb.classList.add("correct");
+
+        } else {
+            if ("feedback" in label.dataset) {
+                fb.innerHTML = jaxify(label.dataset.feedback);
+            } else {
+                fb.innerHTML = "Incorrect -- try again.";
+            }
+            //console.log("Error action");
+            label.classList.add("incorrectButton");
+            fb.className = "Feedback";
+            fb.classList.add("incorrect");
+        }
+    }
+    else { /* Many choice (more than 1 correct answer) */
+        var reset = false;
+        var feedback;
+         if (label.dataset.correct == "true") {
+            if ("feedback" in label.dataset) {
+                feedback = jaxify(label.dataset.feedback);
+            } else {
+                feedback = "Correct!";
+            }
+            if (label.dataset.answered <= 0) {
+                if (fb.dataset.answeredcorrect < 0) {
+                    fb.dataset.answeredcorrect = 1;
+                    reset = true;
+                } else {
+                    fb.dataset.answeredcorrect++;
+                }
+                if (reset) {
+                    for (var i = 0; i < answers.length; i++) {
+                        var child = answers[i];
+                        child.className = "MCButton";
+                        child.dataset.answered = 0;
+                    }
+                }
+                label.classList.add("correctButton");
+                label.dataset.answered = 1;
+                fb.className = "Feedback";
+                fb.classList.add("correct");
+
+            }
+        } else {
+            if ("feedback" in label.dataset) {
+                feedback = jaxify(label.dataset.feedback);
+            } else {
+                feedback = "Incorrect -- try again.";
+            }
+            if (fb.dataset.answeredcorrect > 0) {
+                fb.dataset.answeredcorrect = -1;
+                reset = true;
+            } else {
+                fb.dataset.answeredcorrect--;
+            }
+
+            if (reset) {
+                for (var i = 0; i < answers.length; i++) {
+                    var child = answers[i];
+                    child.className = "MCButton";
+                    child.dataset.answered = 0;
+                }
+            }
+            label.classList.add("incorrectButton");
+            fb.className = "Feedback";
+            fb.classList.add("incorrect");
+        }
+        // What follows is for the saved responses stuff
+        var outerContainer = fb.parentElement.parentElement;
+        var responsesContainer = document.getElementById("responses" + outerContainer.id);
+        if (responsesContainer) {
+            //console.log(responsesContainer);
+            var response = label.firstChild.innerText;
+            if (label.querySelector(".QuizCode")){
+                response+= label.querySelector(".QuizCode").firstChild.innerText;
+            }
+            console.log(response);
+            //console.log(document.getElementById("quizWrap"+id));
+            var qnum = document.getElementById("quizWrap"+id).dataset.qnum;
+            console.log("Question " + qnum);
+            //console.log(id, ", got numcorrect=",fb.dataset.numcorrect);
+            var responses=JSON.parse(responsesContainer.dataset.responses);
+            if (label.dataset.correct == "true") {
+                if (typeof(responses[qnum]) == "object"){
+                    if (!responses[qnum].includes(response))
+                        responses[qnum].push(response);
+                } else{
+                    responses[qnum]= [ response ];
+                }
+            } else {
+                responses[qnum]= response;
+            }
+            console.log(responses);
+            responsesContainer.setAttribute('data-responses', JSON.stringify(responses));
+            printResponses(responsesContainer);
+        }
+        // End save responses stuff
+
+
+
+        var numcorrect = fb.dataset.numcorrect;
+        var answeredcorrect = fb.dataset.answeredcorrect;
+        if (answeredcorrect >= 0) {
+            fb.innerHTML = feedback + " [" + answeredcorrect + "/" + numcorrect + "]";
+        } else {
+            fb.innerHTML = feedback + " [" + 0 + "/" + numcorrect + "]";
+        }
+
+
+    }
+
+    if (typeof MathJax != 'undefined') {
+        var version = MathJax.version;
+        console.log('MathJax version', version);
+        if (version[0] == "2") {
+            MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+        } else if (version[0] == "3") {
+            MathJax.typeset([fb]);
+        }
+    } else {
+        console.log('MathJax not detected');
+    }
+
+}
+
+
+/* Function to produce the HTML buttons for a multiple choice/
+   many choice question  and to update the CSS tags based on
+   the question type */
+function make_mc(qa, shuffle_answers, outerqDiv, qDiv, aDiv, id) {
+
+    var shuffled;
+    if (shuffle_answers == true) {
+        //console.log(shuffle_answers+" read as true");
+        shuffled = getRandomSubarray(qa.answers, qa.answers.length);
+    } else {
+        //console.log(shuffle_answers+" read as false");
+        shuffled = qa.answers;
+    }
+
+
+    var num_correct = 0;
+
+    shuffled.forEach((item, index, ans_array) => {
+        //console.log(answer);
+
+        // Make label for input element
+        var lab = document.createElement("label");
+        lab.className = "MCButton";
+        lab.id = id + '-' + index;
+        lab.onclick = check_mc;
+
+        // Make input element
+        var inp = document.createElement("input");
+        inp.type = "radio";
+        inp.id = "quizo" + id + index;
+        inp.name = "mcgroup-" + id; // for grouping radios
+        inp.className = "sr-only"; // or "visually-hidden" or whatever you call it
+
+
+        lab.append(inp); // input is now inside the label
+
+        var aSpan = document.createElement('span');
+        if ("answer" in item) {
+            aSpan.innerHTML = jaxify(item.answer);
+        }
+        lab.append(aSpan);
+
+        // Create div for code inside question
+        if ("code" in item) {
+            var codeSpan = document.createElement('span');
+            codeSpan.id = "code" + id + index;
+            codeSpan.className = "QuizCode";
+            var codePre = document.createElement('pre');
+            codeSpan.append(codePre);
+            var codeCode = document.createElement('code');
+            codePre.append(codeCode);
+            codeCode.innerHTML = item.code;
+            lab.append(codeSpan);
+        }
+
+        // Set the data attributes for the answer
+        lab.setAttribute('data-correct', item.correct);
+        if (item.correct) {
+            num_correct++;
+        }
+        if ("feedback" in item) {
+            lab.setAttribute('data-feedback', item.feedback);
+        }
+        lab.setAttribute('data-answered', 0);
+
+        // Only append the label (input is inside)
+        aDiv.append(lab);
+
+
+    });
+
+    if (num_correct > 1) {
+        outerqDiv.className = "ManyChoiceQn";
+    } else {
+        outerqDiv.className = "MultipleChoiceQn";
+    }
+
+    return num_correct;
+
+}
+// Object-oriented wrapper for MC/MANY choice
+class MCQuestion extends Question {
+    constructor(qa, id, idx, opts, rootDiv) { super(qa, id, idx, opts, rootDiv); }
+    render() {
+        //console.log("options.shuffleAnswers " + this.options.shuffleAnswers);
+        const numCorrect = make_mc(
+            this.qa,
+            this.options.shuffleAnswers,
+            this.outerqDiv,
+            this.qDiv,
+            this.aDiv,
+            this.id
+        );
+        if ('answer_cols' in this.qa) {
+            this.aDiv.style.gridTemplateColumns =
+                'repeat(' + this.qa.answer_cols + ', 1fr)';
+        }
+        this.fbDiv.dataset.numcorrect = numCorrect;
+        this.wrapper.appendChild(this.fbDiv);
+    }
+}
+Question.register('multiple_choice', MCQuestion);
+Question.register('many_choice', MCQuestion);
+function check_numeric(ths, event) {
+
+    if (event.keyCode === 13) {
+        ths.blur();
+
+        var id = ths.id.split('-')[0];
+
+        var submission = ths.value;
+        if (submission.indexOf('/') != -1) {
+            var sub_parts = submission.split('/');
+            //console.log(sub_parts);
+            submission = sub_parts[0] / sub_parts[1];
+        }
+        //console.log("Reader entered", submission);
+
+        if (("precision" in ths.dataset) && (ths.dataset.precision > 0)) {
+            var precision = ths.dataset.precision;
+            submission = Number(Number(submission).toPrecision(precision));
+        }
+
+
+        //console.log("In check_numeric(), id="+id);
+        //console.log(event.srcElement.id)           
+        //console.log(event.srcElement.dataset.feedback)
+
+        var fb = document.getElementById("fb" + id);
+        fb.style.display = "none";
+        fb.innerHTML = "Incorrect -- try again.";
+
+        var answers = JSON.parse(ths.dataset.answers);
+        //console.log(answers);
+
+        var defaultFB = "Incorrect. Try again.";
+        var correct;
+        var done = false;
+        answers.every(answer => {
+            //console.log(answer.type);
+
+            correct = false;
+            // if (answer.type=="value"){
+            if ('value' in answer) {
+                var value;
+                if ("precision" in ths.dataset) {
+                    value = answer.value.toPrecision(ths.dataset.precision);
+                } else {
+                    value = answer.value;
+                }
+                if (submission == value) {
+                    if ("feedback" in answer) {
+                        fb.innerHTML = jaxify(answer.feedback);
+                    } else {
+                        fb.innerHTML = jaxify("Correct");
+                    }
+                    correct = answer.correct;
+                    //console.log(answer.correct);
+                    done = true;
+                }
+
+                // } else if (answer.type=="range") {
+            } else if ('range' in answer) {
+                console.log(answer.range);
+                console.log(submission, submission >=answer.range[0], submission < answer.range[1])
+                if ((submission >= answer.range[0]) && (submission < answer.range[1])) {
+                    fb.innerHTML = jaxify(answer.feedback);
+                    correct = answer.correct;
+                    console.log(answer.correct);
+                    done = true;
+                }
+            } else if (answer.type == "default") {
+                if ("feedback" in answer) {
+                    defaultFB = answer.feedback;
+                } 
+            }
+            if (done) {
+                return false; // Break out of loop if this has been marked correct
+            } else {
+                return true; // Keep looking for case that includes this as a correct answer
+            }
+        });
+        console.log("done:", done);
+
+        if ((!done) && (defaultFB != "")) {
+            fb.innerHTML = jaxify(defaultFB);
+            //console.log("Default feedback", defaultFB);
+        }
+
+        fb.style.display = "block";
+        if (correct) {
+            ths.className = "Input-text";
+            ths.classList.add("correctButton");
+            fb.className = "Feedback";
+            fb.classList.add("correct");
+        } else {
+            ths.className = "Input-text";
+            ths.classList.add("incorrectButton");
+            fb.className = "Feedback";
+            fb.classList.add("incorrect");
+        }
+
+        // What follows is for the saved responses stuff
+        var outerContainer = fb.parentElement.parentElement;
+        var responsesContainer = document.getElementById("responses" + outerContainer.id);
+        if (responsesContainer) {
+            console.log(submission);
+            var qnum = document.getElementById("quizWrap"+id).dataset.qnum;
+            //console.log("Question " + qnum);
+            //console.log(id, ", got numcorrect=",fb.dataset.numcorrect);
+            var responses=JSON.parse(responsesContainer.dataset.responses);
+            console.log(responses);
+            if (submission == ths.value){
+                responses[qnum]= submission;
+            } else {
+                responses[qnum]= ths.value + "(" + submission +")";
+            }
+            responsesContainer.setAttribute('data-responses', JSON.stringify(responses));
+            printResponses(responsesContainer);
+        }
+        // End code to preserve responses
+
+        if (typeof MathJax != 'undefined') {
+            var version = MathJax.version;
+            console.log('MathJax version', version);
+            if (version[0] == "2") {
+                MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+            } else if (version[0] == "3") {
+                MathJax.typeset([fb]);
+            }
+        } else {
+            console.log('MathJax not detected');
+        }
+        // After correct answer, if next JupyterQuiz question exists and has a text input, scroll by current question height
+        if (correct) {
+            // find the current question wrapper
+            var wrapper = ths.closest('.Quiz');
+            if (wrapper) {
+                var nextWrapper = wrapper.nextElementSibling;
+                if (nextWrapper && nextWrapper.classList.contains('Quiz')) {
+                    var nextInput = nextWrapper.querySelector('input.Input-text');
+                    if (nextInput) {
+                        var height = wrapper.getBoundingClientRect().height;
+                        console.log(height);
+                        nextInput.focus();
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+}
+// Object-oriented wrapper for numeric questions
+class NumericQuestion extends Question {
+    constructor(qa, id, idx, opts, rootDiv) {
+        super(qa, id, idx, opts, rootDiv);
+    }
+    render() {
+        make_numeric(this.qa, this.outerqDiv, this.qDiv, this.aDiv, this.id);
+        this.wrapper.appendChild(this.fbDiv);
+    }
+}
+Question.register('numeric', NumericQuestion);
+
+function isValid(el, charC) {
+    //console.log("Input char: ", charC);
+    if (charC == 46) {
+        if (el.value.indexOf('.') === -1) {
+            return true;
+        } else if (el.value.indexOf('/') != -1) {
+            var parts = el.value.split('/');
+            if (parts[1].indexOf('.') === -1) {
+                return true;
+            }
+        }
+        else {
+            return false;
+        }
+    } else if (charC == 47) {
+        if (el.value.indexOf('/') === -1) {
+            if ((el.value != "") && (el.value != ".")) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    } else if (charC == 45) {
+        var edex = el.value.indexOf('e');
+        if (edex == -1) {
+            edex = el.value.indexOf('E');
+        }
+
+        if (el.value == "") {
+            return true;
+        } else if (edex == (el.value.length - 1)) { // If just after e or E
+            return true;
+        } else {
+            return false;
+        }
+    } else if (charC == 101) { // "e"
+        if ((el.value.indexOf('e') === -1) && (el.value.indexOf('E') === -1) && (el.value.indexOf('/') == -1)) {
+            // Prev symbol must be digit or decimal point:
+            if (el.value.slice(-1).search(/\d/) >= 0) {
+                return true;
+            } else if (el.value.slice(-1).search(/\./) >= 0) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    } else {
+        if (charC > 31 && (charC < 48 || charC > 57))
+            return false;
+    }
+    return true;
+}
+
+function numeric_keypress(evnt) {
+    var charC = (evnt.which) ? evnt.which : evnt.keyCode;
+
+    if (charC == 13) {
+        check_numeric(this, evnt);
+    } else {
+        return isValid(this, charC);
+    }
+}
+
+
+
+
+
+function make_numeric(qa, outerqDiv, qDiv, aDiv, id) {
+
+
+
+    //console.log(answer);
+
+
+    outerqDiv.className = "NumericQn";
+    aDiv.style.display = 'block';
+
+    var lab = document.createElement("label");
+    lab.className = "InpLabel";
+    lab.innerHTML = "Type numeric answer here:";
+    aDiv.append(lab);
+
+    var inp = document.createElement("input");
+    inp.type = "text";
+    //inp.id="input-"+id;
+    inp.id = id + "-0";
+    inp.className = "Input-text";
+    inp.setAttribute('data-answers', JSON.stringify(qa.answers));
+    if ("precision" in qa) {
+        inp.setAttribute('data-precision', qa.precision);
+    }
+    aDiv.append(inp);
+    //console.log(inp);
+
+    //inp.addEventListener("keypress", check_numeric);
+    //inp.addEventListener("keypress", numeric_keypress);
+    /*
+    inp.addEventListener("keypress", function(event) {
+        return numeric_keypress(this, event);
+    }
+                        );
+                        */
+    //inp.onkeypress="return numeric_keypress(this, event)";
+    inp.onkeypress = numeric_keypress;
+    inp.onpaste = event => false;
+
+    inp.addEventListener("focus", function (event) {
+        this.value = "";
+        return false;
+    }
+    );
+
+
+}
+// Override show_questions to use object-oriented Question API
+function show_questions(json, container) {
+    // Accept container element or element ID
+    if (typeof container === 'string') {
+        container = document.getElementById(container);
+    }
+    if (!container) {
+        console.error('show_questions: invalid container', container);
+        return;
+    }
+
+    const shuffleQuestions = container.dataset.shufflequestions === 'True';
+    const shuffleAnswers = container.dataset.shuffleanswers === 'True';
+    const preserveResponses = container.dataset.preserveresponses === 'true';
+    const maxWidth = parseInt(container.dataset.maxwidth, 10) || 0;
+    let numQuestions = parseInt(container.dataset.numquestions, 10) || json.length;
+    if (numQuestions > json.length) numQuestions = json.length;
+
+    let questions = json;
+    if (shuffleQuestions || numQuestions < json.length) {
+        questions = getRandomSubarray(json, numQuestions);
+    }
+
+    questions.forEach((qa, index) => {
+        const id = makeid(8);
+        const options = {
+            shuffleAnswers: shuffleAnswers,
+            preserveResponses: preserveResponses,
+            maxWidth: maxWidth
+        };
+        Question.create(qa, id, index, options, container);
+    });
+
+    if (preserveResponses) {
+        const respDiv = document.createElement('div');
+        respDiv.id = 'responses' + container.id;
+        respDiv.className = 'JCResponses';
+        respDiv.dataset.responses = JSON.stringify([]);
+        respDiv.innerHTML = '<b>Select your answers and then follow the directions that will appear here.</b>';
+        container.appendChild(respDiv);
+    }
+
+    // Trigger MathJax typesetting if available
+    if (typeof MathJax != 'undefined') {
+        console.log("MathJax version", MathJax.version);
+        var version = MathJax.version;
+        setTimeout(function(){
+            var version = MathJax.version;
+            console.log('After sleep, MathJax version', version);
+            if (version[0] == "2") {
+                MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+            } else if (version[0] == "3") {
+                if (MathJax.hasOwnProperty('typeset') ) {
+                    MathJax.typeset([container]);
+                } else {
+                    console.log('WARNING: Trying to force load MathJax 3');
+                    window.MathJax = {
+                        tex: {
+                            inlineMath: [['$', '$'], ['\\(', '\\)']]
+                        },
+                        svg: {
+                            fontCache: 'global'
+                        }
+                    };
+
+                    (function () {
+                        var script = document.createElement('script');
+                        script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js';
+                        script.async = true;
+                        document.head.appendChild(script);
+                    })();
+                }
+            }
+        }, 500);
+if (typeof version == 'undefined') {
+        } else
+        {
+            if (version[0] == "2") {
+                MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+            } else if (version[0] == "3") {
+                if (MathJax.hasOwnProperty('typeset') ) {
+                    MathJax.typeset([container]);
+                } else {
+                    console.log('WARNING: Trying to force load MathJax 3');
+                    window.MathJax = {
+                        tex: {
+                            inlineMath: [['$', '$'], ['\\(', '\\)']]
+                        },
+                        svg: {
+                            fontCache: 'global'
+                        }
+                    };
+
+                    (function () {
+                        var script = document.createElement('script');
+                        script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js';
+                        script.async = true;
+                        document.head.appendChild(script);
+                    })();
+                }
+            } else {
+                console.log("MathJax not found");
+            }
+        }
+    }
+    // if (typeof MathJax !== 'undefined') {
+    //     const v = MathJax.version;
+    //     if (v[0] === '2') {
+    //         MathJax.Hub.Queue(['Typeset', MathJax.Hub]);
+    //     } else if (v[0] === '3') {
+    //         MathJax.typeset([container]);
+    //     }
+    // }
+
+    // Prevent link clicks from bubbling up
+    Array.from(container.getElementsByClassName('Link')).forEach(link => {
+        link.addEventListener('click', e => e.stopPropagation());
+    });
+}
+function levenshteinDistance(a, b) {
+    if (a.length === 0) return b.length;
+    if (b.length === 0) return a.length;
+
+    const matrix = Array(b.length + 1).fill(null).map(() => Array(a.length + 1).fill(null));
+
+    for (let i = 0; i <= a.length; i++) {
+        matrix[0][i] = i;
+    }
+
+    for (let j = 0; j <= b.length; j++) {
+        matrix[j][0] = j;
+    }
+
+    for (let j = 1; j <= b.length; j++) {
+        for (let i = 1; i <= a.length; i++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            matrix[j][i] = Math.min(
+                matrix[j - 1][i] + 1, // Deletion
+                matrix[j][i - 1] + 1, // Insertion
+                matrix[j - 1][i - 1] + cost // Substitution
+            );
+        }
+    }
+    return matrix[b.length][a.length];
+}
+// Object-oriented wrapper for string input questions
+class StringQuestion extends Question {
+    constructor(qa, id, idx, opts, rootDiv) {
+        super(qa, id, idx, opts, rootDiv);
+    }
+    render() {
+        make_string(this.qa, this.outerqDiv, this.qDiv, this.aDiv, this.id);
+        this.wrapper.appendChild(this.fbDiv);
+    }
+}
+Question.register('string', StringQuestion);
+
+function check_string(ths, event) {
+    if (event.keyCode === 13) {
+        ths.blur();
+
+        var id = ths.id.split('-')[0];
+        var submission = ths.value.trim();
+        var fb = document.getElementById("fb" + id);
+        fb.style.display = "none";
+        fb.innerHTML = "Incorrect -- try again.";
+
+        var answers = JSON.parse(ths.dataset.answers);
+        var defaultFB = "Incorrect. Try again.";
+        var correct;
+        var done = false;
+
+        // Handle default answer pattern: filter out and capture default feedback
+        var filteredAnswers = [];
+        answers.forEach(answer => {
+            if (answer.type === "default") {
+                defaultFB = answer.feedback;
+            } else {
+                filteredAnswers.push(answer);
+            }
+        });
+        answers = filteredAnswers;
+
+        answers.every(answer => {
+            correct = false;
+
+            let match = false;
+            if (answer.match_case) {
+                match = submission === answer.answer;
+            } else {
+                match = submission.toLowerCase() === answer.answer.toLowerCase();
+            }
+            console.log(submission);
+            console.log(answer.answer);
+            console.log(match);
+
+            if (match) {
+                if ("feedback" in answer) {
+                    fb.innerHTML = jaxify(answer.feedback);
+                } else {
+                    fb.innerHTML = jaxify("Correct");
+                }
+                correct = answer.correct;
+                done = true;
+            } else if (answer.fuzzy_threshold) {
+                var max_length = Math.max(submission.length, answer.answer.length);
+                var ratio;
+                if (answer.match_case) {
+                    ratio = 1- (levenshteinDistance(submission, answer.answer) / max_length);
+                } else {
+                    ratio = 1- (levenshteinDistance(submission.toLowerCase(),
+                                                    answer.answer.toLowerCase()) / max_length);
+                }
+                if (ratio >= answer.fuzzy_threshold) {
+                    if ("feedback" in answer) {
+                        fb.innerHTML = jaxify("(Fuzzy) " + answer.feedback);
+                    } else {
+                        fb.innerHTML = jaxify("Correct");
+                    }
+                    correct = answer.correct;
+                    done = true;
+                }
+
+            }
+
+            if (done) {
+                return false;
+            } else {
+                return true;
+            }
+        });
+
+        if ((!done) && (defaultFB != "")) {
+            fb.innerHTML = jaxify(defaultFB);
+        }
+
+        fb.style.display = "block";
+        if (correct) {
+            ths.className = "Input-text";
+            ths.classList.add("correctButton");
+            fb.className = "Feedback";
+            fb.classList.add("correct");
+        } else {
+            ths.className = "Input-text";
+            ths.classList.add("incorrectButton");
+            fb.className = "Feedback";
+            fb.classList.add("incorrect");
+        }
+
+        var outerContainer = fb.parentElement.parentElement;
+        var responsesContainer = document.getElementById("responses" + outerContainer.id);
+        if (responsesContainer) {
+            var qnum = document.getElementById("quizWrap" + id).dataset.qnum;
+            var responses = JSON.parse(responsesContainer.dataset.responses);
+            responses[qnum] = submission;
+            responsesContainer.setAttribute('data-responses', JSON.stringify(responses));
+            printResponses(responsesContainer);
+        }
+
+        if (typeof MathJax != 'undefined') {
+            var version = MathJax.version;
+            if (version[0] == "2") {
+                MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+            } else if (version[0] == "3") {
+                MathJax.typeset([fb]);
+            }
+        } else {
+            console.log('MathJax not detected');
+        }
+        // After correct answer, if next JupyterQuiz question exists and has a text input, scroll by current question height
+        if (correct) {
+            var wrapper = ths.closest('.Quiz');
+            if (wrapper) {
+                var nextWrapper = wrapper.nextElementSibling;
+                if (nextWrapper && nextWrapper.classList.contains('Quiz')) {
+                    var nextInput = nextWrapper.querySelector('input.Input-text');
+                    if (nextInput) {
+                        var height = wrapper.getBoundingClientRect().height;
+                        nextInput.focus();
+                    }
+                }
+            }
+        }
+        return false;
+    }
+}
+
+function string_keypress(evnt) {
+    var charC = (evnt.which) ? evnt.which : evnt.keyCode;
+
+    if (charC == 13) {
+        check_string(this, evnt);
+    } 
+}
+
+
+function make_string(qa, outerqDiv, qDiv, aDiv, id) {
+    outerqDiv.className = "StringQn";
+    aDiv.style.display = 'block';
+
+    var lab = document.createElement("label");
+    lab.className = "InpLabel";
+    lab.innerHTML = "Type your answer here:";
+    aDiv.append(lab);
+
+    var inp = document.createElement("input");
+    inp.type = "text";
+    inp.id = id + "-0";
+    inp.className = "Input-text";
+    inp.setAttribute('data-answers', JSON.stringify(qa.answers));
+    // Apply optional input width (approx. number of characters, in em units)
+    if (qa.input_width != null) {
+        inp.style['min-width'] = qa.input_width + 'em';
+    }
+    aDiv.append(inp);
+
+    inp.onkeypress = string_keypress;
+    inp.onpaste = event => false;
+
+    inp.addEventListener("focus", function (event) {
+        this.value = "";
+        return false;
+    });
+}
+/*
+ * Handle asynchrony issues when re-running quizzes in Jupyter notebooks.
+ * Ensures show_questions is called after the container div is in the DOM.
+ */
+function try_show() {
+  if (document.getElementById("McMcTaaZiblv")) {
+    show_questions(questionsMcMcTaaZiblv, McMcTaaZiblv);
+  } else {
+    setTimeout(try_show, 200);
+  }
+};
+// Invoke immediately
+{
+  try_show();
+}
+}
+</script></div>
+</div>
+</section>
+<section id="id6">
+<h2><span class="section-number">10.2.7. </span>תרגול עצמי<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>אפליקציה בטלפון מדדה את התאוצה האנכית של מעלית כל 0.1 שניות, אחרי שהחסירה את תאוצת הכובד (‎<code class="docutils literal notranslate"><span class="pre">t_lift</span></code>‎ ו-‎<code class="docutils literal notranslate"><span class="pre">a_lift</span></code>‎). המעלית מתחילה במנוחה. חשבו את מהירות המעלית בכל רגע בעזרת ‎<code class="docutils literal notranslate"><span class="pre">cumsum</span></code>‎, ומהמהירות את הגובה, שוב בעזרת ‎<code class="docutils literal notranslate"><span class="pre">cumsum</span></code>‎. מהי המהירות הגדולה ביותר, ולאיזה גובה עלתה המעלית?</p>
+<div class="cell tag_hide-input cfs-cell-31 docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">לחצו להצגת הנתונים</p>
+<p class="expanded admonition-title">לחצו להסתרת הנתונים</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Measured vertical acceleration (m/s^2) of an elevator, every 0.1 s</span>
+<span class="n">t_lift</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">121</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="c1"># acceleration (m/s^2)</span>
+<span class="n">a_lift</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.04</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.11</span><span class="p">,</span> <span class="mf">0.29</span><span class="p">,</span>
+                   <span class="mf">0.52</span><span class="p">,</span> <span class="mf">0.69</span><span class="p">,</span> <span class="mf">0.89</span><span class="p">,</span> <span class="mf">0.98</span><span class="p">,</span> <span class="mf">1.01</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.01</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.98</span><span class="p">,</span>
+                   <span class="mf">1.02</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.01</span><span class="p">,</span> <span class="mf">1.01</span><span class="p">,</span> <span class="mf">0.98</span><span class="p">,</span> <span class="mf">1.02</span><span class="p">,</span> <span class="mf">1.04</span><span class="p">,</span> <span class="mf">0.97</span><span class="p">,</span> <span class="mf">0.87</span><span class="p">,</span> <span class="mf">0.67</span><span class="p">,</span>
+                   <span class="mf">0.52</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.12</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.02</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.01</span><span class="p">,</span>
+                   <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.04</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.02</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.02</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.04</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span>
+                   <span class="mf">0.02</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.02</span><span class="p">,</span>
+                   <span class="mf">0.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.02</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.03</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span>
+                   <span class="mf">0.03</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.03</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.04</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span>
+                   <span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.02</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.08</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.32</span><span class="p">,</span>
+                   <span class="o">-</span><span class="mf">0.47</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.71</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.9</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.02</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.02</span><span class="p">,</span>
+                   <span class="o">-</span><span class="mf">1.03</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.99</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.98</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.99</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.95</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.99</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.01</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.86</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.72</span><span class="p">,</span>
+                   <span class="o">-</span><span class="mf">0.48</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.32</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.09</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.04</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span>
+                   <span class="o">-</span><span class="mf">0.01</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<div class="cell tag_remove-input cfs-cell-32 docutils container">
+<div class="cell_output docutils container">
+<img alt="../../../_images/3c62da9006ea9d6f242cd50b3b64e3427563308fbbb3191a13ce92ad15e76479.png" src="../../../_images/3c62da9006ea9d6f242cd50b3b64e3427563308fbbb3191a13ce92ad15e76479.png" />
+</div>
+</div>
+<div class="cell cfs-cell-33 docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># dt_lift = ...</span>
+<span class="c1"># a_mid = ...</span>
+<span class="c1"># v_lift = np.concatenate([[0.0], ...])   # at rest at the start</span>
+<span class="c1"># ...</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="dropdown tip admonition">
+<p class="admonition-title">פתרון</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dt_lift</span> <span class="o">=</span> <span class="n">t_lift</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">t_lift</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">a_mid</span> <span class="o">=</span> <span class="p">(</span><span class="n">a_lift</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">a_lift</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="n">v_lift</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">a_mid</span> <span class="o">*</span> <span class="n">dt_lift</span><span class="p">)])</span>
+<span class="n">v_mid</span> <span class="o">=</span> <span class="p">(</span><span class="n">v_lift</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">v_lift</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="n">z_lift</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">v_mid</span> <span class="o">*</span> <span class="n">dt_lift</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">v_lift</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">z_lift</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mi">1</span><span class="p">))</span>   <span class="c1"># 2.01 16.0</span>
+</pre></div>
+</div>
+<p>‎<code class="docutils literal notranslate"><span class="pre">np.concatenate</span></code>‎ מוסיף בהתחלה את הערך ההתחלתי, 0, ולכן למהירות יש ערך בכל רגע מדידה, כמו לתאוצה, ואפשר לצבור אותה שוב. המהירות הגדולה ביותר היא כ-2 מ’/ש’, והמעלית עלתה כ-16 מטר.</p>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "TauInnov/CFS",
+            ref: "main",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./course/weeks/week_10"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+<script type="application/json" id="cfs-live-data">{"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "packages": ["matplotlib", "numpy", "scipy"], "modules": ["numpy", "scipy", "scipy.integrate", "matplotlib.pyplot"], "files": [], "cells": [{"i": 2, "code": "import numpy as np\nfrom scipy import integrate\n\nx = np.array([0.5, 0.75, 1.5, 2.75])    # position (m)\nd = np.diff(x)                          # three differences\nprint(np.cumsum(d))                     # x[1:] - x[0]\nprint(x[0] + np.cumsum(d))              # x[1:] itself", "role": "visible", "tags": []}, {"i": 4, "code": "# Measured positions (m) of three throws, from a video at 20 frames/s (as in 10.1)\nt = np.round(np.arange(65) * 0.05, 2)        # frame times (s)\n# horizontal position (m), one row per throw\nx = np.array([[0.003, 0.677, 1.336, 2.015, 2.69, 3.363, 4.032, 4.707, 5.375, 6.047,\n               6.718, 7.386, 8.058, 8.734, 9.403, 10.08, 10.752, 11.425, 12.091, 12.767,\n               13.432, 14.104, 14.779, 15.451, 16.117, 16.789, 17.467, 18.135, 18.813, 19.482,\n               20.153, 20.825, 21.499, 22.167, 22.843, 23.51, 24.182, 24.853, 25.528, 26.198,\n               26.867, 27.548, 28.212, 28.885, 29.558, 30.234, 30.9, 31.574, 32.244, 32.911,\n               33.59, 34.262, 34.93, 35.603, 36.27, 36.942, 37.617, 38.292, 38.96, 39.634,\n               40.308, 40.977, 41.65, 42.325, 42.988],\n              [0.002, 0.701, 1.416, 2.122, 2.827, 3.532, 4.242, 4.949, 5.657, 6.361,\n               7.073, 7.775, 8.484, 9.191, 9.903, 10.602, 11.312, 12.024, 12.726, 13.431,\n               14.143, 14.848, 15.559, 16.261, 16.971, 17.68, 18.388, 19.089, 19.803, 20.503,\n               21.209, 21.917, 22.628, 23.334, 24.043, 24.75, 25.457, 26.162, 26.875, 27.571,\n               28.279, 28.99, 29.695, 30.398, 31.11, 31.818, 32.52, 33.237, 33.945, 34.652,\n               35.354, 36.063, 36.766, 37.477, 38.182, 38.892, 39.597, 40.308, 41.015, 41.723,\n               42.422, 43.128, 43.842, 44.546, 45.256],\n              [0.001, 0.743, 1.488, 2.229, 2.971, 3.71, 4.46, 5.198, 5.943, 6.683,\n               7.428, 8.168, 8.91, 9.652, 10.392, 11.135, 11.879, 12.622, 13.361, 14.114,\n               14.846, 15.591, 16.342, 17.075, 17.821, 18.564, 19.303, 20.042, 20.784, 21.531,\n               22.275, 23.01, 23.759, 24.499, 25.246, 25.987, 26.726, 27.47, 28.214, 28.96,\n               29.708, 30.442, 31.184, 31.928, 32.668, 33.413, 34.155, 34.896, 35.636, 36.381,\n               37.126, 37.866, 38.613, 39.354, 40.093, 40.841, 41.575, 42.324, 43.069, 43.805,\n               44.548, 45.293, 46.037, 46.777, 47.519]])\n# height (m), one row per throw\ny = np.array([[1.503, 2.161, 2.791, 3.405, 3.991, 4.548, 5.091, 5.6, 6.093, 6.549,\n               6.99, 7.403, 7.801, 8.167, 8.508, 8.825, 9.115, 9.383, 9.618, 9.842,\n               10.034, 10.204, 10.346, 10.474, 10.567, 10.633, 10.686, 10.707, 10.702, 10.678,\n               10.625, 10.545, 10.448, 10.329, 10.18, 10.006, 9.804, 9.583, 9.338, 9.068,\n               8.768, 8.446, 8.108, 7.735, 7.34, 6.92, 6.478, 6.017, 5.523, 5.002,\n               4.459, 3.902, 3.312, 2.696, 2.056, 1.384, 0.698, -0.009, -0.748, -1.508,\n               -2.296, -3.107, -3.939, -4.801, -5.684],\n              [1.501, 2.196, 2.869, 3.515, 4.128, 4.728, 5.3, 5.852, 6.37, 6.874,\n               7.348, 7.798, 8.218, 8.621, 8.995, 9.352, 9.681, 9.976, 10.256, 10.512,\n               10.741, 10.951, 11.127, 11.284, 11.411, 11.526, 11.604, 11.664, 11.695, 11.697,\n               11.683, 11.644, 11.585, 11.493, 11.382, 11.243, 11.081, 10.895, 10.682, 10.44,\n               10.182, 9.904, 9.586, 9.259, 8.902, 8.512, 8.107, 7.67, 7.219, 6.734,\n               6.226, 5.699, 5.144, 4.565, 3.963, 3.334, 2.68, 2.008, 1.31, 0.577,\n               -0.176, -0.952, -1.747, -2.573, -3.421],\n              [1.494, 2.227, 2.932, 3.62, 4.273, 4.899, 5.515, 6.1, 6.66, 7.182,\n               7.7, 8.187, 8.647, 9.081, 9.488, 9.879, 10.242, 10.583, 10.897, 11.184,\n               11.452, 11.686, 11.903, 12.096, 12.265, 12.404, 12.527, 12.617, 12.682, 12.729,\n               12.746, 12.741, 12.711, 12.665, 12.585, 12.475, 12.356, 12.204, 12.023, 11.825,\n               11.605, 11.35, 11.076, 10.779, 10.449, 10.101, 9.728, 9.335, 8.917, 8.466,\n               7.994, 7.504, 6.983, 6.442, 5.872, 5.279, 4.662, 4.02, 3.351, 2.66,\n               1.953, 1.217, 0.447, -0.35, -1.158]])", "role": "visible", "tags": ["hide-input"]}, {"i": 5, "code": "dt = t[1] - t[0]\nvx = np.diff(x, axis=1) / dt                 # as in 10.1: shape (3, 64)\nvy = np.diff(y, axis=1) / dt\n\ny0 = y[:, 0]                                 # the starting heights\ny_back = y0[:, None] + np.cumsum(vy * dt, axis=1)   # heights at t[1:]\nprint(y_back.shape)\nprint(abs(y_back - y[:, 1:]).max())          # compared with the measurement\nprint((vx * dt).sum(axis=1))                 # total horizontal distance (m)\nprint(x[:, -1] - x[:, 0])", "role": "visible", "tags": []}, {"i": 12, "code": "t = np.array([0.055, 0.060, 0.065, 0.070])   # reading times (s)\nF = np.array([1.71, 3.39, 4.97, 6.48])       # force (N)\ndt = t[1] - t[0]                             # 0.005 s\nF_mid = (F[:-1] + F[1:]) / 2                 # one force per interval\nprint(F_mid)\nprint(round((F_mid * dt).sum(), 6))          # the three trapezoids, by hand\nprint(round(integrate.trapezoid(F, t), 6))   # the same sum", "role": "visible", "tags": []}, {"i": 16, "code": "# Measured force (N) on a cart that hits a force sensor, every 5 ms\nt_hit = np.round(np.arange(41) * 0.005, 3)\n# force (N)\nF = np.array([0.01, -0.02, -0.01, -0.07, 0.05, 0.03, -0.01, 0.02, 0.01, -0.02,\n              0.03, 1.71, 3.39, 4.97, 6.48, 7.77, 8.91, 9.78, 10.46, 10.83,\n              11.02, 10.87, 10.47, 9.81, 8.87, 7.8, 6.52, 4.94, 3.35, 1.67,\n              0.03, 0.0, 0.03, 0.02, 0.01, 0.01, -0.01, 0.03, -0.03, -0.01,\n              0.01])", "role": "visible", "tags": ["hide-input"]}, {"i": 17, "code": "m = 0.5                                  # mass of the cart (kg)\np0 = m * (-0.8)                          # momentum before the hit\ndt_hit = t_hit[1] - t_hit[0]             # 0.005 s\n\nJ = integrate.trapezoid(F, t_hit)        # the impulse (N s)\nF_mid = (F[:-1] + F[1:]) / 2             # one force per interval\np = p0 + np.cumsum(F_mid * dt_hit)       # momentum after each interval\nprint(round(J, 3), round(p[-1] - p0, 3))\nprint(round(p[-1] / m, 2))               # velocity after the hit (m/s)", "role": "visible", "tags": []}, {"i": 18, "code": "import matplotlib.pyplot as plt\n\nfig, axs = plt.subplots(1, 2, figsize=(10, 4))\naxs[0].plot(t_hit * 1000, F, \"o-\", markersize=3)\naxs[0].set_xlabel(\"t (ms)\")\naxs[0].set_ylabel(\"F (N)\")\naxs[0].set_title(\"Force sensor\")\naxs[1].plot(t_hit[1:] * 1000, p, \"o-\", markersize=3, color=\"tab:green\")\naxs[1].axhline(0, color=\"gray\", linewidth=0.8)\naxs[1].set_xlabel(\"t (ms)\")\naxs[1].set_ylabel(\"p (kg m/s)\")\naxs[1].set_title(\"Momentum: p0 plus np.cumsum\")\nplt.show()", "role": "hidden", "tags": ["remove-input"]}, {"i": 22, "code": "v_const = 0.5 * np.ones(11)              # constant velocity (m/s)\nt_const = np.linspace(0, 1, 11)          # 11 readings in 1 s\ndt_const = t_const[1] - t_const[0]\nprint(np.cumsum(v_const * dt_const))     # wrong: 11 slices\nv_mid = (v_const[:-1] + v_const[1:]) / 2   # one value per interval\nprint(np.cumsum(v_mid * dt_const))       # right: 10 intervals\nprint(integrate.trapezoid(v_const, t_const))", "role": "visible", "tags": []}, {"i": 24, "code": "# Measured power (W) of a motor, every 0.5 s\nt_motor = np.round(np.arange(21) * 0.5, 1)\n# power (W)\nP = np.array([0.0, 15.4, 30.2, 44.3, 60.5, 60.2, 59.7, 60.3, 60.2, 60.1,\n              60.0, 60.3, 59.6, 52.4, 44.8, 37.8, 30.0, 22.4, 14.6, 7.4,\n              0.0])", "role": "visible", "tags": ["hide-input"]}, {"i": 25, "code": "fig, ax = plt.subplots()\nax.plot(t_motor, P, \"o-\")\nax.set_xlabel(\"t (s)\")\nax.set_ylabel(\"P (W)\")\nax.set_title(\"Measured power of the motor\")\nplt.show()", "role": "hidden", "tags": ["remove-input"]}, {"i": 26, "code": "def half_energy_time(P, t):\n    \"\"\"First time (s) by which half of the total energy was delivered.\"\"\"\n    pass   # replace with your code\n\nP_test = np.array([0.0, 10.0, 10.0, 10.0, 0.0])   # power (W)\nt_test = np.array([0.0, 1.0, 2.0, 3.0, 4.0])      # time (s)\nprint(integrate.trapezoid(P_test, t_test))        # total energy (J)\nprint(half_energy_time(P_test, t_test))\n# expected: 30.0, then 2.0", "role": "visible", "tags": ["raises-exception", "remove-output"]}, {"i": 29, "code": "import json\nfrom jupyterquiz import display_quiz\n\nexample = \\\n'''\n[\n    {\n        \"question\": \"מהו המספר השלישי שתדפיס שורה A?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"14.0\",\n                \"correct\": true,\n                \"feedback\": \"נכון: הסכום המצטבר עד הערך השלישי הוא 1 ועוד 4 ועוד 9.\"\n            },\n            {\n                \"answer\": \"9.0\",\n                \"correct\": false,\n                \"feedback\": \"לא: 9.0 הוא הערך השלישי עצמו; cumsum מחבר את כל הערכים עד אליו.\"\n            },\n            {\n                \"answer\": \"5.0\",\n                \"correct\": false,\n                \"feedback\": \"לא: 5.0 הוא הסכום המצטבר השני, 1 ועוד 4.\"\n            },\n            {\n                \"answer\": \"30.0\",\n                \"correct\": false,\n                \"feedback\": \"לא: 30.0 הוא הסכום של כל ארבעת הערכים, המספר האחרון.\"\n            }\n        ]\n    },\n    {\n        \"question\": \"מה תדפיס שורה B?\",\n        \"type\": \"multiple_choice\",\n        \"answers\": [\n            {\n                \"answer\": \"4.0\",\n                \"correct\": true,\n                \"feedback\": \"נכון: השטח מתחת לקו שעולה מ-0 ל-4 לאורך 2 יחידות הוא משולש, 2 כפול 4 חלקי 2.\"\n            },\n            {\n                \"answer\": \"6.0\",\n                \"correct\": false,\n                \"feedback\": \"לא: 6 הוא סכום הערכים, לא השטח שמתחתם.\"\n            },\n            {\n                \"answer\": \"8.0\",\n                \"correct\": false,\n                \"feedback\": \"לא: 8 הוא שטח של מלבן בגובה 4; הקו מתחיל ב-0.\"\n            },\n            {\n                \"answer\": \"2.0\",\n                \"correct\": false,\n                \"feedback\": \"לא: 2 הוא אורך הקטע על ציר x, לא השטח. השטח הוא 1 במרווח הראשון ועוד 3 בשני.\"\n            }\n        ]\n    }\n]\n'''\nmyquiz = json.loads(example)\ndisplay_quiz(myquiz)", "role": "skip", "tags": ["remove-input"]}, {"i": 31, "code": "# Measured vertical acceleration (m/s^2) of an elevator, every 0.1 s\nt_lift = np.round(np.arange(121) * 0.1, 1)\n# acceleration (m/s^2)\na_lift = np.array([0.0, -0.01, -0.01, -0.05, 0.04, 0.02, -0.01, 0.02, 0.11, 0.29,\n                   0.52, 0.69, 0.89, 0.98, 1.01, 1.0, 1.01, 0.99, 1.0, 0.98,\n                   1.02, 1.0, 1.01, 1.01, 0.98, 1.02, 1.04, 0.97, 0.87, 0.67,\n                   0.52, 0.3, 0.12, 0.01, 0.0, 0.01, -0.0, 0.02, -0.02, -0.01,\n                   0.0, 0.04, -0.02, -0.02, -0.01, 0.02, -0.0, 0.03, -0.04, 0.02,\n                   0.02, -0.03, 0.0, 0.02, 0.0, 0.02, 0.05, 0.01, -0.01, -0.02,\n                   0.01, -0.0, -0.0, -0.0, 0.01, -0.02, -0.03, -0.05, 0.02, 0.0,\n                   0.03, -0.0, -0.01, 0.01, -0.0, -0.03, -0.02, 0.04, 0.01, 0.01,\n                   -0.01, -0.01, 0.02, -0.0, -0.02, -0.0, -0.02, 0.0, -0.08, -0.32,\n                   -0.47, -0.71, -0.9, -1.02, -1.0, -1.0, -1.01, -1.01, -1.01, -1.02,\n                   -1.03, -1.01, -0.99, -0.98, -0.99, -0.95, -0.99, -1.01, -0.86, -0.72,\n                   -0.48, -0.32, -0.09, -0.04, 0.02, -0.0, -0.02, 0.03, 0.02, 0.0,\n                   -0.01])", "role": "visible", "tags": ["hide-input"]}, {"i": 32, "code": "fig, ax = plt.subplots()\nax.plot(t_lift, a_lift)\nax.set_xlabel(\"t (s)\")\nax.set_ylabel(r\"a (m/s$^2$)\")\nax.set_title(\"Acceleration of the elevator, from a phone\")\nplt.show()", "role": "hidden", "tags": ["remove-input"]}, {"i": 33, "code": "# dt_lift = ...\n# a_mid = ...\n# v_lift = np.concatenate([[0.0], ...])   # at rest at the start\n# ...", "role": "visible", "tags": []}]}</script>
+<link rel="stylesheet" href="../../../_static/cfs-live/cfs-live.css?v=a0e07009bc">
+<script src="../../../_static/cfs-live/cfs-live.js?v=a0e07009bc"></script>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="10_1_measured_series.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">10.1. </span>סדרה מדודה: קצב שינוי ואירועים</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="10_3_update_loop.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">10.3. </span>סדרה מחושבת: משוואת התנועה כלולאת עדכון</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">10.2.1. דוגמה: מהמהירות חזרה לגובה</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trapezoid">10.2.2. ערכים שנמדדו ברגעים: ‎<code class="docutils literal notranslate"><span class="pre">trapezoid</span></code>‎</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">10.2.3. דוגמה: דחף בהתנגשות</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">10.2.4. באג נפוץ: צעד אחד יותר מדי</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">10.2.5. נסו בעצמכם</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">10.2.6. בדקו את עצמכם</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">10.2.7. תרגול עצמי</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
