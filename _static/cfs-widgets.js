@@ -2630,9 +2630,16 @@
   }
   function linesOf(t) { return String(t).split(/\r?\n/); }
 
+  var QG_NOTICE = 'השאלות בעמוד זה נוצרות באופן אוטומטי. כל ערך בהן מחושב בהרצה של הקוד, ' +
+    'אך הניסוח, האפשרויות וההסברים עלולים להכיל טעויות, והשאלות אינן נבדקות בידי הצוות אחת-אחת. ' +
+    'במקרה של סתירה, החומר בקורס הוא הקובע. על טעות ניתן לדווח בקישור "דיווח על תקלה בשאלה".';
+  var QG_LINE = 'השאלה נוצרה באופן אוטומטי, וייתכנו בה טעויות.';
+
   register('qgen', function (root, d) {
     var body = frame(root, d);
     root.classList.add('cw-qgen');
+    /* the notice is part of the widget and always shown: it cannot be folded or left out */
+    body.appendChild(h('div', { class: 'cw-qg-notice', dir: 'rtl', role: 'note' }, QG_NOTICE));
     if (d.usage) {
       var usage = h('div', { class: 'cw-qg-usage', dir: 'rtl', hidden: true },
         d.usage.intro ? h('p', {}, rich(d.usage.intro)) : null,
@@ -2812,7 +2819,7 @@
           } catch (e) { copyBtn.textContent = link; }
         } }, 'העתקת קישור לשאלה');
         sheet.appendChild(h('div', { class: 'cw-qg-meta', dir: 'rtl' },
-          h('span', { class: 'cw-qg-topicname' }), copyBtn));   // no topic name over the question
+          h('span', { class: 'cw-qg-auto' }, QG_LINE), copyBtn));   // no topic name over the question
         var content = h('div', { class: 'cw-qg-content' });
         var after = h('div', { class: 'cw-qg-after', dir: 'rtl', hidden: true });
         sheet.appendChild(content);
