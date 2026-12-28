@@ -2739,17 +2739,21 @@
 
       /* every idea gets about the same share: a topic is drawn by its number of
          ideas (groups), then an idea other than the last one, then a question */
+      /* an idea's weight: 1, or more for the ideas the page draws more often */
+      function ideaWeight(g) { return (bank.weights && bank.weights[g]) || 1; }
+
       function pickTopic() {
         if (topic !== 'all') { return topic; }
-        /* weight: the topic's ideas that did not come up in the last five questions */
+        /* weight: the weights of the topic's ideas that did not come up in the last five questions */
         var weights = topics.map(function (tp) {
           var seen = {};
           lastFive.forEach(function (x) { if (x.topic === tp.id) { seen[x.g] = true; } });
-          return Math.max(tp.groups - Object.keys(seen).length, 0);
+          var gone = Object.keys(seen).reduce(function (a, g) { return a + ideaWeight(g); }, 0);
+          return Math.max((tp.weight || tp.groups) - gone, 0);
         });
         var total = weights.reduce(function (a, w) { return a + w; }, 0);
         if (!total) {
-          weights = topics.map(function (tp) { return tp.groups; });
+          weights = topics.map(function (tp) { return tp.weight || tp.groups; });
           total = weights.reduce(function (a, w) { return a + w; }, 0);
         }
         var r = Math.random() * total;
@@ -2778,11 +2782,17 @@
           var c = fresh.filter(tiers[t]);
           if (c.length) { pool = c; break; }
         }
-        /* every idea about the same share: an idea first, then one of its questions */
+        /* an idea first, by its weight (most ideas the same), then one of its questions */
         var byGroup = {};
         pool.forEach(function (q) { (byGroup[q.g] = byGroup[q.g] || []).push(q); });
         var groups = Object.keys(byGroup);
-        var list = byGroup[groups[Math.floor(Math.random() * groups.length)]];
+        var total = groups.reduce(function (a, g) { return a + ideaWeight(g); }, 0);
+        var r = Math.random() * total, pick = groups[groups.length - 1];
+        for (var i = 0; i < groups.length; i++) {
+          r -= ideaWeight(groups[i]);
+          if (r < 0) { pick = groups[i]; break; }
+        }
+        var list = byGroup[pick];
         return list[Math.floor(Math.random() * list.length)];
       }
 
