@@ -3144,7 +3144,8 @@
           }
           else if (p.options.some(function (o) { return o.indexOf('\n') >= 0; })) { group.classList.add('cw-qg-wide'); }
           else if (p.options.some(function (o) { return o.length > 34; })) { group.classList.add('cw-qg-long', 'cw-qg-one'); }
-          else if (p.options.some(function (o) { return o.length > 16 || /^ | {2}/.test(o); })) { group.classList.add('cw-qg-long'); }
+          /* code with spaces wraps in four narrow columns: two columns from 13 characters */
+          else if (p.options.some(function (o) { return o.length > 16 || (o.length > 12 && / /.test(o)) || /^ | {2}/.test(o); })) { group.classList.add('cw-qg-long'); }
           main.appendChild(group);
           marked = function () {
             if (!p.multi) { return chosen < 0 ? '' : String(chosen); }
