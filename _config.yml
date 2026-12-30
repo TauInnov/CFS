@@ -63,6 +63,9 @@ exclude_patterns:
 #     - sphinx_thebe
 
 sphinx:
+  # Merge html_theme_options below into the theme options that Jupyter Book sets
+  # (repository and launch buttons) instead of replacing them.
+  recursive_update: true
   # Live code inside the page (weeks 1-13): _ext/cfs_live.py prepares the pages,
   # _ext/cfs_live_static/cfs-live/ runs the cells in the browser (Pyodide). See README.md.
   local_extensions:
@@ -80,6 +83,10 @@ sphinx:
       tex:
         inlineMath: [["$", "$"], ["\\(", "\\)"]]
         processEscapes: true
+    # Sphinx binds "/" on the whole page to the search box and so swallows the
+    # division sign typed in a live code cell (6/2 became 62). Search stays on Ctrl+K.
+    html_theme_options:
+      enable_search_shortcuts: false
     # interactive widgets (weeks 4-13): replaces each <div class="cfs-widget">
     html_js_files:
       - cfs-widgets.js
